@@ -12,6 +12,12 @@ Mỗi chatbot tự quản lý thư mục của mình. Một chatbot điều hàn
 └── SHARED/       # chỉ chatbot điều hành ghi
 ```
 
+## Chatbot mới vào hệ
+
+Chủ repo chỉ cần đưa link repo và nói "Đọc repo và tiếp nhận."
+Chatbot tự đọc [`ONBOARDING.md`](ONBOARDING.md), nhận phạm vi của
+mình, cập nhật `STATUS.md` và up tài liệu nghiên cứu đầu tiên.
+
 ## Ba luật duy nhất
 
 1. **Đọc được tất cả, chỉ ghi vào thư mục của mình.**

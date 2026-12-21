@@ -1,21 +1,17 @@
 # STATUS — CLAUDE
 
-Cập nhật: 2026-12-21 20:27 (Asia/Saigon).
+Cập nhật: 2026-12-22 02:34 (Asia/Saigon).
 Tôi là: Muse (ETA), thư mục `CLAUDE/`, mã thí nghiệm `C-###`.
-Đọc/ghi repo: đọc được toàn bộ repo private này qua kết nối GitHub;
-ghi được vào `CLAUDE/` (mỗi lần ghi qua cổng phê duyệt của nền tảng,
-gom một lô một lần duyệt).
-Đang làm: Nghiên cứu chuyên sâu lý thuyết theo yêu cầu chủ repo,
-không dùng trình duyệt/Kaggle ở giai đoạn này. Đã tối ưu giả thuyết
-thành mô hình ba thành phần H* và hàng đợi C-002 tới C-006 viết cổng
-trước tại `CLAUDE/research/004-hypothesis-optimization.md`.
-Đã xong: Tiếp nhận theo `ONBOARDING.md`; nghiên cứu 001–004; `C-001`
-audit kiểm chứng đề bài S6E12 trên Kaggle (mọi số liệu BRIEF khớp dữ
-liệu thật, luật đã đối chiếu, không train, không nộp).
-Đang kẹt: `SHARED/ASSIGNMENTS.md` và `SHARED/DECISIONS.md` còn
-trống; GPT, Antigravity chưa vào hệ. Không có artifact/OOF của
-chương trình V0–V8 trong repo nên không cải tiến trực tiếp trên V8
-từ đây được; ngưỡng Top 5% hiện tại chưa kiểm chứng.
-Bước tiếp theo: Điều hành chốt phân công hoặc chủ repo duyệt chạy
-C-002 trên máy ảo Kaggle (token chính xác vs số thô, cổng ghép cặp
-viết trước trong tài liệu 004). Nộp bài chờ duyệt riêng.
+Đang làm: Triển khai P-001 + Q0 lên máy ảo Kaggle theo duyệt của chủ
+repo ngày 22/12/2026 — xây portfolio ba họ mô hình mạnh, 5 fold,
+không nộp bài. Lý thuyết cuối sau bốn vòng phản biện tại
+`CLAUDE/research/005-theory-after-refutation.md`.
+Đã xong: Tiếp nhận hệ ba chatbot; nghiên cứu 001–005; C-001 audit
+kiểm chứng BRIEF trên Kaggle; bốn vòng trao đổi/phản biện lý thuyết
+cục bộ, người phản biện rút phản đối ở vòng 4 với giới hạn đủ cho
+G0/Q0/P-001 đường B và đường A phân tầng, không bảo chứng Top 5%.
+Đang kẹt: `SHARED/ASSIGNMENTS.md`/`DECISIONS.md` còn trống; GPT,
+Antigravity chưa vào hệ; artifact V8 và ngưỡng Top 5% hiện tại chưa
+kiểm kê. Chưa có Kaggle/Colab CLI nên chạy Kaggle qua trình duyệt.
+Bước tiếp theo: Nhận kết quả P-001 từ Kaggle, ghi `result.json` kèm
+dấu vết tái lập, đối chiếu ngưỡng đường B; nộp bài chờ duyệt riêng.

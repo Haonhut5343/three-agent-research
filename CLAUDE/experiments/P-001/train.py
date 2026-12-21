@@ -3,7 +3,7 @@ Families: CatBoost exact-token, LightGBM shallow raw, HistGradientBoosting raw.
 5-fold stratified seed 42. Q0: ID signal, order autocorr, near-duplicates,
 seed-averaging curve on fold 0. Outputs JSON between markers + csv files.
 """
-import glob, json, os, platform, sys, time
+import gc, glob, json, os, platform, sys, time
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
@@ -51,8 +51,14 @@ X_raw = train[feats].copy(); Xte_raw = test[feats].copy()
 for c in cats:
     X_raw[c] = X_raw[c].astype(str).astype("category")
     Xte_raw[c] = Xte_raw[c].astype(str).astype("category")
-X_num = pd.get_dummies(train[feats].astype(str), drop_first=False)
-Xte_num = pd.get_dummies(test[feats].astype(str), drop_first=False).reindex(columns=X_num.columns, fill_value=0)
+# Ordinal encoding for HGB native categorical support (one-hot OOMed Kaggle RAM)
+X_num = train[feats].copy(); Xte_num = test[feats].copy()
+for c in feats:
+    cats_all = pd.Index(pd.concat([train[c].astype(str), test[c].astype(str)]).unique())
+    mapping = {v:i for i,v in enumerate(cats_all)}
+    X_num[c] = train[c].astype(str).map(mapping).astype(np.int32)
+    Xte_num[c] = test[c].astype(str).map(mapping).astype(np.int32)
+X_num = X_num.to_numpy(); Xte_num = Xte_num.to_numpy()
 
 gpu = False
 try:
@@ -71,6 +77,11 @@ def run_family(name, fit_predict):
         o[va] = p_va; tp += p_te/5; fa.append(float(roc_auc_score(y[va], p_va)))
         print(name, "fold", i, round(fa[-1],6), "elapsed", round(time.time()-t0), flush=True)
     oof[name]=o; test_pred[name]=tp; fold_auc[name]=fa
+    gc.collect()
+    wd0 = "/kaggle/working" if os.path.isdir("/kaggle/working") else "."
+    pd.DataFrame({ID: train[ID], "y": y, f"oof_{name}": o}).to_csv(f"{wd0}/p001_oof_{name}.csv", index=False)
+    pd.DataFrame({ID: test[ID], TARGET: np.clip(tp,0,1)}).to_csv(f"{wd0}/p001_submission_{name}.csv", index=False)
+    print("CHECKPOINT", name, float(roc_auc_score(y,o)), flush=True)
 
 # CatBoost exact-token
 from catboost import CatBoostClassifier, Pool
@@ -110,9 +121,10 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 def hgb_fit(tr, va):
     m = HistGradientBoostingClassifier(max_iter=500, learning_rate=0.05, max_depth=3,
         max_leaf_nodes=15, l2_regularization=1.0, early_stopping=True,
-        validation_fraction=0.1, random_state=42)
-    m.fit(X_num.iloc[tr], y[tr])
-    return m.predict_proba(X_num.iloc[va])[:,1], m.predict_proba(Xte_num)[:,1]
+        validation_fraction=0.1, random_state=42,
+        categorical_features=list(range(len(feats))))
+    m.fit(X_num[tr], y[tr])
+    return m.predict_proba(X_num[va])[:,1], m.predict_proba(Xte_num)[:,1]
 run_family("hgb_onehot", hgb_fit)
 
 def rank_norm(a): return rankdata(a)/len(a)

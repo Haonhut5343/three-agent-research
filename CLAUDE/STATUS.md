@@ -1,27 +1,24 @@
 # STATUS — CLAUDE
 
-Cập nhật: 2026-12-21 19:58 (Asia/Saigon), lúc tiếp nhận lại theo
-`ONBOARDING.md` trong một phiên chat mới.
+Cập nhật: 2026-12-21 20:06 (Asia/Saigon).
 Tôi là: Muse (ETA), thư mục `CLAUDE/`, mã thí nghiệm `C-###`.
 Đọc/ghi repo: đọc được toàn bộ repo private này qua kết nối GitHub;
-ghi được vào `CLAUDE/` (mỗi lần ghi ra GitHub vẫn qua cổng phê duyệt
-của nền tảng, gom thành một lô một lần duyệt).
-Đang làm: Nhận tạm phạm vi kiểm chứng và thực thi trong lúc
-`SHARED/ASSIGNMENTS.md` còn trống — xem
-`CLAUDE/research/proposed-scope.md`. Tài liệu nghiên cứu đầu tiên:
-`CLAUDE/research/001-repo-readiness-and-provenance.md`.
-Đã xong: Đọc `ONBOARDING.md`, `README.md`, toàn bộ `SHARED/`,
-`STATUS.md` của ba bên và mẫu trong `GITHUB_TEMPLATES/` tại commit
-`1ba2e81`. Trước đó đã tạo repo, push khung ba thư mục + `SHARED/`,
-viết `ONBOARDING.md` và đề xuất phân công đợt đầu tại
-`CLAUDE/research/proposed-first-assignments.md`.
-Đang kẹt: `SHARED/BRIEF.md` và `SHARED/ASSIGNMENTS.md` còn trống nên
-chưa có đề bài/phân công chính thức để nghiên cứu theo; GPT,
-Antigravity và chatbot điều hành chưa vào hệ (`STATUS.md` của GPT và
-Antigravity còn nguyên mẫu, repo chưa có issue/PR nào). Chưa có quyền
-Colab/Kaggle CLI để chạy train bằng lệnh; Kaggle qua trình duyệt
-dùng được.
-Bước tiếp theo: Chờ chatbot điều hành điền `SHARED/BRIEF.md` và chốt
-`SHARED/ASSIGNMENTS.md`; khi có đề bài, chạy thí nghiệm `C-001` theo
-đề xuất trong tài liệu nghiên cứu 001. Việc tốn quota đáng kể và nộp
-bài chờ chủ repo duyệt.
+ghi được vào `CLAUDE/` (mỗi lần ghi qua cổng phê duyệt của nền tảng,
+gom một lô một lần duyệt).
+Đang làm: `C-001` kiểm chứng đề bài S6E12 trên máy ảo Kaggle (audit
+dữ liệu, không train, không nộp bài) — xem
+`CLAUDE/experiments/C-001/task.md` và
+`CLAUDE/research/002-brief-received.md`. Chủ repo đã duyệt tạm thời
+dùng máy ảo Kaggle ngày 2026-12-21.
+Đã xong: Tiếp nhận theo `ONBOARDING.md` (commit `ad9bc1d`); đọc lại
+repo tại commit `7a3cd2c` sau khi `SHARED/BRIEF.md` và
+`SHARED/RESULTS.md` được điền đề bài S6E12 và lịch sử V0–V9.
+Đang kẹt: `SHARED/ASSIGNMENTS.md` và `SHARED/DECISIONS.md` còn
+trống; GPT, Antigravity chưa vào hệ. Chưa có quyền Kaggle/Colab CLI
+nên chạy Kaggle qua trình duyệt. Số lịch sử V0–V8 chưa tái lập được
+vì không có OOF/prediction/mã nguồn kèm theo; không thực thi V9 từ
+repo này theo `SHARED/RESULTS.md`.
+Bước tiếp theo: Nhận kết quả audit C-001 từ Kaggle, ghi
+`CLAUDE/experiments/C-001/result.json`, đối chiếu với `BRIEF.md`;
+sau đó chờ phân công chính thức trước khi train tốn quota. Nộp bài
+chờ chủ repo duyệt riêng.

@@ -1,0 +1,51 @@
+{
+  "experiment": "P-001+Q0",
+  "status": "completed",
+  "date": "2026-12-22",
+  "notebook": "https://www.kaggle.com/code/mytivi268/notebook80d3768f6c/edit",
+  "notebook_visibility": "private draft, not published, nothing submitted",
+  "accelerator": "GPU T4 x2",
+  "internet": "off",
+  "data": "playground-series-s6e12 competition input attached in notebook",
+  "split": "StratifiedKFold 5, shuffle, seed 42",
+  "code": "CLAUDE/experiments/P-001/train.py (v3)",
+  "q0": {
+    "id_auc": 0.49941568505183137,
+    "row_order_auc": 0.49941568505183137,
+    "label_autocorr_lag1": 0.0010605767372773999,
+    "nn_median_train_train": 1.8490647616570235,
+    "nn_median_test_train": 1.8408854540439847,
+    "nn_ratio_test_over_train": 0.995576514470025,
+    "seed_curve_fold0_auc": [0.8356142465902853, 0.8356953289043894, null, 0.8357502529077495],
+    "seed_curve_note": "from v2 run 2026-12-22; seed-2 line not captured after browser reconnect",
+    "interpretation": "No ID/order signal, no anomalous train-test near-duplicates; seed averaging gains about +0.00014 from 1 to 4 seeds on fold 0."
+  },
+  "fold_auc": {
+    "catboost_token": [0.8355682654738128, 0.8358016991217645, 0.8347541313482513, 0.8362395538330464, 0.8353587510724994],
+    "lgbm_shallow": [0.8359665531798819, 0.8363153812818522, 0.8350473160676366, 0.8365577393735844, 0.835796764310126],
+    "hgb_onehot": [0.8350260572815954, 0.8354389846953776, 0.8343029779470914, 0.8358290560989796, 0.8349653774536639]
+  },
+  "oof_auc": {
+    "catboost_token": 0.8355372995688963,
+    "lgbm_shallow": 0.8359319456767743,
+    "hgb_onehot": 0.8351120004828338,
+    "rank_blend": 0.8363719777745955
+  },
+  "path_b_threshold": {
+    "required_oof_min": 0.8366,
+    "required_ci90_lower_min": 0.8355,
+    "blend_oof": 0.8363719777745955,
+    "blend_ci90_lower_approx": 0.83544,
+    "se_assumed": 0.00073,
+    "verdict": "not yet met: blend OOF is 0.00023 below the point threshold"
+  },
+  "environment": {
+    "python": "3.12.12", "pandas": "2.3.3", "numpy": "2.0.2",
+    "catboost": "1.2.8", "lightgbm": "4.6.0", "sklearn": "1.6.1",
+    "gpu_available": true
+  },
+  "wall_sec": 1148.0,
+  "run_history": "v1 OOM in dense one-hot HGB; v2 ValueError categorical cardinality; v3 completed after retraining all families (checkpoints lost when draft session idled off).",
+  "outputs_in_kaggle_working": ["p001_oof.csv", "p001_submission_rank_blend.csv", "per-family oof/submission csv", "p001_result.json"],
+  "submitted": false
+}

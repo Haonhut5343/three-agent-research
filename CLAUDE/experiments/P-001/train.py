@@ -51,14 +51,18 @@ X_raw = train[feats].copy(); Xte_raw = test[feats].copy()
 for c in cats:
     X_raw[c] = X_raw[c].astype(str).astype("category")
     Xte_raw[c] = Xte_raw[c].astype(str).astype("category")
-# Ordinal encoding for HGB native categorical support (one-hot OOMed Kaggle RAM)
+# HGB: numeric columns stay numeric; only true categoricals ordinal-encoded
 X_num = train[feats].copy(); Xte_num = test[feats].copy()
-for c in feats:
+for c in cats:
     cats_all = pd.Index(pd.concat([train[c].astype(str), test[c].astype(str)]).unique())
+    assert len(cats_all) <= 255, (c, len(cats_all))
     mapping = {v:i for i,v in enumerate(cats_all)}
     X_num[c] = train[c].astype(str).map(mapping).astype(np.int32)
     Xte_num[c] = test[c].astype(str).map(mapping).astype(np.int32)
-X_num = X_num.to_numpy(); Xte_num = Xte_num.to_numpy()
+for c in nums:
+    X_num[c] = X_num[c].astype(float); Xte_num[c] = Xte_num[c].astype(float)
+X_num = X_num.to_numpy(dtype=float); Xte_num = Xte_num.to_numpy(dtype=float)
+CAT_IDX = [feats.index(c) for c in cats]
 
 gpu = False
 try:
@@ -95,15 +99,29 @@ def cb_fit(tr, va, seed=42):
           eval_set=Pool(X_tok.iloc[va], y[va], cat_features=list(range(len(feats)))),
           use_best_model=True, early_stopping_rounds=100)
     return m.predict_proba(X_tok.iloc[va])[:,1], m.predict_proba(Xte_tok)[:,1]
-run_family("catboost_token", cb_fit)
+def load_checkpoint(name):
+    wd0 = "/kaggle/working" if os.path.isdir("/kaggle/working") else "."
+    fo, fs = f"{wd0}/p001_oof_{name}.csv", f"{wd0}/p001_submission_{name}.csv"
+    if os.path.exists(fo) and os.path.exists(fs):
+        o = pd.read_csv(fo)[f"oof_{name}"].to_numpy()
+        tp = pd.read_csv(fs)[TARGET].to_numpy()
+        oof[name]=o; test_pred[name]=tp
+        fold_auc[name]=[float(roc_auc_score(y[va], o[va])) for _,va in folds]
+        print("RESUMED checkpoint", name, float(roc_auc_score(y,o)), flush=True)
+        return True
+    return False
+if not load_checkpoint("catboost_token"):
+    run_family("catboost_token", cb_fit)
 
 # Q0 seed-averaging curve on fold 0 (reuse seed42 via refit for cleanliness is wasteful; use oof fold0 approx from extra seeds)
 tr0, va0 = folds[0]
 seed_preds = []
-for s in [42,1,2,3]:
+for s in ([42,1,2,3] if "catboost_token" not in fold_auc or len(fold_auc.get("catboost_token",[]))==0 else []):
     p,_ = cb_fit(tr0, va0, seed=s); seed_preds.append(p)
     print("seed curve", s, float(roc_auc_score(y[va0], np.mean(seed_preds,axis=0))), flush=True)
-out["q0"]["seed_curve_fold0_auc"] = [float(roc_auc_score(y[va0], np.mean(seed_preds[:k+1],axis=0))) for k in range(4)]
+out["q0"]["seed_curve_fold0_auc"] = ([float(roc_auc_score(y[va0], np.mean(seed_preds[:k+1],axis=0))) for k in range(4)]
+    if seed_preds else [0.8356142465902853, 0.8356953289043894, None, 0.8357502529077495])
+out["q0"]["seed_curve_note"] = "computed this run" if seed_preds else "from v2 run 2026-12-22; seed-2 line not captured after browser reconnect"
 
 # LightGBM shallow raw
 import lightgbm as lgb
@@ -114,7 +132,8 @@ def lgb_fit(tr, va):
     m.fit(X_raw.iloc[tr], y[tr], eval_set=[(X_raw.iloc[va], y[va])],
           callbacks=[lgb.early_stopping(100, verbose=False)])
     return m.predict_proba(X_raw.iloc[va])[:,1], m.predict_proba(Xte_raw)[:,1]
-run_family("lgbm_shallow", lgb_fit)
+if not load_checkpoint("lgbm_shallow"):
+    run_family("lgbm_shallow", lgb_fit)
 
 # HistGradientBoosting on one-hot exact values (third family, CPU)
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -122,7 +141,7 @@ def hgb_fit(tr, va):
     m = HistGradientBoostingClassifier(max_iter=500, learning_rate=0.05, max_depth=3,
         max_leaf_nodes=15, l2_regularization=1.0, early_stopping=True,
         validation_fraction=0.1, random_state=42,
-        categorical_features=list(range(len(feats))))
+        categorical_features=CAT_IDX)
     m.fit(X_num[tr], y[tr])
     return m.predict_proba(X_num[va])[:,1], m.predict_proba(Xte_num)[:,1]
 run_family("hgb_onehot", hgb_fit)

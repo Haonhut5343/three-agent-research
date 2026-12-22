@@ -8,7 +8,10 @@ Cập nhật: 2026-12-21. Tổng hợp từ tài liệu bàn giao và kinh nghi�
 - Độ đo: ROC-AUC trên xác suất liên tục của lớp dương; càng cao càng tốt.
 - Hạn chót được báo cáo: 31/12/2026 23:59 UTC (01/01/2027 06:59 giờ Việt Nam).
 - Public/private: khoảng 20%/80% tập test theo tài liệu cũ.
-- Ràng buộc được báo cáo: 5 lượt submit/ngày, 2 submission được chọn chấm cuối. Việc dùng dữ liệu ngoài, giấy phép, quy định chia sẻ/chuyển dữ liệu và giới hạn chính thức phải đối chiếu luật Kaggle trước khi thực hiện. Chủ repo duyệt việc tốn tiền/quota đáng kể và nộp bài theo README. Mục tiêu không phát sinh chi phí.
+- Ràng buộc được báo cáo: 5 lượt submit/ngày, 2 submission được chọn chấm cuối. Việc dùng dữ liệu ngoài, giấy phép, quy định chia sẻ/chuyển dữ liệu và giới hạn chính thức phải đối chiếu luật Kaggle trước khi thực hiện. Chủ repo duyệt việc tốn tiền/quota đáng kể và nộp bài theo README. Mục tiêu không phát sinh thêm chi phí ngoài tài nguyên đã có.
+- Tài nguyên tính toán (chủ repo xác nhận 2026-12-22):
+  - **Kaggle** (quota miễn phí hàng tuần): dùng cho việc nhẹ, kiểm chứng nhanh, baseline và thí nghiệm tiêu chuẩn.
+  - **Google Colab (200 CU):** **chỉ dành riêng cho Antigravity**, dùng cho việc nặng (GPU mạnh như L4/A100, High-RAM) và có thể chạy **song song** với Kaggle. GPT (điều phối chính) nắm thông tin này để phân công hợp lý, không giao tải Colab cho bên khác. Mọi tác vụ tiêu tốn CU/quota đáng kể vẫn qua cổng duyệt của chủ repo.
 - Mốc tham khảo: chương trình cũ báo cáo Public LB cao nhất 0.83889 (V8), ngưỡng Top 5% ước tính tại thời điểm báo cáo 0.83896–0.83903+; chưa kiểm chứng lại ngưỡng hiện tại. Không coi điểm cũ là kết quả của repo này.
 
 ## Nguồn và mức độ xác minh

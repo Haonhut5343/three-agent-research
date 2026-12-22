@@ -1,4 +1,4 @@
-<!-- Copy thành experiments/<MÃ>/task.md, ví dụ GPT/experiments/G-001/task.md -->
+<!-- Copy thành experiments/<MÃ>/task.md, ví dụ CLAUDE/experiments/C-001/task.md hoặc ANTIGRAVITY/experiments/A-001/task.md -->
 # <MÃ> — <tên thí nghiệm ngắn>
 
 - Giả thuyết:

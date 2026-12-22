@@ -1,15 +1,15 @@
 # SHARED — bản thống nhất chính thức
 
-Chỉ chatbot điều hành ghi vào thư mục này. Ba chatbot còn lại chỉ đọc.
+Chỉ **GPT** (nghiên cứu lý thuyết chủ đạo kiêm điều phối chính) ghi vào thư mục này. Hai chatbot thực thi nghiên cứu (**Muse** và **Antigravity**) chỉ đọc.
 
 | File | Nội dung |
 |---|---|
 | `BRIEF.md` | Đề bài chung: mục tiêu, dữ liệu, độ đo, hạn chót |
-| `ASSIGNMENTS.md` | Phân chia nội dung nghiên cứu cho GPT / Muse / Antigravity |
-| `DECISIONS.md` | Quyết định đã chốt, mỗi quyết định một dòng kèm ngày |
-| `RESULTS.md` | Bảng tổng hợp kết quả mọi thí nghiệm theo mã G/C/A |
-| `COORDINATOR_PROMPT.md` | Prompt giao việc cho chatbot điều hành |
+| `ASSIGNMENTS.md` | Phân chia vai trò & phạm vi nghiên cứu cho GPT / Muse / Antigravity |
+| `DECISIONS.md` | Quyết định & định hướng đã chốt, mỗi dòng kèm ngày |
+| `RESULTS.md` | Bảng tổng hợp kết quả mọi thí nghiệm theo mã C/A (và G nếu có) |
+| `COORDINATOR_PROMPT.md` | Prompt giao việc cho GPT (nghiên cứu lý thuyết chủ đạo & điều phối chính) |
 
 Tài liệu trong thư mục riêng mâu thuẫn với thư mục này thì lấy thư mục
-này làm chuẩn. Muốn sửa nội dung ở đây, chatbot ghi đề xuất trong thư
-mục của mình để chatbot điều hành xét.
+này làm chuẩn. Muốn đề xuất sửa nội dung ở đây, Muse hoặc Antigravity ghi
+đề xuất trong thư mục riêng của mình để GPT xem xét và chốt.

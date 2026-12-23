@@ -1,3 +1,7 @@
+# Agent entry point
+
+Read [handoff.json](handoff.json) first for current execution instructions and [ASSIGNMENTS.md](ASSIGNMENTS.md) for reporting conventions. Historical material below is retained for provenance.
+
 # SHARED — bản thống nhất chính thức
 
 Chỉ **GPT** (nghiên cứu lý thuyết chủ đạo kiêm điều phối chính) ghi vào thư mục này. Hai chatbot thực thi nghiên cứu (**Muse** và **Antigravity**) chỉ đọc.

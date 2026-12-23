@@ -1,0 +1,36 @@
+{
+  "id": "C-007",
+  "language": "en",
+  "question": "Can a fixed classifier distinguish competition train rows from test rows using the 27 shared predictors?",
+  "evidence": [
+    "CLAUDE/experiments/C-001/audit-output.json",
+    "CLAUDE/experiments/P-001/result.json"
+  ],
+  "rationale": "Schema agreement and similar nearest-neighbor distances in Q0 leave joint distribution shifts unresolved. Check whether random CV may underrepresent test-like regions before proposing any weighting.",
+  "hypothesis": "The feature distributions differ enough for held-out source ROC AUC to exceed 0.5 by at least 0.01. This is a screening threshold selected before measurement.",
+  "design": {
+    "source_label": {
+      "train": 0,
+      "test": 1
+    },
+    "inputs": "Use only competition train.csv and test.csv on private Kaggle CPU. Drop attrition before combining. Remove id, index, filenames, row order and source metadata. Align names, dtypes, missing values and category parsing. Verify 699689 train and 299867 test rows, 27 common predictors.",
+    "split": "Separate diagnostic split, never join to attrition OOF. Sample 100000 rows per source without replacement with NumPy default_rng(707), train then test. Shuffle combined rows. Use sklearn train_test_split(test_size=0.3, stratify=source, random_state=708).",
+    "model": "One fixed HistGradientBoostingClassifier(max_iter=80, max_leaf_nodes=15, learning_rate=0.08, early_stopping=False, random_state=709). Numeric columns unchanged. Fit dense one-hot encoding for categorical and boolean fields on fit rows only, handle_unknown=ignore. No tuning.",
+    "metric": "ROC AUC of p(test) on untouched holdout. Never reverse scores after evaluation.",
+    "controls": [
+      "Audit identical feature processing and source leakage before interpreting any gain.",
+      "Use 499 permutations of holdout source labels with predictions fixed, seed 710. One-sided p=(1+count(null_auc>=observed))/500. Report null mean and 95th percentile.",
+      "Compute a 95% stratified percentile interval from 1000 holdout bootstrap draws, seed 711, conditional on the fitted model."
+    ],
+    "decision": {
+      "flag": "AUC >= 0.51 and lower95 > 0.5 and p <= 0.05. Audit artifacts first. Report the five largest single-column permutation AUC drops on holdout, seed 712, as exploratory diagnostics only.",
+      "falsification": "If upper95 < 0.51, rule out the target discrimination level for this fitted classifier at this resolution.",
+      "otherwise": "Inconclusive. Report uncertainty without tuning on holdout."
+    }
+  },
+  "limitations": [
+    "Source discrimination does not establish a change in P(attrition|X), a CV bias magnitude or any leaderboard gain.",
+    "A weak detector cannot prove identical distributions. Permutations assume exchangeable rows. Flag duplicate clusters or sampling dependencies that undermine this assumption."
+  ],
+  "next_action": "If flagged, propose a separate sensitivity analysis for GPT review. Do not change CV, retrain attrition models, reweight samples or use source scores as features."
+}

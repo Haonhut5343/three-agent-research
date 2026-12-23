@@ -1,25 +1,25 @@
 {
-  "version": "1.0",
-  "as_of_utc": "2026-12-23T05:38:19Z",
-  "source_commit": "bea09054d3021e52eb3d9e5b8febec265650b98c",
+  "version": "1.1",
+  "as_of_utc": "2026-12-23T06:20:33Z",
+  "source_commit": "b2db25208fe8677c159e05f4bdce5fd22c252326",
   "language": "en",
   "executor": "Antigravity",
   "executor_write_root": "ANTIGRAVITY/",
   "coordinator": "GPT",
   "paused": [
-    "Muse"
+    "Antigravity"
   ],
   "objective": "Improve out-of-fold ROC AUC for playground-series-s6e12. Test incremental ranking gains after blending. Top 5% is an aspiration.",
   "startup": [
     "Read this manifest on main and reconcile local runs, checkpoints and newer owner instructions before scheduling. Task entries describe assignments, not live job state.",
     "Record acceptance in ANTIGRAVITY/STATUS.md. Check private artifact access and the competition rules before moving data. Report blockers in the agent workspace.",
-    "Start eligible low-cost steps in parallel. Never infer approval from a task or from the CU balance."
+    "Respect the owner pause. After explicit resumption, reconcile completed stages before scheduling. Budget approval is separate."
   ],
   "policy": {
     "kaggle": "Light checks, baselines and standard experiments",
     "colab_exclusive": "Antigravity",
-    "last_observed_cu": 199.29,
-    "source": "ANTIGRAVITY/experiments/A-001/result.json",
+    "last_observed_cu": 199,
+    "source": "ANTIGRAVITY/STATUS.md",
     "approved_cu": null,
     "significant_spend_or_quota_requires_owner": true,
     "submission_requires_separate_owner_approval": true,
@@ -244,5 +244,9 @@
     "multi-seed",
     "learned stacking",
     "masked encoder"
-  ]
+  ],
+  "scope": "A-series only. Owner pause remains in effect. Do not resume without owner instruction.",
+  "independent_handoffs": {
+    "Muse": "SHARED/muse-handoff.json"
+  }
 }

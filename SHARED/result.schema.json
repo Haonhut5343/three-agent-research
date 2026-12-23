@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Antigravity experiment report",
+  "title": "Experiment report",
   "type": "object",
   "required": [
     "experiment",
@@ -13,7 +13,8 @@
         "A-004",
         "A-002",
         "A-003",
-        "A-005"
+        "A-005",
+        "C-007"
       ]
     },
     "language": {
@@ -40,7 +41,8 @@
               "A-003.mc",
               "A-005.mc",
               "A-003.p",
-              "A-005.final"
+              "A-005.final",
+              "C-007"
             ]
           },
           "status": {
@@ -238,6 +240,30 @@
                     "A-005.base",
                     "A-005.mc",
                     "A-005.final"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "experiment": {
+            "const": "C-007"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stages": {
+            "items": {
+              "properties": {
+                "id": {
+                  "enum": [
+                    "C-007"
                   ]
                 }
               }

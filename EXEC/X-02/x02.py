@@ -3,11 +3,13 @@
 Self-contained Kaggle CPU script. Shared parts are copied unchanged from EXEC/X-01/x01.py and rank_pairs.py.
 Arms, all with the X-01 outer folds, inner split and LightGBM settings:
   res    additive logit + trees (same construction as X-01 lgb_res, C fixed)
-  pairs  the same, with TOP selected pairs added to the logit
-  rand   placebo: TOP pairs drawn at random from the pairs that were not selected
+  pairs  the same, with the K best-ranked pairs added to the logit
+  rand   placebo: K pairs drawn uniformly from all eligible pairs, blind to the ranking
 PRIMARY test: pairs - res. It must also beat the placebo: pairs - rand with lower95 > 0.
 Selection sees inner training rows only, through cross-fitted additive residuals. The selected list is
-reused inside the later cross-fit, which can only weaken the trees' training signal, not the outer score.
+reused inside the later cross-fit, so the trees' starting logit is slightly optimistic in training. Outer
+labels are never involved. K comes from inner validation: smallest K within one paired SE of the best log-loss,
+because every useless pair table adds about 0.04-0.05 logit of noise.
 """
 import argparse, glob, hashlib, json, os, time, warnings
 import lightgbm as lgb
@@ -260,7 +262,7 @@ def rank_pairs(codes, y, p, top, max_cells=10000):
 
 
 ARMS = ["res", "pairs", "rand"]
-TOP, BINS, C = 20, 16, 0.03
+KS, BINS, C = (5, 10, 20), 16, 0.03
 
 
 class Bins:
@@ -288,6 +290,19 @@ def pair_columns(B, pairs, cards):
     return np.stack([B[:, i] * cards[j] + B[:, j] for i, j in pairs], 1).astype(float)
 
 
+def choose_k(Xi, yi, Xv, yv, Bi, Bv, ranked, cards, num):
+    loss = {}
+    for K in KS:
+        pl = [t[:2] for t in ranked[:K]]
+        z = fit_glm(np.hstack([Xi, pair_columns(Bi, pl, cards)]), yi, num, C)(np.hstack([Xv, pair_columns(Bv, pl, cards)]))
+        loss[K] = np.logaddexp(0, z) - yv * z
+    best = min(KS, key=lambda K: loss[K].mean())
+    for K in KS:
+        d = loss[K] - loss[best]
+        if d.mean() <= d.std() / np.sqrt(len(d)):
+            return K, {k: float(v.mean()) for k, v in loss.items()}
+
+
 def arm(Xi, yi, Xv, yv, Xa, Xt, P, num, cat, seed):
     """Fit logit on columns plus pair levels, then trees on the raw columns from its cross-fitted logit."""
     H = lambda X, p: X if p is None else np.hstack([X, p])
@@ -313,10 +328,11 @@ def run(X, y, Xt, num, cat, fold, names, log=print, fold_list=range(5)):
         cards = [int(max(Q[:, j].max() for Q in B)) + 1 for j in range(X.shape[1])]
         p = np.clip(sigmoid(crossfit_glm(Xi, yi, num, C, 3000 + f)), 1e-6, 1 - 1e-6)
         ranked = rank_pairs(B[0], yi, p, X.shape[1] ** 2)
-        top, rest = ranked[:TOP], ranked[TOP:]
-        rand = [rest[q] for q in np.random.default_rng(5000 + f).choice(len(rest), min(TOP, len(rest)), replace=False)]
+        K, losses = choose_k(Xi, yi, Xv, yv, B[0], B[1], ranked, cards, num)
+        top = ranked[:K]
+        rand = [ranked[q] for q in np.random.default_rng(5000 + f).choice(len(ranked), K, replace=False)]
         lists = dict(res=None, pairs=[t[:2] for t in top], rand=[t[:2] for t in rand])
-        row = dict(fold=int(f), rounds={}, auc={}, glm_auc={})
+        row = dict(fold=int(f), K=K, inner_logloss=losses, rounds={}, auc={}, glm_auc={})
         for a, pl in lists.items():
             P = [None] * 4 if pl is None else [pair_columns(Q, pl, cards) for Q in B]
             pva, pte, gva, row["rounds"][a] = arm(Xi, yi, Xv, yv, Xa, Xt, P, num, cat, 3000 + f)

@@ -1,8 +1,9 @@
 """Shared harness for one model family. tools/build_kernel.py joins it with EXEC/models/<name>.py into one Kaggle script.
 
 The model file defines NAME and fit_predict(Xi, yi, Xv, yv, others, num, cat, seed) -> (list of probabilities, info).
-PRIMARY test, the same for every family: AUC(0.75 B + 0.25 R(model)) - AUC(B), B = A-004 tree blend.
-Without the A-004 kernel output attached, only the standalone AUC is reported. No submission.
+REF = X-01 blend (OOF 0.836531): rank mean of lgb_raw, lgb_te, lgb_res.
+PRIMARY test, the same for every family: AUC(0.75 REF + 0.25 R(model)) - AUC(REF). A new fourth member with equal share.
+Without the X-01 kernel output attached, only the standalone AUC is reported. No submission.
 """
 import argparse, glob, hashlib, json, os, time, warnings
 import numpy as np
@@ -12,7 +13,8 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-KEEP = ["lgbm_shallow", "catboost_raw"]
+CODE = "334a5c1bf3dd"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
 
 def rank01(s):
@@ -71,19 +73,16 @@ def encode(train, test):
     return X, Xt, num, cat
 
 
-def load_a004(folder, ids, fold, y, test_ids):
-    """Private A-004 predictions, accepted only when ids, folds and labels match this run."""
+def load_ref(folder, ids, fold, y):
+    """Private X-01 OOF, accepted only when ids, folds and labels match this run."""
     if folder is None:
-        hits = glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True)
-        assert len(hits) == 1, "Attach the output of the A-004 kernel"
-        folder = os.path.dirname(hits[0])
-    oof, test = {}, {}
-    for k in KEEP + ["B"]:
-        d = pd.read_csv(f"{folder}/a004_oof_{k}.csv").set_index("id").loc[ids]
+        folder = os.path.dirname(glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True)[0])
+    out = {}
+    for k in REFS:
+        d = pd.read_csv(f"{folder}/x01_oof_{k}.csv").set_index("id").loc[ids]
         assert len(d) == len(ids) and (d.fold.to_numpy() == fold).all() and (d.y.to_numpy() == y).all(), k
-        oof[k] = d.p_yes.to_numpy()
-        test[k] = pd.read_csv(f"{folder}/a004_test_{k}.csv").set_index("id").loc[test_ids].attrition.to_numpy()
-    return oof, test
+        out[k] = d.p_yes.to_numpy()
+    return out
 
 
 def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
@@ -93,7 +92,7 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
         tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
         i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f).split(tr, y[tr]))
         i, v = tr[i], tr[v]
-        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{seed}-{len(Xt)}"
+        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
         if os.path.exists(path) and str(np.load(path)["key"]) == key:
             z = np.load(path)
             pva, pte, row = z["pva"], z["pte"], json.loads(str(z["row"]))
@@ -114,22 +113,23 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
 def summarize(y, fold, p, old):
     res = dict(oof_auc={NAME: auc(y, p)})
     if old:
-        b = old["B"]
-        res["oof_auc"].update({k: auc(y, v) for k, v in old.items()})
-        s = 0.75 * b + 0.25 * rank01(p)
-        res["oof_auc"]["blend"] = auc(y, s)
-        res["comparisons"] = {"blend-B": compare(y, fold, s, b), f"{NAME}-lgbm_shallow": compare(y, fold, p, old["lgbm_shallow"])}
-        res["spearman_with_B"] = float(np.corrcoef(rank01(p), rank01(b))[0, 1])
+        ref = old["blend"]
+        res["oof_auc"].update({"x01_" + k: auc(y, v) for k, v in old.items()})
+        s = 0.75 * ref + 0.25 * rank01(p)
+        res["oof_auc"]["ref_plus_model"] = auc(y, s)
+        res["comparisons"] = {"ref_plus_model-ref": compare(y, fold, s, ref), f"{NAME}-lgb_te": compare(y, fold, p, old["lgb_te"])}
+        res["spearman_with_ref"] = float(np.corrcoef(rank01(p), rank01(ref))[0, 1])
     return res
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data"); ap.add_argument("--a004"); ap.add_argument("--out", default=".")
+    ap.add_argument("--data"); ap.add_argument("--ref", help="folder with x01_oof_*.csv"); ap.add_argument("--out", default=".")
     ap.add_argument("--seed", type=int, default=1001)
     ap.add_argument("--any-data", action="store_true", help="tests only: skip the official split check")
     a = ap.parse_args()
     t0 = time.time()
+    os.makedirs(a.out, exist_ok=True)
     if a.data is None:
         hits = glob.glob("/kaggle/input/**/playground-series-s6e12/train.csv", recursive=True)
         assert len(hits) == 1, "Add the competition playground-series-s6e12 as notebook input"
@@ -143,8 +143,8 @@ def main():
     digest = split_digest(ids, fold, y)
     assert a.any_data or digest == DIGEST, f"split differs from the A-series: {digest}"
     old = {}
-    if a.a004 or glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True):
-        old, _ = load_a004(a.a004, ids, fold, y, test.id.to_numpy())
+    if a.ref or glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True):
+        old = load_ref(a.ref, ids, fold, y)
     X, Xt, num, cat = encode(train, test)
     p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest)
     res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,

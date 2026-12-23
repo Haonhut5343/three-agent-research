@@ -118,17 +118,103 @@
       "source": "ANTIGRAVITY/experiments/A-004/result.json"
     },
     {
-      "id": "A-002 fold 0",
+      "id": "A-002",
       "by": "Antigravity",
-      "what": "TabM-PLR, one seed",
-      "platform": "Colab T4",
-      "status": "partial",
+      "what": "TabM-PLR on raw numbers, one seed, 5 folds",
+      "platform": "Colab T4, 0.74 CU",
+      "status": "completed",
       "metrics": {
-        "fold0_auc": 0.834046,
-        "best_epoch": 22,
-        "wall_seconds": 458.6
+        "oof_auc": 0.833317,
+        "mean_fold_auc": 0.833601
       },
-      "source": "ANTIGRAVITY/STATUS.md"
+      "source": "ANTIGRAVITY/experiments/A-002/result.json"
+    },
+    {
+      "id": "A-005.base",
+      "by": "Antigravity",
+      "what": "E(N) = (3B + R(N))/4 against B",
+      "platform": "VM CPU",
+      "status": "completed",
+      "metrics": {
+        "e_n": 0.835865,
+        "delta": -0.000163,
+        "lower95": -0.000208,
+        "upper95": -0.000114,
+        "folds_up": 0,
+        "verdict": "REJECT"
+      },
+      "source": "ANTIGRAVITY/experiments/A-005/result.json"
+    },
+    {
+      "id": "X-01",
+      "by": "Claude, run by Antigravity",
+      "what": "Exact-value additive logit, trees from it, and nested target encoding",
+      "platform": "Kaggle CPU, 26 min",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": {
+          "lgb_raw": 0.835823,
+          "glm": 0.835372,
+          "lgb_te": 0.836082,
+          "lgb_res": 0.835841,
+          "blend": 0.836531
+        },
+        "comparisons": {
+          "lgb_res-lgb_raw (primary)": {
+            "delta": 1.8e-05,
+            "lower95": -0.00017,
+            "upper95": 0.000206,
+            "folds_up": 3,
+            "verdict": "INCONCLUSIVE"
+          },
+          "lgb_te-lgb_raw": {
+            "delta": 0.000259,
+            "lower95": 0.000145,
+            "upper95": 0.000373,
+            "folds_up": 5,
+            "verdict": "PASS"
+          },
+          "glm-lgb_raw": {
+            "delta": -0.000452,
+            "lower95": -0.00066,
+            "upper95": -0.000244,
+            "folds_up": 0,
+            "verdict": "REJECT"
+          },
+          "blend-lgb_raw": {
+            "delta": 0.000708,
+            "lower95": 0.000622,
+            "upper95": 0.000794,
+            "folds_up": 5,
+            "verdict": "PASS"
+          }
+        }
+      },
+      "reading": [
+        "The primary hypothesis is not confirmed: starting trees from the additive logit does not improve a single model.",
+        "Nested target encoding does improve it.",
+        "The three arms err differently enough that their fixed equal blend gains 0.0007. That is the largest gain in this repo.",
+        "The blend was defined before the run. Its paired interval against A-004 B is still to be computed."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-01/x01_result.json"
+    },
+    {
+      "id": "C-007",
+      "by": "Claude, run by Antigravity",
+      "what": "Train versus test discrimination",
+      "platform": "Kaggle CPU",
+      "status": "completed",
+      "metrics": {
+        "auc": 0.497188,
+        "lower95": 0.492764,
+        "upper95": 0.501431,
+        "permutation_p": 0.886,
+        "decision": "TARGET_SHIFT_RULED_OUT"
+      },
+      "reading": [
+        "No sign that random CV misrepresents test rows."
+      ],
+      "source": "ANTIGRAVITY/experiments/C-007/c007_result.json"
     }
   ]
 }

@@ -1,8 +1,9 @@
 """Shared harness for one model family. tools/build_kernel.py joins it with EXEC/models/<name>.py into one Kaggle script.
 
 The model file defines NAME and fit_predict(Xi, yi, Xv, yv, others, num, cat, seed) -> (list of probabilities, info).
-PRIMARY test, the same for every family: AUC(0.75 B + 0.25 R(model)) - AUC(B), B = A-004 tree blend.
-Without the A-004 kernel output attached, only the standalone AUC is reported. No submission.
+REF = X-01 blend (OOF 0.836531): rank mean of lgb_raw, lgb_te, lgb_res.
+PRIMARY test, the same for every family: AUC(0.75 REF + 0.25 R(model)) - AUC(REF). A new fourth member with equal share.
+Without the X-01 kernel output attached, only the standalone AUC is reported. No submission.
 """
 import argparse, glob, hashlib, json, os, time, warnings
 import numpy as np
@@ -12,7 +13,8 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-KEEP = ["lgbm_shallow", "catboost_raw"]
+CODE = "5520a877d9d9"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
 
 def rank01(s):
@@ -71,19 +73,16 @@ def encode(train, test):
     return X, Xt, num, cat
 
 
-def load_a004(folder, ids, fold, y, test_ids):
-    """Private A-004 predictions, accepted only when ids, folds and labels match this run."""
+def load_ref(folder, ids, fold, y):
+    """Private X-01 OOF, accepted only when ids, folds and labels match this run."""
     if folder is None:
-        hits = glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True)
-        assert len(hits) == 1, "Attach the output of the A-004 kernel"
-        folder = os.path.dirname(hits[0])
-    oof, test = {}, {}
-    for k in KEEP + ["B"]:
-        d = pd.read_csv(f"{folder}/a004_oof_{k}.csv").set_index("id").loc[ids]
+        folder = os.path.dirname(glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True)[0])
+    out = {}
+    for k in REFS:
+        d = pd.read_csv(f"{folder}/x01_oof_{k}.csv").set_index("id").loc[ids]
         assert len(d) == len(ids) and (d.fold.to_numpy() == fold).all() and (d.y.to_numpy() == y).all(), k
-        oof[k] = d.p_yes.to_numpy()
-        test[k] = pd.read_csv(f"{folder}/a004_test_{k}.csv").set_index("id").loc[test_ids].attrition.to_numpy()
-    return oof, test
+        out[k] = d.p_yes.to_numpy()
+    return out
 
 
 def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
@@ -93,7 +92,7 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
         tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
         i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f).split(tr, y[tr]))
         i, v = tr[i], tr[v]
-        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{seed}-{len(Xt)}"
+        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
         if os.path.exists(path) and str(np.load(path)["key"]) == key:
             z = np.load(path)
             pva, pte, row = z["pva"], z["pte"], json.loads(str(z["row"]))
@@ -114,22 +113,23 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
 def summarize(y, fold, p, old):
     res = dict(oof_auc={NAME: auc(y, p)})
     if old:
-        b = old["B"]
-        res["oof_auc"].update({k: auc(y, v) for k, v in old.items()})
-        s = 0.75 * b + 0.25 * rank01(p)
-        res["oof_auc"]["blend"] = auc(y, s)
-        res["comparisons"] = {"blend-B": compare(y, fold, s, b), f"{NAME}-lgbm_shallow": compare(y, fold, p, old["lgbm_shallow"])}
-        res["spearman_with_B"] = float(np.corrcoef(rank01(p), rank01(b))[0, 1])
+        ref = old["blend"]
+        res["oof_auc"].update({"x01_" + k: auc(y, v) for k, v in old.items()})
+        s = 0.75 * ref + 0.25 * rank01(p)
+        res["oof_auc"]["ref_plus_model"] = auc(y, s)
+        res["comparisons"] = {"ref_plus_model-ref": compare(y, fold, s, ref), f"{NAME}-lgb_te": compare(y, fold, p, old["lgb_te"])}
+        res["spearman_with_ref"] = float(np.corrcoef(rank01(p), rank01(ref))[0, 1])
     return res
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data"); ap.add_argument("--a004"); ap.add_argument("--out", default=".")
+    ap.add_argument("--data"); ap.add_argument("--ref", help="folder with x01_oof_*.csv"); ap.add_argument("--out", default=".")
     ap.add_argument("--seed", type=int, default=1001)
     ap.add_argument("--any-data", action="store_true", help="tests only: skip the official split check")
     a = ap.parse_args()
     t0 = time.time()
+    os.makedirs(a.out, exist_ok=True)
     if a.data is None:
         hits = glob.glob("/kaggle/input/**/playground-series-s6e12/train.csv", recursive=True)
         assert len(hits) == 1, "Add the competition playground-series-s6e12 as notebook input"
@@ -143,8 +143,8 @@ def main():
     digest = split_digest(ids, fold, y)
     assert a.any_data or digest == DIGEST, f"split differs from the A-series: {digest}"
     old = {}
-    if a.a004 or glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True):
-        old, _ = load_a004(a.a004, ids, fold, y, test.id.to_numpy())
+    if a.ref or glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True):
+        old = load_ref(a.ref, ids, fold, y)
     X, Xt, num, cat = encode(train, test)
     p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest)
     res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,
@@ -165,14 +165,21 @@ PIP = []
 
 NB = 12
 NF = 5
-A = 1.0
+M_SINGLE = 20.0
+M_PAIR = 50.0
 
-def _llr(c1, c0, n1, n0, K, a=A):
+def _llr(c1, c0, n1, n0, m):
+    n1 = float(n1)
+    n0 = float(n0)
     n = n1 + n0
-    pg = (c1 + c0 + 1.0) / (n + K)
-    r1 = c1 / max(n1, 1) + a * pg
-    r0 = c0 / max(n0, 1) + a * pg
-    return np.log(np.maximum(r1, 1e-12) / np.maximum(r0, 1e-12)).astype(np.float32)
+    if n <= 0.0 or n1 <= 0.0 or n0 <= 0.0:
+        return np.zeros_like(c1, dtype=np.float32)
+    prior1 = n1 / n
+    prior0 = n0 / n
+    num = c1 + m * prior1
+    den = c0 + m * prior0
+    out = np.log(np.maximum(num, 1e-12) / np.maximum(den, 1e-12)) - np.log(n1 / n0)
+    return out.astype(np.float32)
 
 def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     Xi = np.asarray(Xi, dtype=np.float64)
@@ -198,22 +205,13 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     co = [[None] * d for _ in range(mlen)]
     ex = [[None] * d for _ in range(mlen)]
     Ks = [0] * d
+    B = [0] * d
 
     for c in range(d):
         x = Xi[:, c]
-        if c in cat_set:
-            edges = None
-            def binfun(v):
-                return np.where(v < 0, 0, np.clip(v + 1.0, 1.0, 11.0)).astype(np.int8)
-        else:
-            q = np.quantile(x, np.linspace(0, 1, NB + 1)[1:-1])
-            edges = np.unique(q)
-            def binfun(v):
-                return np.digitize(v, edges).astype(np.int8)
-        for mi, X in enumerate(Xs):
-            co[mi][c] = binfun(X[:, c])
         uniq, inv = np.unique(x, return_inverse=True)
-        Ks[c] = len(uniq)
+        K = len(uniq)
+        Ks[c] = K
         ex[0][c] = inv.astype(np.int32)
         for mi in range(1, mlen):
             v = Xs[mi][:, c]
@@ -221,6 +219,21 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
             posc = np.minimum(pos, len(uniq) - 1)
             ok = (pos < len(uniq)) & (uniq[posc] == v)
             ex[mi][c] = np.where(ok, pos, -1).astype(np.int32)
+
+        if c in cat_set:
+            B[c] = K + 1
+            cdtype = np.int8 if B[c] <= 127 else (np.int16 if B[c] <= 32767 else np.int32)
+            co[0][c] = ex[0][c].astype(cdtype)
+            for mi in range(1, mlen):
+                e = ex[mi][c]
+                co[mi][c] = np.where(e >= 0, e, K).astype(cdtype)
+        else:
+            q = np.quantile(x, np.linspace(0, 1, NB + 1)[1:-1])
+            edges = np.unique(q)
+            B[c] = len(edges) + 1
+            cdtype = np.int8 if B[c] <= 127 else (np.int16 if B[c] <= 32767 else np.int32)
+            for mi in range(mlen):
+                co[mi][c] = np.digitize(Xs[mi][:, c], edges).astype(cdtype)
 
     npair = d * (d - 1) // 2
     F = [np.zeros((X.shape[0], 2 * d + npair), dtype=np.float32) for X in Xs]
@@ -236,13 +249,13 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
             ids = ids0[tr]
             c1 = np.bincount(ids[yy == 1], minlength=K)
             c0 = np.bincount(ids[yy == 0], minlength=K)
-            tab = _llr(c1, c0, n1f[f], n0f[f], K)
+            tab = _llr(c1, c0, n1f[f], n0f[f], M_SINGLE)
             v = tab[ids0[va]]
             F[0][va, c] = v
             F[0][va, d + c] = v * v
         c1 = np.bincount(ids0[y == 1], minlength=K)
         c0 = np.bincount(ids0[y == 0], minlength=K)
-        tab = _llr(c1, c0, n1, n0, K)
+        tab = _llr(c1, c0, n1, n0, M_SINGLE)
         for mi in range(1, mlen):
             ids = ex[mi][c]
             v = np.where(ids >= 0, tab[np.maximum(ids, 0)], 0.0).astype(np.float32)
@@ -254,41 +267,45 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     csf = [None] * d
     for c in range(d):
         b0 = co[0][c]
+        Bc = B[c]
         for f in range(NF):
             tr = tr_idx[f]
             yy = ytr[f]
             b = b0[tr]
-            c1 = np.bincount(b[yy == 1], minlength=NB)
-            c0 = np.bincount(b[yy == 0], minlength=NB)
-            cs[f][c] = _llr(c1, c0, n1f[f], n0f[f], NB)
-        c1 = np.bincount(b0[y == 1], minlength=NB)
-        c0 = np.bincount(b0[y == 0], minlength=NB)
-        csf[c] = _llr(c1, c0, n1, n0, NB)
+            c1 = np.bincount(b[yy == 1], minlength=Bc)
+            c0 = np.bincount(b[yy == 0], minlength=Bc)
+            cs[f][c] = _llr(c1, c0, n1f[f], n0f[f], M_SINGLE)
+        c1 = np.bincount(b0[y == 1], minlength=Bc)
+        c0 = np.bincount(b0[y == 0], minlength=Bc)
+        csf[c] = _llr(c1, c0, n1, n0, M_SINGLE)
 
     # Pair LLR residuals on coarse bins: joint LLR minus the two coarse single terms.
     col = 2 * d
     for i in range(d):
-        bi0 = co[0][i].astype(np.int16)
+        Bi = B[i]
+        bi0 = co[0][i].astype(np.int32)
         for j in range(i + 1, d):
-            bj0 = co[0][j].astype(np.int16)
-            key0 = bi0 * NB + bj0
+            Bj = B[j]
+            bj0 = co[0][j]
+            key0 = bi0 * Bj + bj0
+            size = Bi * Bj
             for f in range(NF):
                 tr = tr_idx[f]
                 va = val_idx[f]
                 yy = ytr[f]
                 kk = key0[tr]
-                c1 = np.bincount(kk[yy == 1], minlength=NB * NB)
-                c0 = np.bincount(kk[yy == 0], minlength=NB * NB)
-                jt = _llr(c1, c0, n1f[f], n0f[f], NB * NB)
+                c1 = np.bincount(kk[yy == 1], minlength=size)
+                c0 = np.bincount(kk[yy == 0], minlength=size)
+                jt = _llr(c1, c0, n1f[f], n0f[f], M_PAIR)
                 res = jt[key0[va]] - cs[f][i][co[0][i][va]] - cs[f][j][co[0][j][va]]
                 F[0][va, col] = res.astype(np.float32)
-            c1 = np.bincount(key0[y == 1], minlength=NB * NB)
-            c0 = np.bincount(key0[y == 0], minlength=NB * NB)
-            jt = _llr(c1, c0, n1, n0, NB * NB)
+            c1 = np.bincount(key0[y == 1], minlength=size)
+            c0 = np.bincount(key0[y == 0], minlength=size)
+            jt = _llr(c1, c0, n1, n0, M_PAIR)
             for mi in range(1, mlen):
                 bi = co[mi][i]
                 bj = co[mi][j]
-                key = bi.astype(np.int16) * NB + bj.astype(np.int16)
+                key = bi.astype(np.int32) * Bj + bj
                 res = jt[key] - csf[i][bi] - csf[j][bj]
                 F[mi][:, col] = res.astype(np.float32)
             col += 1

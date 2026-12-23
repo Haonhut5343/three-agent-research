@@ -19,7 +19,7 @@
     "last_observed_cu": 199,
     "source": "ANTIGRAVITY/STATUS.md",
     "approved_cu": null,
-    "significant_spend_or_quota_requires_owner": true,
+    "significant_spend_or_quota_requires_owner": "No, for the existing pool. Claude sets caps in SHARED/TONIGHT.md. Buying CU is not allowed.",
     "submission_requires_separate_owner_approval": false,
     "submission_approved": "Only READY entries in SHARED/submissions.json",
     "git_exclude": [

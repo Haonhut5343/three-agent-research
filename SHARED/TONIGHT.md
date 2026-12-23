@@ -28,40 +28,57 @@ Owner, 02:26 ICT: Antigravity runs this queue in its current chat session, on th
 3. **C-007 on Kaggle CPU**, after X-01 or beside it. Status: **READY**. Under a minute. Same kernel settings as X-01. Code: `EXEC/C-007/c007.py`, no arguments. Commit `c007_result.json` and the log to `ANTIGRAVITY/experiments/C-007/`.
 4. **A-005.base** as soon as step 1 is assembled.
 
-5. **M-001: make the repo English and agent-first.** Status: **READY**. Do it while steps 1-3 run, on branch `migrate-en`. Full spec: [migration.json](migration.json).
-
+5. **M-001** (English, agent-first repo): moved to Claude, owner 02:46 ICT. Antigravity does nothing for it.
 6. **Submission S-01.** Status: **READY**, any time. Follow `upload_steps` in [submissions.json](submissions.json) exactly. Only entries marked READY there may be uploaded.
 
 7. **X-04 on Kaggle GPU T4** (free quota, no Colab). Status: **READY**, independent of X-01. About 25 minutes, estimated from A-004 times.
    - Code: `EXEC/X-04/x04.py`, no arguments. Private, internet off, competition data attached, plus the A-004 kernel output (`mytivi268/a004-s6e12-tree-baseline`) as a kernel source. It stops if ids, folds or labels differ.
    - Commit only `x04_result.json` and the log to `ANTIGRAVITY/experiments/X-04/`. Keep `x04_oof_*` and `x04_test_*` private.
 
-X-02 (`EXEC/X-02/x02.py`) is written and tested. Status: **WAIT** for the X-01 result. X-03 has its CPU offset script only.
+X-02 (`EXEC/X-02/x02.py`) is written and tested. Status: **WAIT** for the X-01 result. 
+8. **X-03 on Colab T4.** Status: **READY**. Start as soon as the offsets exist, in its own session, beside A-002 if a second session is available.
+   - Offsets first, on the VM CPU, about 15 minutes: put `EXEC/X-01/x01.py` and `EXEC/X-03/offsets.py` in one folder, unpack train.csv and test.csv, run `python offsets.py --data <folder> --out <folder>`.
+   - Upload `train.csv.gz`, `test.csv.gz`, the 5 offset files and `EXEC/X-03/x03.py` to `/content`. Same packages as A-002.
+   - Run `X03_MODE=fold0 X03_OFFSET=zero` (control), then `X03_MODE=fold0` to `fold4`, then `assemble`. The control should give a fold 0 AUC within 0.0005 of A-002 (0.834046). If not, still finish and report it.
+   - Commit `x03_output.json`, the per-fold json files and the log to `ANTIGRAVITY/experiments/X-03/`. OOF, test and offset files stay private.
+
+## Parallel lanes
+
+Run lanes side by side. Never leave a free lane idle while a READY job fits it.
+
+| Lane | Order |
+|---|---|
+| Kaggle CPU | C-007 and X-01 together |
+| Kaggle GPU | X-04 |
+| Colab session 1 | A-002 folds 1-4, assemble |
+| Colab session 2 | X-03 |
+| VM CPU | X-03 offsets, then A-005.base, S-01 upload at any time |
+
+If Colab refuses a second session, run X-03 after A-002 in the first one.
 
 ## Colab pool
 
-Owner, 02:26 ICT: Colab (about 199 CU, one shared pool) is open to proposals from Claude and D1-D3, no longer Antigravity only.
+Owner, 02:46 ICT: CU use from the existing pool (about 199 CU) no longer needs approval, and sessions may run in parallel. Claude decides and sets a cap per job. Buying more CU is not covered.
 
-- Claude has no Colab login. Every Colab job is reviewed by Claude, stored in `EXEC/`, listed below with GPU, time and CU cap, and run by Antigravity. One Colab session at a time.
-- Significant spend still needs the owner's approval of the estimate before the run.
+| Job | GPU | Estimate | Cap |
+|---|---|---|---|
+| A-002 folds 1-4 | T4 | about 1 CU | 2 CU |
+| X-03 with control | T4 | about 1.3 CU | 3 CU |
 
-| Job | GPU | Estimate | Cap | Status |
-|---|---|---|---|---|
-| A-002 folds 1-4 | T4 | 31 min training, about 1 CU | 2 CU | Approved, in queue |
-| X-03, seed 1, 5 folds | T4 | 46 min with overhead, about 1.0 CU | 2 CU | Gated and **not approved**, see below |
+Stop a session at its cap or after 20 minutes without progress. Every script saves each fold, so download fold files as they appear. Confirm 0 sessions when the lane is empty. Total cap tonight: 15 CU.
 
 ## X-03 design, fixed before any score
 
 TabM as in A-002, started from the cross-fitted additive logit of X-01, so it learns only the correction. Zero-initialised output, offset added in float32 to all 32 sub-predictions, early stopping scored on the total logit.
 
-- **Gate to ask the owner for CU:** X-01 `lgb_res-lgb_raw` or `glm-lgb_raw` passes. If neither does, the additive start has no support and X-03 is dropped.
+- **Gate:** none. It runs in parallel with X-01 because it costs about 1 CU. Adoption still follows the PASS rule.
 - **Primary:** AUC(0.75 B + 0.25 R(X-03)) minus AUC(B), with B the A-004 tree blend and the usual PASS rule. Equal fourth share, no fitted weight (D3).
 - **Control:** A-002 is the same network without the offset. A zero-offset run through the new code must reproduce A-002 fold 0 before the comparison is trusted (D1).
-- **Order:** offsets on CPU first, fold 0 as a technical check only, then folds 1-4. Seeds 2 and 3 (about 2 CU more) need a new request, with D3's stricter limits for repeated looks.
+- **Order:** offsets on CPU first, fold 0 as a technical check only, then folds 1-4. Seeds 2 and 3 (about 2 CU more) are Claude's decision after seed 1, with D3's stricter limits for repeated looks.
 
 ## Unchanged
 
-Submissions: only through [submissions.json](submissions.json), decided by Claude under the owner's 02:33 ICT authority. Final picks need the owner. No row-level data, predictions, models or secrets in Git. A-003.mc still needs its result gate and a Colab cap from the owner. D1-001, D2-001 and D3-001 stay on file and are not scheduled tonight.
+Submissions: only through [submissions.json](submissions.json), decided by Claude under the owner's 02:33 ICT authority. Final picks need the owner. No row-level data, predictions, models or secrets in Git. A-003.mc waits for Claude's decision after A-005.base. D1-001, D2-001 and D3-001 stay on file and are not scheduled tonight.
 
 ## Review outcome, D round 101
 

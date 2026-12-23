@@ -1,0 +1,124 @@
+{
+  "experiment": "A-003",
+  "language": "en",
+  "stages": [
+    {
+      "id": "A-003.cpu",
+      "status": "completed",
+      "code_commit": "e26aa9038f22f951c4924e1e918e9ad1abcf1ac5",
+      "data_version": "playground-series-s6e12 train.csv (699689x29, pos=124487)",
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "sklearn": "1.6.1",
+        "platform": "Kaggle CPU (private, internet off)",
+        "kaggle_packages": {
+          "torch": "2.11.0+cpu",
+          "catboost": "1.2.10",
+          "lightgbm": "4.6.0",
+          "xgboost": "3.4.1",
+          "scikit-learn": "1.6.1",
+          "tabm": null,
+          "rtdl-num-embeddings": null,
+          "pytabkit": null,
+          "pytorch-lightning": "2.6.6",
+          "torchmetrics": "1.9.0"
+        }
+      },
+      "config": {
+        "x": "years_since_promotion",
+        "group": "floor(years_at_company)",
+        "outer_train_fold": 0,
+        "outer_train_fold0_rows": 559751,
+        "shrinkage_k": 100.0,
+        "split_seed": 730,
+        "placebo_seed_sequence": 930,
+        "target_y_accessed": false,
+        "pilot_auc_computed": false
+      },
+      "metrics": {
+        "screen_pass": true,
+        "max_tenths_grid_error": 0.0,
+        "n_unique_x": 112,
+        "n_unique_groups": 19,
+        "unit_checks": {
+          "toy_1_1_3_marginal_mid_ranks": [
+            0.3333333333333333,
+            0.6666666666666666,
+            0.8333333333333334
+          ],
+          "toy_check_pass": true,
+          "tenths_grid_pass": true,
+          "no_ref_query_overlap": true,
+          "finite_and_in_0_1": true,
+          "monotone_within_group": true
+        },
+        "directions": {
+          "half0_to_half1": {
+            "n_ref": 279875,
+            "n_query": 279876,
+            "n_thresholds": 112,
+            "threshold_min_years": 0.0,
+            "threshold_max_years": 11.1,
+            "cdf_mse": {
+              "M": 0.062301790404170596,
+              "C": 0.057083697742197154,
+              "P": 0.06230484956290527,
+              "C_minus_M": -0.005218092661973442,
+              "C_minus_P": -0.00522115182070812
+            },
+            "unknown_group_rate": 0.0,
+            "placebo_unknown_group_rate": 0.0,
+            "c_minus_m_quantiles": {
+              "p01": -0.1123517427437416,
+              "p05": -0.0761779001762111,
+              "p50": -0.02978675689290422,
+              "p95": 0.38835734877003303,
+              "p99": 0.38835734877003303,
+              "std": 0.11868528466470248,
+              "max_abs": 0.7754100428591593
+            },
+            "pass_direction": true
+          },
+          "half1_to_half0": {
+            "n_ref": 279876,
+            "n_query": 279875,
+            "n_thresholds": 112,
+            "threshold_min_years": 0.0,
+            "threshold_max_years": 11.1,
+            "cdf_mse": {
+              "M": 0.06210516220555084,
+              "C": 0.05692934839779744,
+              "P": 0.06211002952702802,
+              "C_minus_M": -0.0051758138077534,
+              "C_minus_P": -0.005180681129230584
+            },
+            "unknown_group_rate": 0.0,
+            "placebo_unknown_group_rate": 0.0,
+            "c_minus_m_quantiles": {
+              "p01": -0.10473707231019552,
+              "p05": -0.07683792064450748,
+              "p50": -0.03138247736557709,
+              "p95": 0.38408685805734943,
+              "p99": 0.38408685805734943,
+              "std": 0.11601800470576928,
+              "max_abs": 0.7666270058113729
+            },
+            "pass_direction": true
+          }
+        },
+        "peak_ram_mb": 668.25,
+        "submitted": false
+      },
+      "elapsed_seconds": 6.335,
+      "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+      "limitations": [
+        "X-only distribution screen on outer training fold 0; does not measure predictive ROC-AUC gain for target attrition.",
+        "Single variable (years_since_promotion) and coarse integer group (floor(years_at_company)) only.",
+        "Stages A-003.mc and A-003.p remain gated on A-002 completion, A-005.base, and explicit owner CU approval."
+      ],
+      "next_action": "Hold A-003.mc until A-004 and A-002 finish, A-005.base is evaluated, and owner approves Colab CU budget for A-003.mc."
+    }
+  ]
+}

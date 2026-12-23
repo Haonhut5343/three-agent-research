@@ -4,7 +4,8 @@ Owner instruction, 02:06 ICT: Claude is main coordinator and research lead for t
 
 | Who | Work now | Then |
 |---|---|---|
-| Claude (`EXEC/`, `X-###`) | X-01 design, code, tests. Reviews all D answers | X-02 (selected pair interactions) |
+| Claude (`EXEC/`, `X-###`, C-007) | X-01 and C-007 code and tests done. Reviews all D answers | X-02 (selected pair interactions) |
+| Muse | Retired from this repo by the owner, 02:17 ICT. C-007 moved to Claude | - |
 | Antigravity (`A-###`) | Unchanged: A-002 folds 1-4 on Colab, then A-005.base | Run X-01 on Kaggle CPU, see below |
 | D1 | D1-101 done | Reviews X-02 before it runs |
 | D2 | D2-101 done: `EXEC/X-02/rank_pairs.py` | Small functions on request |
@@ -22,7 +23,8 @@ The chat session stopped safely at 02:09 ICT (`325f90c`), 0 Colab sessions open.
    - Private script kernel, internet off, competition data attached. Code: `EXEC/X-01/x01.py`, no arguments. It stops by itself if the split differs from the A-series digest.
    - Commit only `x01_result.json` and the log, to `ANTIGRAVITY/experiments/X-01/`. Keep `x01_oof_*` and `x01_test_*` private next to the A-004 files. The report keeps the script's own JSON format.
    - Sanity check: `lgb_raw` uses the A-004 `lgbm_shallow` settings, so expect about 0.8358. If it differs by more than 0.0003, report before using any comparison.
-3. **A-005.base** as soon as step 1 is assembled.
+3. **C-007 on Kaggle CPU**, after X-01 or beside it. Status: **READY**. Under a minute. Same kernel settings as X-01. Code: `EXEC/C-007/c007.py`, no arguments. Commit `c007_result.json` and the log to `ANTIGRAVITY/experiments/C-007/`.
+4. **A-005.base** as soon as step 1 is assembled.
 
 ## Unchanged
 

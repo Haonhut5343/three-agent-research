@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0c7fdedc773d91da6613b04c107de8843f8fed5c
+          ref: b686bedb2aa664d68d1376792c148f16363a4075
           persist-credentials: false
           sparse-checkout: |
             GPT/deepseek/peer.py

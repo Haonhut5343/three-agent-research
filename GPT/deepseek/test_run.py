@@ -11,6 +11,7 @@ class Tests(unittest.TestCase):
     def test_resume(self):
         plan = json.loads((run.ROOT/"plan.json").read_text())
         keys = ["dummy-one","dummy-two","dummy-three"]
+        barrier = threading.Barrier(3, timeout=5)
         calls = []
         active = peak = 0
         lock = threading.Lock()
@@ -21,6 +22,8 @@ class Tests(unittest.TestCase):
                 active += 1
                 peak = max(active,peak)
                 calls.append(key)
+            if len(item["previous"]) == 0:
+                barrier.wait()
             time.sleep(.01)
             with lock:
                 active -= 1
@@ -34,9 +37,13 @@ class Tests(unittest.TestCase):
             self.assertEqual(len(list(root.glob("*/*.json"))),7)
             self.assertEqual(run.run(plan,keys,root,fake),0)
             self.assertEqual(run.run(plan,keys,root,fake),0)
-            self.assertEqual((peak,len(calls)),(2,10))
+            self.assertEqual((peak,len(calls)),(3,10))
             for path in root.glob("*/*.json"):
                 self.assertEqual(json.loads(path.read_text())["proposal"]["question"],path.parent.name)
+
+    def test_duplicate_keys(self):
+        with self.assertRaises(ValueError):
+            run.run({}, ["a","a","b"], None)
 
     def test_deadline(self):
         with patch("run.remaining",return_value=0), patch("run.urllib.request.build_opener") as op:

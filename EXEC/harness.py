@@ -1,0 +1,160 @@
+"""Shared harness for one model family. tools/build_kernel.py joins it with EXEC/models/<name>.py into one Kaggle script.
+
+The model file defines NAME and fit_predict(Xi, yi, Xv, yv, others, num, cat, seed) -> (list of probabilities, info).
+PRIMARY test, the same for every family: AUC(0.75 B + 0.25 R(model)) - AUC(B), B = A-004 tree blend.
+Without the A-004 kernel output attached, only the standalone AUC is reported. No submission.
+"""
+import argparse, glob, hashlib, json, os, time, warnings
+import numpy as np
+import pandas as pd
+from scipy.stats import rankdata
+from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
+
+warnings.filterwarnings("ignore", message=".*iprint.*")
+DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
+KEEP = ["lgbm_shallow", "catboost_raw"]
+
+
+def rank01(s):
+    return rankdata(s) / len(s)
+
+
+def split_digest(ids, fold, y):
+    o = np.argsort(ids, kind="stable")
+    rows = "".join(f"{i},{f},{t}\n" for i, f, t in zip(ids[o].tolist(), fold[o].tolist(), y[o].tolist()))
+    return hashlib.sha256(rows.encode()).hexdigest()
+
+
+def placements(y, s):
+    """DeLong components: P(score beats a random opposite-class row), ties count half."""
+    pos, neg = s[y == 1], s[y == 0]
+    m, n = len(pos), len(neg)
+    r = rankdata(np.r_[pos, neg])
+    return (r[:m] - rankdata(pos)) / n, 1 - (r[m:] - rankdata(neg)) / m
+
+
+def auc(y, s):
+    return float(placements(y, s)[0].mean())
+
+
+def compare(y, fold, a, b):
+    """Paired AUC(a) - AUC(b) with a DeLong 95% interval and the fixed decision rule.
+
+    The interval covers row sampling only, not training variance. mean_fold_delta ignores
+    score offsets between folds; distrust a PASS when it disagrees with delta.
+    """
+    pa, na = placements(y, a)
+    pb, nb = placements(y, b)
+    d = float(pa.mean() - pb.mean())
+    se = float(np.sqrt(np.var(pa - pb, ddof=1) / len(pa) + np.var(na - nb, ddof=1) / len(na)))
+    folds = [auc(y[fold == f], a[fold == f]) - auc(y[fold == f], b[fold == f]) for f in range(5)]
+    lo, hi = d - 1.96 * se, d + 1.96 * se
+    up = sum(x > 0 for x in folds)
+    verdict = "PASS" if d >= 1e-4 and lo > 0 and up >= 4 else "REJECT" if hi < 1e-4 else "INCONCLUSIVE"
+    return dict(delta=d, mean_fold_delta=float(np.mean(folds)), lower95=lo, upper95=hi, fold_deltas=folds, folds_up=up, verdict=verdict)
+
+
+def encode(train, test):
+    """Label-free integer codes. Real columns keep their exact values."""
+    feats = [c for c in train.columns if c not in ("id", "attrition")]
+    X, Xt, num, cat = np.empty((len(train), len(feats))), np.empty((len(test), len(feats))), [], []
+    for j, c in enumerate(feats):
+        if pd.api.types.is_numeric_dtype(train[c]) and not pd.api.types.is_bool_dtype(train[c]):
+            X[:, j], Xt[:, j] = train[c], test[c]
+            num.append(j)
+        else:
+            lv = {v: k for k, v in enumerate(sorted(train[c].astype(str).unique()))}
+            X[:, j] = train[c].astype(str).map(lv)
+            Xt[:, j] = test[c].astype(str).map(lv).fillna(-1)
+            cat.append(j)
+    assert np.isfinite(X).all() and np.isfinite(Xt).all(), "missing values are not expected"
+    return X, Xt, num, cat
+
+
+def load_a004(folder, ids, fold, y, test_ids):
+    """Private A-004 predictions, accepted only when ids, folds and labels match this run."""
+    if folder is None:
+        hits = glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True)
+        assert len(hits) == 1, "Attach the output of the A-004 kernel"
+        folder = os.path.dirname(hits[0])
+    oof, test = {}, {}
+    for k in KEEP + ["B"]:
+        d = pd.read_csv(f"{folder}/a004_oof_{k}.csv").set_index("id").loc[ids]
+        assert len(d) == len(ids) and (d.fold.to_numpy() == fold).all() and (d.y.to_numpy() == y).all(), k
+        oof[k] = d.p_yes.to_numpy()
+        test[k] = pd.read_csv(f"{folder}/a004_test_{k}.csv").set_index("id").loc[test_ids].attrition.to_numpy()
+    return oof, test
+
+
+def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
+    """Saves every finished fold, so a restarted kernel in the same folder resumes."""
+    oof, test, info = np.full(len(y), np.nan), np.zeros(len(Xt)), []
+    for f in fold_list:
+        tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
+        i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f).split(tr, y[tr]))
+        i, v = tr[i], tr[v]
+        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{seed}-{len(Xt)}"
+        if os.path.exists(path) and str(np.load(path)["key"]) == key:
+            z = np.load(path)
+            pva, pte, row = z["pva"], z["pte"], json.loads(str(z["row"]))
+        else:
+            t0 = time.time()
+            (pva, pte), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f)
+            assert len(pva) == len(va) and len(pte) == len(Xt) and np.isfinite(pva).all() and np.isfinite(pte).all()
+            row = dict(fold=int(f), auc=round(auc(y[va], pva), 6), sec=round(time.time() - t0, 1),
+                       info={k: (v if isinstance(v, (int, float, str)) else str(v)[:80]) for k, v in extra.items()})
+            np.savez_compressed(path, pva=pva, pte=pte, row=json.dumps(row), key=key)
+        oof[va] = pva
+        test += pte / len(fold_list)
+        info.append(row)
+        print(json.dumps(row), flush=True)
+    return oof, test, info
+
+
+def summarize(y, fold, p, old):
+    res = dict(oof_auc={NAME: auc(y, p)})
+    if old:
+        b = old["B"]
+        res["oof_auc"].update({k: auc(y, v) for k, v in old.items()})
+        s = 0.75 * b + 0.25 * rank01(p)
+        res["oof_auc"]["blend"] = auc(y, s)
+        res["comparisons"] = {"blend-B": compare(y, fold, s, b), f"{NAME}-lgbm_shallow": compare(y, fold, p, old["lgbm_shallow"])}
+        res["spearman_with_B"] = float(np.corrcoef(rank01(p), rank01(b))[0, 1])
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data"); ap.add_argument("--a004"); ap.add_argument("--out", default=".")
+    ap.add_argument("--seed", type=int, default=1001)
+    ap.add_argument("--any-data", action="store_true", help="tests only: skip the official split check")
+    a = ap.parse_args()
+    t0 = time.time()
+    if a.data is None:
+        hits = glob.glob("/kaggle/input/**/playground-series-s6e12/train.csv", recursive=True)
+        assert len(hits) == 1, "Add the competition playground-series-s6e12 as notebook input"
+        a.data = os.path.dirname(hits[0])
+    train, test = pd.read_csv(f"{a.data}/train.csv"), pd.read_csv(f"{a.data}/test.csv")
+    assert set(train.attrition) == {"Yes", "No"}
+    y, ids = (train.attrition == "Yes").to_numpy(int), train.id.to_numpy()
+    fold = np.empty(len(y), int)
+    for f, (_, va) in enumerate(StratifiedKFold(5, shuffle=True, random_state=42).split(y, y)):
+        fold[va] = f
+    digest = split_digest(ids, fold, y)
+    assert a.any_data or digest == DIGEST, f"split differs from the A-series: {digest}"
+    old = {}
+    if a.a004 or glob.glob("/kaggle/input/**/a004_oof_B.csv", recursive=True):
+        old, _ = load_a004(a.a004, ids, fold, y, test.id.to_numpy())
+    X, Xt, num, cat = encode(train, test)
+    p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest)
+    res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,
+               minutes=round((time.time() - t0) / 60, 1))
+    pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=p)).to_csv(f"{a.out}/{NAME}_oof.csv", index=False)
+    pd.DataFrame(dict(id=test.id, attrition=pt)).to_csv(f"{a.out}/{NAME}_test.csv", index=False)
+    with open(f"{a.out}/{NAME}_result.json", "w") as fh:
+        json.dump(res, fh, indent=1)
+    print("MODEL_RESULT=" + json.dumps(res), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-"""Quick-reaction round: one question per DeepSeek worker, in parallel. Answers are untrusted text, never executed."""
+"""Quick-reaction round: a list of tasks per DeepSeek worker, workers in parallel, one retry. Answers are untrusted text, never executed."""
 import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from run import ROOT, request
@@ -34,8 +34,11 @@ def main():
         print(t, "ANSWER", json.dumps(text), flush=True)
         return True
 
+    def lane(worker):  # tasks of one worker run one after another, workers run side by side
+        return all([one(t) or one(t) for t in cfg["tasks"] if t.startswith(worker)])
+
     with ThreadPoolExecutor(3) as pool:
-        return int(not all(list(pool.map(one, cfg["tasks"]))))
+        return int(not all(list(pool.map(lane, ("D1", "D2", "D3")))))
 
 
 if __name__ == "__main__":

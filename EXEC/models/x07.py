@@ -23,6 +23,8 @@ def _llr(c1, c0, n1, n0, m):
     return out.astype(np.float32)
 
 def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
+    # No early stopping here, so the inner validation rows join the fit (review D1-111).
+    Xi, yi = np.vstack([Xi, Xv]), np.concatenate([yi, yv])
     Xi = np.asarray(Xi, dtype=np.float64)
     Xv = np.asarray(Xv, dtype=np.float64)
     Xs = [Xi, Xv] + [np.asarray(o, dtype=np.float64) for o in others]

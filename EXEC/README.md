@@ -9,7 +9,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-02 | Pairs in the additive logit | Dropped, continued as X-09 | - |
 | X-03 | Neural correction of the additive logit | Ready, low priority | - |
 | X-04 | Renewed five-member tree blend | Ready | - |
-| X-05 to X-11 | One model family each, `models/` + `harness.py`, built into `kernels/` | Ready | - |
+| X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Ready | - |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.
 

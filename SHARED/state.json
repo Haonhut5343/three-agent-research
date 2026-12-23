@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23T20:32Z",
+  "updated_utc": "2026-12-23T20:42Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -42,15 +42,18 @@
   },
   "lanes": {
     "kaggle_cpu": [
+      "X-09",
       "X-05",
       "X-07",
-      "X-09",
+      "X-14",
+      "X-12",
       "X-11",
       "X-08"
     ],
     "kaggle_gpu": [
-      "X-06",
+      "X-13",
       "X-10",
+      "X-06",
       "X-04"
     ],
     "colab_1": [
@@ -277,6 +280,48 @@
       "code": "EXEC/kernels/x11.py",
       "what": "Depth 1 then depth 2 boosting, additive with pairs",
       "estimate": "35 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-12",
+      "owner": "D1",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/kernels/x12.py",
+      "what": "LightGBM with linear leaves on nested target encodings",
+      "estimate": "40 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-13",
+      "owner": "D3",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/kernels/x13.py",
+      "what": "Factorization machine on exact-value tokens",
+      "estimate": "25 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-14",
+      "owner": "D2",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/kernels/x14.py",
+      "what": "Six random-subspace LightGBM models with target encodings and pairs",
+      "estimate": "50 min",
       "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
     },
     {

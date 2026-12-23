@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "5520a877d9d9"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "e12a7a1ef997"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
 
@@ -182,6 +182,8 @@ def _llr(c1, c0, n1, n0, m):
     return out.astype(np.float32)
 
 def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
+    # No early stopping here, so the inner validation rows join the fit (review D1-111).
+    Xi, yi = np.vstack([Xi, Xv]), np.concatenate([yi, yv])
     Xi = np.asarray(Xi, dtype=np.float64)
     Xv = np.asarray(Xv, dtype=np.float64)
     Xs = [Xi, Xv] + [np.asarray(o, dtype=np.float64) for o in others]

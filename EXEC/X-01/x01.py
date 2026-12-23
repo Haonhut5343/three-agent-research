@@ -5,11 +5,11 @@ Arms (same outer folds, same inner 90/10 split, same LightGBM settings):
   glm      ridge logistic on exact values + coarse bins + linear terms
   lgb_te   control settings, plus nested target encoding of every exact value
   lgb_res  control settings, started from the cross-fitted glm logit
-  blend    fixed equal-weight rank mean of the four arms, no fitted weights
+  blend    fixed equal-weight rank mean of lgb_raw, lgb_te, lgb_res (glm is already inside lgb_res)
 PRIMARY test: lgb_res - lgb_raw. PASS needs delta >= 1e-4, lower95 > 0, >= 4/5 folds up.
 Outer validation rows are used for scoring only. CPU only, no internet, no submission.
 """
-import argparse, glob, hashlib, json, os, time
+import argparse, glob, hashlib, json, os, time, warnings
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
@@ -18,9 +18,11 @@ from scipy.stats import rankdata
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
+warnings.filterwarnings("ignore", message=".*iprint.*")  # harmless scipy/sklearn version notice
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
 SEED = 1001
 ARMS = ["lgb_raw", "glm", "lgb_te", "lgb_res"]
+BLEND = ["lgb_raw", "lgb_te", "lgb_res"]
 C_GRID = [0.03, 0.3]
 LGB = dict(objective="binary", metric="auc", learning_rate=0.03, num_leaves=15, max_depth=4,
            bagging_fraction=0.8, bagging_freq=1, feature_fraction=0.8, lambda_l2=5.0,
@@ -54,7 +56,11 @@ def auc(y, s):
 
 
 def compare(y, fold, a, b):
-    """Paired AUC(a) - AUC(b) with a DeLong 95% interval and the fixed decision rule."""
+    """Paired AUC(a) - AUC(b) with a DeLong 95% interval and the fixed decision rule.
+
+    The interval covers row sampling only, not training variance. mean_fold_delta ignores
+    score offsets between folds; distrust a PASS when it disagrees with delta.
+    """
     pa, na = placements(y, a)
     pb, nb = placements(y, b)
     d = float(pa.mean() - pb.mean())
@@ -63,7 +69,7 @@ def compare(y, fold, a, b):
     lo, hi = d - 1.96 * se, d + 1.96 * se
     up = sum(x > 0 for x in folds)
     verdict = "PASS" if d >= 1e-4 and lo > 0 and up >= 4 else "REJECT" if hi < 1e-4 else "INCONCLUSIVE"
-    return dict(delta=d, lower95=lo, upper95=hi, fold_deltas=folds, folds_up=up, verdict=verdict)
+    return dict(delta=d, mean_fold_delta=float(np.mean(folds)), lower95=lo, upper95=hi, fold_deltas=folds, folds_up=up, verdict=verdict)
 
 
 class Design:
@@ -128,13 +134,13 @@ def te_fit(x, y, prior, m=20.0):
 
 def te_all(X, y, others, seed):
     """Fitted rows get cross-fitted encodings. All other rows use the full fitted table."""
-    prior, tr = y.mean(), np.empty(X.shape, np.float32)
+    tr = np.empty(X.shape, np.float32)
     for a, b in StratifiedKFold(5, shuffle=True, random_state=seed).split(X, y):
         for j in range(X.shape[1]):
-            tr[b, j] = te_fit(X[a, j], y[a], prior)(X[b, j])
+            tr[b, j] = te_fit(X[a, j], y[a], y[a].mean())(X[b, j])
     outs = [np.empty(Z.shape, np.float32) for Z in others]
     for j in range(X.shape[1]):
-        f = te_fit(X[:, j], y, prior)
+        f = te_fit(X[:, j], y, y.mean())
         for Z, o in zip(others, outs):
             o[:, j] = f(Z[:, j])
     return tr, outs
@@ -193,8 +199,8 @@ def run(X, y, Xt, num, cat, fold, log=print, fold_list=range(5)):
 
 def summarize(y, fold, oof, test):
     """AUCs of probabilities per arm; the blend uses global ranks."""
-    oof = dict(oof, blend=np.mean([rank01(oof[a]) for a in ARMS], 0))
-    test = dict(test, blend=np.mean([rank01(test[a]) for a in ARMS], 0))
+    oof = dict(oof, blend=np.mean([rank01(oof[a]) for a in BLEND], 0))
+    test = dict(test, blend=np.mean([rank01(test[a]) for a in BLEND], 0))
     pairs = [("lgb_res", "lgb_raw"), ("lgb_te", "lgb_raw"), ("glm", "lgb_raw"), ("blend", "lgb_raw"), ("blend", "lgb_res")]
     comp = {f"{a}-{b}": compare(y, fold, oof[a], oof[b]) for a, b in pairs}
     return oof, test, dict(primary="lgb_res-lgb_raw", oof_auc={a: auc(y, s) for a, s in oof.items()}, comparisons=comp)

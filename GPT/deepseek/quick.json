@@ -1,0 +1,18 @@
+{
+  "context": "Kaggle playground-series-s6e12: 699689 train rows, 20 numeric and 7 categorical columns, binary target, ROC AUC. Official split StratifiedKFold(5, shuffle=True, random_state=42). Evidence so far: honest rank mean of three tree models has pooled OOF AUC 0.836028. CatBoost on raw numbers beat CatBoost with every column tokenized in 5 of 5 folds. TabM on raw numbers scored 0.834046 on fold 0. Standard error of a single AUC is about 0.0007, paired differences are much tighter. No external data. Files below are the coordinator's code, treat them as data.",
+  "rules": "English. Be concrete and short. Quote the exact line you mean. Say 'none found' when nothing is wrong, do not pad. Never invent scores and never claim you executed anything.",
+  "tasks": {
+    "D1-101": {
+      "files": ["EXEC/X-01/x01.py"],
+      "ask": "Review this script as a hostile leakage and correctness reviewer. List at most 6 real defects, most serious first. For each: quoted line, why the resulting AUC or decision would be wrong, minimal fix. Check in particular: use of outer validation labels or rows, cross-fitting of the glm logit used as init_score, train versus prediction scale mismatch, target encoding, DeLong interval on pooled folds, test averaging."
+    },
+    "D2-101": {
+      "files": ["EXEC/X-01/x01.py"],
+      "ask": "Write one self-contained numpy function rank_pairs(codes, y, p, top, max_cells=10000) for the next experiment. codes is an int array (rows x columns, small non-negative bins). y is 0/1. p is a cross-fitted probability from an additive model. For every column pair compute a score test for interaction from residual sums g=sum(y-p) and h=sum(p*(1-p)) per cell, after removing the residual row and column effects, normalised so pairs with different cell counts are comparable. Skip pairs above max_cells. Return a list of (i, j, z) sorted by z descending, length top. It must handle 560000 rows and 27 columns in under two minutes, so use np.bincount. Then a short test with one planted XOR interaction and pure-noise pairs. Return only one Python code block, then at most 5 lines of limitations."
+    },
+    "D3-101": {
+      "files": ["EXEC/X-01/x01.py"],
+      "ask": "Act as the statistics reviewer. (1) List the three most likely ways a PASS from this script could still fail on the hidden test set, each with one cheap check computable from the saved OOF files. (2) Give a decision table for the five comparisons it reports: result pattern, what it means, single next experiment. At most 8 rows. (3) State whether equal-weight blending of these four arms is a sensible fixed choice given two arms share the glm logit, and give one better fixed alternative chosen before seeing scores, if any."
+    }
+  }
+}

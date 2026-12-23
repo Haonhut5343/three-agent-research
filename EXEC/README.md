@@ -1,0 +1,12 @@
+# EXEC: Claude's execution stream (`X-###`)
+
+One loop: one hypothesis, one self-contained script, tests on synthetic data, one Kaggle run, one decision by a rule fixed before the run. State lives in this file.
+
+| ID | Question | Status | Result |
+|---|---|---|---|
+| X-01 | Does an exact-value additive logit, corrected by shallow trees, beat the same trees on raw columns? | Tested on synthetic data, not run on real data | - |
+| X-02 | Do a few interaction pairs selected inside training folds add to the X-01 winner? | Planned | - |
+
+Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.
+
+Tests: `python EXEC/X-01/test_x01.py`

@@ -1,0 +1,26 @@
+name: DeepSeek quick round
+on:
+  push:
+    branches: [main]
+    paths: ['GPT/deepseek/quick.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: s6e12-quick
+  cancel-in-progress: false
+jobs:
+  quick:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ask D1, D2 and D3
+        env:
+          FLYROUTER_KEY_1: ${{ secrets.FLYROUTER_KEY_1 }}
+          FLYROUTER_KEY_2: ${{ secrets.FLYROUTER_KEY_2 }}
+          FLYROUTER_KEY_3: ${{ secrets.FLYROUTER_KEY_3 }}
+        run: python3 -u GPT/deepseek/quick.py --live

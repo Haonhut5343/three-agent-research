@@ -6,9 +6,7 @@
   "executor": "Antigravity",
   "executor_write_root": "ANTIGRAVITY/",
   "coordinator": "GPT",
-  "paused": [
-    "Antigravity"
-  ],
+  "paused": [],
   "objective": "Improve out-of-fold ROC AUC for playground-series-s6e12. Test incremental ranking gains after blending. Top 5% is an aspiration.",
   "startup": [
     "Read this manifest on main and reconcile local runs, checkpoints and newer owner instructions before scheduling. Task entries describe assignments, not live job state.",
@@ -245,7 +243,7 @@
     "learned stacking",
     "masked encoder"
   ],
-  "scope": "A-series only. Owner pause remains in effect. Do not resume without owner instruction.",
+  "scope": "A-series, plus the X-01 run requested in SHARED/TONIGHT.md. Owner resumed Antigravity on 2026-12-24.",
   "independent_handoffs": {
     "Muse": "SHARED/muse-handoff.json"
   }

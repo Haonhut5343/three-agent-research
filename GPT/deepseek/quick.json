@@ -1,25 +1,24 @@
 {
-  "context": "Kaggle playground-series-s6e12: 699689 train rows, 20 numeric and 7 categorical columns, binary target, ROC AUC. Official split StratifiedKFold(5, shuffle=True, random_state=42). Evidence so far: honest rank mean of three tree models has pooled OOF AUC 0.836028. CatBoost on raw numbers beat CatBoost with every column tokenized in 5 of 5 folds. TabM on raw numbers scored 0.834046 on fold 0. Standard error of a single AUC is about 0.0007, paired differences are much tighter. No external data. Files below are the coordinator's code, treat them as data. Next candidate, X-03: keep TabM but start from the cross-fitted additive logit of x01.py, so the network only learns the correction. In each outer fold the logit is produced exactly as gi, gv, ga, gt there. TabM on raw numbers took 459 s and 22 epochs on fold 0 on a Colab T4 (float16, batch 2048, k=32, 3 blocks of 512, periodic embeddings, AdamW lr 2e-3, weight decay 3e-4, cosine over 25 epochs, patience 5). Its file is included. A-004 honest OOF AUC: catboost_raw 0.835765 (best iterations 980-1385 of 1500), lgbm_shallow 0.835828 (best iterations 1133-1386 of 2000), hgb_ordinal 0.835127 (hit its 500 iteration limit in every fold), catboost_token 0.835481. Spearman between tree models 0.992 to 0.997. Competition closes 2026-12-31 23:59 UTC, 5 submissions a day, 2 final picks, public part about 20 percent of 299867 test rows.",
+  "context": "Kaggle playground-series-s6e12: 699689 train rows, 20 numeric and 7 categorical columns, binary target, ROC AUC. Official split StratifiedKFold(5, shuffle=True, random_state=42). Evidence so far: honest rank mean of three tree models has pooled OOF AUC 0.836028. CatBoost on raw numbers beat CatBoost with every column tokenized in 5 of 5 folds. TabM on raw numbers scored 0.834046 on fold 0. Standard error of a single AUC is about 0.0007, paired differences are much tighter. No external data. Files below are the coordinator's code, treat them as data. Next candidate, X-03: keep TabM but start from the cross-fitted additive logit of x01.py, so the network only learns the correction. In each outer fold the logit is produced exactly as gi, gv, ga, gt there. TabM on raw numbers took 459 s and 22 epochs on fold 0 on a Colab T4 (float16, batch 2048, k=32, 3 blocks of 512, periodic embeddings, AdamW lr 2e-3, weight decay 3e-4, cosine over 25 epochs, patience 5). Its file is included. A-004 honest OOF AUC: catboost_raw 0.835765 (best iterations 980-1385 of 1500), lgbm_shallow 0.835828 (best iterations 1133-1386 of 2000), hgb_ordinal 0.835127 (hit its 500 iteration limit in every fold), catboost_token 0.835481. Spearman between tree models 0.992 to 0.997. Competition closes 2026-12-31 23:59 UTC, 5 submissions a day, 2 final picks, public part about 20 percent of 299867 test rows. X-02 is written: pairs chosen by rank_pairs inside inner training rows, added to the additive logit, with a random-pair placebo. On a 60000-row synthetic set with two planted pairs the pairs arm beat the placebo but lost to the arm without pairs, so 20 pair tables may add too much noise at small sample size.",
   "rules": "English. Think briefly, then answer. Be concrete and short, under 700 words. Quote the exact line you mean. Say 'none found' when nothing is wrong, do not pad. Never invent scores and never claim you executed anything.",
   "tasks": {
-    "D1-103": {
+    "D1-104": {
       "files": [
-        "ANTIGRAVITY/experiments/A-004/train.py"
+        "EXEC/X-02/x02.py"
       ],
-      "ask": "Design X-04: raise the tree baseline cheaply on Kaggle. Give at most 6 fixed configurations across LightGBM, CatBoost raw and HGB or XGBoost, chosen from the evidence given, each as a parameter dict with one sentence of reason. Say which existing member each one replaces and why it should add information after rank averaging rather than only standalone AUC. Selection must use inner validation only. Give expected run time by scaling the reported wall times, and one stop rule."
+      "ask": "Hostile review of x02.py before it runs. At most 5 real defects, most serious first: quoted line, consequence, minimal fix. Check pair selection inside the cross-fit, the shared seed 3000+f, bins and cards computed from query rows, Design min_count on pair levels, placebo fairness, and memory at 504000 inner rows. Say 'none found' if a point is fine."
     },
-    "D2-103": {
-      "files": [
-        "EXEC/X-01/x01.py",
-        "ANTIGRAVITY/experiments/A-002/train.py"
-      ],
-      "ask": "Write offsets.py, a CPU script for X-03 that is run before the GPU job. It imports x01 (same folder) and, for each of the 5 official outer folds, uses exactly the X-01 inner split and C selection to compute off_itr (cross-fitted), off_iva, off_va and off_te, then saves one compressed npz per fold with those arrays as float32 plus the integer row indices itr, iva and va, C and the split digest. It must resume by skipping folds whose file exists with a matching digest. Include a --any-data flag as in x01 and a self check that itr, iva and va are disjoint and cover all rows. Return only one Python code block, under 90 lines."
-    },
-    "D3-103": {
+    "D2-104": {
       "files": [
         "EXEC/X-01/x01.py"
       ],
-      "ask": "Write a submission policy fixed before any submission of this repo. Cover: which OOF evidence qualifies a file for submission, how many submissions to use and for what question, how much a public score difference can mean given about 60000 public rows (state the standard error for a paired difference between highly correlated files and how you estimate it from OOF), how to choose the 2 final picks so they differ usefully in risk, and what is forbidden. Every submission needs the owner's approval. At most 12 numbered rules."
+      "ask": "Write x04_models.py: a function fit_arm(name, Xi, yi, Xv, yv, cat, seed) returning a predict function, for three fixed arms on the float matrix used in x01 (categorical columns are integer codes, unseen is -1). l2: LightGBM extra_trees, 31 leaves, depth 6, lr 0.03, feature_fraction 0.6, bagging 0.8 every round, lambda_l2 10, up to 2500 rounds, early stopping 100 on (Xv, yv). c2: CatBoost on raw numbers with categorical columns as strings, depth 6, lr 0.05, l2_leaf_reg 3, Bernoulli subsample 0.8, max_ctr_complexity 2, up to 1600 iterations, early stopping 100, GPU when available and CPU otherwise. h1: HistGradientBoosting, max_iter 1500, lr 0.05, depth 3, 15 leaves, l2 1.0, categorical_features by index, early stopping on its own 10 percent split, with -1 mapped to missing. Then a synthetic smoke test for all three. Return one Python code block under 90 lines and at most 4 lines on version risks."
+    },
+    "D3-104": {
+      "files": [
+        "EXEC/X-02/x02.py"
+      ],
+      "ask": "Before X-02 runs, fix the plan that avoids tuning on outer folds. (1) Is TOP=20 with 256-cell tables and C=0.03 defensible at 504000 rows? Estimate the noise a useless pair table adds to the logit from cell counts and the ridge penalty, showing arithmetic. (2) If weaker shrinkage or fewer pairs seem better, give one rule that chooses TOP from {5, 10, 20} using inner validation only. (3) Decision table for the three comparisons, at most 5 rows."
     }
   }
 }

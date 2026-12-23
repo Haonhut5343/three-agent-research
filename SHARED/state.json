@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23T20:20Z",
+  "updated_utc": "2026-12-23T20:32Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -20,9 +20,9 @@
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "X-05, reviews",
-    "D2": "X-06, X-08",
-    "D3": "X-07, reviews",
+    "D1": "X-05, X-12",
+    "D2": "X-06, X-08, X-10, X-11, X-14",
+    "D3": "X-07, X-13",
     "GPT": "inactive",
     "Muse": "retired"
   },
@@ -45,10 +45,12 @@
       "X-05",
       "X-07",
       "X-09",
+      "X-11",
       "X-08"
     ],
     "kaggle_gpu": [
       "X-06",
+      "X-10",
       "X-04"
     ],
     "colab_1": [
@@ -250,6 +252,34 @@
       "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
     },
     {
+      "id": "X-10",
+      "owner": "D2",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/kernels/x10.py",
+      "what": "CatBoost with step, digit and nested target-encoding features",
+      "estimate": "35 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-11",
+      "owner": "D2",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/kernels/x11.py",
+      "what": "Depth 1 then depth 2 boosting, additive with pairs",
+      "estimate": "35 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
       "id": "V-01",
       "owner": "Claude",
       "runner": "Antigravity",
@@ -258,7 +288,7 @@
       "requires": [
         "X-01"
       ],
-      "action": "Paired comparison x01_oof_blend against a004_oof_B with compare() from EXEC/X-01/x01.py. Commit the JSON to ANTIGRAVITY/experiments/V-01/."
+      "action": "With the private OOF files and compare() from EXEC/X-01/x01.py: (a) x01 blend against A-004 B. (b) rank mean of lgb_raw, lgb_te, glm against the x01 blend. (c) rank mean of lgb_raw and lgb_te against the x01 blend. Commit one JSON to ANTIGRAVITY/experiments/V-01/. Only (a) gates S-02. (b) and (c) explain where the blend gain comes from."
     },
     {
       "id": "S-02",
@@ -288,6 +318,6 @@
     "D1-001, D2-001 and D3-001 proposals are on file, not scheduled."
   ],
   "work_split": "Owner, 02:52-02:53 ICT: keep D1-D3 busy, each owns a model. Lighten Antigravity: it keeps Colab, private-file work, submissions and jobs already started. Claude designs models too and owns the additive line X-01, X-02, X-03.",
-  "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json. Several families are tested on the same OOF, so a PASS is a candidate. Combine all passing families once, with equal weights, and check on a new model seed.",
+  "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
   "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes."
 }

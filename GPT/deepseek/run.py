@@ -27,8 +27,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def remaining():
     return (END - dt.datetime.now(dt.timezone.utc)).total_seconds()
 
-def request(key, prompt):
-    body = json.dumps(dict(model=MODEL, max_tokens=8192, stream=False,
+def request(key, prompt, max_tokens=8192, timeout=180):
+    body = json.dumps(dict(model=MODEL, max_tokens=max_tokens, stream=False,
                            messages=[dict(role="user", content=prompt)])).encode()
     for attempt in range(4):
         if remaining() < 190:
@@ -36,7 +36,7 @@ def request(key, prompt):
         req = urllib.request.Request(URL, body, {"Authorization": "Bearer "+key,
                                                   "Content-Type": "application/json"})
         try:
-            with urllib.request.build_opener(NoRedirect).open(req, timeout=180) as response:
+            with urllib.request.build_opener(NoRedirect).open(req, timeout=timeout) as response:
                 choice = json.load(response)["choices"][0]
             if choice.get("finish_reason") != "stop":
                 raise ValueError("incomplete")

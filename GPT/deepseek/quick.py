@@ -23,7 +23,7 @@ def main():
 
     def one(t):
         try:
-            text = request(keys[t], prompt(cfg, t)).strip()
+            text = request(keys[t], prompt(cfg, t), max_tokens=32000, timeout=480).strip()
         except Exception as e:  # one failed worker must not lose the others
             print(t, "FAILED", str(e) if type(e) is ValueError else type(e).__name__, flush=True)
             return False

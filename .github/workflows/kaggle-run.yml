@@ -1,0 +1,31 @@
+name: Kaggle run
+# Second runner beside Antigravity. Pushes one reviewed script as a private Kaggle kernel, or collects a finished one.
+# Needs the repository secret KAGGLE_API_TOKEN. Job file: EXEC/kaggle_job.json
+on:
+  push:
+    branches: [main]
+    paths: ['EXEC/kaggle_job.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kaggle-run
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the secret
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: test -n "$KAGGLE_API_TOKEN" || { echo "KAGGLE_API_TOKEN is not set"; exit 1; }
+      - run: pip install -q kaggle==2.2.6
+      - name: Push or collect
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python3 -u tools/kaggle_run.py

@@ -1,0 +1,12 @@
+{
+  "common": {
+    "project": "Kaggle playground-series-s6e12, synthetic employee attrition, Yes=1. Improve pooled OOF ROC AUC after blending.",
+    "protocol": "Original train order, sklearn 1.6.1 StratifiedKFold(5, shuffle=True, random_state=42). Exclude id and target. Fit per training fold. Cross-fit label transforms. Tune only on inner splits. Report paired baseline deltas and uncertainty.",
+    "constraints": "Proposal only. No observed scores supplied. No external data, network, submission or raw rows in reports. Use generic array interfaces. Leave C-007 shift and A-002 to A-005 work to existing owners."
+  },
+  "tasks": {
+    "D1-001": "Test whether repeated feature profiles create optimistic validation. Compare duplicate overlap strata against a grouped stress split. Preserve official folds for primary estimates.",
+    "D2-001": "Investigate stable pairwise interactions using sparse logistic regression on fold-local bins. Compare with an additive control and shuffled interaction placebo. Bound memory.",
+    "D3-001": "Build a paired ROC AUC influence diagnostic for candidate versus frozen baseline predictions. Quantify concentration of gains and multiple comparison risk without fitting blend weights."
+  }
+}

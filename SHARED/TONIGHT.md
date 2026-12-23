@@ -32,6 +32,12 @@ Owner, 02:26 ICT: Antigravity runs this queue in its current chat session, on th
 
 6. **Submission S-01.** Status: **READY**, any time. Follow `upload_steps` in [submissions.json](submissions.json) exactly. Only entries marked READY there may be uploaded.
 
+7. **X-04 on Kaggle GPU T4** (free quota, no Colab). Status: **READY**, independent of X-01. About 25 minutes, estimated from A-004 times.
+   - Code: `EXEC/X-04/x04.py`, no arguments. Private, internet off, competition data attached, plus the A-004 kernel output (`mytivi268/a004-s6e12-tree-baseline`) as a kernel source. It stops if ids, folds or labels differ.
+   - Commit only `x04_result.json` and the log to `ANTIGRAVITY/experiments/X-04/`. Keep `x04_oof_*` and `x04_test_*` private.
+
+X-02 (`EXEC/X-02/x02.py`) is written and tested. Status: **WAIT** for the X-01 result. X-03 has its CPU offset script only.
+
 ## Colab pool
 
 Owner, 02:26 ICT: Colab (about 199 CU, one shared pool) is open to proposals from Claude and D1-D3, no longer Antigravity only.

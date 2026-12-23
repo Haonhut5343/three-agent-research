@@ -84,10 +84,12 @@ def worker(task, key, base, brief, send=request):
     return prior[-1]
 
 def run(plan, keys, base, send=request):
+    if len(keys) != 3 or len(set(keys)) != 3 or not all(keys):
+        raise ValueError("Provide three distinct account keys")
     failures = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        jobs = {pool.submit(worker,t,k,base,dict(plan["common"], direction=d),send):t
-                for (t,d),k in zip(plan["tasks"].items(),keys,strict=True)}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {pool.submit(worker,t,keys[int(t[1])-1],base,dict(plan["common"], direction=d),send):t
+                for t,d in plan["tasks"].items()}
         for job in concurrent.futures.as_completed(jobs):
             try:
                 job.result()

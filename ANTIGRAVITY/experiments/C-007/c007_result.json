@@ -1,0 +1,43 @@
+{
+ "experiment": "C-007",
+ "auc": 0.4971877516666667,
+ "lower95": 0.49276378970833334,
+ "upper95": 0.5014308453472223,
+ "permutation_p": 0.886,
+ "null_mean": 0.4999524493297707,
+ "null_p95": 0.5037124818888888,
+ "decision": "TARGET_SHIFT_RULED_OUT",
+ "top5_auc_drops": null,
+ "leakage_checks": {
+  "id_and_target_dropped": true,
+  "columns_and_dtypes_match": true,
+  "missing": 0,
+  "categorical": [
+   "gender",
+   "marital_status",
+   "education_level",
+   "department",
+   "job_role",
+   "work_mode",
+   "uses_ai_tools_at_work"
+  ],
+  "duplicate_profile_share": 0.0
+ },
+ "split_digest": null,
+ "seeds": {
+  "sample": 707,
+  "split": 708,
+  "model": 709,
+  "permutation": 710,
+  "bootstrap": 711,
+  "columns": 712
+ },
+ "environment": {
+  "python": "3.13.18",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3"
+ },
+ "runtime_seconds": 33.6,
+ "submitted": false
+}

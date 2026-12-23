@@ -1,0 +1,118 @@
+{
+  "experiment": "A-002",
+  "language": "en",
+  "stages": [
+    {
+      "id": "A-002",
+      "status": "completed",
+      "code_commit": "43cacf8d866a5a1e403b0629573fc3658089770a",
+      "data_version": "playground-series-s6e12 train.csv (699689x29, pos=124487) + test.csv (299867x28)",
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "sklearn": "1.6.1",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "gpu_name": "Tesla T4",
+        "compute_capability": [
+          7,
+          5
+        ],
+        "amp_dtype": "torch.float16",
+        "tabm": "0.0.3",
+        "rtdl_num_embeddings": "0.0.12",
+        "platform": "Google Colab GPU Tesla T4 (fold-chunked, 1.32 CU/hr)"
+      },
+      "config": {
+        "architecture": "TabM-PLR",
+        "model_seed": 1001,
+        "n_trainable_params": 908320,
+        "k": 32,
+        "n_blocks": 3,
+        "d_block": 512,
+        "dropout": 0.1,
+        "d_embedding": 16,
+        "num_embeddings": "PeriodicEmbeddings(lite=False)",
+        "batch_size": 2048,
+        "max_epochs": 25,
+        "patience": 5,
+        "lr": 0.002,
+        "weight_decay": 0.0003,
+        "scheduler": "CosineAnnealingLR(T_max=25)",
+        "scaler": "QuantileTransformer(normal, n_quantiles=1000, subsample=100000) clipped [-5,5]",
+        "inner_split": "StratifiedShuffleSplit(n_splits=1, test_size=0.1, random_state=2000+fold) inside outer train fold"
+      },
+      "metrics": {
+        "oof_auc": 0.8333173499486416,
+        "fold_auc": [
+          0.8340464866657518,
+          0.8339349805904038,
+          0.8329165914176014,
+          0.8341155541172658,
+          0.8329936228778563
+        ],
+        "best_inner_val_auc": [
+          0.8320860219077193,
+          0.8361830629469824,
+          0.8376736103780765,
+          0.833762045221185,
+          0.8312373852730132
+        ],
+        "best_epochs": [
+          22,
+          7,
+          18,
+          12,
+          11
+        ],
+        "per_fold_wall_sec": [
+          458.576,
+          226.956,
+          407.875,
+          303.966,
+          287.142
+        ],
+        "sum_fold_wall_sec": 1684.515,
+        "assemble_wall_sec": 6.614,
+        "peak_vram_mb": [
+          1747.5,
+          1747.5,
+          1747.1,
+          1747.1,
+          1747.1
+        ],
+        "n_trainable_params": 908320,
+        "colab_cu": {
+          "fold0_cu": 0.27,
+          "folds1_to_4_and_assemble_cu": 0.47,
+          "total_a002_cu": 0.74,
+          "aborted_l4_probe_cu": 0.06,
+          "balance_before_project": 199.27,
+          "balance_before_tonight_folds1_4": 198.94,
+          "balance_after_shutdown": 198.47,
+          "active_sessions_after_stop": 0,
+          "usage_rate_after_stop": "0.00/hr"
+        },
+        "private_oof_files": {
+          "oof_file": "a002_oof_tabm_plr.csv",
+          "oof_rows": 699689,
+          "oof_sha256": "d05958b1216532ceac7d5173f91dda83bd1d68f76194187287f156ed415db4ce",
+          "test_file": "a002_test_tabm_plr.csv",
+          "test_rows": 299867,
+          "test_sha256": "8244246969a9ff2826bf43c053ba6e0e79d6b873f3b5e56bf20a0a3669cdb180"
+        },
+        "submitted": false
+      },
+      "elapsed_seconds": 1691.129,
+      "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+      "limitations": [
+        "Single model seed (1001) on locked architecture/hyperparameter config without post-hoc tuning.",
+        "Fold 0 ran in an earlier T4 session and folds 1-4 + assemble ran in a second T4 session using identical code commit 43cacf8, precision (torch.float16), and package versions.",
+        "Pooled OOF AUC (0.833317) is lower than mean fold AUC (0.833601), reflecting modest cross-fold score calibration shift across early-stopping epochs (7-22).",
+        "Private OOF/test CSVs and fold checkpoints remain off-Git in VM scratch; only aggregate metrics and SHA-256 digests are committed."
+      ],
+      "next_action": "Evaluate A-002 TabM-PLR inside fixed-weight portfolio E(N) = (3*B + R(N))/4 via A-005.base against A-004 baseline B."
+    }
+  ]
+}

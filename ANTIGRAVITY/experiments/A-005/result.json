@@ -1,0 +1,112 @@
+{
+  "experiment": "A-005",
+  "language": "en",
+  "stages": [
+    {
+      "id": "A-005.base",
+      "status": "completed",
+      "code_commit": "e26aa9038f22f951c4924e1e918e9ad1abcf1ac5",
+      "data_version": "Private verified OOF CSVs: A-004 (catboost_token, lgbm_shallow, hgb_ordinal, B) + A-002 (tabm_plr), 699689 rows",
+      "environment": {
+        "python": "3.12.16",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "platform": "Local VM CPU (4 cores, 15 GB RAM, 0 Colab CU)"
+      },
+      "config": {
+        "portfolio_formula": "E(N) = (3 * B + R(N)) / 4 where R(.) = average-tie rank / 699689",
+        "B_members": [
+          "catboost_token",
+          "lgbm_shallow",
+          "hgb_ordinal"
+        ],
+        "N_member": "A-002 TabM-PLR (model_seed=1001)",
+        "bootstrap_replicates": 2000,
+        "bootstrap_seed": 2031,
+        "bootstrap_strata": "fold x y (10 strata)",
+        "gate_rule": "pass if delta>=0.0001 and lower95>0 and pos_folds>=4; reject_target if upper95<0.0001; else inconclusive",
+        "path_b_portfolio_rule": "portfolio_auc>=0.8366 and lower90>0.8355",
+        "execution_note": "Original A-005/train.py timed out at 10 min due to 4000 scipy.stats.rankdata calls on 699689 rows; computed with mathematically identical O(N) weighted-group Mann-Whitney U runner using the same RNG sequence (default_rng(2031)). First 5 replicates verified max abs err = 0.0 vs scipy.stats.rankdata; B_lower90 and B_ci95 match A-004/result.json identically."
+      },
+      "metrics": {
+        "max_saved_B_diff": 0.0,
+        "auc_B": 0.8360278867894271,
+        "auc_N_standalone": 0.8333173499486415,
+        "portfolio_auc": 0.8358649491932155,
+        "paired_delta": -0.00016293759621155424,
+        "mean_fold_delta": -0.0001462611258914226,
+        "standalone_N_minus_B": -0.0027105368407855934,
+        "fold_auc_B": [
+          0.8358908710231718,
+          0.8364183988767809,
+          0.8352091011507758,
+          0.8367321943697184,
+          0.8359086952151068
+        ],
+        "fold_auc_N": [
+          0.8340464866657519,
+          0.8339349805904039,
+          0.8329165914176013,
+          0.8341155541172658,
+          0.8329936228778562
+        ],
+        "fold_auc_EN": [
+          0.8358629703263495,
+          0.8362721608199677,
+          0.8350935764372045,
+          0.8365478033198817,
+          0.8356514441026933
+        ],
+        "fold_deltas": [
+          -2.7900696822347193e-05,
+          -0.00014623805681324153,
+          -0.00011552471357134664,
+          -0.0001843910498366963,
+          -0.0002572511124134813
+        ],
+        "positive_folds": 0,
+        "spearman_with_N": {
+          "B_vs_N": 0.9903287125663521,
+          "catboost_token_vs_N": 0.9884008337103477,
+          "lgbm_shallow_vs_N": 0.9883360973152139,
+          "hgb_ordinal_vs_N": 0.9884909765354242
+        },
+        "ci95": {
+          "lower95": -0.00020816018175071616,
+          "upper95": -0.00011433180303757063
+        },
+        "gate_verdict": "reject_target",
+        "lower90": 0.8350903035058211,
+        "path_b_portfolio_pass": false,
+        "bootstrap": {
+          "n_replicates": 2000,
+          "seed": 2031,
+          "strata": "fold x y (10 strata)",
+          "B_lower90": 0.8352541630570919,
+          "B_ci95": [
+            0.8348807313316046,
+            0.8372152137882124
+          ],
+          "EN_ci95": [
+            0.8347235485954064,
+            0.8370528319743101
+          ],
+          "delta_mean": -0.0001614549350020521,
+          "delta_std": 2.4136920262563684e-05,
+          "verify_max_abs_err_vs_rankdata_first5": 0.0,
+          "scope": "Fixed scores and ranks, same resampled rows for all contrasts. Excludes training and selection variance."
+        },
+        "submitted": false
+      },
+      "elapsed_seconds": 243.069,
+      "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+      "limitations": [
+        "Fixed scores and ranks; bootstrap covers row-sampling variance only and excludes training and model-selection variance.",
+        "Single model seed (1001) for both A-004 tree baseline B and A-002 TabM-PLR N.",
+        "Fixed equal-weight 25% share for N (no fitted blend weights per protocol); despite lower Spearman correlation (~0.988 vs tree-tree 0.992-0.997), N's -0.002711 standalone deficit overwhelms diversity at weight 0.25.",
+        "No Kaggle submission was made."
+      ],
+      "next_action": "Await coordinator/D3 review of A-005.base reject_target and X-01 results before scheduling any further compute; do not launch A-003.mc or X-03 without separate owner approval."
+    }
+  ]
+}

@@ -1,17 +1,8 @@
-# P-001 + Q0 — Xây portfolio S6E12 trên Kaggle
+# P-001 + Q0: build an S6E12 portfolio on Kaggle
 
-- Giả thuyết: portfolio ba họ mô hình mạnh (CatBoost token chính
-  xác, LightGBM nông đặc trưng gốc, HistGradientBoosting one-hot giá
-  trị chính xác) gộp hạng đạt OOF quanh trần cộng đồng đã báo cáo;
-  Q0 kiểm tra tín hiệu ID/thứ tự dòng, trùng gần train–test và đường
-  cong trung bình seed.
-- Dữ liệu: competition `playground-series-s6e12` gắn trong notebook
-  Kaggle; dữ liệu không rời Kaggle.
-- Cách chạy: `train.py` cùng thư mục, 5 fold stratified seed 42,
-  GPU nếu có, không nộp bài. Chủ repo duyệt triển khai lên Kaggle
-  ngày 22/12/2026.
-- Tiêu chí: báo cáo OOF từng họ và gộp hạng kèm fold AUC, Q0 đầy
-  đủ, môi trường và thời gian chạy vào `result.json`. Ngưỡng tham
-  chiếu đường B: OOF tối thiểu 0,8366 và cận dưới CI 90% vượt
-  0,8355; không gọi là nested vì chọn lọc chưa nằm trong vòng lồng.
-- Cần duyệt nộp bài riêng: có, không nằm trong thí nghiệm này.
+- Author: Muse, translated by Claude. Status: completed 2026-12-22, exploratory.
+- Hypothesis: a rank blend of three strong families (CatBoost exact token, shallow LightGBM on original features, HistGradientBoosting one-hot exact value) reaches OOF near the reported community ceiling. Q0 checks ID/row-order signal, near duplicates between train and test, and the seed-averaging curve.
+- Data: competition `playground-series-s6e12` attached to the notebook. Data stays on Kaggle.
+- Run: `train.py`, 5 stratified folds, seed 42, GPU if available, no submission. The owner approved the Kaggle run on 22/12/2026.
+- Criteria: report OOF per family and rank blend with fold AUC, full Q0, environment and run time in `result.json`. Path B reference: OOF at least 0.8366 and 90% lower bound above 0.8355. Not called nested, because selection was not inside a nested loop.
+- Note: `hgb_onehot` became ordinal coding in the final version.

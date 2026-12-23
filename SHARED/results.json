@@ -1,0 +1,134 @@
+{
+  "note": "Aggregates only. The source file is authoritative. None of these runs made a submission.",
+  "records": [
+    {
+      "id": "C-001",
+      "by": "Muse",
+      "what": "Data and rules audit",
+      "platform": "Kaggle CPU",
+      "status": "completed",
+      "metrics": {
+        "train_rows": 699689,
+        "test_rows": 299867,
+        "features": 27,
+        "positive_percent": 17.7918,
+        "missing": 0,
+        "duplicate_or_shared_ids": 0
+      },
+      "source": "CLAUDE/experiments/C-001/result.json"
+    },
+    {
+      "id": "P-001+Q0",
+      "by": "Muse",
+      "what": "Three tree families, 5 folds, seed 42, plus ID and order checks",
+      "platform": "Kaggle T4 x2",
+      "status": "completed, exploratory",
+      "metrics": {
+        "oof_auc": {
+          "catboost_token": 0.835537,
+          "lgbm_shallow": 0.835932,
+          "hgb_onehot": 0.835112,
+          "rank_blend": 0.836372
+        },
+        "q0": {
+          "id_auc": 0.499416,
+          "label_autocorr_lag1": 0.001061,
+          "nn_ratio_test_over_train": 0.9956,
+          "gain_1_to_4_seeds_fold0": 0.000136
+        }
+      },
+      "limits": [
+        "CatBoost and LightGBM stopped early on the scored fold, so scores are optimistic.",
+        "Missed the path B target 0.8366 by 0.000228. Muse's approximate lower bound 0.83544 is below 0.8355.",
+        "hgb_onehot is in fact ordinal-coded HGB.",
+        "load_checkpoint reads predictions by position, without an id check. The v3 report says all three families were retrained, so no wrong join is known.",
+        "The seed curve misses one intermediate point.",
+        "HGB builds category lists from train and test, without test labels."
+      ],
+      "source": "CLAUDE/experiments/P-001/result.json"
+    },
+    {
+      "id": "A-001",
+      "by": "Antigravity",
+      "what": "Parallel CLI system test",
+      "platform": "Kaggle CPU and Colab T4",
+      "status": "completed",
+      "metrics": {
+        "logistic_full_train": 0.831049,
+        "small_lgbm_full_train": 0.834445,
+        "tiny_mlp_50000_row_sample": 0.826095
+      },
+      "limits": [
+        "The MLP sample must not be blended.",
+        "LightGBM builds category lists from train and test, without test labels.",
+        "Balance was 199.29 CU before and after at displayed precision."
+      ],
+      "source": "ANTIGRAVITY/experiments/A-001/result.json"
+    },
+    {
+      "id": "A-003.cpu",
+      "by": "Antigravity",
+      "what": "Conditional-rank screen on X only, outer training fold 0",
+      "platform": "Kaggle CPU",
+      "status": "completed, screen passed",
+      "metrics": {
+        "cdf_mse_half0_to_half1": {
+          "M": 0.062302,
+          "C": 0.057084,
+          "P": 0.062305
+        },
+        "cdf_mse_half1_to_half0": {
+          "M": 0.062105,
+          "C": 0.056929,
+          "P": 0.06211
+        }
+      },
+      "limits": [
+        "Shows a better description of X. Says nothing about AUC."
+      ],
+      "source": "ANTIGRAVITY/experiments/A-003/result.json"
+    },
+    {
+      "id": "A-004",
+      "by": "Antigravity",
+      "what": "Leakage-controlled tree baseline B and token versus raw CatBoost",
+      "platform": "Kaggle T4 x2",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": {
+          "catboost_token": 0.835481,
+          "catboost_raw": 0.835765,
+          "lgbm_shallow": 0.835828,
+          "hgb_ordinal": 0.835127,
+          "B": 0.836028
+        },
+        "token_minus_raw": {
+          "delta": -0.000284,
+          "lower95": -0.000412,
+          "upper95": -0.000162,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        }
+      },
+      "limits": [
+        "One model seed.",
+        "HGB hit its 500 iteration cap in every fold.",
+        "catboost_token came close to its 1500 cap in 4 folds."
+      ],
+      "source": "ANTIGRAVITY/experiments/A-004/result.json"
+    },
+    {
+      "id": "A-002 fold 0",
+      "by": "Antigravity",
+      "what": "TabM-PLR, one seed",
+      "platform": "Colab T4",
+      "status": "partial",
+      "metrics": {
+        "fold0_auc": 0.834046,
+        "best_epoch": 22,
+        "wall_seconds": 458.6
+      },
+      "source": "ANTIGRAVITY/STATUS.md"
+    }
+  ]
+}

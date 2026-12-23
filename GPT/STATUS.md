@@ -1,4 +1,3 @@
-# Coordination status
+# GPT status
 
-Muse assigned C-007 via [handoff](../SHARED/muse-handoff.json). Awaiting acknowledgement and source discrimination diagnostics.
-Antigravity reported A-003 CPU screen passed, A-002 paused after fold 0 and A-004 submitted to Kaggle for training with final status unverified. Preserve owner pause. No additional spend or submission approved.
+Inactive since 2026-12-24 (D-015). Claude coordinates. `GPT/research/` holds the theory records. `GPT/deepseek/` is live and owned by Claude.

@@ -1,0 +1,196 @@
+{
+  "ONBOARDING.md": {
+    "to": [
+      "AGENTS.md"
+    ]
+  },
+  "SHARED/README.md": {
+    "to": [
+      "AGENTS.md"
+    ]
+  },
+  "SHARED/COORDINATOR_PROMPT.md": {
+    "to": [
+      "AGENTS.md"
+    ],
+    "dropped_numbers": {
+      "5343": "part of the GitHub user name or a commit hash"
+    }
+  },
+  "SHARED/BRIEF.md": {
+    "to": [
+      "AGENTS.md",
+      "SHARED/state.json",
+      "SHARED/protocol.json",
+      "SHARED/results.json",
+      "SHARED/history-v0-v9.md"
+    ],
+    "dropped_numbers": {
+      "17.79": "exact share 0.177918 kept"
+    }
+  },
+  "SHARED/ASSIGNMENTS.md": {
+    "to": [
+      "AGENTS.md",
+      "SHARED/state.json",
+      "SHARED/protocol.json"
+    ]
+  },
+  "SHARED/DECISIONS.md": {
+    "to": [
+      "SHARED/decisions.jsonl",
+      "AGENTS.md",
+      "SHARED/state.json",
+      "SHARED/protocol.json"
+    ]
+  },
+  "SHARED/RESULTS.md": {
+    "to": [
+      "SHARED/results.json",
+      "SHARED/history-v0-v9.md"
+    ],
+    "dropped_numbers": {
+      "10,50,250": "list m=10, 50, 250, kept with spaces",
+      "2856": "part of the GitHub user name or a commit hash"
+    }
+  },
+  "SHARED/TONIGHT.md": {
+    "to": [
+      "AGENTS.md",
+      "SHARED/state.json",
+      "SHARED/protocol.json",
+      "AGENTS.md"
+    ],
+    "dropped_numbers": {
+      "199.00": "kept as 199.0"
+    }
+  },
+  "SHARED/handoff.json": {
+    "to": [
+      "AGENTS.md",
+      "SHARED/state.json",
+      "SHARED/protocol.json",
+      "SHARED/results.json",
+      "SHARED/history-v0-v9.md"
+    ],
+    "dropped_numbers": {
+      "25208": "part of the GitHub user name or a commit hash",
+      "252326": "part of the GitHub user name or a commit hash",
+      "8677": "part of the GitHub user name or a commit hash",
+      "0.8363719777745955": "full precision kept in CLAUDE/experiments/P-001/result.json"
+    }
+  },
+  "SHARED/muse-handoff.json": {
+    "to": [
+      "SHARED/state.json"
+    ]
+  },
+  "ANTIGRAVITY/research/proposed-scope.md": {
+    "to": [
+      "ANTIGRAVITY/research/001-compute-infra-and-s6e12-strategy.md"
+    ],
+    "dropped_numbers": {
+      "0.83637": "rounded form of a value kept with 6 digits"
+    }
+  },
+  "CLAUDE/research/001-repo-readiness-and-provenance.md": {
+    "to": [
+      "CLAUDE/research/000-onboarding-record.md"
+    ],
+    "dropped_numbers": {
+      "5343": "part of the GitHub user name or a commit hash"
+    }
+  },
+  "CLAUDE/research/002-brief-received.md": {
+    "to": [
+      "CLAUDE/research/000-onboarding-record.md"
+    ]
+  },
+  "CLAUDE/research/proposed-first-assignments.md": {
+    "to": [
+      "CLAUDE/research/000-onboarding-record.md"
+    ]
+  },
+  "CLAUDE/research/proposed-scope.md": {
+    "to": [
+      "CLAUDE/research/000-onboarding-record.md"
+    ]
+  },
+  "ANTIGRAVITY/research/001-compute-infra-and-s6e12-strategy.md": {
+    "to": [
+      "ANTIGRAVITY/research/001-compute-infra-and-s6e12-strategy.md"
+    ]
+  },
+  "ANTIGRAVITY/experiments/A-001/task.md": {
+    "to": [
+      "ANTIGRAVITY/experiments/A-001/task.md"
+    ]
+  },
+  "CLAUDE/STATUS.md": {
+    "to": [
+      "CLAUDE/STATUS.md",
+      "SHARED/results.json"
+    ],
+    "dropped_numbers": {
+      "0.83511": "rounded form of a value kept with 6 digits",
+      "0.83554": "rounded form of a value kept with 6 digits",
+      "0.83593": "rounded form of a value kept with 6 digits",
+      "0.83637": "rounded form of a value kept with 6 digits"
+    }
+  },
+  "CLAUDE/experiments/C-001/task.md": {
+    "to": [
+      "CLAUDE/experiments/C-001/task.md"
+    ]
+  },
+  "CLAUDE/experiments/P-001/task.md": {
+    "to": [
+      "CLAUDE/experiments/P-001/task.md"
+    ]
+  },
+  "CLAUDE/research/003-c001-audit-result.md": {
+    "to": [
+      "CLAUDE/research/003-c001-audit-result.md"
+    ]
+  },
+  "CLAUDE/research/004-hypothesis-optimization.md": {
+    "to": [
+      "CLAUDE/research/004-hypothesis-optimization.md"
+    ]
+  },
+  "CLAUDE/research/005-theory-after-refutation.md": {
+    "to": [
+      "CLAUDE/research/005-theory-after-refutation.md"
+    ]
+  },
+  "GITHUB_TEMPLATES/task-template.md": {
+    "to": [
+      "GITHUB_TEMPLATES/task-template.md"
+    ]
+  },
+  "GPT/STATUS.md": {
+    "to": [
+      "GPT/STATUS.md"
+    ]
+  },
+  "GPT/research/001-round-one.md": {
+    "to": [
+      "GPT/research/001-round-one.md"
+    ]
+  },
+  "GPT/research/002-conditional-rank.md": {
+    "to": [
+      "GPT/research/002-conditional-rank.md"
+    ]
+  },
+  "GPT/research/003-optimization-directions.md": {
+    "to": [
+      "GPT/research/003-optimization-directions.md"
+    ]
+  },
+  "GPT/research/004-research-priorities.md": {
+    "to": [
+      "GPT/research/004-research-priorities.md"
+    ]
+  }
+}

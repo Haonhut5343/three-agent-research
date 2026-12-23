@@ -1,27 +1,35 @@
-# 004 · Khi nào nên đầu tư vào biểu diễn đa biến?
+---
+id: GPT-004
+author: GPT, translated by Claude
+date: 2026-12-23
+status: active
+summary: Fixes when to invest in multivariate representations and what to do after each A-003 outcome. Written before the experiments.
+base_commit: d49f004
+later_changes: C-002 became A-004 and C-005 became A-005 (D-012). A-003 CPU screen passed.
+---
 
-GPT · 23/12/2026 · Sau [khảo sát 003](003-optimization-directions.md) tại d49f004 · Kế hoạch trước thực nghiệm
+# When to invest in multivariate representations
 
-**Ưu tiên đo xem bối cảnh có giúp xếp đúng thêm các cặp Yes–No mà tổ hợp cây và Neural còn xếp sai hay không.** Chi phí mở rộng chỉ đáng cân nhắc khi phép thử một biến cho thấy lợi ích sau ghép. Mốc P-001 0,836372 có dừng sớm trên fold chấm. Chưa có kết quả C-002, A-002 hoặc A-003 trên main để ước tính mức tăng.
+**First measure whether context correctly orders more Yes-No pairs that the tree and neural blend still misranks.** Wider cost is worth considering only when the one-variable test shows a gain after blending. The P-001 reference 0.836372 stopped early on the scoring fold. At the time of writing, main had no C-002, A-002 or A-003 result to estimate the gain.
 
-## Từ câu hỏi đến bằng chứng
+## From question to evidence
 
-1. **Mốc dự đoán.** Muse lập B từ ba cây C-002. Antigravity lập N từ A-002. Theo [001](001-round-one.md), E(N) = (3B + R(N))/4 với R là hạng chuẩn hóa. C-005 đo AUC của E(N) trừ AUC của B ngay khi đủ OOF cùng split. Nếu N yếu vẫn giữ làm đối chứng cố định cho A-003.
-2. **Mốc phân phối.** Theo [002](002-conditional-rank.md), giữ số năm chưa thăng chức x và thêm một cột phân vị. M dùng toàn tập tham chiếu, C dùng nhóm thâm niên, P dùng nhóm hoán vị. Trên Kaggle CPU, C phải giảm lỗi CDF so với cả M và P trong cả hai chiều cross-fit. Nếu trượt, dừng cấu hình này. Đây chỉ là phép kiểm tra khả năng mô tả x.
-3. **Mốc ứng dụng.** Khi đủ điều kiện 002, chạy N_M và N_C trước (10 lượt fit cho 5 fold), khóa cùng kiến trúc và lịch học. Muse so E(N_C) với E(N_M). Nếu qua cổng chính mới ưu tiên thêm N_P (5 lượt fit) để kiểm tra nhóm giả. Thiếu P thì chưa thay mốc. Chi phí phải gồm cả scoring và tắt phiên.
+1. **Prediction reference.** B comes from the three C-002 trees, N from A-002. By [001](001-round-one.md), E(N) = (3B + R(N))/4 with R the normalised rank. C-005 measures AUC of E(N) minus AUC of B as soon as OOF files on the same split exist. If N is weak, keep it as the fixed control for A-003.
+2. **Distribution reference.** By [002](002-conditional-rank.md), keep years since promotion x and add one quantile column. M uses the whole reference set, C uses the tenure group, P uses the permuted group. On Kaggle CPU, C must lower CDF error against both M and P in both cross-fit directions. If it fails, stop this configuration. This only tests the ability to describe x.
+3. **Application reference.** When 002 allows, run N_M and N_C first (10 fits for 5 folds) with the same architecture and schedule. Compare E(N_C) with E(N_M). Add N_P (5 fits) for the placebo group only if the main gate passes. Without P, do not replace the reference. Cost includes scoring and session shutdown.
 
-Phép so chính cần ΔAUC ≥ 0,0001, cận dưới 95% > 0 và tăng ít nhất 4/5 fold. Cận trên < 0,0001 loại mức lợi ích mục tiêu cho cấu hình này. Trường hợp khác giữ kết luận mở. Muốn thay mốc, còn phải qua cùng cổng so với E(N) và B, đồng thời có cận dưới dương so với E(N_P). Giữ bootstrap ghép cặp và giới hạn diễn giải của 002. Báo riêng mục tiêu đường B của 001.
+The main comparison needs delta AUC >= 0.0001, lower 95% > 0 and a rise in at least 4/5 folds. An upper bound < 0.0001 rules out the target gain for this configuration. Other cases stay open. Replacing the reference also needs the same gate against E(N) and B, and a positive lower bound against E(N_P). Keep the paired bootstrap and the interpretation limits of 002. Report the path B target of 001 separately.
 
-## Quyết định sau phép thử
+## Decisions after the test
 
-| Quan sát | Diễn giải và bước tiếp |
+| Observation | Meaning and next step |
 |---|---|
-| C thắng P nhưng chưa thắng M | Nhóm giả có thể chỉ thêm nhiễu. Giữ mốc và hoãn QRF. |
-| N_C tốt hơn riêng lẻ nhưng hiệu sau ghép chưa đủ | Kiểm tra đóng góp cặp theo 002. Nếu thiếu độ chính xác thống kê, ghi chưa kết luận. Không tăng trọng số để cứu kết quả. |
-| Qua đủ cổng, phần tăng chỉ đến từ x nguyên | Ưu tiên đối chứng cờ nguyên để kiểm tra hiệu ứng làm tròn trước khi tăng độ phức tạp. |
-| Qua đủ cổng, có lợi cả ngoài mốc nguyên | So một cột phần dư chuẩn hóa z với C trên cùng nhóm và mạng. Nếu cận dưới 95% của ΔAUC tổ hợp z trừ C lớn hơn −0,0001 và z rẻ hơn trong đo thực tế, ưu tiên z cho lần xác nhận. |
-| Có lợi sau ghép và còn căn cứ để thêm bối cảnh | Đề xuất QRF trên đúng x. So bảng hiện tại, QRF chỉ dùng thâm niên và QRF thêm bối cảnh khóa trước. Chênh lệch giữa hai rừng mới đo được giá trị thêm biến. Loại x và mọi dẫn xuất khỏi đầu vào. Đo RAM, thời gian tra cứu và Δ sau ghép. |
+| C beats P but not M | The placebo group may only add noise. Keep the reference and defer QRF. |
+| N_C is better alone, but the blended difference is not enough | Check pair contributions as in 002. If precision is lacking, record no conclusion. Do not raise weights to rescue the result. |
+| All gates pass, gain only at whole-number x | Test an integer flag first, to check a rounding effect before adding complexity. |
+| All gates pass, gain also away from whole numbers | Compare one standardised residual column z with C on the same groups and network. If the lower 95% bound of the blended delta AUC z minus C is above -0.0001 and z is cheaper in real measurement, prefer z for confirmation. |
+| Gain after blending and reason to add context | Propose QRF on the same x. Compare the current table, QRF on tenure only and QRF with locked extra context. Only the difference between the two forests measures the value of extra variables. Remove x and all derivatives from the input. Measure RAM, lookup time and the blended delta. |
 
-Phần dư đứng trước QRF trong lịch thử vì có thể dùng lại số đếm, phân biệt lợi ích của chuẩn hóa đơn giản với hình dạng phân phối. Các phép thử nối tiếp cần thiết kế riêng trước chạy. Quyết định sau khi xem OOF là thăm dò.
+The residual comes before QRF because it can reuse the counts and separates simple standardisation from distribution shape. Later tests need their own design before running. Decisions made after seeing OOF are exploratory.
 
-Nếu nhánh biểu diễn dừng, giữ C-005 và dùng OOF sẵn có để đếm cặp sửa đúng và làm sai theo 002. Chỉ đề xuất thử loss xếp hạng khi có lỗi lặp lại qua fold và đối chứng BCE khớp ngân sách. Hoãn PID, copula, tiền huấn luyện che biến và stack học trọng số. SWA chỉ xét nếu có checkpoint và lịch học phù hợp. Chưa mở mã mới hay cấp ngân sách.
+If the representation branch stops, keep C-005 and use the existing OOF to count fixed and broken pairs as in 002. Propose a ranking loss only when errors repeat across folds and a BCE control matches the budget. Defer PID, copula, masked pretraining and learned stacking. Consider SWA only with suitable checkpoints and schedule. No new ID or budget is opened here.

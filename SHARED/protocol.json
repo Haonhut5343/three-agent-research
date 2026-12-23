@@ -1,0 +1,108 @@
+{
+  "purpose": "Stable technical contract. Change only through a decision in decisions.jsonl.",
+  "competition": {
+    "name": "Predicting Employee Attrition, Playground Series S6E12",
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e12",
+    "task": "Binary classification, predict P(attrition = Yes)",
+    "metric": "ROC AUC, higher is better",
+    "target": "Top 5 percent, an aspiration",
+    "deadline_utc": "2026-12-31T23:59Z",
+    "submissions_per_day": 5,
+    "final_picks": 2,
+    "public_share": "about 20 percent of test rows, reported",
+    "external_data": "Allowed by the official rules under conditions (checked by C-001). Not used in this repo.",
+    "verified_by": "C-001, except the public share",
+    "deadline_vietnam": "2027-01-01 06:59 (UTC+7)"
+  },
+  "data": {
+    "source": "Kaggle competition input train.csv and test.csv",
+    "train_rows": 699689,
+    "test_rows": 299867,
+    "feature_count": 27,
+    "target": "attrition",
+    "encoding": {
+      "Yes": 1,
+      "No": 0
+    },
+    "positive_rows": 124487,
+    "exclude": [
+      "id",
+      "attrition"
+    ],
+    "cv": {
+      "library": "scikit-learn==1.6.1",
+      "method": "StratifiedKFold",
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42,
+      "order": "original train.csv",
+      "fold_start": 0
+    },
+    "leakage_control": "Fit preprocessing inside training folds. Cross-fit label-dependent transforms. Fix iterations or choose on inner training splits. Never tune on outer validation.",
+    "private_oof": {
+      "columns": [
+        "id",
+        "fold",
+        "y",
+        "p_yes"
+      ],
+      "validation": "One row per train ID, finite probabilities in [0,1]. Match IDs, labels, folds and digest before joining by ID.",
+      "sha256": "Sort numerically by id. Hash UTF-8 integer rows id,fold,y followed by LF, no header."
+    },
+    "positive_rate": 0.177918,
+    "missing_values": 0,
+    "numeric_columns": 20,
+    "categorical_columns": 7,
+    "synthetic": true,
+    "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"
+  },
+  "checkpoints": "Reuse a checkpoint only after checking data source, split digest, config and ids. File name or row order is not enough.",
+  "decision_rule": {
+    "delta": "AUC(candidate) - AUC(reference) on the same rows",
+    "PASS": "delta >= 0.0001 and lower95 > 0 and at least 4 of 5 folds up",
+    "REJECT": "upper95 < 0.0001",
+    "otherwise": "INCONCLUSIVE, keep the simpler reference",
+    "interval": "X-series: paired DeLong. A-series: paired stratified bootstrap, 2000 draws, seed 2031, strata fold x y, quantiles 0.025 and 0.975. Both cover row sampling only, not training or selection variance.",
+    "single_auc_se": "about 0.0006 to 0.0007 on OOF"
+  },
+  "blending": {
+    "R": "Global OOF average rank for ties divided by row count",
+    "B": "Mean R of the three A-004 trees",
+    "E": "E(Z)=(3*B+R(Z))/4",
+    "note": "Do not rank B again. No fitted blend weights without nested OOF."
+  },
+  "path_b_target": "OOF AUC >= 0.8366 and one-sided bootstrap 10th percentile > 0.8355",
+  "a003": {
+    "conditional_rank": {
+      "x": "years_since_promotion",
+      "group": "floor(years_at_company)",
+      "keep_raw": true,
+      "grid": "Verify tenths before rounding 10*x.",
+      "reference": "Split each outer train into halves without labels, seed 730+fold. Each half queries the opposite half. Randomly halve validation using 830+fold and assign one training table per half.",
+      "M": "Reference marginal P(X<x)+0.5*P(X=x)",
+      "C": "(group_count_below + 0.5*group_count_equal + 100*M)/(group_size+100). Unseen group returns M. Use insertion rank for unseen x.",
+      "P": "Repeat C with groups independently permuted in reference and query, separate streams seeded from 930+fold.",
+      "checks": [
+        "No reference/query overlap",
+        "Finite and monotone within group",
+        "For [1,1,3] marginal mid-ranks at 1,2,3 equal 1/3,2/3,5/6"
+      ],
+      "screen": "Use ordinary <= CDF with the same shrinkage for all arms. Average squared errors against 1[x<=t] over query rows and shared reference thresholds spaced 0.1 years. Require C below both M and P in each cross-fit direction. Otherwise stop this configuration."
+    },
+    "primary": "AUC(E(N_C))-AUC(E(N_M))",
+    "secondary": [
+      "N_C vs N",
+      "N_C vs N_M",
+      "E(N_C) vs E(N)",
+      "E(N_C) vs B",
+      "E(N_C) vs E(N_P)"
+    ],
+    "replace": "Require pass for primary, E(N_C) vs E(N), E(N_C) vs B, and lower95 > 0 vs E(N_P).",
+    "pairs": "For each positive, compare fractions of negatives ranked below plus half ties for E(N_C) and E(N_M) using binary search. Weighted contributions for integer and noninteger x must sum to primary delta."
+  },
+  "reporting": {
+    "a_series_schema": "SHARED/result.schema.json",
+    "x_series": "The JSON that the script writes, unchanged",
+    "private_outputs": "Report availability and aggregate metrics only. Preserve earlier stage reports when appending."
+  }
+}

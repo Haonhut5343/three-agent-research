@@ -1,126 +1,78 @@
-# 005 — Lý thuyết và chương trình cuối sau bốn vòng phản biện
+---
+id: C-R005
+author: Muse, translated by Claude
+date: 2026-12-21
+status: active for theory, historical for schedule
+summary: Theory that survived four rounds of critique, buildable specification and queue. Replaces H***. Promises a clean self-built portfolio, not a Top 5% place.
+later_changes: Premise 1 was weakened by A-004, where CatBoost with all columns tokenised lost to raw CatBoost in 5 of 5 folds.
+---
 
-Agent chính, 2026-12-21 tối. Bản này thay thế H***: áp dụng sáu
-sửa đổi vòng 3, kết quả mô phỏng cục bộ của cả hai phía, và bốn
-làm rõ đóng gói của vòng 4. Người phản biện đã rút phản đối ở
-vòng 4 với giới hạn: đủ cho G0/Q0/P-001 đường B và đường A phân
-tầng nếu artifact còn, không phải bảo chứng Top 5%. Chưa đưa
-lên GitHub; chờ chủ repo duyệt. Không train dữ liệu thật trong quá
-trình viết.
+# Theory and final programme after four rounds of critique
 
-## 1. Mục tiêu và mặc định
+This version applies six changes from round 3, local simulations by both sides and four packaging clarifications from round 4. The critic withdrew the objection in round 4 with a limit: enough for G0/Q0/P-001 on path B and tiered path A if artifacts remain. It does not guarantee a Top 5% place. No training on real data was done while writing.
 
-- **G0 trước mọi tiêu quota**, hạn đề xuất 23/12/2026 23:59 giờ
-  Việt Nam. Mặc định khi chủ repo vắng mặt là **chờ, không tiêu
-  quota**: chỉ làm việc không cần duyệt (mô phỏng, đóng gói mã, audit
-  mô tả đã duyệt). Vắng mặt không phải đồng ý.
-- **Đường A phân tầng theo artifact còn lại:** chỉ còn test
-  prediction V8 thì gộp hạng với mô hình mới và nộp kiểm chứng một
-  lần duyệt riêng; thêm OOF thì stack có kiểm soát leverage; đủ mã
-  thì cải tiến đầy đủ. Tập nguồn gốc và ngưỡng leaderboard hiện tại
-  là mục kiểm kê kèm theo.
-- **Đường B thành công** khi portfolio tự xây đạt điểm OOF tối thiểu
-  0,8366 **và** cận dưới khoảng tin cậy 90% của OOF vượt 0,8355,
-  với dấu vết tái lập đầy đủ. Nhãn nested chỉ dùng khi toàn bộ chọn
-  lọc nằm trong vòng lồng; nếu không, gọi là OOF sau chọn lọc và
-  báo cáo mức thổi phồng winner's curse kỳ vọng. Mốc 0,8366 là mốc
-  tham chiếu cộng đồng, không phải cổng ý nghĩa thống kê.
+## 1. Goals and defaults
 
-## 2. Lý thuyết còn đứng vững
+- **G0 before any quota.** Proposed limit 23/12/2026 23:59 Vietnam time. If the owner is absent, wait and spend nothing. Absence is not consent.
+- **Path A, tiered by remaining artifacts.** Only V8 test predictions: rank-blend with a new model and submit one check with separate approval. With OOF: stack under leverage control. With code: full improvement. The original source set and current leaderboard threshold belong to the inventory.
+- **Path B succeeds** when the self-built portfolio reaches OOF >= 0.8366 **and** the lower bound of the 90% interval exceeds 0.8355, with a full reproducible trace. Use the word nested only when all selection is inside the nested loop. Otherwise call it post-selection OOF and report the expected winner's curse. 0.8366 is a community reference, not a significance gate.
 
-- Biểu diễn giá trị chính xác/bậc thang nguyên là tiền đề mạnh nhất;
-  bảng tra cột điểm bậc thang không nhiễu như cột thu nhập (mô phỏng
-  cục bộ: SE logit trung vị khoảng 0,06 ở 200.000 dòng), vấn đề
-  phương sai tập trung ở monthly_income.
-- Trần tương tác cặp và cây sâu bão hòa là ràng buộc thiết kế, còn
-  phải qua đối chứng độ sâu.
-- Phần dư sau mô hình cộng tính+cặp được gọi là **phần dư phi tuyến
-  chưa mô hình hóa**. Không diễn giải cơ chế bộ sinh cho nó trừ khi
-  nó thắng giả dược khớp ngân sách và, với cơ chế ghi nhớ nguồn,
-  chỉ khi tìm thấy tập gốc qua kiểm định khoảng cách có kiểm soát
-  tìm kiếm. R1/R3 là hai biểu diễn của cùng một logit.
-- Thống kê nói thật: SE AUC đơn lẻ khoảng 0,00073, public 0,00248,
-  private 0,00124. Mô phỏng cổng cục bộ: cổng Holm đầu tiên với
-  hiệu chỉnh phụ thuộc fold có lực khoảng 59% tại delta thật
-  1,7×10⁻⁴ và 3,7% tại 5×10⁻⁵. Delta dưới 1×10⁻⁴ là vùng không kết
-  luận; quyết định trong vùng đó theo hữu dụng kỳ vọng viết trước.
-  Chọn cặp trên 351 ứng viên dưới null cho max |z| trung bình 3,14,
-  nên FDR/tách mẫu là bắt buộc.
+## 2. Theory that still stands
 
-## 3. Đặc tả chạy được bằng thư viện sẵn có
+- The exact-value or whole-number-step representation is the strongest premise. Lookup tables for staircase score columns are less noisy than the income column (local simulation: median logit SE about 0.06 at 200000 rows). The variance problem sits in monthly_income.
+- The pair-interaction ceiling and deep-tree saturation are design constraints that still need a depth control.
+- The remainder after an additive + pair model is called the **unmodelled nonlinear residual**. Give it no generator mechanism unless it beats a budget-matched placebo. For source memorisation, also require the original set to be found by a distance test with controlled search. R1 and R3 are two representations of the same logit.
+- Honest statistics: single AUC SE about 0.00073, public 0.00248, private 0.00124. Local gate simulation: the first Holm gate with fold-dependence correction has about 59% power at a true delta of 1.7e-4 and 3.7% at 5e-5. Deltas below 1e-4 are inconclusive. Decide there by expected utility written in advance. Selecting pairs from 351 candidates under the null gives a mean max |z| of 3.14, so FDR or sample splitting is mandatory.
 
-Bỏ bộ khớp tùy biến: không backfitting ANOVA tới 1e-6, không chiếu
-trực giao step+digit+smooth (mô phỏng vòng 3: chiếu để lại 0–19,5%
-chuẩn smooth), không chiếu r(x) ở chế độ dự đoán, không hai chế độ
-phạt hứa sạch đồng thời. Một điểm vận hành phạt duy nhất, chọn bằng
-CV lồng trong fold huấn luyện, mức nhiễm phần dư được ghi nhận và
-diễn giải cơ chế bị hạ cấp tương ứng.
+## 3. Specification with existing libraries
 
-| Thành phần | Đặc tả |
+No custom fitter: no ANOVA backfitting to 1e-6, no orthogonal step+digit+smooth projection (round 3 simulation: projection leaves 0-19.5% of the smooth norm), no r(x) projection in prediction mode, no two penalty regimes that both claim to be clean. Use one penalty point chosen by nested CV inside the training fold. Record residual contamination and lower the mechanism claim accordingly.
+
+| Component | Specification |
 |---|---|
-| CatBoost token | Cả 27 cột categorical, cây đối xứng, cấu hình theo tiền lệ cộng đồng, đa seed |
-| RealMLP/TabM token | Embedding giá trị chính xác/phần nguyên+thập phân, bin thu nhập, target encoding trong fold; chỉ chạy nếu thư viện có sẵn trên Kaggle, không tự viết lại |
-| GBDT nông | LightGBM/XGBoost độ sâu thấp trên đặc trưng gốc, vai trò đa dạng và mốc đối chứng |
-| GA2M nghiên cứu | Logistic one-hot giá trị chính xác cho cột ít giá trị, step+digit cho cột bậc thang, smooth log cho monthly_income, cặp qua FDR; dùng thư viện sẵn có hoặc logistic phạt L2 trên ma trận thưa, không bộ khớp tùy biến |
-| Gộp | Trung bình hạng và stack logistic bị ràng buộc leverage, báo cáo cả hai |
+| CatBoost token | All 27 columns categorical, symmetric trees, settings from community precedent, several seeds |
+| RealMLP/TabM token | Embeddings of exact value or integer + decimal part, income bins, target encoding in fold. Only if the library exists on Kaggle |
+| Shallow GBDT | LightGBM/XGBoost at low depth on original features, for diversity and control |
+| Research GA2M | One-hot logistic on exact values for low-cardinality columns, step+digit for staircase columns, smooth log for monthly_income, pairs through FDR. Existing library or L2 logistic on a sparse matrix |
+| Blend | Rank mean and leverage-limited logistic stack, report both |
 
-## 4. Hàng đợi cuối, theo điểm duyệt
+## 4. Final queue
 
-Mỗi thí nghiệm một lô duyệt đóng gói sẵn gồm mã, cấu hình và cổng.
-Thí nghiệm cần hơn một vòng duyệt thì thiết kế lại hoặc cắt.
-
-| Mã | Việc | Ghi chú |
+| ID | Work | Note |
 |---|---|---|
-| G0 | Kiểm kê artifact phân tầng, tập nguồn, ngưỡng leaderboard; chốt đường A/B | Trước mọi tiêu quota |
-| Q0 | Ba kiểm tra rẻ: tín hiệu ID/thứ tự dòng, trùng gần train–test, đường cong trung bình seed của một mô hình mạnh | Vài phút tới một phiên; kết quả có thể đổi toàn bộ giả định CV |
-| P-001 | Xây portfolio đường B: ba họ mô hình mạnh, 5 fold, đa seed, gộp hạng/stack | Thí nghiệm trung tâm; sinh portfolio nộp được sớm |
-| C-002b | Biểu diễn khớp ngân sách: thô vs token vs step+digit; CatBoost độ sâu 1–2 vs 6 | Chỉ các so sánh đổi quyết định portfolio |
-| C-003 | Cặp ứng viên lịch sử tối đa 40, FDR hoán vị bằng kiểm định điểm | Cặp qua FDR mới vào GA2M |
-| C-004 | Một nhánh mật độ đối một giả dược khớp ngân sách, chế độ dự đoán | Thắng giả dược mới xét diễn giải; vùng không kết luận quyết theo hữu dụng |
-| C-005 | Stack và căn chỉnh thang, chi phí nested tính cả sinh lại OOF nền | Chỉ khi P-001 đã có portfolio nền |
+| G0 | Tiered artifact inventory, source set, leaderboard threshold, choose path A or B | Before any quota |
+| Q0 | Three cheap checks: ID/row-order signal, near duplicates train-test, seed-averaging curve of one strong model | Minutes to one session. Can change every CV assumption |
+| P-001 | Path B portfolio: three strong families, 5 folds, several seeds, rank blend or stack | Central experiment |
+| C-002b | Budget-matched representation: raw vs token vs step+digit. CatBoost depth 1-2 vs 6 | Only comparisons that change the portfolio |
+| C-003 | At most 40 historical candidate pairs, permutation FDR by score test | Only pairs passing FDR enter the GA2M |
+| C-004 | One density branch vs one budget-matched placebo, prediction mode | Interpret only if it beats the placebo |
+| C-005 | Stack and scale alignment. Nested cost includes regenerating base OOF | Only after P-001 has a portfolio |
 
-Đã cắt: C-006 kiểm định phần dư mọi cặp/bộ ba, kiểm định ý nghĩa
-copula, bốn nhánh mật độ hai chế độ, bộ khớp GA2M tùy biến. C-002a
-chỉ còn hồ sơ chữ số thập phân và tìm tập gốc có kiểm soát tìm kiếm,
-gộp vào G0/Q0.
+Cut: C-006 residual tests of all pairs/triples, copula significance tests, four density branches with two regimes, the custom GA2M fitter. C-002a keeps only the decimal-digit profile and a controlled search for the original set, merged into G0/Q0.
 
-## 5. Lịch theo điểm duyệt tới 31/12/2026
+## 5. Schedule by approval points
 
-| Ngày | Việc | Điểm duyệt |
+| Date | Work | Approvals |
 |---|---|---|
-| 22/12 | G0 kiểm kê; Q0 ba kiểm tra rẻ; đóng gói P-001 | 1 lô |
-| 23/12 | Hạn G0; P-001 chạy họ mô hình thứ nhất | 1 lô |
-| 24–25/12 | P-001 đa seed chạy nền; không việc cần duyệt mới dịp Giáng sinh | 0 |
-| 26/12 | P-001 hoàn thiện portfolio đầu tiên; C-002b nếu còn đổi quyết định | 1 lô |
-| 27/12 | C-003/C-004 dạng rút gọn; đệm hỏng hóc | 1 lô |
-| 28/12 | C-005 stack; đóng gói notebook nộp bài | 1 lô |
-| 29/12 | Đóng băng portfolio | 0 |
-| 30/12 | Chọn 2 bài cuối nếu nộp bài được duyệt riêng | 1 quyết định |
-| 31/12 | Hạn nộp 23:59 UTC | 0 |
+| 22/12 | G0 inventory, Q0, package P-001 | 1 batch |
+| 23/12 | G0 limit, P-001 first family | 1 batch |
+| 24-25/12 | P-001 seeds in the background | 0 |
+| 26/12 | First portfolio, C-002b if it still changes a decision | 1 batch |
+| 27/12 | Short C-003/C-004, failure buffer | 1 batch |
+| 28/12 | C-005 stack, package submission notebook | 1 batch |
+| 29/12 | Freeze portfolio | 0 |
+| 30/12 | Choose 2 final submissions if approved | 1 decision |
+| 31/12 | Deadline 23:59 UTC | 0 |
 
-Trượt quá một ngày thì cắt C-004 trước, rồi C-003, không cắt P-001,
-Q0, cổng thống kê hay dấu vết tái lập.
+If more than a day late, cut C-004 first, then C-003. Never cut P-001, Q0, the statistical gates or the reproducible trace.
 
-## 6. Trạng thái
+## 6. Status of the claims
 
-Chương trình này không hứa Top 5% trên đường B và không hứa gì trên
-đường A nếu artifact không còn. Nó hứa một portfolio tự xây có bằng
-chứng sạch, sinh ra sớm, với mọi quyết định dưới độ phân giải thống
-kê được ghi là quyết định hữu dụng. Đó là mức tối đa lý thuyết hiện
-tại biện minh được sau ba vòng phản biện.
+The programme promises neither a Top 5% place on path B nor anything on path A without artifacts. It promises a self-built portfolio with clean evidence. Decisions below statistical resolution are recorded as utility decisions.
 
-## 7. Bốn làm rõ đóng gói từ vòng 4
+## 7. Packaging clarifications from round 4
 
-1. P-001 chỉ bắt đầu sau khi G0 chốt đường B hoặc chủ repo duyệt lô
-   P-001. Quá hạn G0 mà chưa duyệt thì P-001 chờ, không tự chạy
-   theo lịch.
-2. G0 ghi quyết định tường minh về artifact công khai: dùng hay
-   không dùng OOF/prediction công khai của cuộc thi. Bỏ qua phải là
-   lựa chọn ghi rõ, không phải thiếu sót kiểm kê.
-3. Bảng cặp GA2M có trần 10.000 ô mỗi cặp; monthly_income bị loại
-   khỏi ứng viên cặp GA2M. Kiểm định điểm FDR của C-003 phải qua mô
-   phỏng sai lầm loại I rẻ trước khi q-value được tin.
-4. Quy tắc chọn gộp viết trước: stack chỉ thay gộp hạng nếu delta
-   ghép cặp vượt vùng không kết luận (từ 1×10⁻⁴ trở lên kèm khoảng
-   tin cậy không chứa 0 theo SE quyết định); ngoài ra giữ gộp hạng
-   đơn giản hơn. Không chọn theo OOF cao hơn sau khi thấy số.
+1. P-001 starts only after G0 fixes path B or the owner approves the batch. After the G0 limit without approval, P-001 waits.
+2. G0 records an explicit decision on public OOF and predictions. Skipping them must be a written choice.
+3. GA2M pair tables have at most 10000 cells per pair. monthly_income is excluded from GA2M pair candidates. The FDR score test of C-003 must pass a cheap type I error simulation before its q-values are trusted.
+4. Blend rule written in advance: a stack replaces the rank blend only if the paired delta leaves the inconclusive zone (1e-4 or more, interval excluding 0 by the decision SE). Otherwise keep the simpler rank blend. Do not choose the higher OOF after seeing the numbers.

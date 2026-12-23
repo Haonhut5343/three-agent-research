@@ -1,15 +1,14 @@
-# A-001 — Kiểm thử toàn trình hệ thống (baseline đơn giản → model nhỏ ít tham số, song song Kaggle + Colab)
+# A-001: end-to-end system test (simple baseline to small model, Kaggle and Colab in parallel)
 
-- Giả thuyết: Pipeline không cần trình duyệt (headless) trên **Kaggle CLI** (CPU, việc nhẹ) và **Google Colab CLI** (GPU T4, việc nặng) hoạt động ổn định, chạy song song được, tự thu hồi kết quả, tự tắt phiên Colab không rò CU, và đồng bộ chuẩn dấu vết lên GitHub.
-- Dữ liệu: `playground-series-s6e12` (`train.csv`: 699.689 dòng, `test.csv`: 299.867 dòng, 27 đặc trưng, target `attrition` Yes/No). Track Colab dùng mẫu phân tầng 50.000 dòng (`seed=42`) để kiểm thử nhanh GPU.
-- Cách chạy:
-  - Track 1 (Kaggle CPU, private, internet OFF): `train_kaggle.py` trong cùng thư mục — chạy Stage 1 (`LogisticRegression` L2 đơn giản) → Stage 2 (`LightGBM` nhỏ ít tham số: 100 cây, `num_leaves=15`, `max_depth=4`), cùng split `StratifiedKFold(5, shuffle=True, random_state=42)` với `P-001`.
-  - Track 2 (Colab GPU T4, ephemeral): `train_colab.py` trong cùng thư mục — chạy `MLP` PyTorch nhỏ ít tham số (`input → 32 → 16 → 1`), 5 fold `StratifiedKFold(5, shuffle=True, random_state=42)` trên mẫu 50k phân tầng.
-- Nơi chạy dự kiến: Kaggle (CPU) và Google Colab (GPU T4) — **chạy song song**.
-- Giới hạn thời gian/quota: Kaggle CPU ~1–3 phút (miễn phí); Colab T4 ~1–3 phút (ước tính `< 0.15 CU`, tự động gọi `colab stop` bằng `trap`).
-- Tiêu chí thành công:
-  1. Cả hai track chạy hoàn tất không lỗi, không cần trình duyệt, có chồng lấp thời gian chạy song song.
-  2. Thu được đầy đủ file JSON kết quả với ROC-AUC 5-fold hợp lệ (> 0.75) và thông tin phiên bản/môi trường/số tham số.
-  3. Phiên Colab tự tắt sạch (`0` active sessions, `0.00/hr`).
-  4. Không commit dữ liệu thô/CSV lên repo; `submitted: false`.
-- Cần chủ repo duyệt trước khi chạy? Không thêm duyệt mới — chủ repo đã trực tiếp yêu cầu kiểm thử toàn trình ngày 2026-12-22; không nộp bài.
+- Translated by Claude. Status: completed 2026-12-22.
+- Hypothesis: a headless pipeline on Kaggle CLI (CPU, light work) and Google Colab CLI (GPU T4, heavy work) is stable, runs in parallel, collects results by itself, shuts down Colab without leaking CU, and leaves a clean trace on GitHub.
+- Data: `playground-series-s6e12` (`train.csv` 699689 rows, `test.csv` 299867 rows, 27 features, target `attrition` Yes/No). The Colab track uses a stratified sample of 50000 rows (`seed=42`).
+- Track 1 (Kaggle CPU, private, internet off): `train_kaggle.py`. Stage 1 `LogisticRegression` L2, stage 2 small `LightGBM` (100 trees, `num_leaves=15`, `max_depth=4`). Same split as P-001: `StratifiedKFold(5, shuffle=True, random_state=42)`.
+- Track 2 (Colab T4, ephemeral): `train_colab.py`. Small PyTorch `MLP` (`input -> 32 -> 16 -> 1`), 5 folds with the same split call on the 50k sample.
+- Limits: Kaggle CPU about 1-3 minutes. Colab T4 about 1-3 minutes, estimated `< 0.15 CU`, automatic `colab stop` through `trap`.
+- Success criteria:
+  1. Both tracks finish without errors or a browser, with overlapping run times.
+  2. Complete JSON results with valid 5-fold ROC AUC (> 0.75), versions, environment and parameter counts.
+  3. Colab shuts down cleanly (`0` active sessions, `0.00/hr`).
+  4. No raw data in the repo, `submitted: false`.
+- Approval: the owner asked for this test directly on 2026-12-22.

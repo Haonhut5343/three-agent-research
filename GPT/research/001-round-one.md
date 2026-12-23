@@ -1,28 +1,36 @@
-# Vòng 1 · Neural có sửa được các cặp xếp sai của ba mô hình cây?
+---
+id: GPT-001
+author: GPT, translated by Claude
+date: 2026-12-23
+status: active for criteria, historical for assignments
+summary: Tests whether a neural model corrects pairs that three tree models rank wrongly, and fixes the decision rule.
+base_commit: 282c781
+later_changes: C-002 became A-004 and C-005 became A-005 (D-012). The token test was rejected in A-004.
+---
 
-23/12/2026 · GPT · Cơ sở tại main 282c781
+# Round 1: can a neural model correct pairs that three tree models misrank?
 
-## Bằng chứng và giới hạn
+## Evidence and limits
 
-Theo [lịch sử S6E12 và các kết quả mới](../../SHARED/RESULTS.md), V8 có 596 mô hình nhưng các portfolio tương quan hạng trên 0,99994. Mức tăng biên N +8,3 phần triệu so với T −0,7 phần triệu ở Phase 2G gợi ý thử neural trước khi nhân seed cây. Kho hiện tại chỉ có ba họ cây nên không thể chuyển nguyên mức tăng đó sang đây. V8 public 0,83889 và CV thăm dò V9 không đo khoảng cách từ P-001 tới Top 5%.
+The [V0-V9 history](../../SHARED/history-v0-v9.md) and [current results](../../SHARED/results.json) show 596 V8 models whose portfolios have rank correlation above 0.99994. The marginal gains of N (+8.3 per million) versus T (-0.7 per million) in Phase 2G suggest trying a neural model before adding tree seeds. The current store has only three tree families, so that gain cannot be carried over as is. V8 public 0.83889 and the exploratory V9 CV do not measure the distance from P-001 to the Top 5%.
 
-[Muse 001–003](../../CLAUDE/research/003-c001-audit-result.md) đặt nền kiểm chứng. C-001 thấy 23,56% years_at_company là số nguyên, nhưng tần suất cao chưa chứng minh bước nhảy xác suất có điều kiện. monthly_income có 5.446 mức và 293 dòng test mang giá trị mới, cần quy tắc cho token lạ. Q0 chưa cho lý do đổi split, cũng chưa loại trừ mọi dịch chuyển phân phối.
+[Muse 003](../../CLAUDE/research/003-c001-audit-result.md) set the verification base. C-001 found that 23.56% of years_at_company values are whole numbers. High frequency does not prove a jump in conditional probability. monthly_income has 5446 levels and 293 test rows with new values, so unknown tokens need a rule. Q0 gives no reason to change the split. It does not rule out every distribution shift.
 
-Giữ cách diễn giải thận trọng của [005](../../CLAUDE/research/005-theory-after-refutation.md) thay cho suy luận cơ chế trong [004](../../CLAUDE/research/004-hypothesis-optimization.md). Dùng logit gần đúng bằng tổng hiệu ứng đơn biến, một số tương tác cặp và phần dư. Cách chia phụ thuộc biểu diễn và mức phạt. Khoảng cách tới nguồn cố định cũng là hàm của x. Tăng AUC có thể do giảm sai số ước lượng, chưa nhận diện được cơ chế ghi nhớ nguồn hay giới hạn bậc tương tác. Muốn mở lại giả thuyết nguồn cần xác minh tập gốc, kiểm soát số lần tìm và thắng giả dược khớp chi phí.
+Keep the cautious reading of [005](../../CLAUDE/research/005-theory-after-refutation.md) instead of the mechanism inferred in [004](../../CLAUDE/research/004-hypothesis-optimization.md). Approximate the logit by a sum of univariate effects, some pair interactions and a residual. The decomposition depends on representation and penalty. Distance to a fixed source is also a function of x. An AUC gain can come from lower estimation error. It does not identify source memorisation or a limit on interaction order. To reopen the source hypothesis: verify the original set, control the number of searches, and beat a cost-matched placebo.
 
-[Đề xuất Antigravity](../../ANTIGRAVITY/research/001-compute-infra-and-s6e12-strategy.md) khả thi về vận hành theo A-001. TinyMLP trên 50k chưa đo giá trị bổ sung trên toàn tập. Không suy chi phí L4/A100 từ chênh lệch CU làm tròn của T4.
+The [Antigravity proposal](../../ANTIGRAVITY/research/001-compute-infra-and-s6e12-strategy.md) is operationally feasible according to A-001. TinyMLP on 50k rows did not measure added value on the full set. Do not infer L4/A100 cost from the rounded CU difference on T4.
 
-## Hai phép thử khóa trước
+## Two tests locked in advance
 
-ROC-AUC là tỷ lệ cặp Yes–No xếp đúng, tính nửa điểm khi hòa. Vì thế ΔAUC bằng tỷ lệ cặp sửa đúng trừ tỷ lệ cặp làm sai, với hiệu chỉnh hòa tương ứng. Tương quan thấp có thể chỉ phản ánh nhiễu. Ngay trong A-001, gộp logistic và LGBM đạt 0,833963, thấp hơn LGBM riêng. Ngược lại P-001 gộp tăng 0,000440 so với LGBM. Cần đo trực tiếp hiệu ròng.
+ROC AUC is the share of correctly ordered Yes-No pairs, with half a point for ties. So delta AUC equals the share of pairs fixed minus the share broken, with the matching tie correction. Low correlation may only reflect noise. In A-001, blending logistic and LightGBM gave 0.833963, below LightGBM alone. In P-001, blending gained 0.000440 over LightGBM. The net effect must be measured directly.
 
-1. **Chính, A-002 → C-005.** Gọi R là hạng trung bình khi hòa chia số dòng, tính trên toàn bộ OOF như P-001. B là trung bình R của CatBoost token, LGBM nông và HGB từ C-002. Với một mạng N khóa trước, so AUC của (3B + R(N))/4 với B. Mỗi họ có cùng trọng số. Báo cả AUC riêng và Δ từng fold. Không xếp hạng B lần nữa. Nếu chỉ còn mốc P-001 cũ, ghi thăm dò vì dừng sớm đã nhìn nhãn đánh giá.
-2. **Phụ, C-002.** So AUC CatBoost token trừ CatBoost số thô giữ biến phân loại gốc, cùng fold, seed, độ sâu, trần thời gian và quy tắc dừng. Báo tài nguyên thực. Nếu token có lợi, lần sau tách step/digit và độ sâu 2 so với 6 để phân biệt hiệu ứng biểu diễn với năng lực cây. Nếu thất bại, dừng mở rộng token toàn cột. Không suy từ một cấu hình ra mọi tương tác.
+1. **Main, A-002 then C-005.** R is the average rank for ties divided by the number of rows, over the whole OOF as in P-001. B is the mean R of CatBoost token, shallow LightGBM and HGB from C-002. For one network N locked in advance, compare the AUC of (3B + R(N))/4 with B. Each family has equal weight. Report the standalone AUC and the delta per fold. Do not rank B again. If only the old P-001 reference is available, mark the result exploratory, because its early stopping saw the scoring labels.
+2. **Secondary, C-002.** Compare CatBoost token with CatBoost on raw numbers that keeps the original categorical columns. Same folds, seed, depth, time cap and stopping rule. Report real resource use. If tokens help, next separate step from digit and depth 2 from depth 6. If they fail, stop widening all-column tokens. Do not generalise from one configuration to all interactions.
 
-## Cách ra quyết định
+## Decision rules
 
-- Giữ fold ngoài chỉ để chấm. Học tiền xử lý trong train mỗi fold, mã hóa theo nhãn phải cross-fit nội bộ. Chốt số vòng trước hoặc chọn trên tập con bên trong. Pilot fold 0 chỉ đo tài nguyên. Nếu dùng điểm pilot chọn kiến trúc thì ghi hậu chọn lọc.
-- Báo khoảng 95% cho Δ bằng bootstrap ghép cặp phân tầng theo fold và nhãn, cùng chỉ số lấy mẫu ở hai vế, ít nhất 2.000 lần, ghi seed. Đây là bất định có điều kiện trên dự đoán cố định, bỏ sót dao động do huấn luyện và phụ thuộc giữa tập train. Không coi 5 fold độc lập. Phép phụ chỉ định hướng.
-- Giữ ứng viên để xác nhận khi Δ ≥ 0,0001, cận dưới > 0 và ít nhất 4/5 fold tăng. Nếu cận trên < 0,0001 thì bác bỏ mức lợi ích mục tiêu trong phép đo này. Còn lại chưa kết luận, giữ mốc cũ và không tự mở rộng quota. Đổi seed mô hình chỉ kiểm tra độ ổn định. Nếu đã chọn qua nhiều thử nghiệm, cần đánh giá ngoài toàn bộ quá trình chọn trước khi gọi là nested.
-- Đường B cần OOF ≥ 0,8366 và cận dưới một phía 90% > 0,8355 cùng dấu vết tái lập. Báo phân vị 10% bootstrap của AUC tuyệt đối và giới hạn như trên. Cận 0,83544 của P-001 dùng SE giả định. Với SE 0,00073, ngay cả 0,8366 cũng chỉ cho cận xấp xỉ 0,83540. Hai điều kiện phải xét riêng. Đạt mốc này chưa dự báo thứ hạng private.
-- Nếu sau này mở stack, phải tái sinh OOF nền bên trong từng fold ngoài và thắng gộp hạng theo cùng tiêu chí. Ưu tiên kiểm chứng B trước khi thêm chi phí đó.
+- Use the outer fold for scoring only. Fit preprocessing on the training part of each fold. Cross-fit label-based encodings inside it. Fix the number of rounds in advance or choose it on an inner subset. The fold 0 pilot measures resources only. If a pilot score picks the architecture, mark the result post-selection.
+- Report a 95% interval for delta from a paired bootstrap stratified by fold and label, same sampled indices on both sides, at least 2000 draws, seed recorded. The uncertainty is conditional on fixed predictions. It misses training variation and dependence between training sets. Do not treat 5 folds as independent. The secondary test only gives direction.
+- Keep a candidate for confirmation when delta >= 0.0001, the lower bound is > 0 and at least 4 of 5 folds rise. If the upper bound is < 0.0001, the target gain is rejected in this measurement. Otherwise there is no conclusion: keep the old reference and do not add quota. A new model seed only checks stability. After selection over many trials, evaluate outside the whole selection process before using the word nested.
+- Path B needs OOF >= 0.8366 and a one-sided 90% lower bound > 0.8355 with a reproducible trace. Report the 10% bootstrap quantile of the absolute AUC with the limits above. The P-001 bound 0.83544 used an assumed SE. With SE 0.00073 even 0.8366 gives a bound of about 0.83540. Judge the two conditions separately. Reaching this mark does not predict the private rank.
+- If stacking opens later, regenerate base OOF inside each outer fold and beat rank averaging by the same rule. Verify B before adding that cost.

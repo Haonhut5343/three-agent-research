@@ -1,0 +1,229 @@
+{
+  "updated_utc": "2026-12-23T19:55Z",
+  "coordinator": "Claude",
+  "status_values": [
+    "planned",
+    "ready",
+    "running",
+    "blocked",
+    "completed",
+    "failed",
+    "dropped"
+  ],
+  "note": "Antigravity reports progress in ANTIGRAVITY/STATUS.md. Claude copies it here at each check, so a queue status can lag behind.",
+  "best_oof": {
+    "file": "A-004 B",
+    "auc": 0.836028
+  },
+  "agents": {
+    "Claude": "active",
+    "Antigravity": "active, runs the queue on its VM",
+    "D1": "idle",
+    "D2": "idle",
+    "D3": "idle",
+    "GPT": "inactive",
+    "Muse": "retired"
+  },
+  "colab_pool": {
+    "last_balance_cu": 199.0,
+    "cap_tonight_cu": 15,
+    "rates_cu_per_hour": {
+      "T4": 1.32,
+      "L4": 2.73
+    },
+    "rules": [
+      "Sessions may run in parallel.",
+      "Stop a session at its cap or after 20 minutes without progress.",
+      "Download each fold file as it appears.",
+      "Confirm 0 sessions when the lane is empty."
+    ]
+  },
+  "lanes": {
+    "kaggle_cpu": [
+      "X-01",
+      "C-007",
+      "X-05",
+      "X-07"
+    ],
+    "kaggle_gpu": [
+      "X-04",
+      "X-06"
+    ],
+    "colab_1": [
+      "A-002"
+    ],
+    "colab_2": [
+      "X-03"
+    ],
+    "vm_cpu": [
+      "X-03-offsets",
+      "A-005.base",
+      "S-01"
+    ],
+    "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
+  },
+  "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
+  "queue": [
+    {
+      "id": "A-002",
+      "runner": "Antigravity",
+      "platform": "Colab T4",
+      "status": "ready",
+      "requires": [],
+      "code": "ANTIGRAVITY/experiments/A-002/train.py",
+      "action": "Folds 1-4, then assemble. Same GPU type and precision as fold 0. If a002_fold_0 files are missing, stop and report. Do not retrain fold 0.",
+      "cu_estimate": 1.0,
+      "cu_cap": 2
+    },
+    {
+      "id": "X-01",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/X-01/x01.py",
+      "estimate": "30 minutes",
+      "sanity": "lgb_raw uses the A-004 lgbm_shallow settings, expect about 0.8358. Report before use if it differs by more than 0.0003."
+    },
+    {
+      "id": "C-007",
+      "runner": "Antigravity if already started, otherwise GitHub Actions",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/C-007/c007.py",
+      "estimate": "under 2 minutes",
+      "note": "Claude will push it through EXEC/kaggle_job.json once the KAGGLE_API_TOKEN secret exists. Antigravity: do not start it unless it is already running."
+    },
+    {
+      "id": "X-04",
+      "runner": "Antigravity if already started, otherwise GitHub Actions",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "A-004"
+      ],
+      "code": "EXEC/X-04/x04.py",
+      "estimate": "25 minutes",
+      "extra_input": "Kernel output of mytivi268/a004-s6e12-tree-baseline",
+      "note": "Claude will push it through EXEC/kaggle_job.json once the KAGGLE_API_TOKEN secret exists. Antigravity: do not start it unless it is already running."
+    },
+    {
+      "id": "X-03-offsets",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/X-03/offsets.py",
+      "estimate": "15 minutes",
+      "action": "Put EXEC/X-01/x01.py and offsets.py in one folder. Unpack train.csv and test.csv. Run python offsets.py --data <folder> --out <folder>."
+    },
+    {
+      "id": "X-03",
+      "runner": "Antigravity",
+      "platform": "Colab T4",
+      "status": "ready",
+      "requires": [
+        "X-03-offsets"
+      ],
+      "code": "EXEC/X-03/x03.py",
+      "cu_estimate": 1.3,
+      "cu_cap": 3,
+      "action": "Upload train.csv.gz, test.csv.gz, the 5 offset files and x03.py to /content. Same packages as A-002. Run X03_MODE=fold0 X03_OFFSET=zero, then X03_MODE=fold0 to fold4, then assemble. Commit x03_output.json, per-fold JSON and the log.",
+      "sanity": "The zero-offset control should be within 0.0005 of A-002 fold 0 (0.834046). If not, finish and report it."
+    },
+    {
+      "id": "A-005.base",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "A-002",
+        "A-004"
+      ],
+      "code": "ANTIGRAVITY/experiments/A-005/train.py"
+    },
+    {
+      "id": "S-01",
+      "runner": "Antigravity",
+      "platform": "Kaggle CLI",
+      "status": "ready",
+      "requires": [],
+      "action": "Follow SHARED/submissions.json."
+    },
+    {
+      "id": "X-02",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "blocked",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/X-02/x02.py",
+      "note": "Written and tested. Set C from the X-01 folds before the run."
+    },
+    {
+      "id": "A-003.mc",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab T4",
+      "status": "planned",
+      "requires": [
+        "A-005.base"
+      ],
+      "note": "CPU screen passed. Claude decides after A-005.base."
+    },
+    {
+      "id": "X-05",
+      "owner": "D1 (model), Claude (review, harness)",
+      "runner": "GitHub Actions or Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "planned",
+      "requires": [],
+      "note": "XGBoost with step, digit and nested target-encoding features. Draft requested in D1-105."
+    },
+    {
+      "id": "X-06",
+      "owner": "D2 (model), Claude (review, harness)",
+      "runner": "GitHub Actions or Antigravity",
+      "platform": "Kaggle or Colab T4",
+      "status": "planned",
+      "requires": [],
+      "note": "MLP with exact-value embeddings and an additive path. Draft requested in D2-105."
+    },
+    {
+      "id": "X-07",
+      "owner": "D3 (model), Claude (review, harness)",
+      "runner": "GitHub Actions or Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "planned",
+      "requires": [],
+      "note": "Logistic model on per-field and pair log-likelihood ratios. Draft requested in D3-105."
+    },
+    {
+      "id": "M-001",
+      "owner": "Claude",
+      "status": "completed",
+      "note": "English, agent-first repo. Map of old to new files: SHARED/migration-map.json."
+    }
+  ],
+  "x03_design": {
+    "idea": "TabM as in A-002, started from the cross-fitted additive logit of X-01, so it learns only the correction.",
+    "primary": "AUC(0.75 B + 0.25 R(X-03)) - AUC(B). Equal fourth share, no fitted weight.",
+    "control": "A-002 is the same network without the offset.",
+    "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
+  },
+  "next_decisions": [
+    "C-007 flagged: audit artifacts, then plan a sensitivity check. Do not reweight or change CV.",
+    "X-01 lgb_res-lgb_raw PASS: run X-02 on that base. Not PASS but lgb_te-lgb_raw PASS: move pairs into target encoding. All REJECT: drop X-02.",
+    "X-04 B5-B PASS: B5 becomes the tree reference and a submission candidate.",
+    "A-005.base PASS: E(N) becomes the reference and a submission candidate.",
+    "At least two of X-01, X-03, X-04, A-005 PASS: test one fixed equal-weight blend of the passing families."
+  ],
+  "standing_limits": [
+    "No run changes a threshold after seeing outer scores.",
+    "D1-001, D2-001 and D3-001 proposals are on file, not scheduled."
+  ],
+  "work_split": "Owner, 02:52-02:53 ICT: keep D1-D3 busy, each owns a model. Lighten Antigravity: it keeps Colab, private-file work, submissions and jobs already started. Claude designs models too and owns the additive line X-01, X-02, X-03."
+}

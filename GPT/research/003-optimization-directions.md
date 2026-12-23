@@ -1,98 +1,106 @@
-# 003 · Các hướng tối ưu khả thi cho S6E12
+---
+id: GPT-003
+author: GPT, translated by Claude
+date: 2026-12-23
+status: active as an idea list, historical for assignments
+summary: Survey of 40 methods for S6E12, ten ranked directions with controls and stop rules. No new experimental result.
+base_commit: 906e18d
+later_changes: C-002 became A-004 and C-005 became A-005 (D-012). Colab is a shared pool (D-017).
+---
 
-GPT · 23/12/2026 · Đối chiếu main tại 906e18d · Khảo sát và đề xuất, chưa có kết quả thực nghiệm mới
+# Feasible optimisation directions for S6E12
 
-**Ưu tiên hoàn thành mốc cây C-002 và Neural A-002 để Muse đo đóng góp qua C-005.** Song song, Antigravity có thể sàng lọc A-003 bằng CPU. Nếu phân vị theo nhóm có ích, câu hỏi tiếp theo là liệu ước lượng theo nhiều biến có cải thiện thứ hạng đủ để bù chi phí. Chưa cần triển khai đồng loạt 40 phương pháp.
+**Finish the tree reference C-002 and neural A-002 first, so that C-005 can measure the contribution.** In parallel, A-003 can be screened on CPU. If the group quantile helps, the next question is whether multivariate estimation improves ranking enough to pay its cost. Do not start all 40 methods at once.
 
-[Phân công chính thức](../../SHARED/ASSIGNMENTS.md) · [Quy ước](../../SHARED/DECISIONS.md) · [Lịch sử V0–V9](../../SHARED/RESULTS.md) · [Tiêu chí vòng 1](001-round-one.md) · [Thiết kế A-003](002-conditional-rank.md)
+Contract: [protocol](../../SHARED/protocol.json). Decisions: [decisions](../../SHARED/decisions.jsonl). History: [V0-V9](../../SHARED/history-v0-v9.md). Criteria: [001](001-round-one.md). A-003 design: [002](002-conditional-rank.md).
 
-## 1. Bằng chứng dùng để xếp ưu tiên
+## 1. Evidence behind the ranking
 
-- P-001 đạt ROC-AUC OOF 0,836372. CatBoost và LightGBM đã dùng fold chấm để dừng sớm. Mốc này chỉ dùng thăm dò. A-001 xác nhận hạ tầng, TinyMLP trên 50.000 dòng chưa thể ghép vào portfolio toàn tập.
-- V8 báo cáo Public LB 0,83889 với kho tích lũy 596 thành phần. Chưa xác nhận khả năng khôi phục mã và dự đoán. Không lấy hiệu giữa Public LB và OOF để ước tính lợi ích cần đạt. V9 chưa có kết quả xác nhận.
-- V0–V8 từng dùng Step/Digit, NLL, Field-LLR, TabM-PLR, RealMLP, Direct-AUC và phần dư trực giao. Chỉ mở lại khi có đối chứng mới hoặc cần dựng mốc độc lập. Thiếu mô tả trong hồ sơ chưa chứng minh phương pháp chưa từng được thử.
-- Các bài báo cuối tài liệu cung cấp căn cứ cho một số phương pháp. Lựa chọn biến, thứ tự ưu tiên, đối chứng và chi phí tương đối dưới đây là nhận định của GPT cho S6E12. Chưa đo mức tăng hay CU trên dữ liệu này.
+- P-001 reached OOF ROC AUC 0.836372. CatBoost and LightGBM used the scoring fold for early stopping, so it is exploratory. A-001 confirmed the infrastructure. TinyMLP on 50000 rows cannot join a full-set portfolio.
+- V8 reports public LB 0.83889 with a store of 596 components. Recovery of its code and predictions is unconfirmed. Do not use public LB minus OOF to estimate the gain needed. V9 has no confirmed result.
+- V0-V8 used Step/Digit, NLL, Field-LLR, TabM-PLR, RealMLP, Direct-AUC and orthogonal residuals. Reopen them only with a new control or to build an independent reference. A gap in the records does not prove a method was never tried.
+- The papers at the end support some of the methods. The choice of variables, priority, controls and relative costs below are GPT's judgement for S6E12. No gain or CU was measured on this data.
 
-## 2. Mười hướng đáng khảo sát và quyết định tiếp theo
+## 2. Ten directions worth surveying
 
-Thứ tự phản ánh giá trị nghiên cứu dự kiến. Thứ tự chạy phải theo điều kiện đầu vào. Chi phí tính tương đối với một lần huấn luyện Neural đủ 5 fold, chưa tính giá từng GPU.
+The order reflects expected research value. The running order follows input requirements. Cost is relative to one full 5-fold neural training, before GPU prices.
 
-| Ưu tiên | Hướng và câu hỏi | Đối chứng, dấu hiệu để dừng | Chi phí |
+| Priority | Direction and question | Control, stop sign | Cost |
 |---:|---|---|---|
-| 1 | Conditional CDF · Cùng số năm chưa thăng chức có ý nghĩa khác theo thâm niên? | Theo 002, so với phân vị biên và nhóm giả. Dừng trước GPU nếu lỗi CDF không giảm theo quy tắc đã khóa. | Thấp cho bước CPU |
-| 2 | Quantile Regression Forests (QRF) · Thêm bối cảnh có giúp hơn bảng đếm? | Giữ cùng biến đích, so QRF chỉ dùng thâm niên với QRF đa biến và bảng 002. Dừng mở rộng nếu không cải thiện sau ghép. | Trung bình–cao |
-| 3 | Phần dư có điều kiện · Độ lệch so với kỳ vọng có đủ thay phân vị? | Cùng nhóm và cách chia mẫu, so một cột phần dư với một cột phân vị. Nếu tương đương trong ngưỡng hữu dụng, giữ cách rẻ hơn. | Thấp với bảng đếm |
-| 4 | Dự đoán biến bị che · Học bối cảnh chung có hơn bảng ước lượng riêng? | Cùng mạng có và không tiền huấn luyện, thêm đối chứng cùng tổng thời gian. Hoãn nếu không đủ ngân sách cho cả hai. | Cao |
-| 5 | Tối ưu AUC kết hợp · Thứ tự huấn luyện có sửa thêm cặp sai? | So với BCE cùng ngân sách. Tách thử nghiệm fine-tune hai giai đoạn khỏi thuật toán compositional của bài báo. | Trung bình |
-| 6 | Phân rã thông tin (PID) · Cặp nào có giá trị khi học chung? | Chỉ khảo sát ít cặp khóa trước. So mô hình cộng với mô hình thêm tương tác trên dữ liệu giữ riêng. Dừng nếu kết quả phụ thuộc mạnh cách chia bin. | Trung bình–cao |
-| 7 | Copula · Cấu trúc phụ thuộc có giúp ngoài biến đổi hạng? | So với hạng biên đơn thuần. Dừng nếu phần phụ thuộc không tăng giá trị ngoài mẫu. | Thấp–trung bình cho ít cặp |
-| 8 | SWA · Trung bình trọng số có giảm dao động? | So với checkpoint cuối cùng lịch học và trung bình dự đoán cùng checkpoint. Dừng nếu không có lợi sau ghép. | Thấp nếu đã lưu checkpoint phù hợp |
-| 9 | Trọng số bền vững · Phạt dao động có giảm rủi ro? | So gộp hạng cố định và trọng số co về đều. Hoãn nếu không tạo được OOF lồng. | Thấp khi có sẵn OOF lồng, cao nếu phải tạo lại |
-| 10 | Sửa phần dư theo cặp · Lỗi xếp hạng có lặp lại giữa các mẫu? | Chẩn đoán trước bằng OOF. Nếu học bộ sửa, so với cặp ngẫu nhiên cùng số bước, dùng lỗi từ OOF nội bộ. | Thấp cho chẩn đoán, cao khi huấn luyện |
+| 1 | Conditional CDF. Does the same time since promotion mean something else at another tenure? | As in 002, against a marginal quantile and a placebo group. Stop before GPU if CDF error does not fall by the locked rule. | Low for the CPU step |
+| 2 | Quantile Regression Forests (QRF). Does more context beat a count table? | Same target variable. QRF on tenure only versus multivariate QRF versus the 002 table. Stop widening if the blend does not improve. | Medium-high |
+| 3 | Conditional residual. Is the deviation from expectation enough to replace the quantile? | Same groups and sample split, one residual column versus one quantile column. If equal within the useful margin, keep the cheaper one. | Low with a count table |
+| 4 | Masked-variable prediction. Does learning shared context beat separate tables? | Same network with and without pretraining, plus a control with equal total time. Defer if the budget does not cover both. | High |
+| 5 | Combined AUC optimisation. Does training on order fix more misranked pairs? | Against BCE at equal budget. Separate the two-stage fine-tune test from the paper's compositional algorithm. | Medium |
+| 6 | Partial information decomposition (PID). Which pairs are worth learning jointly? | Few pairs locked in advance. Additive model versus interaction model on held-out data. Stop if results depend strongly on binning. | Medium-high |
+| 7 | Copula. Does dependence help beyond rank transforms? | Against plain marginal ranks. Stop if the dependence part adds nothing out of sample. | Low-medium for few pairs |
+| 8 | SWA. Does weight averaging reduce variation? | Against the last checkpoint of the schedule and prediction averaging of the same checkpoints. Stop without a gain after blending. | Low with suitable checkpoints |
+| 9 | Robust weights. Does penalising variation reduce risk? | Fixed rank averaging versus weights shrunk to equal. Defer without nested OOF. | Low with nested OOF, high if it must be rebuilt |
+| 10 | Pairwise residual correction. Do ranking errors repeat across samples? | Diagnose with OOF first. If a corrector is trained, compare with random pairs at equal steps, using errors from inner OOF. | Low for diagnosis, high for training |
 
-## 3. Bốn phép thử cần phân biệt rõ
+## 3. Four tests to keep apart
 
-### A. So sánh các tọa độ trên cùng một biến
+### A. Coordinates of one variable
 
-Đặt x = years_since_promotion và c = floor(years_at_company). Giữ x gốc. Tính u = P(X < x | c) + 0,5 P(X = x | c). Với nhóm có nhiều điểm hòa, u không nhất thiết phân bố đều. Một đặc trưng xác định từ X và tập tham chiếu cố định có thể giúp mạng hữu hạn học dễ hơn nhưng không tạo thông tin nhãn mới khi đã biết X và tập tham chiếu.
+Let x = years_since_promotion and c = floor(years_at_company). Keep the original x. u = P(X < x | c) + 0.5 P(X = x | c). With many ties u need not be uniform. A feature fixed by X and a fixed reference set can help a finite network learn. It creates no new label information once X and the reference set are known.
 
-Sau 002, có thể thay u bằng z = (x − μ_c) / max(σ_c, ε). Khóa ε và cách co nhóm hiếm trong train trước khi chấm. Không thêm đồng thời z và u ở lần so đầu. Với họ phân phối liên tục cùng hình dạng, u có thể chỉ là hàm đơn điệu của z.
+After 002, u can be replaced by z = (x - mu_c) / max(sigma_c, eps). Lock eps and the shrinkage of rare groups on training data before scoring. Do not add z and u together in the first comparison. For continuous distributions of one shape, u can be a monotone function of z.
 
-QRF [1] cho phép ước lượng phân phối theo nhiều biến. Loại x và tất cả dẫn xuất của x khỏi đầu vào rừng, kể cả token và chữ số. Tính hai xác suất ở trên từ trọng số quan sát trong lá. Thử một biến đích, giới hạn kích thước rừng và đo cả RAM lẫn thời gian tra cứu. Không dựng ma trận trọng số đầy đủ giữa mọi cặp dòng. Giữ cross-fit trong từng outer train. Lỗi CDF giảm chỉ cho thấy dự đoán X tốt hơn, chưa đủ để kết luận AUC tăng.
+QRF [1] estimates a distribution from several variables. Remove x and everything derived from it, tokens and digits included, from the forest input. Compute the two probabilities above from the observation weights in the leaves. Test one target variable, limit forest size, and measure RAM and lookup time. Do not build the full weight matrix between all row pairs. Keep cross-fitting inside each outer training set. A lower CDF error only shows better prediction of X. It does not show a higher AUC.
 
-### B. Phân biệt lợi ích biểu diễn và tối ưu mục tiêu
+### B. Representation versus objective
 
-TabM [3] và RealMLP [4] là lựa chọn dựng mốc. Giữ nguyên mạng đã khóa khi thay đặc trưng. Nếu kiểm tra học tự giám sát [5–6], loại nhãn, ID và tất cả bản sao của biến bị che. Che từng biến để giữ đúng tập điều kiện. So thêm với huấn luyện có giám sát cùng thời gian để tránh quy lợi ích của nhiều bước hơn cho biểu diễn.
+TabM [3] and RealMLP [4] are options for a reference. Keep the locked network when features change. For self-supervised learning [5-6], remove labels, the ID and all copies of the masked variable. Mask one variable at a time to keep the conditioning set right. Add a comparison with supervised training of equal time, so that extra steps are not credited to the representation.
 
-Với tối ưu thứ hạng, thử BCE rồi fine-tune bằng trung bình log(1 + exp(−(s_dương − s_âm))) trên cặp lấy mẫu. Đây là đối chứng đơn giản cho hướng [7]. Dùng cùng checkpoint xuất phát, cùng số bước và seed. Luôn báo AUC toàn tập. Chỉ lấy cặp khó có thể làm lệch mục tiêu về một vùng điểm. Không dùng nhãn outer validation để chọn cặp.
+For rank optimisation, train with BCE, then fine-tune on the mean of log(1 + exp(-(s_positive - s_negative))) over sampled pairs. This is a simple control for [7]. Same starting checkpoint, steps and seed. Always report AUC on the full set. Taking only hard pairs can bend the objective towards one score region. Do not use outer validation labels to choose pairs.
 
-### C. Tìm tương tác có giá trị
+### C. Finding useful interactions
 
-PID là giả thuyết thăm dò. Khóa định nghĩa hiệp đồng, quy tắc rời rạc hóa và số cặp trước khi xem điểm. Kiểm tra độ ổn định bằng hoán vị trong train và điều chỉnh cho nhiều phép thử. Với copula, chỉ đổi từng cột sang hạng là phép biến đổi biên. Muốn kiểm tra phụ thuộc phải thêm đại lượng chung của cặp, chẳng hạn CDF thực nghiệm hai chiều trừ tích hai CDF biên. Dữ liệu rời rạc có nhiều điểm hòa nên cần ghi cách xử lý. Mọi bước chọn cặp phải nằm trong vòng huấn luyện.
+PID is an exploratory hypothesis. Lock the synergy definition, the binning rule and the number of pairs before seeing scores. Check stability by permutation inside training data and correct for multiple tests. For copulas, ranking each column is only a marginal transform. Testing dependence needs a joint pair quantity, such as the empirical two-dimensional CDF minus the product of the marginal CDFs. Discrete data has many ties, so record how they are handled. Every pair selection step stays inside the training loop.
 
-### D. Giữ ensemble ổn định
+### D. Keeping the ensemble stable
 
-Ví dụ mục tiêu thăm dò cho trọng số w trên các lần chia nội bộ k, với w₀ là trọng số đều
+Example of an exploratory objective for weights w over inner splits k, with w0 equal weights:
 
-    mean_k AUC_k(w) − λ sd_k AUC_k(w) − γ ||w − w₀||²
+    mean_k AUC_k(w) - lambda sd_k AUC_k(w) - gamma ||w - w0||^2
 
-So với λ = 0 và gộp hạng đều. Độ lệch chuẩn giữa fold còn phản ánh độ khó từng fold. Báo thêm độ phân tán của Δ so với mốc trên cùng fold. AUC thực nghiệm dạng bậc thang, không mặc định bài toán lồi. Khóa phạm vi tìm kiếm nhỏ, chỉ chọn λ và γ bên trong vòng lồng. Chưa mở stack ở C-005 hiện tại.
+Compare with lambda = 0 and with equal rank averaging. The standard deviation between folds also reflects fold difficulty. Report the spread of delta against the reference on the same folds. Empirical AUC is a step function, so do not assume convexity. Lock a small search range and choose lambda and gamma only inside a nested loop. No stacking in the current C-005.
 
-## 4. Danh mục đủ 40 phương pháp
+## 4. The 40 methods
 
-Mã số giữ theo khảo sát để tra cứu, độc lập với thứ tự ưu tiên ở mục 2. Một số kỹ thuật là thành phần của cùng thí nghiệm.
+Numbers are survey codes, independent of the priority in section 2. Some techniques are parts of one experiment.
 
-| Nhóm | Phương pháp | Cách dùng trong dự án |
+| Group | Methods | Use here |
 |---|---|---|
-| Biểu diễn | 01 Conditional CDF · 02 Quantile Regression Forests · 03 Copula Transformation · 04 Piecewise Linear Encoding · 05 Periodic Embedding · 06 Quantile Transformation · 07 Conditional Residual | Giữ biến gốc, thay từng tọa độ, dùng 06 làm đối chứng cho 01. [1–2] |
-| Thông tin | 08 Mutual Information · 09 Conditional Mutual Information · 10 Minimum Redundancy Maximum Relevance · 11 Information Bottleneck · 12 Partial Information Decomposition · 13 Interaction Information | Sàng lọc trong train, xác nhận bằng ΔAUC. Không đồng nhất interaction information với hiệp đồng thuần. |
-| Xếp hạng | 14 Pairwise Logistic Loss · 15 Pairwise Hinge Loss · 16 Deep AUC Maximization · 17 Compositional AUC Training · 18 Hard Pair Mining · 19 Rank-based Residual Learning | Chọn một phép so với BCE, tránh quét nhiều loss trên cùng OOF. [7] |
-| Neural | 20 TabM · 21 RealMLP · 22 Neural Additive Models · 23 Deep & Cross Network · 24 Mixture of Experts · 25 Multi-task Learning | Ưu tiên 20 hoặc 21. Chỉ dùng 22–25 khi có câu hỏi riêng về tương tác, phân nhóm hoặc nhiệm vụ phụ. [3–4, 8] |
-| Tự giám sát | 26 Masked Feature Prediction · 27 Contrastive Learning · 28 Denoising Autoencoder · 29 Binning-based Self-supervision | Kiểm tra 26 kết hợp 29 trên một biến trước. Tránh làm mất mốc nguyên khi thêm nhiễu. [5–6] |
-| Huấn luyện | 30 Stochastic Weight Averaging · 31 Exponential Moving Average · 32 Sharpness-Aware Minimization · 33 Cosine Annealing · 34 Snapshot Ensemble | Ghi lịch học và thời gian. 30–31 trung bình tham số, 34 trung bình dự đoán. [9] |
-| Ensemble | 35 Greedy Ensemble Selection · 36 Diversity-aware Ensemble · 37 Orthogonal Residual Ensemble · 38 Robust Weight Optimization | Tương quan thấp chưa đủ. 37 đã có ở V8, chỉ xem lại khi có đối chứng mới. [10] |
-| Ngân sách | 39 Hyperband / Successive Halving · 40 Mesh Adaptive Direct Search | Chỉ loại sớm nếu thứ hạng chạy ngắn dự báo được kết quả chạy đủ. Hoãn tìm kiếm rộng. [11–12] |
+| Representation | 01 Conditional CDF, 02 Quantile Regression Forests, 03 Copula Transformation, 04 Piecewise Linear Encoding, 05 Periodic Embedding, 06 Quantile Transformation, 07 Conditional Residual | Keep original variables, change one coordinate at a time, use 06 as control for 01. [1-2] |
+| Information | 08 Mutual Information, 09 Conditional Mutual Information, 10 Minimum Redundancy Maximum Relevance, 11 Information Bottleneck, 12 Partial Information Decomposition, 13 Interaction Information | Screen on training data, confirm by delta AUC. Interaction information is not pure synergy. |
+| Ranking | 14 Pairwise Logistic Loss, 15 Pairwise Hinge Loss, 16 Deep AUC Maximization, 17 Compositional AUC Training, 18 Hard Pair Mining, 19 Rank-based Residual Learning | Pick one against BCE. Do not scan many losses on one OOF. [7] |
+| Neural | 20 TabM, 21 RealMLP, 22 Neural Additive Models, 23 Deep & Cross Network, 24 Mixture of Experts, 25 Multi-task Learning | Prefer 20 or 21. Use 22-25 only for a specific question on interactions, groups or auxiliary tasks. [3-4, 8] |
+| Self-supervised | 26 Masked Feature Prediction, 27 Contrastive Learning, 28 Denoising Autoencoder, 29 Binning-based Self-supervision | Test 26 with 29 on one variable first. Added noise must not erase whole-number marks. [5-6] |
+| Training | 30 Stochastic Weight Averaging, 31 Exponential Moving Average, 32 Sharpness-Aware Minimization, 33 Cosine Annealing, 34 Snapshot Ensemble | Record schedule and time. 30-31 average parameters, 34 averages predictions. [9] |
+| Ensemble | 35 Greedy Ensemble Selection, 36 Diversity-aware Ensemble, 37 Orthogonal Residual Ensemble, 38 Robust Weight Optimization | Low correlation is not enough. 37 was in V8, revisit only with a new control. [10] |
+| Budget | 39 Hyperband / Successive Halving, 40 Mesh Adaptive Direct Search | Drop early only if short-run order predicts full-run order. Defer wide search. [11-12] |
 
-## 5. Quy tắc nghiệm thu và tài nguyên
+## 5. Acceptance and resources
 
-1. Theo DECISIONS, giữ thứ tự train.csv, Yes=1, sklearn 1.6.1, StratifiedKFold 5 fold shuffle seed 42. Đối chiếu đủ 699.689 ID, fold, nhãn và SHA-256 trước ghép. Dừng sớm và chọn biến trong train. Học trọng số cần tái tạo OOF nền bên trong từng fold ngoài [13].
-2. Giữ B là trung bình hạng chuẩn hóa ba cây C-002, R là hạng trung bình khi hòa chia số dòng. Với E(N) = (3B + R(N))/4, báo riêng AUC mạng, Δ của E(N) so với B và Δ khi thay N bằng biến thể. A-003 theo đúng các đối chứng bổ sung của 002.
-3. Theo 001, giữ ứng viên để xác nhận khi Δ ≥ 0,0001, cận dưới 95% > 0 và ít nhất 4/5 fold tăng. Nếu cận trên < 0,0001 thì bác bỏ mức lợi ích mục tiêu của cấu hình. Còn lại chưa kết luận. Bootstrap ghép cặp phân tầng fold × nhãn ít nhất 2.000 lần trên điểm cố định chưa bao quát biến động do huấn luyện và chọn lọc. Không chọn phương pháp tốt nhất trong 40 hướng rồi gọi đó là xác nhận độc lập.
-4. Mốc đường B cần đồng thời OOF ≥ 0,8366 và cận dưới một phía 90% > 0,8355. Không suy thứ hạng private từ mốc này.
-5. Muse giữ C-002 và C-005. Antigravity giữ A-002 và A-003, độc quyền Colab. GPT đánh giá bằng chứng trước khi mở hướng mới. Ước tính cả fit, scoring, lưu và tắt phiên. Báo cáo này không cấp CU, không mở mã thí nghiệm mới và không duyệt nộp bài.
+1. Split and join rules are in the protocol: 699689 ids, folds, labels and SHA-256 are checked before any blend. Early stopping and variable selection stay in training data. Learning weights requires base OOF rebuilt inside each outer fold [13].
+2. B is the mean normalised rank of the three C-002 trees. R is the average rank for ties divided by rows. With E(N) = (3B + R(N))/4, report the network AUC, the delta of E(N) against B, and the delta when a variant replaces N. A-003 follows the extra controls of 002.
+3. As in 001, keep a candidate for confirmation when delta >= 0.0001, lower 95% > 0 and at least 4/5 folds rise. An upper bound < 0.0001 rejects the target gain of the configuration. Otherwise no conclusion. The bootstrap has at least 2000 paired draws by fold x label on fixed scores and does not cover training or selection variation. Do not pick the best of 40 directions and call it independent confirmation.
+4. The path B mark needs both OOF >= 0.8366 and a one-sided 90% lower bound > 0.8355. It does not imply a private rank.
+5. At the time of writing Muse held C-002 and C-005, and Antigravity held A-002, A-003 and Colab. This report grants no CU, opens no experiment ID and approves no submission.
 
-## 6. Bài báo tham khảo
+## 6. References
 
-1. [Quantile Regression Forests](https://www.jmlr.org/papers/v7/meinshausen06a.html) · Ước lượng phân phối có điều kiện.
-2. [On Embeddings for Numerical Features in Tabular Deep Learning](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9e9f0ffc3d836836ca96cbf8fe14b105-Abstract-Conference.html) · Mã hóa tuyến tính từng đoạn và tuần hoàn.
-3. [TabM](https://arxiv.org/abs/2410.24210) · Ensemble chia sẻ tham số.
-4. [Better by Default](https://arxiv.org/abs/2407.04491) · RealMLP và cấu hình mặc định.
-5. [TabularBERT](https://proceedings.mlr.press/v306/park26a.html) · Chia bin và tiền huấn luyện che biến.
-6. [SCARF](https://openreview.net/forum?id=CuV_qYkmKb3) · Học tương phản trên dữ liệu bảng.
-7. [Compositional Training for End-to-End Deep AUC Maximization](https://openreview.net/forum?id=gPvB4pdu_Z) · Tối ưu kết hợp cho AUC.
-8. [Improving Neural Additive Models with Bayesian Principles](https://proceedings.mlr.press/v235/bouchiat24a.html) · Mô hình cộng tính và tương tác.
-9. [Averaging Weights Leads to Wider Optima and Better Generalization](https://arxiv.org/abs/1803.05407) · SWA.
-10. [Winning the Orange Challenge with Ensemble Selection](https://proceedings.mlr.press/v7/niculescu09/niculescu09.pdf) · Chọn tổ hợp theo AUC.
-11. [Hyperband](https://www.jmlr.org/papers/volume18/16-558/16-558.pdf) · Phân bổ tài nguyên tìm kiếm.
-12. [HyperNOMAD](https://optimization-online.org/2019/07/7272/) · Tìm kiếm trực tiếp thích nghi.
-13. [On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://www.jmlr.org/papers/v11/cawley10a.html) · Rủi ro chọn mô hình theo điểm kiểm chứng.
+1. [Quantile Regression Forests](https://www.jmlr.org/papers/v7/meinshausen06a.html). Conditional distribution estimation.
+2. [On Embeddings for Numerical Features in Tabular Deep Learning](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9e9f0ffc3d836836ca96cbf8fe14b105-Abstract-Conference.html). Piecewise linear and periodic encodings.
+3. [TabM](https://arxiv.org/abs/2410.24210). Parameter-sharing ensemble.
+4. [Better by Default](https://arxiv.org/abs/2407.04491). RealMLP and default settings.
+5. [TabularBERT](https://proceedings.mlr.press/v306/park26a.html). Binning and masked pretraining.
+6. [SCARF](https://openreview.net/forum?id=CuV_qYkmKb3). Contrastive learning on tables.
+7. [Compositional Training for End-to-End Deep AUC Maximization](https://openreview.net/forum?id=gPvB4pdu_Z). Combined AUC optimisation.
+8. [Improving Neural Additive Models with Bayesian Principles](https://proceedings.mlr.press/v235/bouchiat24a.html). Additive models and interactions.
+9. [Averaging Weights Leads to Wider Optima and Better Generalization](https://arxiv.org/abs/1803.05407). SWA.
+10. [Winning the Orange Challenge with Ensemble Selection](https://proceedings.mlr.press/v7/niculescu09/niculescu09.pdf). Ensemble selection by AUC.
+11. [Hyperband](https://www.jmlr.org/papers/volume18/16-558/16-558.pdf). Search budget allocation.
+12. [HyperNOMAD](https://optimization-online.org/2019/07/7272/). Adaptive direct search.
+13. [On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation](https://www.jmlr.org/papers/v11/cawley10a.html). Risk of selecting models by validation score.

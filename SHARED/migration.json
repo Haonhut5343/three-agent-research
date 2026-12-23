@@ -1,0 +1,85 @@
+{
+  "id": "M-001",
+  "title": "Make the repo English and agent-first",
+  "ordered_by": "owner, 2026-12-24 02:29 ICT",
+  "executor": "Antigravity",
+  "spec_and_review": "Claude",
+  "status": "READY",
+  "goal": "Any agent that opens this repo with no chat history finds its role, the current state and its next action from AGENTS.md and SHARED/state.json alone. Readers are agents only. Owner summaries stay in Vietnamese and stay in chat, never in the repo.",
+  "priority": "The experiment queue comes first. Do this while Kaggle and Colab jobs run. Never delay, stop or alter a job for it.",
+  "write_grant": "Temporary: Antigravity may edit any non-frozen file, on branch migrate-en only. On main it still writes only ANTIGRAVITY/. Claude reviews and merges. The grant ends at the merge.",
+  "target_layout": {
+    "AGENTS.md": "Entry point, at most 80 lines. Read order, roles, write scopes, approval gates, experiment loop, reporting rules, language rule. Replaces README.md, ONBOARDING.md, SHARED/README.md and SHARED/COORDINATOR_PROMPT.md.",
+    "CLAUDE.md": "One line: Read AGENTS.md.",
+    "README.md": "At most 5 lines pointing to AGENTS.md.",
+    "SHARED/state.json": "The only live state. Keys: updated_utc, coordinator, agents (role, write_root, status), gates, colab_pool, queue (id, owner, runner, platform, status, requires, code, command, outputs, sanity_checks, cu_estimate, cu_cap, approved), next_decisions. Replaces TONIGHT.md, ASSIGNMENTS.md, handoff.json and muse-handoff.json. Status values: planned, ready, running, blocked, completed, failed, dropped.",
+    "SHARED/protocol.json": "Stable technical contract from handoff.json and BRIEF.md: data facts, CV split and digest, leakage rules, private OOF format, evaluation rule, conditional_rank definition.",
+    "SHARED/decisions.jsonl": "One object per decision: id D-001 upward in date order, date, by, decision, reason, status (active or superseded), superseded_by. Mark superseded ones correctly, for example the old Colab exclusivity.",
+    "SHARED/results.json": "Section 1 of RESULTS.md as records per experiment ID with metrics and source path, including A-003 and A-004. Add new results as they arrive.",
+    "SHARED/history-v0-v9.md": "Sections 2 to 5 of RESULTS.md in English, tables kept.",
+    "research documents": "Translate in place, same path. Keep Markdown, because reasoning reads better as prose. Start each with front matter: id, author, date, status (active, superseded, historical), summary in one sentence.",
+    "task.md, STATUS.md, templates": "Translate in place, same path."
+  },
+  "style": [
+    "Plain English, short declarative sentences, one fact per sentence. No persuasion, greetings or decoration.",
+    "Exact identifiers, paths, seeds, thresholds and units. Decimal point, no thousands separator: 0.835537, 699689.",
+    "State each fact in one file and link to it elsewhere.",
+    "Keep the certainty of the source: reported, estimated, unverified and exploratory must survive translation.",
+    "Historical records are translated, not updated. Do not correct old conclusions. Add a status in the front matter instead.",
+    "If a sentence is ambiguous, translate literally and list it in the report. Do not guess."
+  ],
+  "frozen": [
+    "*.py",
+    "*.yml",
+    "quick.json",
+    "plan.json",
+    "round-001.json",
+    "result.json",
+    "audit-output.json",
+    "result.schema.json",
+    "migration.json"
+  ],
+  "frozen_reason": "Hashes, reproducibility, and pushes to quick.json or a workflow file start DeepSeek runs.",
+  "free_to_rewrite": [
+    "README.md"
+  ],
+  "required_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "SHARED/state.json",
+    "SHARED/protocol.json",
+    "SHARED/decisions.jsonl",
+    "SHARED/results.json",
+    "SHARED/history-v0-v9.md",
+    "SHARED/migration-map.json"
+  ],
+  "migration_map": {
+    "file": "SHARED/migration-map.json",
+    "format": {
+      "old/path": {
+        "to": [
+          "new/path"
+        ],
+        "dropped_numbers": {
+          "1234": "reason"
+        }
+      }
+    },
+    "rule": "One entry for every changed or removed non-frozen file. An in-place translation maps to itself."
+  },
+  "steps": [
+    "Create branch migrate-en from the latest main and record that commit as BASE.",
+    "Write AGENTS.md, protocol, state, decisions, results and history first. Then translate the rest in place.",
+    "Remove a replaced file only after its content has a new home. Git history keeps the Vietnamese originals.",
+    "Run python tools/check_repo.py --base BASE until it prints OK.",
+    "Reread AGENTS.md and state.json as a new agent with no context: role, next action, gates and forbidden actions must be clear without another file.",
+    "Push the branch. Report BASE, the checker output and ambiguous sentences in ANTIGRAVITY/research/M-001-report.json on that branch. Do not merge."
+  ],
+  "conflicts": "Experiment reports still go to main. Claude avoids editing files listed for conversion until the merge, except urgent queue changes in TONIGHT.md, which Claude carries into state.json at review.",
+  "acceptance": [
+    "Checker prints OK on the branch.",
+    "Claude compares meaning on all SHARED files and samples research files.",
+    "No experiment result or running job is affected."
+  ]
+}

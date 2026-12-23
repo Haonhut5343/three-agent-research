@@ -28,6 +28,8 @@ Owner, 02:26 ICT: Antigravity runs this queue in its current chat session, on th
 3. **C-007 on Kaggle CPU**, after X-01 or beside it. Status: **READY**. Under a minute. Same kernel settings as X-01. Code: `EXEC/C-007/c007.py`, no arguments. Commit `c007_result.json` and the log to `ANTIGRAVITY/experiments/C-007/`.
 4. **A-005.base** as soon as step 1 is assembled.
 
+5. **M-001: make the repo English and agent-first.** Status: **READY**. Do it while steps 1-3 run, on branch `migrate-en`. Full spec: [migration.json](migration.json).
+
 ## Colab pool
 
 Owner, 02:26 ICT: Colab (about 199 CU, one shared pool) is open to proposals from Claude and D1-D3, no longer Antigravity only.

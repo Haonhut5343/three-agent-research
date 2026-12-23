@@ -1,0 +1,52 @@
+name: FlyRouter check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/flyrouter-check.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check three S6E12 keys without printing values
+        env:
+          D1: ${{ secrets.FLYROUTER_KEY_1 }}
+          D2: ${{ secrets.FLYROUTER_KEY_2 }}
+          D3: ${{ secrets.FLYROUTER_KEY_3 }}
+        run: |
+          python3 -I - <<'PY'
+          import concurrent.futures, datetime, json, os, sys, urllib.request, urllib.error
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args):
+                  return None
+          keys = {n:os.environ.get(n,'').strip() for n in ('D1','D2','D3')}
+          deadline = datetime.datetime.fromisoformat('2026-12-25T22:45:00+07:00')
+          def check(name):
+              key = keys[name]
+              if not key:
+                  return 'MISSING'
+              if list(keys.values()).count(key)>1:
+                  return 'DUPLICATE'
+              if datetime.datetime.now(datetime.timezone.utc)>=deadline:
+                  return 'PROMOTION_CUTOFF'
+              payload = dict(model='deepseek-v4.1-flash-1214-free',max_tokens=128,
+                             messages=[dict(role='user',content='Reply with OK only.')])
+              try:
+                  req = urllib.request.Request('https://api.flyrouter.ai/v1/chat/completions',
+                      json.dumps(payload).encode(),{'Content-Type':'application/json','Authorization':'Bearer '+key})
+                  with urllib.request.build_opener(RejectRedirect).open(req,timeout=60) as resp:
+                      choice=json.load(resp)['choices'][0]
+                  return 'PASS' if (choice['message'].get('content') or '').strip() else 'EMPTY_OUTPUT'
+              except urllib.error.HTTPError as e:
+                  return 'HTTP_'+str(e.code)
+              except Exception:
+                  return 'NETWORK_OR_RESPONSE_ERROR'
+          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+              statuses=dict(zip(keys,pool.map(check,keys)))
+          for name,status in statuses.items():
+              print(name,status)
+          sys.exit(int(any(v!='PASS' for v in statuses.values())))
+          PY

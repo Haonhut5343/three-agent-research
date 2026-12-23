@@ -63,6 +63,7 @@
     "vm_cpu": [
       "V-01",
       "S-02",
+      "V-02",
       "X-03-offsets"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
@@ -334,6 +335,18 @@
         "X-01"
       ],
       "action": "With the private OOF files and compare() from EXEC/X-01/x01.py: (a) x01 blend against A-004 B. (b) rank mean of lgb_raw, lgb_te, glm against the x01 blend. (c) rank mean of lgb_raw and lgb_te against the x01 blend. Commit one JSON to ANTIGRAVITY/experiments/V-01/. Only (a) gates S-02. (b) and (c) explain where the blend gain comes from."
+    },
+    {
+      "id": "V-02",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-01"
+      ],
+      "code": "EXEC/combine.py",
+      "action": "Run after each batch of finished models X-05 to X-14, with all finished folders. Commit combined_result.json to ANTIGRAVITY/experiments/V-02/, overwriting the older one. Keep combined_oof.csv and combined_test.csv private. Claude decides on the submission from the JSON."
     },
     {
       "id": "S-02",

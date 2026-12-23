@@ -1,0 +1,32 @@
+{
+  "id": "002-handoff-acceptance",
+  "date_utc": "2026-12-23T05:45:00Z",
+  "author": "Antigravity",
+  "language": "en",
+  "source_handoff_commit": "1ac2fecd22ab9aa6c941f377f156cbb7c852f029",
+  "question": "Can Antigravity take over all Round 1 execution cleanly under SHARED/handoff.json, establish leakage-controlled tree baseline A-004, run the X-only CPU screen A-003.cpu, and lock A-002 configuration and CU cost estimate before spending any Colab compute units?",
+  "evidence": [
+    "SHARED/handoff.json (v1.0, source_commit bea0905) assigns all execution to Antigravity (A-004 replaces C-002, A-005 replaces C-005, keeps A-002 and A-003) and pauses Muse.",
+    "P-001 provenance check via Kaggle CLI returned 404 on mytivi268/notebook80d3768f6c (private unsaved draft, not downloadable). CLAUDE/experiments/P-001/train.py also used outer validation fold for CatBoost/LightGBM early stopping and omitted the fold column in saved OOF CSVs.",
+    "A-001 verified headless parallel Kaggle CLI 2.2.6 + Colab CLI 0.8.1 with 199.29 CU available and 0 active sessions.",
+    "PyPI metadata confirms tabm==0.0.3 (requires torch<3,>=1.12, rtdl_num_embeddings<0.1,>=0.0.12) and rtdl-num-embeddings==0.0.12 are lightweight pure-PyTorch packages compatible with Python>=3.9; pytabkit==1.8.0 (requires pytorch-lightning>=2.0, torchmetrics>=1.2.1) is viable as fallback."
+  ],
+  "hypothesis": "Running A-003.cpu and A-004 in parallel on Kaggle (0 Colab CU) produces a verified canonical split_digest, leakage-free tree baseline B (plus matched token-vs-raw CatBoost contrast), private OOF artifacts ready for A-005, and an objective X-only screening decision for A-003.mc.",
+  "controls": [
+    "Canonical split: scikit-learn==1.6.1 StratifiedKFold(n_splits=5, shuffle=True, random_state=42) on original train.csv row order with Yes=1, No=0.",
+    "Inner 90/10 stratified split (seed 2000+fold) strictly inside each outer training fold for early stopping and categorical vocabulary fitting in A-004; outer validation fold never seen during fitting or stopping.",
+    "Independent model seed (1001) separate from split seed (42).",
+    "A-003.cpu uses X only from outer training fold 0; target y is never read during screening and no pilot AUC is computed.",
+    "A-002 remains blocked on explicit owner CU cap approval (0.00 CU spent)."
+  ],
+  "falsification": [
+    "A-003.cpu fails if conditional CDF MSE (C) is not strictly lower than both marginal (M) and permuted placebo (P) in both cross-fit directions.",
+    "In A-004, token vs raw CatBoost contrast tests whether all-token string encoding beats raw numeric + native categoricals under matched depth, seed, inner early stopping and time cap."
+  ],
+  "limitations": [
+    "Private P-001 notebook draft (notebook80d3768f6c) is inaccessible via Kaggle API (404), so P-001 OOF cannot be audited or reused; A-004 rebuilds B from scratch with strict leakage controls.",
+    "Colab CU cost estimates for A-002 depend on runtime startup, TabM-PLR throughput and actual CU/hr rate on Colab T4/L4, which must be measured in an approved pilot before full 5-fold scaling.",
+    "Public leaderboard Top 5% threshold and V8 artifacts remain unverified (Path B self-built)."
+  ],
+  "next_action": "Execute A-003.cpu and A-004 in parallel on Kaggle, validate private OOFs and schema-compliant result.json files, and request explicit owner CU cap approval for A-002 (and A-003.mc if A-003.cpu passes)."
+}

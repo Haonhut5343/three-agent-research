@@ -17,9 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 47bf596649f519ad1229a0b26b8fbd3def5916b3
+          ref: 0c7fdedc773d91da6613b04c107de8843f8fed5c
           persist-credentials: false
           sparse-checkout: |
+            GPT/deepseek/peer.py
             GPT/deepseek/run.py
             GPT/deepseek/plan.json
           sparse-checkout-cone-mode: false
@@ -28,16 +29,7 @@ jobs:
           FLYROUTER_KEY_1: ${{ secrets.FLYROUTER_KEY_1 }}
           FLYROUTER_KEY_2: ${{ secrets.FLYROUTER_KEY_2 }}
           FLYROUTER_KEY_3: ${{ secrets.FLYROUTER_KEY_3 }}
-        run: python3 -I -u GPT/deepseek/run.py --live
-      - name: Summarize drafts without executing them
-        if: always()
-        run: |
-          python3 -I - <<'PY'
-          import json, pathlib
-          for p in sorted(pathlib.Path("GPT/deepseek/research").glob("D?-001/3.json")):
-              rec=json.loads(p.read_text())
-              print("DRAFT",p.parent.name,json.dumps({k:rec["proposal"][k][:600] for k in ("hypothesis","falsification","next_action")}))
-          PY
+        run: python3 -I -u -c "import sys; sys.path.insert(0, 'GPT/deepseek'); import peer; peer.main()"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

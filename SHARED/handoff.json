@@ -15,7 +15,7 @@
   ],
   "policy": {
     "kaggle": "Light checks, baselines and standard experiments",
-    "colab_exclusive": "Antigravity",
+    "colab_execution": "Antigravity only, proposals open to Claude and D1-D3",
     "last_observed_cu": 199,
     "source": "ANTIGRAVITY/STATUS.md",
     "approved_cu": null,

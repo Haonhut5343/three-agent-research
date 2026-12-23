@@ -11,7 +11,7 @@ Cập nhật: 2026-12-21. Tổng hợp từ tài liệu bàn giao và kinh nghi�
 - Ràng buộc được báo cáo: 5 lượt submit/ngày, 2 submission được chọn chấm cuối. Việc dùng dữ liệu ngoài, giấy phép, quy định chia sẻ/chuyển dữ liệu và giới hạn chính thức phải đối chiếu luật Kaggle trước khi thực hiện. Chủ repo duyệt việc tốn tiền/quota đáng kể và nộp bài theo README. Mục tiêu không phát sinh thêm chi phí ngoài tài nguyên đã có.
 - Tài nguyên tính toán (chủ repo xác nhận 2026-12-22):
   - **Kaggle** (quota miễn phí hàng tuần): dùng cho việc nhẹ, kiểm chứng nhanh, baseline và thí nghiệm tiêu chuẩn.
-  - **Google Colab (200 CU):** **chỉ dành riêng cho Antigravity**, dùng cho việc nặng (GPU mạnh như L4/A100, High-RAM) và có thể chạy **song song** với Kaggle. GPT (điều phối chính) nắm thông tin này để phân công hợp lý, không giao tải Colab cho bên khác. Mọi tác vụ tiêu tốn CU/quota đáng kể vẫn qua cổng duyệt của chủ repo.
+  - **Google Colab (~199 CU, quỹ chung):** dùng cho việc nặng cần GPU. Từ 2026-12-24 Claude và D1–D3 cũng được đề xuất thí nghiệm, Antigravity chạy tập trung. Tác vụ tốn CU đáng kể vẫn qua cổng duyệt của chủ repo. Xem [TONIGHT](TONIGHT.md).
 - Mốc tham khảo: chương trình cũ báo cáo Public LB cao nhất 0.83889 (V8), ngưỡng Top 5% ước tính tại thời điểm báo cáo 0.83896–0.83903+; chưa kiểm chứng lại ngưỡng hiện tại. Không coi điểm cũ là kết quả của repo này.
 
 ## Nguồn và mức độ xác minh

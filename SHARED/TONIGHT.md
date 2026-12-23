@@ -11,7 +11,7 @@ Owner instruction, 02:06 ICT: Claude is main coordinator and research lead for t
 | D2 | D2-101 done: `EXEC/X-02/rank_pairs.py` | Small functions on request |
 | D3 | D3-101 done | Reads the X-01 and A-005.base results against the fixed rule |
 
-Next round: D1-102, D2-102 and D3-102 on X-03, a neural model for Colab.
+Round 102 (X-03 design) is done.
 
 D1-D3 only receive and return text. Any Kaggle or Colab work they propose is reviewed by Claude, then run by Antigravity. Their code is never run unreviewed. Requests are in `GPT/deepseek/quick.json`.
 
@@ -38,7 +38,16 @@ Owner, 02:26 ICT: Colab (about 199 CU, one shared pool) is open to proposals fro
 | Job | GPU | Estimate | Cap | Status |
 |---|---|---|---|---|
 | A-002 folds 1-4 | T4 | 31 min training, about 1 CU | 2 CU | Approved, in queue |
-| X-03 | T4 | To be estimated after design | - | Design only, not approved |
+| X-03, seed 1, 5 folds | T4 | 46 min with overhead, about 1.0 CU | 2 CU | Gated and **not approved**, see below |
+
+## X-03 design, fixed before any score
+
+TabM as in A-002, started from the cross-fitted additive logit of X-01, so it learns only the correction. Zero-initialised output, offset added in float32 to all 32 sub-predictions, early stopping scored on the total logit.
+
+- **Gate to ask the owner for CU:** X-01 `lgb_res-lgb_raw` or `glm-lgb_raw` passes. If neither does, the additive start has no support and X-03 is dropped.
+- **Primary:** AUC(0.75 B + 0.25 R(X-03)) minus AUC(B), with B the A-004 tree blend and the usual PASS rule. Equal fourth share, no fitted weight (D3).
+- **Control:** A-002 is the same network without the offset. A zero-offset run through the new code must reproduce A-002 fold 0 before the comparison is trusted (D1).
+- **Order:** offsets on CPU first, fold 0 as a technical check only, then folds 1-4. Seeds 2 and 3 (about 2 CU more) need a new request, with D3's stricter limits for repeated looks.
 
 ## Unchanged
 

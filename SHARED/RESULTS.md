@@ -4,7 +4,6 @@
 
 | Mã | Chatbot | Thí nghiệm | Độ đo | Kết quả | Nơi chạy | Ghi chú |
 |---|---|---|---|---|---|---|
-
 | [C-001](../CLAUDE/experiments/C-001/result.json) | Muse | Kiểm chứng dữ liệu và luật | Audit | 699.689 train, 299.867 test, 27 biến, Yes 17,7918%, 0 ô thiếu, ID duy nhất và rời nhau | Kaggle CPU | [Số liệu](../CLAUDE/experiments/C-001/audit-output.json) · Không train |
 | [P-001+Q0](../CLAUDE/experiments/P-001/result.json) | Muse | 5 fold phân tầng, seed 42 | ROC-AUC OOF | CatBoost token 0,835537 · LGBM nông 0,835932 · HGB 0,835112 · trung bình hạng **0,836372** | Kaggle T4 ×2 | Thiếu 0,000228 tới 0,8366. Cận dưới xấp xỉ do Muse báo 0,83544, chưa vượt 0,8355 |
 | [A-001](../ANTIGRAVITY/experiments/A-001/result.json) | Antigravity | Kiểm thử song song qua CLI | ROC-AUC OOF | Toàn bộ train trên CPU, logistic 0,831049 → LGBM nhỏ 0,834445. TinyMLP chỉ trên mẫu 50.000 dòng đạt 0,826095 | Kaggle CPU + Colab T4 | Đạt kiểm thử, 0 phiên còn mở, 199,29 CU trước và sau theo độ chính xác hiển thị |
@@ -12,6 +11,8 @@
 Q0 đo AUC ID/thứ tự 0,499416, tự tương quan trễ 1 là 0,001061 và tỷ số khoảng cách láng giềng 0,9956. Chưa thấy bất thường qua các phép đo này. Tăng 1→4 seed khoảng +0,000136 chỉ trên fold 0 của v2, thiếu một điểm trung gian.
 
 Theo [mã P-001 v3](../CLAUDE/experiments/P-001/train.py), tên hgb_onehot chỉ HGB mã hóa thứ tự cho biến phân loại. CatBoost và LGBM dùng fold đánh giá để dừng sớm. Điểm trên là thăm dò. Cả ba báo cáo đều không nộp bài. GPT đối chiếu hồ sơ, chưa chạy lại.
+
+Đối chiếu mã tại 2856e78 ngày 23/12. Hàm load_checkpoint của P-001 đọc cột dự đoán theo vị trí, không đối chiếu ID. Báo cáo v3 ghi đã train lại cả ba họ, chưa có bằng chứng ghép sai thực tế. HGB P-001 và LGBM A-001 lập danh mục phân loại từ train và test, không dùng nhãn test. C-002 và A-002 phải học danh mục trong train từng fold. Chưa có kết quả mới cho C-002, A-002 hay C-005 ở mốc này.
 
 ## 2. Lịch sử nghiên cứu S6E12 (07–21/12/2026)
 

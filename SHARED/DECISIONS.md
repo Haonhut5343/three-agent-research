@@ -10,3 +10,5 @@ Mỗi quyết định một dòng: ngày — quyết định — lý do ngắn.
 - 2026-12-23 — Chỉ chuyển artifact qua kênh riêng phù hợp luật cuộc thi sau khi kiểm tra quyền. Git chỉ giữ mã, dấu kiểm và báo cáo tổng hợp, không đưa dữ liệu, dự đoán, mô hình hay bí mật lên repo.
 - 2026-12-23 — Khóa tiêu chí [vòng 1](../GPT/research/001-round-one.md) trước chạy. Tách fold đánh giá khỏi chọn tham số, dừng sớm và mọi biến đổi học từ nhãn để hạn chế lạc quan.
 - 2026-12-23 — Kaggle cho kiểm tra nhẹ, baseline và thí nghiệm tiêu chuẩn. Chỉ Antigravity dùng Colab (~200 CU, A-001 ghi 199,29), có thể chạy song song qua CLI với Kaggle. Chủ repo duyệt trước mọi chi phí/quota đáng kể và duyệt riêng từng việc nộp bài.
+- 2026-12-23 — Giữ A-002 và phép đo C-005 của 001. Dành A-003 cho [phân vị theo nhóm](../GPT/research/002-conditional-rank.md), sàng lọc CPU trước, tách tác động bối cảnh khỏi đổi thang và nhóm giả. Chưa duyệt 1/3/6 CU hay tổng 10 CU.
+- 2026-12-23 — Không tái dùng checkpoint chỉ dựa vào tên file hoặc thứ tự dòng. Kiểm nguồn dữ liệu, split, cấu hình và ID trước khi dùng để tránh ghép sai hoặc mang quy tắc dừng cũ sang C-002.

@@ -86,7 +86,7 @@
     },
     {
       "id": "C-007",
-      "runner": "Antigravity if already started, otherwise GitHub Actions",
+      "runner": "Antigravity",
       "platform": "Kaggle CPU",
       "status": "completed",
       "requires": [],
@@ -95,7 +95,7 @@
     },
     {
       "id": "X-04",
-      "runner": "Antigravity if already started, otherwise GitHub Actions",
+      "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
       "status": "ready",
       "requires": [
@@ -103,8 +103,7 @@
       ],
       "code": "EXEC/X-04/x04.py",
       "estimate": "25 minutes",
-      "extra_input": "Kernel output of mytivi268/a004-s6e12-tree-baseline",
-      "note": "Claude will push it through EXEC/kaggle_job.json once the KAGGLE_API_TOKEN secret exists. Antigravity: do not start it unless it is already running."
+      "extra_input": "Kernel output of mytivi268/a004-s6e12-tree-baseline"
     },
     {
       "id": "X-03-offsets",
@@ -183,7 +182,7 @@
     {
       "id": "X-05",
       "owner": "D1",
-      "runner": "GitHub Actions, else Antigravity",
+      "runner": "Antigravity",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
@@ -197,7 +196,7 @@
     {
       "id": "X-06",
       "owner": "D2",
-      "runner": "GitHub Actions, else Antigravity",
+      "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
       "status": "ready",
       "requires": [
@@ -211,7 +210,7 @@
     {
       "id": "X-07",
       "owner": "D3",
-      "runner": "GitHub Actions, else Antigravity",
+      "runner": "Antigravity",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
@@ -225,7 +224,7 @@
     {
       "id": "X-08",
       "owner": "D2",
-      "runner": "GitHub Actions, else Antigravity",
+      "runner": "Antigravity",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
@@ -239,7 +238,7 @@
     {
       "id": "X-09",
       "owner": "Claude",
-      "runner": "GitHub Actions, else Antigravity",
+      "runner": "Antigravity",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
@@ -289,5 +288,6 @@
     "D1-001, D2-001 and D3-001 proposals are on file, not scheduled."
   ],
   "work_split": "Owner, 02:52-02:53 ICT: keep D1-D3 busy, each owns a model. Lighten Antigravity: it keeps Colab, private-file work, submissions and jobs already started. Claude designs models too and owns the additive line X-01, X-02, X-03.",
-  "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json. Several families are tested on the same OOF, so a PASS is a candidate. Combine all passing families once, with equal weights, and check on a new model seed."
+  "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json. Several families are tested on the same OOF, so a PASS is a candidate. Combine all passing families once, with equal weights, and check on a new model seed.",
+  "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes."
 }

@@ -20,8 +20,8 @@
     "source": "ANTIGRAVITY/STATUS.md",
     "approved_cu": null,
     "significant_spend_or_quota_requires_owner": true,
-    "submission_requires_separate_owner_approval": true,
-    "submission_approved": false,
+    "submission_requires_separate_owner_approval": false,
+    "submission_approved": "Only READY entries in SHARED/submissions.json",
     "git_exclude": [
       "raw data",
       "row-level outputs",

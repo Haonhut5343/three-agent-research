@@ -30,6 +30,8 @@ Owner, 02:26 ICT: Antigravity runs this queue in its current chat session, on th
 
 5. **M-001: make the repo English and agent-first.** Status: **READY**. Do it while steps 1-3 run, on branch `migrate-en`. Full spec: [migration.json](migration.json).
 
+6. **Submission S-01.** Status: **READY**, any time. Follow `upload_steps` in [submissions.json](submissions.json) exactly. Only entries marked READY there may be uploaded.
+
 ## Colab pool
 
 Owner, 02:26 ICT: Colab (about 199 CU, one shared pool) is open to proposals from Claude and D1-D3, no longer Antigravity only.
@@ -53,7 +55,7 @@ TabM as in A-002, started from the cross-fitted additive logit of X-01, so it le
 
 ## Unchanged
 
-No submission without separate owner approval. No row-level data, predictions, models or secrets in Git. A-003.mc still needs its result gate and a Colab cap from the owner. D1-001, D2-001 and D3-001 stay on file and are not scheduled tonight.
+Submissions: only through [submissions.json](submissions.json), decided by Claude under the owner's 02:33 ICT authority. Final picks need the owner. No row-level data, predictions, models or secrets in Git. A-003.mc still needs its result gate and a Colab cap from the owner. D1-001, D2-001 and D3-001 stay on file and are not scheduled tonight.
 
 ## Review outcome, D round 101
 

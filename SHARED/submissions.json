@@ -1,0 +1,32 @@
+{
+  "competition": "playground-series-s6e12",
+  "authority": "Owner, 2026-12-24 02:33 ICT: Claude may decide submissions when the evidence is sound. Antigravity uploads only entries below with status READY. Nobody else submits.",
+  "rules": [
+    "A file qualifies only with a full honest 5-fold OOF on the official split, matching digest, and its test file from the same run.",
+    "A challenger must PASS against the current best file by the fixed rule: delta >= 0.0001, lower95 > 0, at least 4 of 5 folds up.",
+    "At most 2 submissions per UTC day and 8 in total from this repo, although Kaggle allows 5 per day.",
+    "Public score never selects features, epochs, weights or thresholds. The public part is about 60000 rows, so the standard error of a paired difference is about 3.4 times the OOF one.",
+    "Prefer OOF order over public order unless the public difference exceeds 1.96 times that rescaled standard error.",
+    "Final picks: one safest file by OOF, one qualified file with clearly different errors. The owner confirms the 2 final picks before the deadline 2026-12-31 23:59 UTC.",
+    "No external predictions and no files from the V0-V8 programme."
+  ],
+  "upload_steps": [
+    "Recompute SHA-256 of the file and compare with the entry. Stop on any mismatch.",
+    "Check header id,attrition, 299867 rows, unique ids equal to test.csv, finite values, no missing.",
+    "Run kaggle competitions submissions -c playground-series-s6e12 and count today's uploads. Stop if this would be the third of the UTC day.",
+    "Upload once. If the command fails or the outcome is unclear, list submissions before any retry.",
+    "Write public score, time and any error to ANTIGRAVITY/submissions-log.json."
+  ],
+  "queue": [
+    {
+      "id": "S-01",
+      "status": "READY",
+      "file": "a004_test_B.csv",
+      "sha256": "366dffded822c59c66752cd705f5870ab329d7415949591763f778ebcbedb148",
+      "message": "S-01 A-004 tree rank blend B, OOF 0.836028",
+      "oof_auc": 0.836028,
+      "question": "What is the public score offset for an honest OOF of 0.836028? This is a calibration file and is not expected to beat the reported historical best of 0.83889."
+    }
+  ],
+  "next_candidates": ["A-005.base blend if it passes against B", "X-01 winner if it passes against lgb_raw and then against B"]
+}

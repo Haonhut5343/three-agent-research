@@ -920,6 +920,57 @@
         "Below the 0.0001 threshold. Two unbagged newcomers in nine members have limited weight. Retested with bagged second-generation models in V-10."
       ],
       "source": "ANTIGRAVITY/experiments/V-09/v09_result.json"
+    },
+    {
+      "id": "X-25",
+      "what": "X-23 with 4 leaves and 12 encoded pairs",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836694,
+        "ref_plus_model": {
+          "delta": 0.000209,
+          "lower95": 0.000181,
+          "upper95": 0.000237,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-25/x25_glmstart_12pairs_result.json"
+    },
+    {
+      "id": "X-26",
+      "what": "CatBoost depth 4 from the X-23 start",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836502,
+        "ref_plus_model": {
+          "delta": 0.000207,
+          "lower95": 0.000176,
+          "upper95": 0.000239,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-26/x26_cat_from_start_result.json"
+    },
+    {
+      "id": "X-27",
+      "what": "Linear-leaf LightGBM from the X-23 start",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836555,
+        "ref_plus_model": {
+          "delta": 0.000204,
+          "lower95": 0.000173,
+          "upper95": 0.000234,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-27/x27_linear_from_start_result.json"
     }
   ],
   "submissions": [

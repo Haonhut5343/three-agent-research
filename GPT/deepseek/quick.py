@@ -14,7 +14,7 @@ def request(key, text, url=URL):
     """Streamed call, so long thinking does not hit a read timeout. Raises ValueError with the real reason."""
     for limit in LIMITS:
         body = json.dumps(dict(model=MODEL, max_tokens=limit, stream=True, messages=[dict(role="user", content=text)])).encode()
-        for attempt in range(3):
+        for attempt in range(5):
             if remaining() < DEADLINE:
                 raise ValueError("promotion cutoff")
             req = urllib.request.Request(url, body, {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
@@ -39,12 +39,15 @@ def request(key, text, url=URL):
             except urllib.error.HTTPError as e:
                 if e.code in (400, 413, 422):
                     break  # limit probably not accepted, try the next one
-                if e.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                why = e.read(600).decode("utf8", "replace").replace(key, "<key>").replace("\n", " ")
+                wait = {k: v for k, v in e.headers.items() if k.lower() == "retry-after" or "ratelimit" in k.lower()}
+                print(f"  HTTP {e.code} at limit {limit}, attempt {attempt + 1}: {why} {wait}", flush=True)
+                if e.code not in (429, 500, 502, 503, 504) or attempt == 4:
                     raise ValueError(f"HTTP {e.code}") from None
             except OSError as e:
-                if attempt == 2:
+                if attempt == 4:
                     raise ValueError(f"network {type(e).__name__} after {round(time.time() - t0)}s") from None
-            time.sleep(10 * 2**attempt)
+            time.sleep(20 * 2**attempt)
     raise ValueError("every token limit was rejected")
 
 
@@ -80,6 +83,7 @@ def main():
         return True
 
     def lane(worker):  # tasks of one worker run one after another, workers run side by side
+        time.sleep(20 * (int(worker[1]) - 1))  # spread the first calls
         return all([one(t) for t in cfg["tasks"] if t.startswith(worker)])
 
     workers = sorted({t[:2] for t in cfg["tasks"]})

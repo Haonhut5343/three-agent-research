@@ -22,6 +22,29 @@
       "repo_daily_cap_utc": 2,
       "kaggle_remaining_today": 4,
       "error": null
+    },
+    {
+      "id": "S-03",
+      "ref": 60380765,
+      "status": "COMPLETE",
+      "utc_time": "2026-12-24T07:17:59Z",
+      "file": "combined_test.csv",
+      "sha256": "175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063",
+      "rows": 299867,
+      "header": [
+        "id",
+        "attrition"
+      ],
+      "description": "S-03 seven-model equal blend, OOF 0.836802",
+      "oof_auc": 0.8368024126153668,
+      "public_score": 0.83827,
+      "public_minus_oof": 0.0014675873846332,
+      "public_gain_vs_s02": 0.00024,
+      "oof_gain_vs_s02": 0.000271207758146,
+      "uploads_used_today_utc": 2,
+      "repo_daily_cap_utc": 2,
+      "kaggle_remaining_today": 3,
+      "error": null
     }
   ]
 }

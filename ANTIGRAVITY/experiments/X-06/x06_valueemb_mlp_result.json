@@ -1,0 +1,100 @@
+{
+ "experiment": "x06_valueemb_mlp",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x06_valueemb_mlp": 0.8344280336880128,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8365509384808248
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 1.9733469983851393e-05,
+   "mean_fold_delta": 2.576210751927821e-05,
+   "lower95": -3.1267209890277146e-05,
+   "upper95": 7.073414985797992e-05,
+   "fold_deltas": [
+    -3.6177947190241255e-06,
+    -9.008123805531731e-05,
+    8.273900071409379e-05,
+    9.99645312261821e-05,
+    3.98060384304566e-05
+   ],
+   "folds_up": 3,
+   "verdict": "REJECT"
+  },
+  "x06_valueemb_mlp-lgb_te": {
+   "delta": -0.0016543312616524863,
+   "mean_fold_delta": -0.001575624994770708,
+   "lower95": -0.0018795573876092923,
+   "upper95": -0.0014291051356956803,
+   "fold_deltas": [
+    -0.0017315407244992143,
+    -0.0020598021767294084,
+    -0.001332726990656119,
+    -0.0011666673393230242,
+    -0.0015873877426457739
+   ],
+   "folds_up": 0,
+   "verdict": "REJECT"
+  }
+ },
+ "spearman_with_ref": 0.9897582830894953,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.834329,
+   "sec": 21.7,
+   "info": {
+    "best_iteration": 2,
+    "best_epoch": 2,
+    "val_auc": 0.8327383683886908
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.834446,
+   "sec": 14.8,
+   "info": {
+    "best_iteration": 2,
+    "best_epoch": 2,
+    "val_auc": 0.8361938379413312
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.833899,
+   "sec": 14.8,
+   "info": {
+    "best_iteration": 2,
+    "best_epoch": 2,
+    "val_auc": 0.8387586280881807
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.835556,
+   "sec": 14.7,
+   "info": {
+    "best_iteration": 2,
+    "best_epoch": 2,
+    "val_auc": 0.834386878153403
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.834325,
+   "sec": 14.8,
+   "info": {
+    "best_iteration": 2,
+    "best_epoch": 2,
+    "val_auc": 0.8315940336582588
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 1.8
+}

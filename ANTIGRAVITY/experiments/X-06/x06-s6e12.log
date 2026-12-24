@@ -1,0 +1,133 @@
+[{"stream_name":"stderr","time":43.487655622,"data":"/kaggle/src/script.py:276: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":43.487696414,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=gpu)\n"}
+,{"stream_name":"stderr","time":43.561446812,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":43.561473892,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":46.154365526,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":46.154421113,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":46.19047618,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":46.190505477,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":47.96190056,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":47.961932294,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":47.983506636,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":47.983533076,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":49.766254383,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":49.766284167,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":49.786467284,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":49.786490332,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":51.593077324,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":51.593110666,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":51.611976403,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":51.612002145,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":53.504484852,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":53.504528715,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":54.210234655,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":54.210281701,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stdout","time":56.177710809,"data":"{\"fold\": 0, \"auc\": 0.834329, \"sec\": 21.7, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8327383683886908}}\n"}
+,{"stream_name":"stderr","time":59.802054778,"data":"/kaggle/src/script.py:276: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":59.802094605,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=gpu)\n"}
+,{"stream_name":"stderr","time":59.802926616,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":59.80294315,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":61.707016703,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":61.707069642,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":61.729270996,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":61.72929996,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":63.485004311,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":63.485042729,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":63.506595138,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":63.506622355,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":65.28151818,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":65.28155765,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":65.301202658,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":65.3012279,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":67.085238906,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":67.085273844,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":67.104077286,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":67.104101422,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":68.861358689,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":68.861390223,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":69.49153763,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":69.491586812,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stdout","time":71.454906442,"data":"{\"fold\": 1, \"auc\": 0.834446, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8361938379413312}}\n"}
+,{"stream_name":"stderr","time":75.057039093,"data":"/kaggle/src/script.py:276: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":75.057097009,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=gpu)\n"}
+,{"stream_name":"stderr","time":75.057860606,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":75.05787248,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":76.906205971,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":76.906243151,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":76.929362805,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":76.929393219,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":78.697953695,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":78.69799178,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":78.719652066,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":78.719681445,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":80.484551436,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":80.484587565,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":80.503759502,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":80.503787725,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":82.326035887,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":82.327752489,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":82.346516072,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":82.346537251,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":84.100115102,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":84.100180346,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":84.729790134,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":84.729824597,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stdout","time":86.679583264,"data":"{\"fold\": 2, \"auc\": 0.833899, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8387586280881807}}\n"}
+,{"stream_name":"stderr","time":90.302087042,"data":"/kaggle/src/script.py:276: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":90.302148717,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=gpu)\n"}
+,{"stream_name":"stderr","time":90.302815307,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":90.302823481,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":92.099977005,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":92.100011085,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":92.120206056,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":92.120228921,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":93.864228611,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":93.864257375,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":93.885132627,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":93.885153173,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":95.629156925,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":95.629213731,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":95.648517366,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":95.648552409,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":97.380520343,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":97.380675292,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":97.401197427,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":97.40122671,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":99.160960259,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":99.160995952,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":99.799889738,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":99.799936826,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stdout","time":101.789207854,"data":"{\"fold\": 3, \"auc\": 0.835556, \"sec\": 14.7, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.834386878153403}}\n"}
+,{"stream_name":"stderr","time":105.397015674,"data":"/kaggle/src/script.py:276: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":105.397054856,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=gpu)\n"}
+,{"stream_name":"stderr","time":105.397797792,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":105.397810844,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":107.180366188,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":107.180434646,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":107.202002608,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":107.202024241,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":108.965794263,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":108.965832206,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":108.987280344,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":108.987303814,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":110.860968831,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":110.861004472,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":110.888360051,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":110.888380747,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":112.658325989,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":112.658370913,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":112.678944298,"data":"/kaggle/src/script.py:286: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":112.678971744,"data":"  with torch.cuda.amp.autocast(enabled=gpu):\n"}
+,{"stream_name":"stderr","time":114.435037419,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":114.435080209,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stderr","time":115.073314473,"data":"/kaggle/src/script.py:249: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":115.073349665,"data":"  with torch.cuda.amp.autocast(enabled=(dev.type == \"cuda\")):\n"}
+,{"stream_name":"stdout","time":117.006688861,"data":"{\"fold\": 4, \"auc\": 0.834325, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8315940336582588}}\n"}
+,{"stream_name":"stdout","time":123.248282611,"data":"MODEL_RESULT={\"experiment\": \"x06_valueemb_mlp\", \"seed\": 1001, \"split_digest\": \"6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67\", \"oof_auc\": {\"x06_valueemb_mlp\": 0.8344280336880128, \"x01_blend\": 0.836531205010841, \"x01_lgb_raw\": 0.8358233444537415, \"x01_lgb_te\": 0.8360823649496653, \"x01_lgb_res\": 0.8358412084009322, \"ref_plus_model\": 0.8365509384808248}, \"comparisons\": {\"ref_plus_model-ref\": {\"delta\": 1.9733469983851393e-05, \"mean_fold_delta\": 2.576210751927821e-05, \"lower95\": -3.1267209890277146e-05, \"upper95\": 7.073414985797992e-05, \"fold_deltas\": [-3.6177947190241255e-06, -9.008123805531731e-05, 8.273900071409379e-05, 9.99645312261821e-05, 3.98060384304566e-05], \"folds_up\": 3, \"verdict\": \"REJECT\"}, \"x06_valueemb_mlp-lgb_te\": {\"delta\": -0.0016543312616524863, \"mean_fold_delta\": -0.001575624994770708, \"lower95\": -0.0018795573876092923, \"upper95\": -0.0014291051356956803, \"fold_deltas\": [-0.0017315407244992143, -0.0020598021767294084, -0.001332726990656119, -0.0011666673393230242, -0.0015873877426457739], \"folds_up\": 0, \"verdict\": \"REJECT\"}}, \"spearman_with_ref\": 0.9897582830894953, \"folds\": [{\"fold\": 0, \"auc\": 0.834329, \"sec\": 21.7, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8327383683886908}}, {\"fold\": 1, \"auc\": 0.834446, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8361938379413312}}, {\"fold\": 2, \"auc\": 0.833899, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8387586280881807}}, {\"fold\": 3, \"auc\": 0.835556, \"sec\": 14.7, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.834386878153403}}, {\"fold\": 4, \"auc\": 0.834325, \"sec\": 14.8, \"info\": {\"best_iteration\": 2, \"best_epoch\": 2, \"val_auc\": 0.8315940336582588}}], \"submitted\": false, \"minutes\": 1.8}\n"}
+,{"stream_name":"stderr","time":128.717145145,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":128.717175321,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":128.981460348,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":128.981484597,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":130.416088371,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":131.55165037,"data":"[NbConvertApp] Writing 376885 bytes to __results__.html\n"}
+]

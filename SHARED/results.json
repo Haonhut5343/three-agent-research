@@ -749,6 +749,26 @@
         "Blend, bagging and stack all end near 0.83686. This feature set is close to its ceiling."
       ],
       "source": "ANTIGRAVITY/experiments/V-06/v06_result.json"
+    },
+    {
+      "id": "X-20",
+      "what": "CatBoost student with soft labels on test rows",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836424,
+        "ref_plus_model": {
+          "delta": 0.000137,
+          "lower95": 0.00011,
+          "upper95": 0.000165,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "reading": [
+        "Best single unbagged model so far (0.836424 against 0.836272 for X-10)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-20/x20_cat_student_result.json"
     }
   ],
   "submissions": [
@@ -759,6 +779,13 @@
       "public_auc": 0.83803,
       "public_minus_oof": 0.001499,
       "note": "0.00086 below the reported historical best 0.83889."
+    },
+    {
+      "id": "S-03",
+      "oof_auc": 0.836802,
+      "public_auc": 0.83827,
+      "public_minus_oof": 0.001468,
+      "note": "Public gain over S-02 0.00024, OOF gain 0.000271. The offset is stable, so OOF is a usable guide. 0.00062 below the reported historical best."
     }
   ]
 }

@@ -41,13 +41,14 @@
     },
     {
       "id": "S-03",
-      "status": "READY",
+      "status": "DONE",
       "file": "combined_test.csv from V-02 batch 3",
       "sha256": "175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063",
       "message": "S-03 seven-model equal blend, OOF 0.836802",
       "oof_auc": 0.836802,
       "question": "Does an OOF gain of 0.000271 over S-02 appear on the public board?",
-      "note": "Second and last upload of UTC day 2026-12-24 under the repo cap."
+      "note": "Second and last upload of UTC day 2026-12-24 under the repo cap.",
+      "public_score": 0.83827
     }
   ],
   "next_candidates": [

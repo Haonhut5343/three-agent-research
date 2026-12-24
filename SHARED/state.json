@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T06:45Z",
+  "updated_utc": "2026-12-24T07:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -50,15 +50,16 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "X-19"
+      "X-19",
+      "X-21",
+      "B5-X-19"
     ],
     "kaggle_gpu": [
-      "X-20"
+      "B5-X-20"
     ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "S-03",
       "V-07"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
@@ -572,7 +573,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x20.py",
       "what": "CatBoost student, same idea",
@@ -605,11 +606,68 @@
       "id": "S-03",
       "runner": "Antigravity",
       "platform": "Kaggle CLI",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "V-02"
       ],
       "action": "Follow SHARED/submissions.json."
+    },
+    {
+      "id": "X-21",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x21.py",
+      "what": "LightGBM on several resolutions of target encoding",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "B5-X-20",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x20b5.py",
+      "what": "X-20 bagged over 5 inner splits",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/teb5-s6e12",
+        "mytivi268/resb5-s6e12",
+        "mytivi268/x05b5-s6e12",
+        "mytivi268/x10b5-s6e12",
+        "mytivi268/x12b5-s6e12",
+        "mytivi268/x18b5-s6e12"
+      ]
+    },
+    {
+      "id": "B5-X-19",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-19"
+      ],
+      "start_if": "X-19 ref_plus_model-ref is PASS with z >= 2.58",
+      "code": "EXEC/kernels/x19b5.py",
+      "what": "X-19 bagged over 5 inner splits",
+      "estimate": "90 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/teb5-s6e12",
+        "mytivi268/resb5-s6e12",
+        "mytivi268/x05b5-s6e12",
+        "mytivi268/x10b5-s6e12",
+        "mytivi268/x12b5-s6e12",
+        "mytivi268/x18b5-s6e12"
+      ]
     }
   ],
   "x03_design": {

@@ -1,0 +1,220 @@
+{
+ "experiment": "x26_cat_from_start_b5",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x26_cat_from_start_b5": 0.8365911387197849,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8367448218307787
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.00021361681993770087,
+   "mean_fold_delta": 0.00021374017183048988,
+   "lower95": 0.00018297894896988784,
+   "upper95": 0.0002442546909055139,
+   "fold_deltas": [
+    0.0002335621316859049,
+    0.00014161787948108184,
+    0.00025486565158039376,
+    0.0002158657810653608,
+    0.00022278941533970809
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x26_cat_from_start_b5-lgb_te": {
+   "delta": 0.0005087737701195971,
+   "mean_fold_delta": 0.000508174159015029,
+   "lower95": 0.0003711554982229121,
+   "upper95": 0.0006463920420162821,
+   "fold_deltas": [
+    0.0006197772546836511,
+    0.00023361904160090763,
+    0.0005847026940851707,
+    0.0005664561340729124,
+    0.0005363156706325034
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  }
+ },
+ "spearman_with_ref": 0.996148536545248,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.836681,
+   "bag_auc": [
+    0.83653,
+    0.836438,
+    0.836592,
+    0.836471,
+    0.83655
+   ],
+   "sec": 383.4,
+   "info": [
+    {
+     "best_iteration": 1923,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2099,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2092,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2302,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2109,
+     "device": "GPU"
+    }
+   ]
+  },
+  {
+   "fold": 1,
+   "auc": 0.83674,
+   "bag_auc": [
+    0.836636,
+    0.836666,
+    0.836722,
+    0.836369,
+    0.836559
+   ],
+   "sec": 354.0,
+   "info": [
+    {
+     "best_iteration": 1707,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2019,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1903,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 939,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1858,
+     "device": "GPU"
+    }
+   ]
+  },
+  {
+   "fold": 2,
+   "auc": 0.835816,
+   "bag_auc": [
+    0.835794,
+    0.83562,
+    0.83562,
+    0.835549,
+    0.835568
+   ],
+   "sec": 384.2,
+   "info": [
+    {
+     "best_iteration": 2244,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1820,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2555,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2812,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1093,
+     "device": "GPU"
+    }
+   ]
+  },
+  {
+   "fold": 3,
+   "auc": 0.837289,
+   "bag_auc": [
+    0.837135,
+    0.837292,
+    0.837013,
+    0.837074,
+    0.83711
+   ],
+   "sec": 384.5,
+   "info": [
+    {
+     "best_iteration": 1363,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2113,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2283,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1904,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2532,
+     "device": "GPU"
+    }
+   ]
+  },
+  {
+   "fold": 4,
+   "auc": 0.836449,
+   "bag_auc": [
+    0.836351,
+    0.836304,
+    0.836313,
+    0.836286,
+    0.836254
+   ],
+   "sec": 376.2,
+   "info": [
+    {
+     "best_iteration": 1793,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1580,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2228,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 1757,
+     "device": "GPU"
+    },
+    {
+     "best_iteration": 2063,
+     "device": "GPU"
+    }
+   ]
+  }
+ ],
+ "submitted": false,
+ "minutes": 31.9
+}

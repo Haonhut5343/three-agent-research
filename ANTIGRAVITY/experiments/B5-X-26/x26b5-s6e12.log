@@ -1,0 +1,58 @@
+[{"stream_name":"stderr","time":73.782949193,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":106.176395494,"data":"{\"fold\": 0, \"bag\": 0, \"auc\": 0.83653, \"sec\": 76.0, \"info\": {\"best_iteration\": 1923, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":149.611206342,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":183.903602564,"data":"{\"fold\": 0, \"bag\": 1, \"auc\": 0.836438, \"sec\": 77.4, \"info\": {\"best_iteration\": 2099, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":224.709323509,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":259.824340484,"data":"{\"fold\": 0, \"bag\": 2, \"auc\": 0.836592, \"sec\": 75.6, \"info\": {\"best_iteration\": 2092, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":300.146491697,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":338.316360245,"data":"{\"fold\": 0, \"bag\": 3, \"auc\": 0.836471, \"sec\": 78.1, \"info\": {\"best_iteration\": 2302, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":379.631558417,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":415.0165686,"data":"{\"fold\": 0, \"bag\": 4, \"auc\": 0.83655, \"sec\": 76.3, \"info\": {\"best_iteration\": 2109, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":455.246275462,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":484.926176342,"data":"{\"fold\": 1, \"bag\": 0, \"auc\": 0.836636, \"sec\": 69.5, \"info\": {\"best_iteration\": 1707, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":524.111466372,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":557.74921858,"data":"{\"fold\": 1, \"bag\": 1, \"auc\": 0.836666, \"sec\": 72.5, \"info\": {\"best_iteration\": 2019, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":601.531128696,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":634.454121227,"data":"{\"fold\": 1, \"bag\": 2, \"auc\": 0.836722, \"sec\": 76.4, \"info\": {\"best_iteration\": 1903, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":677.916639276,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":696.975486562,"data":"{\"fold\": 1, \"bag\": 3, \"auc\": 0.836369, \"sec\": 62.2, \"info\": {\"best_iteration\": 939, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":739.03620274,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":770.694253674,"data":"{\"fold\": 1, \"bag\": 4, \"auc\": 0.836559, \"sec\": 73.4, \"info\": {\"best_iteration\": 1858, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":817.132413389,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":854.237726275,"data":"{\"fold\": 2, \"bag\": 0, \"auc\": 0.835794, \"sec\": 83.1, \"info\": {\"best_iteration\": 2244, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":894.843280351,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":925.864420383,"data":"{\"fold\": 2, \"bag\": 1, \"auc\": 0.83562, \"sec\": 71.3, \"info\": {\"best_iteration\": 1820, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":967.454531722,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1008.536533781,"data":"{\"fold\": 2, \"bag\": 2, \"auc\": 0.83562, \"sec\": 82.4, \"info\": {\"best_iteration\": 2555, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1048.230214344,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1092.032719676,"data":"{\"fold\": 2, \"bag\": 3, \"auc\": 0.835549, \"sec\": 83.2, \"info\": {\"best_iteration\": 2812, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1135.738506796,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1156.533252269,"data":"{\"fold\": 2, \"bag\": 4, \"auc\": 0.835568, \"sec\": 64.2, \"info\": {\"best_iteration\": 1093, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1198.913639236,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1223.804636127,"data":"{\"fold\": 3, \"bag\": 0, \"auc\": 0.837135, \"sec\": 66.9, \"info\": {\"best_iteration\": 1363, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1267.700952358,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1302.401266435,"data":"{\"fold\": 3, \"bag\": 1, \"auc\": 0.837292, \"sec\": 78.3, \"info\": {\"best_iteration\": 2113, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1344.467658241,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1381.954123522,"data":"{\"fold\": 3, \"bag\": 2, \"auc\": 0.837013, \"sec\": 79.2, \"info\": {\"best_iteration\": 2283, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1425.527157088,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1457.367101031,"data":"{\"fold\": 3, \"bag\": 3, \"auc\": 0.837074, \"sec\": 75.1, \"info\": {\"best_iteration\": 1904, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1501.844450733,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1542.750816267,"data":"{\"fold\": 3, \"bag\": 4, \"auc\": 0.83711, \"sec\": 85.0, \"info\": {\"best_iteration\": 2532, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1587.490130678,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1618.049418655,"data":"{\"fold\": 4, \"bag\": 0, \"auc\": 0.836351, \"sec\": 74.9, \"info\": {\"best_iteration\": 1793, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1660.999308033,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1688.588684489,"data":"{\"fold\": 4, \"bag\": 1, \"auc\": 0.836304, \"sec\": 70.2, \"info\": {\"best_iteration\": 1580, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1732.747163517,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1769.491064896,"data":"{\"fold\": 4, \"bag\": 2, \"auc\": 0.836313, \"sec\": 80.6, \"info\": {\"best_iteration\": 2228, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1813.479034259,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1843.013996058,"data":"{\"fold\": 4, \"bag\": 3, \"auc\": 0.836286, \"sec\": 73.2, \"info\": {\"best_iteration\": 1757, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stderr","time":1886.391507478,"data":"Default metric period is 5 because AUC is/are not implemented for GPU\n"}
+,{"stream_name":"stdout","time":1920.654853064,"data":"{\"fold\": 4, \"bag\": 4, \"auc\": 0.836254, \"sec\": 77.3, \"info\": {\"best_iteration\": 2063, \"device\": \"GPU\"}}\n"}
+,{"stream_name":"stdout","time":1927.126244145,"data":"MODEL_RESULT={\"experiment\": \"x26_cat_from_start_b5\", \"seed\": 1001, \"split_digest\": \"6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67\", \"oof_auc\": {\"x26_cat_from_start_b5\": 0.8365911387197849, \"x01_blend\": 0.836531205010841, \"x01_lgb_raw\": 0.8358233444537415, \"x01_lgb_te\": 0.8360823649496653, \"x01_lgb_res\": 0.8358412084009322, \"ref_plus_model\": 0.8367448218307787}, \"comparisons\": {\"ref_plus_model-ref\": {\"delta\": 0.00021361681993770087, \"mean_fold_delta\": 0.00021374017183048988, \"lower95\": 0.00018297894896988784, \"upper95\": 0.0002442546909055139, \"fold_deltas\": [0.0002335621316859049, 0.00014161787948108184, 0.00025486565158039376, 0.0002158657810653608, 0.00022278941533970809], \"folds_up\": 5, \"verdict\": \"PASS\"}, \"x26_cat_from_start_b5-lgb_te\": {\"delta\": 0.0005087737701195971, \"mean_fold_delta\": 0.000508174159015029, \"lower95\": 0.0003711554982229121, \"upper95\": 0.0006463920420162821, \"fold_deltas\": [0.0006197772546836511, 0.00023361904160090763, 0.0005847026940851707, 0.0005664561340729124, 0.0005363156706325034], \"folds_up\": 5, \"verdict\": \"PASS\"}}, \"spearman_with_ref\": 0.996148536545248, \"folds\": [{\"fold\": 0, \"auc\": 0.836681, \"bag_auc\": [0.83653, 0.836438, 0.836592, 0.836471, 0.83655], \"sec\": 383.4, \"info\": [{\"best_iteration\": 1923, \"device\": \"GPU\"}, {\"best_iteration\": 2099, \"device\": \"GPU\"}, {\"best_iteration\": 2092, \"device\": \"GPU\"}, {\"best_iteration\": 2302, \"device\": \"GPU\"}, {\"best_iteration\": 2109, \"device\": \"GPU\"}]}, {\"fold\": 1, \"auc\": 0.83674, \"bag_auc\": [0.836636, 0.836666, 0.836722, 0.836369, 0.836559], \"sec\": 354.0, \"info\": [{\"best_iteration\": 1707, \"device\": \"GPU\"}, {\"best_iteration\": 2019, \"device\": \"GPU\"}, {\"best_iteration\": 1903, \"device\": \"GPU\"}, {\"best_iteration\": 939, \"device\": \"GPU\"}, {\"best_iteration\": 1858, \"device\": \"GPU\"}]}, {\"fold\": 2, \"auc\": 0.835816, \"bag_auc\": [0.835794, 0.83562, 0.83562, 0.835549, 0.835568], \"sec\": 384.2, \"info\": [{\"best_iteration\": 2244, \"device\": \"GPU\"}, {\"best_iteration\": 1820, \"device\": \"GPU\"}, {\"best_iteration\": 2555, \"device\": \"GPU\"}, {\"best_iteration\": 2812, \"device\": \"GPU\"}, {\"best_iteration\": 1093, \"device\": \"GPU\"}]}, {\"fold\": 3, \"auc\": 0.837289, \"bag_auc\": [0.837135, 0.837292, 0.837013, 0.837074, 0.83711], \"sec\": 384.5, \"info\": [{\"best_iteration\": 1363, \"device\": \"GPU\"}, {\"best_iteration\": 2113, \"device\": \"GPU\"}, {\"best_iteration\": 2283, \"device\": \"GPU\"}, {\"best_iteration\": 1904, \"device\": \"GPU\"}, {\"best_iteration\": 2532, \"device\": \"GPU\"}]}, {\"fold\": 4, \"auc\": 0.836449, \"bag_auc\": [0.836351, 0.836304, 0.836313, 0.836286, 0.836254], \"sec\": 376.2, \"info\": [{\"best_iteration\": 1793, \"device\": \"GPU\"}, {\"best_iteration\": 1580, \"device\": \"GPU\"}, {\"best_iteration\": 2228, \"device\": \"GPU\"}, {\"best_iteration\": 1757, \"device\": \"GPU\"}, {\"best_iteration\": 2063, \"device\": \"GPU\"}]}], \"submitted\": false, \"minutes\": 31.9}\n"}
+,{"stream_name":"stderr","time":1930.281564645,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1930.281595608,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1930.581726296,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1930.581752806,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1933.603673309,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1934.199059573,"data":"[NbConvertApp] Writing 375862 bytes to __results__.html\n"}
+]

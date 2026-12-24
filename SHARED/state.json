@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T16:35Z",
+  "updated_utc": "2026-12-24T16:32Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -39,8 +39,8 @@
     "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 121: X-51 second-level network on per-column evidence",
-    "D5": "round 121: review of the second level"
+    "D4": "round 122: X-52 second-level CatBoost",
+    "D5": "round 122: review of the second level"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -1579,6 +1579,23 @@
         "mytivi268/s6e12-private-bank"
       ],
       "note": "Highest priority on the CPU."
+    },
+    {
+      "id": "X-51",
+      "owner": "D4, reviewed by Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-46"
+      ],
+      "code": "EXEC/kernels/x51.py",
+      "what": "X-28 network with the per-column evidence of X-46 (second level)",
+      "estimate": "about 10 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x46-s6e12"
+      ]
     }
   ],
   "x03_design": {

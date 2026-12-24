@@ -8,7 +8,8 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | C-007 | Can a classifier tell train from test? | Completed | No, AUC 0.497 |
 | X-02 | Pairs in the additive logit | Dropped, continued as X-09 | - |
 | X-04 | Renewed five-member tree blend | Ready | - |
-| X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Partly done | X-05, X-10, X-12 pass. X-06, X-07, X-13 do not |
+| X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Partly done | X-05, X-10, X-12 pass. X-06, X-07, X-08, X-09, X-13, X-14 do not |
+| X-17, X-18 | LightGBM and CatBoost with target encodings, started from the additive logit | Ready | - |
 | B5-* | The passing models bagged over 5 inner splits (`tools/build_kernel.py <name>:5`) | Ready | - |
 | X-16 | lgb_res with stronger ridge penalties | Ready | - |
 

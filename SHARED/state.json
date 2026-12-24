@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T05:25Z",
+  "updated_utc": "2026-12-24T05:35Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -51,16 +51,15 @@
     "kaggle_cpu": [
       "B5-res",
       "B5-X-12",
+      "X-17",
       "X-16",
       "B5-X-05",
       "B5-te",
       "B5-raw",
-      "X-09",
-      "X-14",
-      "X-11",
-      "X-08"
+      "X-11"
     ],
     "kaggle_gpu": [
+      "X-18",
       "B5-X-10",
       "X-04"
     ],
@@ -237,7 +236,7 @@
       "owner": "D2",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -251,7 +250,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -321,7 +320,7 @@
       "owner": "D2",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -351,7 +350,7 @@
         "X-01"
       ],
       "code": "EXEC/combine.py",
-      "action": "Run after each batch of finished models X-05 to X-14, with all finished folders. Commit combined_result.json to ANTIGRAVITY/experiments/V-02/, overwriting the older one. Keep combined_oof.csv and combined_test.csv private. Claude decides on the submission from the JSON."
+      "action": "Run after X-11, X-17 and X-18, with the folders of all finished X-05 to X-18 models. X-16 has its own test, leave it out. Commit combined_result.json to ANTIGRAVITY/experiments/V-02/, overwriting the older one. Keep both CSV files private."
     },
     {
       "id": "S-02",
@@ -475,6 +474,30 @@
       ],
       "code": "EXEC/compare_blends.py",
       "action": "A = x01_oof_lgb_raw, x01_oof_lgb_te, X-16. B = x01_oof_lgb_raw, x01_oof_lgb_te, x01_oof_lgb_res. Use --id V-04. Commit v04_result.json to ANTIGRAVITY/experiments/V-04/."
+    },
+    {
+      "id": "X-17",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x17.py",
+      "what": "LightGBM with target encodings, started from the additive logit",
+      "estimate": "30 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-18",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x18.py",
+      "what": "CatBoost with target encodings, started from the additive logit",
+      "estimate": "20 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
     }
   ],
   "x03_design": {
@@ -484,7 +507,7 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "X-09, X-11, X-14, X-08 finished: run V-02 again with all folders.",
+    "X-11, X-17, X-18 finished: run V-02 again with all folders. A model that passes against REF must also raise the current best blend, checked with compare_blends.py.",
     "V-03 PASS: the bagged blend becomes the reference and S-03. Otherwise S-03 is the newest V-02 blend.",
     "V-04 delta > 0 with lower95 > 0: use X-16 instead of lgb_res in the next bagged set.",
     "New members that pass V-02 get a B5 kernel."
@@ -497,5 +520,11 @@
   "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
   "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes.",
   "bagging_test": "Every model so far learns from 72 percent of the rows. B5 kernels average 5 models with different inner splits, so nearly every outer training row is used. PRIMARY: V-03 A - B, rule PASS in protocol.json, fixed before the run.",
-  "deepseek_status": "All three FlyRouter keys were rejected with HTTP 401 on 2026-12-24 (round 113). The owner has to check them."
+  "deepseek_status": "All three FlyRouter keys were rejected with HTTP 401 on 2026-12-24 (round 113). The owner has to check them.",
+  "learned": [
+    "Pairs add nothing (X-09). The signal is close to additive.",
+    "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",
+    "The additive start is what makes lgb_res valuable in the blend (V-01).",
+    "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14)."
+  ]
 }

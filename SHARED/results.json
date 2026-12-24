@@ -382,6 +382,69 @@
         "Members were selected on the same OOF, so the gain is slightly optimistic."
       ],
       "source": "ANTIGRAVITY/experiments/V-02/combined_result.json"
+    },
+    {
+      "id": "X-08",
+      "what": "LightGBM refined with a pairwise AUC gradient",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83573,
+        "ref_plus_model": {
+          "delta": -7.4e-05,
+          "lower95": -9.9e-05,
+          "upper95": -5e-05,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        },
+        "spearman_with_ref": 0.9979
+      },
+      "family_passed": false,
+      "reading": [
+        "The refinement was kept in 3 of 5 folds and lowered the blend."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-08/X-08-rank_result.json"
+    },
+    {
+      "id": "X-09",
+      "what": "lgb_te with selected pair encodings and feature_fraction 0.6",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836228,
+        "ref_plus_model": {
+          "delta": 1.9e-05,
+          "lower95": -2e-06,
+          "upper95": 4e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        },
+        "spearman_with_ref": 0.9984
+      },
+      "family_passed": false,
+      "reading": [
+        "Inner validation chose 0 pairs in all 5 folds, so pairs do not help. Its gain over lgb_te comes from the lower feature fraction."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-09/x09_pair_te_result.json"
+    },
+    {
+      "id": "X-14",
+      "what": "Six random-subspace models",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.828883,
+        "ref_plus_model": {
+          "delta": -0.00033,
+          "lower95": -0.000417,
+          "upper95": -0.000244,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        },
+        "spearman_with_ref": 0.9697
+      },
+      "family_passed": false,
+      "reading": [
+        "Half of the columns is far too few. The signal is spread over many columns."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-14/x14_subspace6_result.json"
     }
   ],
   "submissions": [

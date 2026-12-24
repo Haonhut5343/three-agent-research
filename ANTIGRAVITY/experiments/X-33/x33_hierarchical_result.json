@@ -1,0 +1,100 @@
+{
+ "experiment": "x33_hierarchical",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x33_hierarchical": 0.8365224642524853,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8367358280250571
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.00020462301421608764,
+   "mean_fold_delta": 0.00020515101632996303,
+   "lower95": 0.00017336115295138324,
+   "upper95": 0.00023588487548079204,
+   "fold_deltas": [
+    0.00019021196407509322,
+    0.00019895234942490791,
+    0.00018891803872744806,
+    0.0002282516771346943,
+    0.00021942105228767161
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x33_hierarchical-lgb_te": {
+   "delta": 0.0004400993028200739,
+   "mean_fold_delta": 0.0004399944452434301,
+   "lower95": 0.00029481691852208504,
+   "upper95": 0.0005853816871180628,
+   "fold_deltas": [
+    0.0004214315370212329,
+    0.000467274742963375,
+    0.0003045467929178036,
+    0.0005515570286155347,
+    0.00045516212469920436
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  }
+ },
+ "spearman_with_ref": 0.9963456682802576,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.836482,
+   "sec": 197.7,
+   "info": {
+    "best_iteration": 1987,
+    "start_auc_inner": 0.832985,
+    "auc_inner": 0.834888
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.836973,
+   "sec": 217.7,
+   "info": {
+    "best_iteration": 2451,
+    "start_auc_inner": 0.837326,
+    "auc_inner": 0.839212
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.835536,
+   "sec": 180.7,
+   "info": {
+    "best_iteration": 1637,
+    "start_auc_inner": 0.838581,
+    "auc_inner": 0.840233
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.837274,
+   "sec": 154.3,
+   "info": {
+    "best_iteration": 1152,
+    "start_auc_inner": 0.83484,
+    "auc_inner": 0.836308
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.836368,
+   "sec": 178.3,
+   "info": {
+    "best_iteration": 1653,
+    "start_auc_inner": 0.831793,
+    "auc_inner": 0.833338
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 15.7
+}

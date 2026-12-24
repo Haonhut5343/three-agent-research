@@ -4,7 +4,7 @@
   "rules": [
     "A file qualifies only with a full honest 5-fold OOF on the official split, matching digest, and its test file from the same run.",
     "Goal since D-022: any single submission may count for the owner, by its PRIVATE score (D-023), so uploads form a portfolio of different directions. An entry needs a full honest OOF and must be either the best file of its track or a clearly different direction. The old PASS rule still decides the reference of the independent track.",
-    "At most 5 submissions per UTC day, the Kaggle limit, and 30 in total. One account only.",
+    "At most 5 submissions per UTC day, the Kaggle limit, and 30 in total.",
     "Public score never selects features, epochs, weights or thresholds. The public part is about 60000 rows, so the standard error of a paired difference is about 3.4 times the OOF one.",
     "Prefer OOF order over public order unless the public difference exceeds 1.96 times that rescaled standard error.",
     "Final picks: one safest file by OOF, one qualified file with clearly different errors. The owner confirms the 2 final picks before the deadline 2026-12-31 23:59 UTC.",

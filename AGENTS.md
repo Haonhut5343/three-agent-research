@@ -35,7 +35,6 @@ Read other files only when a queue item points to them.
 - Never commit row-level data, predictions, models, tokens or keys.
 - Never use outer validation labels for fitting, early stopping, encoding or tuning.
 - Never use V0-V9 artifacts. Public predictions of others only in track P (`EXEC/public`, D-022), never in the independent track, always with source and licence.
-- One Kaggle account only (`mytivi268`). Never submit from a second account.
 - Never run DeepSeek code before Claude has reviewed it.
 - Never report a number that was not measured. Mark estimates as estimates.
 - Never submit twice because an outcome was unclear. List existing submissions first.

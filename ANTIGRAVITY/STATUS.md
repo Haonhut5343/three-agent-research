@@ -1,6 +1,6 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-24T08:31Z (X-22/X-23/X-24/V-09 complete, OOF 0.836916; B5-X-22 & B5-X-24 running on Kaggle CPU).
+Updated: 2026-12-24T09:00Z (X-25/X-26/X-27 complete, all PASS start_if; B5-X-22..27 all running on Kaggle CPU/GPU).
 Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
 ## Submission Log (`ANTIGRAVITY/submissions-log.json`)
@@ -14,13 +14,17 @@ Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions unde
 
 ## Blend & Validation Summary (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
+- **Gen-2 Singles Completed (`X-25`, `X-26`, `X-27` — all PASS `start_if`):**
+  - `X-25` (`x25_glmstart_12pairs`, 14.6m CPU): **`0.836694`** standalone (`+0.000612` vs `lgb_te`, `PASS`), `ref_plus_model = 0.836740` (`+0.000209`, `5/5`, `z = +14.57`, **`PASS`**, `Spearman = 0.9970`).
+  - `X-26` (`x26_cat_from_start`, 6.5m GPU): **`0.836502`** standalone (`+0.000420` vs `lgb_te`, `PASS`), `ref_plus_model = 0.836738` (`+0.000207`, `5/5`, `z = +12.85`, **`PASS`**, `Spearman = 0.9960`).
+  - `X-27` (`x27_linear_from_start`, 15.2m CPU): **`0.836555`** standalone (`+0.000473` vs `lgb_te`, `PASS`), `ref_plus_model = 0.836735` (`+0.000204`, `5/5`, `z = +13.12`, **`PASS`**, `Spearman = 0.9966`).
 - **`V-09`** (`ANTIGRAVITY/experiments/V-09/v09_result.json`, 7 `B5` + `X-22` + `X-24` vs 7 `B5`):
   - **`auc_a`: `0.836916`** (`lower90 = 0.836154`) · `auc_b` (7 `B5`): `0.836861`.
   - `a_minus_b`: `delta = +0.000055` (`lower95 = +0.000037`, `upper95 = +0.000073`, `5/5` folds up, `REJECT` vs `0.0001` threshold, `spearman_a_b = 0.999921`).
   - `X-22` (`x22_glmstart_counts`, 11.8m CPU): **`0.836665`** standalone (`+0.000582` vs `lgb_te`, `PASS`), `+0.000185` vs `REF` (`5/5`, `z = +13.59`, **`PASS`**).
   - `X-23` (`x23_glmstart_nocounts`, 10.3m CPU): **`0.836715`** standalone (`+0.000632` vs `lgb_te`, `PASS`), `+0.000195` vs `REF` (`5/5`, `z = +14.44`, **`PASS`** — beats `X-22` by `+0.000050`, so value counts slightly hurt).
   - `X-24` (`x24_xgb_counts`, 13.2m CPU): **`0.836417`** standalone (`+0.000335` vs `lgb_te`, `PASS`), `+0.000151` vs `REF` (`5/5`, `z = +10.14`, **`PASS`**).
-  - Active Kaggle CPU jobs: **`x22b5-s6e12`** (`B5-X-22`, started `~08:19Z`) and **`x24b5-s6e12`** (`B5-X-24`, started `~08:22Z`).
+  - Active Kaggle jobs (5/5 CPU, 1/2 GPU): `x22b5-s6e12` (`~08:19Z`), `x24b5-s6e12` (`~08:22Z`), `x23b5-s6e12` (`~08:42Z`), `x26b5-s6e12` (GPU, `~08:56Z`), `x25b5-s6e12` (`~09:00Z`), `x27b5-s6e12` (`~09:00Z`).
 - **`V-08`** (`ANTIGRAVITY/experiments/V-08/v08_result.json`, 7 `B5` + `X-21` vs 7 `B5`):
   - `auc_a`: `0.836850` (`lower90 = 0.836088`) · `auc_b` (7 `B5`): **`0.836861`**.
   - `a_minus_b`: `delta = -0.000011` (`lower95 = -0.000023`, `upper95 = +0.000001`, `1/5` folds up, **`REJECT`**, `spearman_a_b = 0.999967`).
@@ -87,12 +91,12 @@ Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions unde
 ## Resource State
 
 - **Colab:** **`0` active sessions**, usage rate **`0.00/hr`**, balance **`198.31 compute units`** (`-0.16 CU` settled from aborted `X-03` probe after `X-03` moved to `dropped`; earlier `198.42` before billing settled).
-- **Kaggle:** `0` running batch kernels from this queue.
+- **Kaggle:** `6` running batch kernels (`5/5` CPU: `x22b5`, `x24b5`, `x23b5`, `x25b5`, `x27b5`; `1/2` GPU: `x26b5`).
 
 ## Private Artifacts on VM (NOT in Git)
 
 Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09327219-11ab-4db5-9f16-e9618a0151a2/scratch`
 
-- `private_oof/{A-002,A-004,X-01,X-04..X-14,X-16..X-18,B5-raw,B5-te,B5-res,B5-X-05,B5-X-10,B5-X-12,B5-X-18,V-02,V-03,V-04,V-06}/`
+- `private_oof/{A-002,A-004,X-01,X-04..X-14,X-16..X-27,B5-raw,B5-te,B5-res,B5-X-05,B5-X-10,B5-X-12,B5-X-18,V-02,V-03,V-04,V-06,V-07,V-08,V-09}/`
 - `x03_offsets/out/x03_offsets_fold_{0..4}.npz`
 - `venv_offsets/` (`scikit-learn==1.6.1`, `pandas`, `lightgbm`, `numpy`, `scipy`)

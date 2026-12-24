@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "13550fcafe13"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "15f29b092841"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
@@ -104,8 +104,12 @@ def add_fields(folder, X, Xt, digest):
     """Second level: appends the OOF per-column evidence of FIELDS_FROM as extra columns behind the raw ones. num and cat do not list them."""
     for name in FIELDS_FROM:
         hits = sorted(glob.glob(f"{folder}/**/{name}_fields.npz", recursive=True))
-        assert hits, f"missing {name}_fields.npz"
+        assert len(hits) == 1, f"{len(hits)} files {name}_fields.npz, expected one"
         z = np.load(hits[0]); assert str(z["digest"]) == digest and len(z["oof"]) == len(X) and len(z["test"]) == len(Xt), hits[0]
+        # test evidence is a mean over fold networks: a spread clearly below 1 means it is smoother than what the second level learned on
+        a, b = z["oof"].sum(1, dtype=float), z["test"].sum(1, dtype=float); ratio = z["test"].std(0) / (z["oof"].std(0) + 1e-9)
+        print("FIELDS_CHECK=" + json.dumps(dict(name=name, logit_sd_oof=round(float(a.std()), 4), logit_sd_test=round(float(b.std()), 4), logit_mean_shift=round(float(b.mean() - a.mean()), 4),
+                                                column_sd_ratio_min_median=[round(float(q), 4) for q in (ratio.min(), np.median(ratio))])), flush=True)
         X, Xt = np.hstack([X, z["oof"]]), np.hstack([Xt, z["test"]])
     return X, Xt
 

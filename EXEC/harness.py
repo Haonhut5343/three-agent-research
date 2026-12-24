@@ -104,8 +104,12 @@ def add_fields(folder, X, Xt, digest):
     """Second level: appends the OOF per-column evidence of FIELDS_FROM as extra columns behind the raw ones. num and cat do not list them."""
     for name in FIELDS_FROM:
         hits = sorted(glob.glob(f"{folder}/**/{name}_fields.npz", recursive=True))
-        assert hits, f"missing {name}_fields.npz"
+        assert len(hits) == 1, f"{len(hits)} files {name}_fields.npz, expected one"
         z = np.load(hits[0]); assert str(z["digest"]) == digest and len(z["oof"]) == len(X) and len(z["test"]) == len(Xt), hits[0]
+        # test evidence is a mean over fold networks: a spread clearly below 1 means it is smoother than what the second level learned on
+        a, b = z["oof"].sum(1, dtype=float), z["test"].sum(1, dtype=float); ratio = z["test"].std(0) / (z["oof"].std(0) + 1e-9)
+        print("FIELDS_CHECK=" + json.dumps(dict(name=name, logit_sd_oof=round(float(a.std()), 4), logit_sd_test=round(float(b.std()), 4), logit_mean_shift=round(float(b.mean() - a.mean()), 4),
+                                                column_sd_ratio_min_median=[round(float(q), 4) for q in (ratio.min(), np.median(ratio))])), flush=True)
         X, Xt = np.hstack([X, z["oof"]]), np.hstack([Xt, z["test"]])
     return X, Xt
 

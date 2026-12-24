@@ -20,7 +20,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-32 | RealMLP-style network on exact-value and digit tokens (draft by D2) | Completed | REJECT, 0.834754, overfits after 2 epochs |
 | X-33 | X-23 with hierarchical target encodings (draft by D3, rewritten) | Completed | Passes, 0.836522, below X-23 |
 | X-34 | Order-agnostic generative classifier, 8 column orders (draft by D2) | Waits for X-30 and X-31 | - |
-| X-35 | X-32 against overfitting, corrects the X-23 start | Ready | - |
+| X-35 | X-32 against overfitting, corrects the X-23 start | Completed | Passes, 0.836012 |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.

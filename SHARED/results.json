@@ -1198,6 +1198,26 @@
         "Passes the family test but is 0.000192 below X-23. The hierarchy does not help the single model."
       ],
       "source": "ANTIGRAVITY/experiments/X-33/x33_hierarchical_result.json"
+    },
+    {
+      "id": "X-35",
+      "what": "Token network that corrects the X-23 start",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836012,
+        "ref_plus_model": 0.836646,
+        "against_ref": {
+          "delta": 0.000115,
+          "lower95": 8.1e-05,
+          "upper95": 0.000148,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "The start, the encodings and strong token decay remove the overfitting of X-32."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-35/x35_tokens_from_start_result.json"
     }
   ],
   "submissions": [

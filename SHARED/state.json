@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T13:05Z",
+  "updated_utc": "2026-12-24T13:15Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -69,6 +69,7 @@
     "vm_cpu": [
       "V-12",
       "V-13",
+      "V-14",
       "S-04"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
@@ -1069,7 +1070,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab T4 or Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x35.py",
       "what": "X-32 against overfitting: starts at the X-23 additive logit, sees the encodings, small and strongly decayed token vectors, token dropout",
@@ -1077,7 +1078,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Start now."
+      "note": "Start now.",
+      "result": "Family PASS +0.000115, OOF 0.836012 (X-32: 0.834754), Spearman with REF 0.9956. 8.5 min on Colab T4"
     },
     {
       "id": "B5-X-35",
@@ -1113,6 +1115,19 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]
+    },
+    {
+      "id": "V-14",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "B5-X-33",
+        "B5-X-35"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the 13 models of V-10 plus B5-X-33 and B5-X-35. B = the 13 models of V-10. Use --id V-14. Commit v14_result.json to ANTIGRAVITY/experiments/V-14/."
     }
   ],
   "x03_design": {

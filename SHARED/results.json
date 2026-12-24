@@ -1413,6 +1413,27 @@
         "Regularisation removes the overfitting and adds 0.000774 alone, but less to the blend than X-30."
       ],
       "source": "ANTIGRAVITY/experiments/X-40/x40_gentf_regularised_result.json"
+    },
+    {
+      "id": "X-36",
+      "what": "Averaged one-dependence estimators with a LightGBM correction",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836132,
+        "ref_plus_model": 0.836698,
+        "spearman_with_ref": 0.9953,
+        "against_ref": {
+          "delta": 0.000167,
+          "lower95": 0.000131,
+          "upper95": 0.000202,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Passes. Generative side, cheap."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-36/x36_aode_glmstart_result.json"
     }
   ],
   "submissions": [

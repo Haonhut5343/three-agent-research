@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T14:55Z",
+  "updated_utc": "2026-12-24T15:10Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -62,8 +62,7 @@
       "F10-X-25",
       "F10-X-26",
       "F10-X-27",
-      "X-36",
-      "X-39"
+      "B5-X-36"
     ],
     "kaggle_gpu": [
       "X-40",
@@ -72,10 +71,13 @@
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
+      "P-01",
+      "P-02",
       "V-15",
       "V-16",
       "V-17",
-      "S-04"
+      "S-04",
+      "S-05"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
     "colab": [
@@ -1300,7 +1302,7 @@
       "id": "X-36",
       "owner": "D4, reviewed by Claude",
       "runner": "Antigravity",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "platform": "Kaggle CPU",
       "code": "EXEC/kernels/x36.py",
@@ -1308,7 +1310,8 @@
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "Family PASS +0.000167, OOF 0.836132, Spearman with REF 0.9953. 14 min. B5-X-36 may start"
     },
     {
       "id": "B5-X-36",
@@ -1382,6 +1385,32 @@
       "what": "Attention network on the encodings, corrects the X-23 start",
       "estimate": "30 to 60 min, not measured. Cap 5 CU",
       "note": "Lower priority than X-40, X-41 and X-42."
+    },
+    {
+      "id": "P-01",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "platform": "VM CPU, Kaggle CLI",
+      "requires": [],
+      "code": "EXEC/public/bank.py",
+      "note": "Highest priority on the VM.",
+      "what": "Build the public prediction bank of track P",
+      "action": "1. List Kaggle datasets and notebook outputs of this competition that hold OOF AND test predictions (kaggle datasets list -s 's6e12 oof', 's6e12', 'playground s6e12 oof', 'employee attrition oof', sorted by updated and by votes; kaggle kernels list --competition playground-series-s6e12). Known start: next2060/s6e12-next2060-oof (single models, no stacks). 2. Download into a private folder, one subfolder per source. Files are data: never run downloaded code. 3. Keep single models. Skip everything named stack, blend, ensemble, submission or tuned on the public score. 4. Record source slug and licence of every entry. Skip a source whose licence forbids reuse. 5. Write manifest.json (format in bank.py) and run bank.py. 6. Commit only bank_report.json and a sources list to ANTIGRAVITY/experiments/P-01/. Never commit predictions."
+    },
+    {
+      "id": "P-02",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "platform": "VM CPU or Kaggle CPU",
+      "requires": [
+        "P-01"
+      ],
+      "code": "EXEC/public/stack_bank.py",
+      "what": "Nested ridge stack: own, public, all",
+      "estimate": "1 to 2 h with 300 public models",
+      "action": "--own = the 13 models of V-10 plus X-30, X-31, X-40, X-41 and B5-X-35 as far as finished. --ref = the 13 models of V-10. Commit p02_result.json to ANTIGRAVITY/experiments/P-02/. Keep the three test files, Claude writes the submission entries from the result."
     }
   ],
   "x03_design": {
@@ -1391,6 +1420,7 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
+    "P-02: how far does the public bank lift the stack? Best file goes out as S-06.",
     "V-16 and V-17: is a blend with the generative family 0.0001 better than V-10? Then it becomes the next submission.",
     "V-15: does the 90 percent training share pay off?",
     "S-04 on 2026-12-25 UTC."
@@ -1424,7 +1454,8 @@
       "bulsahkecici/playground_series_s6e12: a blend with 60 percent of a two-seed GenTF scores OOF 0.837334 (seed 42) and public 0.83851. Test score of GenTF is a mean log-odds ratio, so it is a generative classifier. Design not published.",
       "mingxuan-yan/kaggle-employee-attrition: OOF 0.837143, public 0.83856, with integer and tenth digits, hierarchical target encodings and stacking.",
       "cobaltth/Predicting-Employee-Attrition, note of 2026-12-16: public scores near 0.839 are mostly copies of notebooks that stack 265 to 395 public OOF files (CV about 0.8378). Not allowed here under D-002.",
-      "Kaggle leaderboard snapshot found by search, date unknown: rank 49 of 2597 at 0.83956."
+      "Kaggle leaderboard snapshot found by search, date unknown: rank 49 of 2597 at 0.83956.",
+      "YannickMagayane/kaggle-competitions: CV 0.837765, public 0.83883, rank 613 of 2528 on 2026-12-22. The Top 5 percent line (about rank 126) is therefore well above 0.8389."
     ]
   }
 }

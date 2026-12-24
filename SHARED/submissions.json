@@ -3,17 +3,17 @@
   "authority": "Owner, 2026-12-24 02:33 ICT: Claude may decide submissions when the evidence is sound. Antigravity uploads only entries below with status READY. Nobody else submits.",
   "rules": [
     "A file qualifies only with a full honest 5-fold OOF on the official split, matching digest, and its test file from the same run.",
-    "A challenger must PASS against the current best file by the fixed rule: delta >= 0.0001, lower95 > 0, at least 4 of 5 folds up.",
-    "At most 2 submissions per UTC day and 8 in total from this repo, although Kaggle allows 5 per day.",
+    "Goal since D-022: any single submission may count for the owner, so uploads form a portfolio of different directions. An entry needs a full honest OOF and must be either the best file of its track or a clearly different direction. The old PASS rule still decides the reference of the independent track.",
+    "At most 5 submissions per UTC day, the Kaggle limit, and 30 in total. One account only.",
     "Public score never selects features, epochs, weights or thresholds. The public part is about 60000 rows, so the standard error of a paired difference is about 3.4 times the OOF one.",
     "Prefer OOF order over public order unless the public difference exceeds 1.96 times that rescaled standard error.",
     "Final picks: one safest file by OOF, one qualified file with clearly different errors. The owner confirms the 2 final picks before the deadline 2026-12-31 23:59 UTC.",
-    "No external predictions and no files from the V0-V8 programme."
+    "No files from the V0-V9 programme and no submission file made by others. Public OOF only through track P with sources (D-022)."
   ],
   "upload_steps": [
     "Recompute SHA-256 of the file and compare with the entry. Stop on any mismatch.",
     "Check header id,attrition, 299867 rows, unique ids equal to test.csv, finite values, no missing.",
-    "Run kaggle competitions submissions -c playground-series-s6e12 and count today's uploads. Stop if this would be the third of the UTC day.",
+    "Run kaggle competitions submissions -c playground-series-s6e12 and count today's uploads. Stop if this would be the sixth of the UTC day.",
     "Upload once. If the command fails or the outcome is unclear, list submissions before any retry.",
     "Write public score, time and any error to ANTIGRAVITY/submissions-log.json."
   ],
@@ -59,9 +59,22 @@
       "message": "S-04 13-model bagged blend, OOF 0.836966",
       "oof_auc": 0.836966,
       "question": "Does the second generation carry over? The stable offset predicts about 0.83844."
+    },
+    {
+      "id": "S-05",
+      "status": "READY",
+      "not_before_utc": "2026-12-25T00:00Z",
+      "file": "v13ridge_test.csv from V-13",
+      "sha256": "db2c1f173b982f6fc110d545095511794e27e4358e50a2411f9f98a24f120ce7",
+      "message": "S-05 ridge stack of 13 models and the generative family, OOF 0.837055",
+      "oof_auc": 0.837055,
+      "question": "Does the generative family carry over? The offset predicts about 0.83853. Best file of the independent track so far, although below the reference rule."
     }
   ],
   "next_candidates": [
-    "Equal blend of REF and all families that pass"
+    "P-02 all: public bank plus own models",
+    "P-02 public against own, as a different direction",
+    "V-16, V-17: blends with X-41",
+    "F10 rebuild of the blend"
   ]
 }

@@ -20,7 +20,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-42 | X-41 with a recurrent body (draft by D4) | Ready | - |
 | X-37 | Attention network on encodings from the X-23 start (draft by D5) | Ready | - |
 | X-41 | X-40 plus discriminative fine-tuning | Ready | - |
-| X-36 | Averaged one-dependence estimators with a LightGBM correction (draft by D4) | Ready | - |
+| X-36 | Averaged one-dependence estimators with a LightGBM correction (draft by D4) | Completed | Passes, 0.836132 |
 | X-40 | Regularised generative classifier with 8 column orders, replaces X-34 | Completed | INCONCLUSIVE, 0.834777, no overfitting but closer to REF |
 | X-38 | TabM with 32 members on encodings from the X-23 start (draft by D4) | Ready | - |
 | X-39 | X-23 with a cyclic boosted additive start (draft by D5) | Completed | Passes, 0.836025, below X-23 |
@@ -29,6 +29,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-33 | X-23 with hierarchical target encodings (draft by D3, rewritten) | Completed | Passes, 0.836522, below X-23 |
 | X-34 | Order-agnostic generative classifier, 8 column orders (draft by D2) | Waits for X-30 and X-31 | - |
 | X-35 | X-32 against overfitting, corrects the X-23 start | Completed | Passes, 0.836012 |
+| P-01, P-02 | Track P (D-022): bank of public single-model predictions and a nested stack, `public/` | Ready | - |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.

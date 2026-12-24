@@ -1434,6 +1434,55 @@
         "Passes. Generative side, cheap."
       ],
       "source": "ANTIGRAVITY/experiments/X-36/x36_aode_glmstart_result.json"
+    },
+    {
+      "id": "X-34",
+      "what": "Order-agnostic generative transformer, 8 fixed orders, averaged weights",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835691,
+        "ref_plus_model": 0.836695,
+        "spearman_with_ref": 0.9938,
+        "against_ref": {
+          "delta": 0.000164,
+          "lower95": 0.000122,
+          "upper95": 0.000205,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Family PASS +0.000164, OOF 0.835691, best generative model so far, stable over 20 epochs. X-40 was regularised too hard. 101 min"
+      ],
+      "source": "ANTIGRAVITY/experiments/X-34/x34_gentf_order8_result.json"
+    },
+    {
+      "id": "P-01",
+      "what": "Public bank of single-model predictions (track P)",
+      "status": "completed",
+      "metrics": {
+        "accepted": 419,
+        "rejected": 12,
+        "best_auc": 0.837231
+      },
+      "reading": [
+        "419 public single models accepted, 12 rejected. Best 0.837231. Licences CC0, CC BY 4.0, Apache 2.0 recorded"
+      ],
+      "source": "ANTIGRAVITY/experiments/P-01/bank_report.json"
+    },
+    {
+      "id": "Q-01",
+      "what": "Portfolio of independent submissions",
+      "status": "completed",
+      "metrics": {
+        "candidates": 47,
+        "leader": "V-13",
+        "leader_auc": 0.837055
+      },
+      "reading": [
+        "Independent files are too alike: paired sd only 0.00002 to 0.00004, chance of a private lead of 0.0001 over V-13 is practically zero. A better OOF is needed, not more variants of the same members"
+      ],
+      "source": "ANTIGRAVITY/experiments/Q-01/q01_result.json"
     }
   ],
   "submissions": [

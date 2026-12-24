@@ -17,6 +17,8 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-25, X-26, X-27 | Second generation on the X-23 start: 4 leaves, CatBoost, linear leaves | Completed | All pass, V-10 blend 0.836966 |
 | X-28 | Neural correction of the X-23 start, fed with encodings | Completed | Passes, most diverse member |
 | X-30, X-31 | Generative classifier: class-conditional autoregressive transformer, without and with discriminative fine-tuning | Completed | Both pass. X-31 0.834890. First family to lift V-10 (V-13 0.837055) |
+| X-34 | Order-agnostic generative classifier, 8 fixed orders | Completed | Passes, 0.835691, best generative model |
+| X-44, X-45, X-46 | X-34 with fine-tuning; plus random orders (X-46); plus unlabelled rows (X-45) | Ready | - |
 | X-42 | X-41 with a recurrent body (draft by D4) | Ready | - |
 | X-37 | Attention network on encodings from the X-23 start (draft by D5) | Ready | - |
 | X-41 | X-40 plus discriminative fine-tuning | Ready | - |

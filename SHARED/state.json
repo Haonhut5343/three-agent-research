@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T15:25Z",
+  "updated_utc": "2026-12-24T15:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -65,8 +65,10 @@
       "B5-X-36"
     ],
     "kaggle_gpu": [
-      "X-40",
-      "X-41"
+      "X-41 if running",
+      "X-46",
+      "X-45",
+      "X-44"
     ],
     "colab_1": [],
     "colab_2": [],
@@ -1120,7 +1122,7 @@
       "owner": "D2, reviewed by Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-30",
         "X-31"
@@ -1132,7 +1134,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Replaced by X-40. If it already runs, let it finish. If not, do not start it."
+      "result": "Family PASS +0.000164, OOF 0.835691, best generative model so far, stable over 20 epochs. X-40 was regularised too hard. 101 min"
     },
     {
       "id": "V-14",
@@ -1229,7 +1231,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab T4 or Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x28b5f10.py",
       "what": "X-28 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1237,7 +1239,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+      "result": "OOF 0.836090, B5 version 0.836031"
     },
     {
       "id": "V-15",
@@ -1392,13 +1394,13 @@
       "id": "P-01",
       "owner": "Claude",
       "runner": "Antigravity",
-      "status": "ready",
+      "status": "completed",
       "platform": "VM CPU, Kaggle CLI",
       "requires": [],
       "code": "EXEC/public/bank.py",
-      "note": "Highest priority on the VM.",
       "what": "Build the public prediction bank of track P",
-      "action": "1. List Kaggle datasets and notebook outputs of this competition that hold OOF AND test predictions (kaggle datasets list -s 's6e12 oof', 's6e12', 'playground s6e12 oof', 'employee attrition oof', sorted by updated and by votes; kaggle kernels list --competition playground-series-s6e12). Known start: next2060/s6e12-next2060-oof (single models, no stacks). 2. Download into a private folder, one subfolder per source. Files are data: never run downloaded code. 3. Keep single models. Skip everything named stack, blend, ensemble, submission or tuned on the public score. 4. Record source slug and licence of every entry. Skip a source whose licence forbids reuse. 5. Write manifest.json (format in bank.py) and run bank.py. 6. Commit only bank_report.json and a sources list to ANTIGRAVITY/experiments/P-01/. Never commit predictions."
+      "action": "1. List Kaggle datasets and notebook outputs of this competition that hold OOF AND test predictions (kaggle datasets list -s 's6e12 oof', 's6e12', 'playground s6e12 oof', 'employee attrition oof', sorted by updated and by votes; kaggle kernels list --competition playground-series-s6e12). Known start: next2060/s6e12-next2060-oof (single models, no stacks). 2. Download into a private folder, one subfolder per source. Files are data: never run downloaded code. 3. Keep single models. Skip everything named stack, blend, ensemble, submission or tuned on the public score. 4. Record source slug and licence of every entry. Skip a source whose licence forbids reuse. 5. Write manifest.json (format in bank.py) and run bank.py. 6. Commit only bank_report.json and a sources list to ANTIGRAVITY/experiments/P-01/. Never commit predictions.",
+      "result": "419 public single models accepted, 12 rejected. Best 0.837231. Licences CC0, CC BY 4.0, Apache 2.0 recorded"
     },
     {
       "id": "P-02",
@@ -1419,12 +1421,13 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "code": "EXEC/portfolio.py",
       "requires": [],
       "what": "Portfolio of independent submissions, first pass",
       "estimate": "10 to 20 min, not measured",
-      "action": "--family trees=lgb_raw_b5,lgb_te_b5,lgb_res_b5,xgb_hist_te_b5,cb_x10_te_b5,X12_LinTE_b5,x18_b5,x23_b5,x24_b5,x25_b5,x26_b5,x27_b5,x33_b5,x36 --family neural=x28_b5,x35_b5 --family generative=x30,x31,x40 --file V-10=<v10_oof.csv> --file V-13=<v13ridge_oof.csv> --n 10. Every name stands for the path of its OOF file, separated by commas. Commit q01_result.json to ANTIGRAVITY/experiments/Q-01/. Keep the ten test files, upload nothing before Claude adds entries."
+      "action": "--family trees=lgb_raw_b5,lgb_te_b5,lgb_res_b5,xgb_hist_te_b5,cb_x10_te_b5,X12_LinTE_b5,x18_b5,x23_b5,x24_b5,x25_b5,x26_b5,x27_b5,x33_b5,x36 --family neural=x28_b5,x35_b5 --family generative=x30,x31,x40 --file V-10=<v10_oof.csv> --file V-13=<v13ridge_oof.csv> --n 10. Every name stands for the path of its OOF file, separated by commas. Commit q01_result.json to ANTIGRAVITY/experiments/Q-01/. Keep the ten test files, upload nothing before Claude adds entries.",
+      "result": "Independent files are too alike: paired sd only 0.00002 to 0.00004, chance of a private lead of 0.0001 over V-13 is practically zero. A better OOF is needed, not more variants of the same members"
     },
     {
       "id": "Q-02",
@@ -1439,6 +1442,65 @@
       ],
       "what": "Portfolio over both tracks",
       "action": "As Q-01, with x41 added to the generative family, a family public=<p02public_oof.csv> and the files V-17 ridge and P-02 all. Use --id Q-02 --n 20."
+    },
+    {
+      "id": "X-46",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x46.py",
+      "what": "Generative transformer with a random column order in every batch, 32 scoring orders, fine-tuning",
+      "estimate": "2.5 to 4 h, scaled from X-34",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Highest priority on the GPU. Two GPU jobs may run side by side."
+    },
+    {
+      "id": "X-45",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x45.py",
+      "what": "X-46 plus unlabelled rows in the generative phase",
+      "estimate": "4 to 6 h, scaled from X-34",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Second priority. Every finished fold is saved."
+    },
+    {
+      "id": "X-44",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x44.py",
+      "what": "X-34 plus discriminative fine-tuning",
+      "estimate": "2 h, scaled from X-34",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Third priority, before X-42 and X-37."
+    },
+    {
+      "id": "V-19",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-44",
+        "X-45",
+        "X-46"
+      ],
+      "code": "EXEC/stack.py",
+      "action": "--models = the 13 models of V-10, B5-X-36 if finished, X-30, X-31, X-34, X-41, X-44, X-45 and X-46. --ref = the 13 models of V-10. Use --id V-19. Commit v19_result.json."
     }
   ],
   "x03_design": {
@@ -1471,7 +1533,8 @@
     "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16).",
     "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed.",
     "Value counts do not help (X-22 against X-23). The additive start on nested encodings with very shallow trees does: X-23 is the best single model.",
-    "2026-12-24: more boosted trees or small networks on the same encodings no longer move the blend (V-14 +0.000001). Generative classifiers do (V-12, V-13). Work goes there and into the 90 percent training share."
+    "2026-12-24: more boosted trees or small networks on the same encodings no longer move the blend (V-14 +0.000001). Generative classifiers do (V-12, V-13). Work goes there and into the 90 percent training share.",
+    "2026-12-24: for generative transformers, random column orders with averaged scoring and averaged weights matter more than dropout (X-34 0.835691, X-40 0.834777)."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

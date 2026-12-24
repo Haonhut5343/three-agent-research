@@ -1,0 +1,105 @@
+{
+ "experiment": "x39_cyclic_gamstart",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x39_cyclic_gamstart": 0.83602499463798,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8366772648176862
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.00014605980684523345,
+   "mean_fold_delta": 0.00014646717378672403,
+   "lower95": 0.00011007903049476016,
+   "upper95": 0.00018204058319570675,
+   "fold_deltas": [
+    0.00013067459162441342,
+    0.00017078456005681364,
+    0.00012886966863756566,
+    0.00014121995348814753,
+    0.00016078709512667988
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x39_cyclic_gamstart-lgb_te": {
+   "delta": -5.737031168528972e-05,
+   "mean_fold_delta": -5.605257590632906e-05,
+   "lower95": -0.00023055402638116383,
+   "upper95": 0.00011581340301058439,
+   "fold_deltas": [
+    -3.9993704618157544e-05,
+    0.0001294044181842091,
+    -0.00023252100838455636,
+    -8.956710276386559e-05,
+    -4.758548194927492e-05
+   ],
+   "folds_up": 1,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "spearman_with_ref": 0.9951419555413723,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.836021,
+   "sec": 385.1,
+   "info": {
+    "best_iteration": 1351,
+    "start_rounds": 39,
+    "start_auc_inner": 0.833738,
+    "auc_inner": 0.834349
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.836636,
+   "sec": 371.3,
+   "info": {
+    "best_iteration": 1289,
+    "start_rounds": 32,
+    "start_auc_inner": 0.838105,
+    "auc_inner": 0.838674
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.834999,
+   "sec": 434.6,
+   "info": {
+    "best_iteration": 1730,
+    "start_rounds": 41,
+    "start_auc_inner": 0.839244,
+    "auc_inner": 0.839886
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.836633,
+   "sec": 534.0,
+   "info": {
+    "best_iteration": 994,
+    "start_rounds": 49,
+    "start_auc_inner": 0.834988,
+    "auc_inner": 0.835452
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.835865,
+   "sec": 451.5,
+   "info": {
+    "best_iteration": 943,
+    "start_rounds": 41,
+    "start_auc_inner": 0.832135,
+    "auc_inner": 0.832698
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 36.6
+}

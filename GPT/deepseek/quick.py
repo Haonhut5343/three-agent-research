@@ -7,6 +7,7 @@ REPO = ROOT.parent.parent
 
 
 LIMITS = (96000, 64000, 32000)  # tried in order when the service rejects a limit
+TRIES = 25  # the free service is often full (HTTP 429), so wait up to about 35 minutes
 DEADLINE = 1200  # seconds for one answer
 
 
@@ -14,7 +15,7 @@ def request(key, text, url=URL):
     """Streamed call, so long thinking does not hit a read timeout. Raises ValueError with the real reason."""
     for limit in LIMITS:
         body = json.dumps(dict(model=MODEL, max_tokens=limit, stream=True, messages=[dict(role="user", content=text)])).encode()
-        for attempt in range(5):
+        for attempt in range(TRIES):
             if remaining() < DEADLINE:
                 raise ValueError("promotion cutoff")
             req = urllib.request.Request(url, body, {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
@@ -41,13 +42,14 @@ def request(key, text, url=URL):
                     break  # limit probably not accepted, try the next one
                 why = e.read(600).decode("utf8", "replace").replace(key, "<key>").replace("\n", " ")
                 wait = {k: v for k, v in e.headers.items() if k.lower() == "retry-after" or "ratelimit" in k.lower()}
-                print(f"  HTTP {e.code} at limit {limit}, attempt {attempt + 1}: {why} {wait}", flush=True)
-                if e.code not in (429, 500, 502, 503, 504) or attempt == 4:
+                if attempt in (0, TRIES - 1) or e.code != 429:
+                    print(f"  HTTP {e.code} at limit {limit}, attempt {attempt + 1}: {why} {wait}", flush=True)
+                if e.code not in (429, 500, 502, 503, 504) or attempt == TRIES - 1:
                     raise ValueError(f"HTTP {e.code}") from None
             except OSError as e:
-                if attempt == 4:
+                if attempt == TRIES - 1:
                     raise ValueError(f"network {type(e).__name__} after {round(time.time() - t0)}s") from None
-            time.sleep(20 * 2**attempt)
+            time.sleep(min(20 * 2**attempt, 90))
     raise ValueError("every token limit was rejected")
 
 

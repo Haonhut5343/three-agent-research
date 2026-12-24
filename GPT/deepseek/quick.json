@@ -8,23 +8,18 @@
    ],
    "ask": "Hostile review of this generative classifier, which runs on Kaggle T4 now with 560000 rows, 28 tokens, 20 epochs and batch 1024. (1) At most 3 real defects: quoted line, consequence, fix as code. (2) The 3 changes most likely to raise AUC of the log-likelihood ratio, ranked, each as a code patch with its extra cost. Consider dropout, label smoothing, order of columns, value smoothness of numeric tokens (neighbouring values should share strength), weight averaging, and sharing between classes. (3) Which single change would you test first and why."
   },
-  "D2-114": {
-   "files": [
-    "EXEC/models/x28.py"
-   ],
-   "ask": "Module contract as in the context. Return ONE complete Python file in one code block, importing only what is not already provided (np, pd, StratifiedKFold, auc, os are provided), then at most 5 lines of notes. Write x32.py: a RealMLP-style PyTorch network on tokens. Every column's exact value is an embedding token (unseen values map to the nearest seen level), plus integer-part and tenths-digit embeddings for decimal columns, plus robust-scaled numerics with periodic (PLR) embeddings. Learned per-feature scaling, 3 hidden layers, parametric activation, label smoothing off, dropout schedule, cosine-log learning rate, weight averaging, 4 to 6 epochs, best epoch by inner AUC on Xv, 4 networks trained in parallel by a leading ensemble dimension. Mixed precision on GPU, works on CPU. Target under 6 minutes per fold on one T4. The attached file shows our working style."
-  },
-  "D3-114": {
-   "files": [
-    "EXEC/models/x23.py"
-   ],
-   "ask": "Module contract as in the context. Return ONE complete Python file in one code block, importing only what is not already provided (np, pd, StratifiedKFold, auc, os are provided), then at most 5 lines of notes. Write x33.py from the attached X-23: hierarchical target encodings. For each numeric column a chain of levels (coarse quantile bin, integer part, exact value) and for selected pairs (department x job_role, job_role x job_level, overtime x burnout, engagement x manager support) a chain (first column, second column, pair), where each level's estimate is shrunk toward the estimate of its parent level instead of the global mean, with the shrinkage strength of each level estimated by empirical Bayes on the fitting rows. Cross-fitting stays exactly as in the attached file. Keep the logistic start and the LightGBM settings unchanged, so the encodings are the only difference. Must be vectorised and use under 12 GB."
-  },
-  "D4-114": {
+  "D2-115": {
    "files": [
     "EXEC/models/x30.py"
    ],
    "ask": "Module contract as in the context. Return ONE complete Python file in one code block, importing only what is not already provided (np, pd, StratifiedKFold, auc, os are provided), then at most 5 lines of notes. Write x34.py: an order-agnostic variant of the attached generative classifier. During training every batch uses a random column order drawn from a fixed set of 8 orders, with a positional signal that tells the network which column comes NEXT (so the target column identity is known). At scoring, average the log-likelihood ratio over all 8 orders. The label is dropped (replaced by a null label embedding) with probability 0.1. Add numeric smoothness: each numeric token embedding is the sum of a free vector and a small MLP of the scaled value. Keep exponential moving average weights for scoring. Same data flow, selection by inner AUC, mixed precision. Target under 25 minutes per fold on one T4."
+  },
+  "D3-115": {
+   "files": [
+    "EXEC/models/x32.py",
+    "EXEC/models/x33.py"
+   ],
+   "ask": "Hostile review of two model files that run next. For each file at most 3 real defects: quoted line, consequence for the score or validity, fix as code. Check for x33 the parent priors, the empirical Bayes strength, unseen keys and the pair prior. Check for x32 the learning rate schedule against about 2700 update steps, embedding regularisation for columns with thousands of levels, epoch averaging and mixed precision. Then RUN or FIX FIRST per file, and the one change per file most likely to raise AUC, as a code patch."
   }
  }
 }

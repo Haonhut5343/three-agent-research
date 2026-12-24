@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T12:05Z",
+  "updated_utc": "2026-12-24T12:30Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -34,12 +34,12 @@
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "round 114: review of X-30",
-    "D2": "round 114: X-32 RealMLP on tokens",
-    "D3": "round 114: X-33 hierarchical encodings",
+    "D1": "round 115: review of X-30",
+    "D2": "round 115: X-34 order-agnostic generative model",
+    "D3": "round 115: review of X-32 and X-33",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 114: X-34 order-agnostic generative model"
+    "D4": "no key: secret FLYROUTER_KEY_4 does not exist in the repo"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -56,10 +56,14 @@
     ]
   },
   "lanes": {
-    "kaggle_cpu": [],
+    "kaggle_cpu": [
+      "X-33",
+      "B5-X-33"
+    ],
     "kaggle_gpu": [
       "X-30",
-      "X-31"
+      "X-31",
+      "X-32"
     ],
     "colab_1": [],
     "colab_2": [],
@@ -1008,6 +1012,52 @@
       ],
       "code": "EXEC/stack.py",
       "action": "--models = the 13 models of V-10 plus X-30 and X-31. --ref = the 13 models of V-10. Use --id V-13. Commit v13_result.json to ANTIGRAVITY/experiments/V-13/."
+    },
+    {
+      "id": "X-32",
+      "owner": "D2, reviewed by Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4 (after X-30 or X-31), or Colab L4 with a cap of 5 CU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x32.py",
+      "what": "RealMLP-style network on exact-value and digit tokens",
+      "estimate": "30 to 60 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-33",
+      "owner": "D3, reviewed by Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x33.py",
+      "what": "X-23 with hierarchical target encodings. Compare its single AUC with X-23 (0.836715) by compare() as well",
+      "estimate": "20 to 40 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Start now, in parallel with the GPU jobs."
+    },
+    {
+      "id": "B5-X-33",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-33"
+      ],
+      "start_if": "X-33 family test is PASS",
+      "code": "EXEC/kernels/x33b5.py",
+      "what": "X-33 over 5 inner splits",
+      "estimate": "2 to 3 h, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ],
   "x03_design": {
@@ -1028,7 +1078,7 @@
   "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
   "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes.",
   "bagging_test": "Every model so far learns from 72 percent of the rows. B5 kernels average 5 models with different inner splits, so nearly every outer training row is used. PRIMARY: V-03 A - B, rule PASS in protocol.json, fixed before the run.",
-  "deepseek_status": "Owner replaced the keys and added a fourth one at 19:02 ICT on 2026-12-24. Round 114 tests them. Workers stop at 2026-12-25 22:50 ICT (END in run.py, end of the free period).",
+  "deepseek_status": "The new keys work since 2026-12-24 19:02 ICT. The free service is often full (HTTP 429 'Free capacity unavailable'), quick.py waits up to about 35 minutes. Never switch to the paid model name. Workers stop at 2026-12-25 22:50 ICT (END in run.py, end of the free period).",
   "learned": [
     "Pairs add nothing (X-09). The signal is close to additive.",
     "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",

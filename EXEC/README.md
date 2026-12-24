@@ -14,8 +14,9 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-19, X-20 | Students trained on true labels plus fold-strict soft labels of the test rows | Completed | X-20 passes alone, the blend gains nothing (V-07) |
 | X-21 | Target encodings at several resolutions | Completed | Blend gains nothing (V-08) |
 | X-22, X-23, X-24 | Value counts, digits, additive start on encodings, very shallow trees. X-23 is the control without counts | Completed | All pass. X-23 is the best single model, 0.836715. Counts do not help |
-| X-25, X-26, X-27 | Second generation on the X-23 start: 4 leaves, CatBoost, linear leaves | Completed, bagging runs | All pass |
-| X-28 | Neural correction of the X-23 start, fed with encodings | Completed, bagging runs | Passes, most diverse member |
+| X-25, X-26, X-27 | Second generation on the X-23 start: 4 leaves, CatBoost, linear leaves | Completed | All pass, V-10 blend 0.836966 |
+| X-28 | Neural correction of the X-23 start, fed with encodings | Completed | Passes, most diverse member |
+| X-30, X-31 | Generative classifier: class-conditional autoregressive transformer, without and with discriminative fine-tuning | Ready | - |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T10:50Z",
+  "updated_utc": "2026-12-24T11:05Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -56,10 +56,15 @@
   },
   "lanes": {
     "kaggle_cpu": [],
-    "kaggle_gpu": [],
+    "kaggle_gpu": [
+      "X-30",
+      "X-31"
+    ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
+      "V-12",
+      "V-13",
       "S-04"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
@@ -946,6 +951,62 @@
       ],
       "not_before_utc": "2026-12-25T00:00Z",
       "action": "Follow SHARED/submissions.json. Wait until the UTC day changes, because the repo cap for 2026-12-24 is used."
+    },
+    {
+      "id": "X-30",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x30.py",
+      "what": "Generative classifier: class-conditional autoregressive transformer (GenTF idea)",
+      "estimate": "60 to 120 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes."
+    },
+    {
+      "id": "X-31",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x31.py",
+      "what": "X-30 plus a short discriminative fine-tuning",
+      "estimate": "80 to 150 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes."
+    },
+    {
+      "id": "V-12",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-30",
+        "X-31"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the 13 models of V-10, plus the X-30 OOF file listed twice and the X-31 OOF file listed twice (this gives the generative family 4 of 17 shares, fixed before any score). B = the 13 models of V-10. Use --id V-12. Commit v12_result.json to ANTIGRAVITY/experiments/V-12/."
+    },
+    {
+      "id": "V-13",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-30",
+        "X-31"
+      ],
+      "code": "EXEC/stack.py",
+      "action": "--models = the 13 models of V-10 plus X-30 and X-31. --ref = the 13 models of V-10. Use --id V-13. Commit v13_result.json to ANTIGRAVITY/experiments/V-13/."
     }
   ],
   "x03_design": {
@@ -955,8 +1016,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-10 PASS: its blend becomes the reference and S-04 on the next UTC day (from 2026-12-25 00:00 UTC).",
-    "V-11 ridge PASS against the equal blend: use the stack instead, after checking weight stability."
+    "V-12 PASS: the generative family joins. V-13 shows whether a learned weight is better.",
+    "S-04 on 2026-12-25 UTC."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -982,7 +1043,11 @@
     "items": [
       "id-drias/employee-attrition-prediction: single GLM-start LightGBM with 6 leaves CV 0.83685, blend CV 0.83692, public 0.83849. Uses value counts over train and test, digit features, nested encodings, 4 encoded pairs.",
       "Original data set: uditjain13/employee-attrition-and-hr-analytics-2026 (named on the competition data page). One team reports +0.00014 CV from adding its rows, another reports no use for its label rates. Not used here.",
-      "rizkyfd2/kaggle-employee-attrition: on 2026-12-06 the median public score was 0.83759 and the top 0.83945."
+      "rizkyfd2/kaggle-employee-attrition: on 2026-12-06 the median public score was 0.83759 and the top 0.83945.",
+      "bulsahkecici/playground_series_s6e12: a blend with 60 percent of a two-seed GenTF scores OOF 0.837334 (seed 42) and public 0.83851. Test score of GenTF is a mean log-odds ratio, so it is a generative classifier. Design not published.",
+      "mingxuan-yan/kaggle-employee-attrition: OOF 0.837143, public 0.83856, with integer and tenth digits, hierarchical target encodings and stacking.",
+      "cobaltth/Predicting-Employee-Attrition, note of 2026-12-16: public scores near 0.839 are mostly copies of notebooks that stack 265 to 395 public OOF files (CV about 0.8378). Not allowed here under D-002.",
+      "Kaggle leaderboard snapshot found by search, date unknown: rank 49 of 2597 at 0.83956."
     ]
   }
 }

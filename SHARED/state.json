@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T14:30Z",
+  "updated_utc": "2026-12-24T14:55Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -39,8 +39,8 @@
     "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 119: X-42 recurrent generative classifier",
-    "D5": "round 119: X-37 attention network, second try"
+    "D4": "round 120: X-43 masked pseudo-likelihood classifier",
+    "D5": "round 120: review of the harness and its 90 percent mode"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -80,7 +80,9 @@
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
     "colab": [
       "F10-X-28",
-      "X-38"
+      "X-38",
+      "X-42",
+      "X-37"
     ]
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
@@ -1348,6 +1350,36 @@
       "platform": "VM CPU",
       "code": "EXEC/stack.py",
       "action": "--models = the 13 models of V-10 plus X-30, X-31, X-40 and X-41. --ref = the 13 models of V-10. Use --id V-17. Commit v17_result.json to ANTIGRAVITY/experiments/V-17/."
+    },
+    {
+      "id": "X-42",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [],
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "owner": "D4, reviewed by Claude",
+      "platform": "Colab T4 or L4, cap 8 CU, or Kaggle GPU T4",
+      "code": "EXEC/kernels/x42.py",
+      "what": "X-41 with a recurrent (GRU) body",
+      "estimate": "1 to 2 h, not measured",
+      "note": "After X-41 has started."
+    },
+    {
+      "id": "X-37",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [],
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "owner": "D5, reviewed by Claude",
+      "platform": "Colab T4 or Kaggle GPU T4",
+      "code": "EXEC/kernels/x37.py",
+      "what": "Attention network on the encodings, corrects the X-23 start",
+      "estimate": "30 to 60 min, not measured. Cap 5 CU",
+      "note": "Lower priority than X-40, X-41 and X-42."
     }
   ],
   "x03_design": {

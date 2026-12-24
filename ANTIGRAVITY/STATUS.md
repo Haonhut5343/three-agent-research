@@ -1,6 +1,6 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-24T07:35Z (S-03 submitted, X-19, X-20, V-07 complete; polling main for new ready work).
+Updated: 2026-12-24T07:55Z (S-03 submitted, X-19..X-21, V-07, V-08 complete; polling main every 9-10 min for new ready work).
 Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
 ## Submission Log (`ANTIGRAVITY/submissions-log.json`)
@@ -14,6 +14,10 @@ Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions unde
 
 ## Blend & Validation Summary (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
+- **`V-08`** (`ANTIGRAVITY/experiments/V-08/v08_result.json`, 7 `B5` + `X-21` vs 7 `B5`):
+  - `auc_a`: `0.836850` (`lower90 = 0.836088`) · `auc_b` (7 `B5`): **`0.836861`**.
+  - `a_minus_b`: `delta = -0.000011` (`lower95 = -0.000023`, `upper95 = +0.000001`, `1/5` folds up, **`REJECT`**, `spearman_a_b = 0.999967`).
+  - `X-21` (`x21_multi_te`, 8.0m CPU): `0.836203` standalone (`+0.000121` vs `lgb_te`, `4/5`, `PASS`), `+0.000040` vs `REF` (`4/5`, `REJECT`).
 - **`V-07`** (`ANTIGRAVITY/experiments/V-07/v07_result.json`, 7 `B5` + `X-19` + `X-20` vs 7 `B5`):
   - `auc_a`: `0.836855` (`lower90 = 0.836093`) · `auc_b` (7 `B5`): **`0.836861`**.
   - `a_minus_b`: `delta = -0.000006` (`lower95 = -0.000021`, `upper95 = +0.000008`, `1/5` folds up, **`REJECT`**, `spearman_a_b = 0.999954`).

@@ -59,17 +59,20 @@ def main():
     if "--live" not in sys.argv:
         print({t: len(prompt(cfg, t)) for t in cfg["tasks"]})
         return 0
-    keys = {t: os.environ["FLYROUTER_KEY_" + t[1]].strip() for t in cfg["tasks"]}
+    keys = {t: os.environ.get("FLYROUTER_KEY_" + t[1], "").strip() for t in cfg["tasks"]}
     out = ROOT / "research"
     out.mkdir(exist_ok=True)
 
     def one(t):
+        if not keys[t]:
+            print(t, "FAILED secret FLYROUTER_KEY_" + t[1], "is missing", flush=True)
+            return False
         try:
             text = request(keys[t], prompt(cfg, t)).strip()
         except Exception as e:  # one failed worker must not lose the others
             print(t, "FAILED", str(e) if type(e) is ValueError else type(e).__name__, flush=True)
             return False
-        if not text or any(k in text for k in keys.values()):
+        if not text or any(k and k in text for k in keys.values()):
             print(t, "FAILED unusable answer", flush=True)
             return False
         (out / f"{t}.md").write_text(text, encoding="utf8")
@@ -79,8 +82,9 @@ def main():
     def lane(worker):  # tasks of one worker run one after another, workers run side by side
         return all([one(t) for t in cfg["tasks"] if t.startswith(worker)])
 
-    with ThreadPoolExecutor(3) as pool:
-        return int(not all(list(pool.map(lane, ("D1", "D2", "D3")))))
+    workers = sorted({t[:2] for t in cfg["tasks"]})
+    with ThreadPoolExecutor(len(workers)) as pool:
+        return int(not all(list(pool.map(lane, workers))))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T11:05Z",
+  "updated_utc": "2026-12-24T12:05Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -34,11 +34,12 @@
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "blocked, HTTP 401",
-    "D2": "blocked, HTTP 401",
-    "D3": "blocked, HTTP 401",
+    "D1": "round 114: review of X-30",
+    "D2": "round 114: X-32 RealMLP on tokens",
+    "D3": "round 114: X-33 hierarchical encodings",
     "GPT": "inactive",
-    "Muse": "retired"
+    "Muse": "retired",
+    "D4": "round 114: X-34 order-agnostic generative model"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -957,7 +958,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x30.py",
       "what": "Generative classifier: class-conditional autoregressive transformer (GenTF idea)",
@@ -972,7 +973,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x31.py",
       "what": "X-30 plus a short discriminative fine-tuning",
@@ -1027,7 +1028,7 @@
   "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
   "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes.",
   "bagging_test": "Every model so far learns from 72 percent of the rows. B5 kernels average 5 models with different inner splits, so nearly every outer training row is used. PRIMARY: V-03 A - B, rule PASS in protocol.json, fixed before the run.",
-  "deepseek_status": "All three FlyRouter keys were rejected with HTTP 401 on 2026-12-24 (round 113). The owner has to check them.",
+  "deepseek_status": "Owner replaced the keys and added a fourth one at 19:02 ICT on 2026-12-24. Round 114 tests them. Workers stop at 2026-12-25 22:50 ICT (END in run.py, end of the free period).",
   "learned": [
     "Pairs add nothing (X-09). The signal is close to additive.",
     "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",

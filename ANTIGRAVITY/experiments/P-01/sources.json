@@ -1,0 +1,394 @@
+{
+ "experiment": "P-01",
+ "track": "P (public single-model OOF bank, D-022)",
+ "accepted": 419,
+ "rejected_by_bank_py": 12,
+ "excluded_before_bank_py": 18,
+ "by_license": {
+  "CC0-1.0": 274,
+  "Apache 2.0 (Kaggle notebook default)": 18,
+  "apache-2.0": 90,
+  "MIT": 3,
+  "Attribution 4.0 International (CC BY 4.0)": 29,
+  "CC BY 4.0": 5
+ },
+ "downloaded_datasets": [
+  {
+   "slug": "dariushafshar/s6e12-oof-super-bank",
+   "licence": "CC0-1.0 / apache-2.0 / CC BY 4.0 / MIT (per-bank audited in banks.csv)"
+  },
+  {
+   "slug": "vedant26s/s6e12-gpt2-fixed-order-oof",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "slug": "next2060/s6e12-oof-judge",
+   "licence": "apache-2.0"
+  },
+  {
+   "slug": "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+   "licence": "CC0-1.0"
+  },
+  {
+   "slug": "amanatar/s6e12-5fold-canonical-oof-bank",
+   "licence": "apache-2.0"
+  },
+  {
+   "slug": "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "slug": "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+   "licence": "apache-2.0 (covered via super-bank)"
+  },
+  {
+   "slug": "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
+   "licence": "CC0-1.0 (covered via super-bank)"
+  },
+  {
+   "slug": "subodhdahal/s6e12-oof-18-models",
+   "licence": "CC BY 4.0 (covered via super-bank)"
+  }
+ ],
+ "excluded_datasets": [
+  {
+   "slug": "lucifer19/golden-signal-s6e12-members",
+   "reason": "licence=other"
+  },
+  {
+   "slug": "aphoristicartist/s6e12-oof-library",
+   "reason": "licence=unknown"
+  },
+  {
+   "slug": "jinusun/s6e12-credited-partner-files",
+   "reason": "licence=other"
+  },
+  {
+   "slug": "najiama/s6e12-oof-and-test-predictions",
+   "reason": "licence=unknown"
+  },
+  {
+   "slug": "sadamtorres/s6e12-attrition-artifacts",
+   "reason": "licence=unknown"
+  },
+  {
+   "slug": "sadamtorres/s6e12-attrition-v2-artifacts",
+   "reason": "licence=unknown"
+  }
+ ],
+ "excluded_members_pre_filter": [
+  {
+   "name": "godofthunder2407_lgbm_champion",
+   "reason": "excluded blend/stack/unclear"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_v4_pure_nested",
+   "reason": "excluded blend/stack/unclear"
+  },
+  {
+   "name": "next2060judge_gentf_fixed_bag4",
+   "reason": "rank average of 4 GenTF models (single-family bag)"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_pure_hierboost_blend",
+   "reason": "blend/stack/ensemble"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_v4_pure_nonneg",
+   "reason": "blend/stack/ensemble"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_v5_pure_9fam",
+   "reason": "blend/stack/ensemble"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_v6_pure_moe",
+   "reason": "blend/stack/ensemble"
+  },
+  {
+   "name": "superduperspacezebra_giraffe_v4_pure_nested",
+   "reason": "blend/stack/ensemble"
+  },
+  {
+   "name": "amanatar_v10",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v14",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v16_5f",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v16_comb",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v16_m1",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v16_m4",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v17_pure",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v19_pure",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "amanatar_v20_pure",
+   "reason": "versioned blend/ensemble"
+  },
+  {
+   "name": "noir1112_logreg_stack",
+   "reason": "logistic stacker"
+  }
+ ],
+ "per_source_counts": {
+  "(ours) S6E12 Pipeline + Test Your Feature, OOF lab (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 9,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "abulrob/s6e12-artifacts (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 21,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "amanatar/s6e12-5fold-canonical-oof-bank": {
+   "accepted": 9,
+   "rejected": 6,
+   "licences": [
+    "apache-2.0"
+   ]
+  },
+  "amanatar/s6e12-5fold-canonical-oof-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 26,
+   "rejected": 1,
+   "licences": [
+    "apache-2.0"
+   ]
+  },
+  "aphoristicartist/s6e12-tabm-realmlp-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 5,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "areebbb/s6e12-screened-ga2m-token-realmlp-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 27,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "asteriospanoras/s6e12-starter-assets (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 28,
+   "rejected": 0,
+   "licences": [
+    "Apache 2.0 (Kaggle notebook default)",
+    "CC0-1.0"
+   ]
+  },
+  "dhananjayk2609/s6e12-attrition-own-members (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 5,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 26,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "georgymamarin/s6e12-oof-test-predictions-16-models-one-split (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 51,
+   "rejected": 0,
+   "licences": [
+    "apache-2.0"
+   ]
+  },
+  "godofthunder2407/s6e12-lightgbm-ensemble (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 3,
+   "rejected": 0,
+   "licences": [
+    "MIT"
+   ]
+  },
+  "jinusun/s6e12-catboost-value-token-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 1,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "jinusun/s6e12-generative-field-token-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 8,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "jinusun/s6e12-pair-token-members-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 2,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "masayakawamata/s6e12-gpt2-small-five-fold-predictions (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 1,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "megayak/s6e12-own-member-predictions (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 16,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "monya1/s6e12-diverse-members-oof-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 3,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "monya1/s6e12-hpvte-own-v4-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 27,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "next2060/s6e12-next2060-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 13,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "next2060/s6e12-oof-judge": {
+   "accepted": 3,
+   "rejected": 1,
+   "licences": [
+    "apache-2.0"
+   ]
+  },
+  "noir1112/s6e12-attrition-oof-and-test-prediction-bank": {
+   "accepted": 4,
+   "rejected": 0,
+   "licences": [
+    "CC BY 4.0"
+   ]
+  },
+  "noir1112/s6e12-attrition-oof-and-test-prediction-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 4,
+   "rejected": 0,
+   "licences": [
+    "Attribution 4.0 International (CC BY 4.0)"
+   ]
+  },
+  "qiuqiuh/s6e12-gentf-surprise-oof-audit-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 26,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "ramprasadatluri/s6e12-catboost-xgb-lgbm-oof-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 1,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "sametsssx/s6e12-oof-bank-glmboost-token-te (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 14,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "subodhdahal/s6e12-oof-18-models (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 18,
+   "rejected": 0,
+   "licences": [
+    "Attribution 4.0 International (CC BY 4.0)"
+   ]
+  },
+  "superduperspacezebra/s6e12-giraffe-pure-oof-bank": {
+   "accepted": 11,
+   "rejected": 4,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "superduperspacezebra/s6e12-giraffe-pure-oof-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 19,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "superduperspacezebra/s6e12-hier-pvte-bpe-pmi-tabm-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 16,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "superduperspacezebra/s6e12-k32-fixed-order-gentf-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 5,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "superduperspacezebra/s6e12-k40-k42-exact-gentf-cat-oof (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 8,
+   "rejected": 0,
+   "licences": [
+    "CC0-1.0"
+   ]
+  },
+  "vedant26s/s6e12-gpt2-fixed-order-oof": {
+   "accepted": 1,
+   "rejected": 0,
+   "licences": [
+    "CC BY 4.0"
+   ]
+  },
+  "yekenot/ps-s6-e12-realmlp-pytabkit (via next2060/s6e12-oof-judge)": {
+   "accepted": 1,
+   "rejected": 0,
+   "licences": [
+    "apache-2.0"
+   ]
+  },
+  "zhurunda/s6e12-attrition-oof-bank (via dariushafshar/s6e12-oof-super-bank)": {
+   "accepted": 7,
+   "rejected": 0,
+   "licences": [
+    "Attribution 4.0 International (CC BY 4.0)"
+   ]
+  }
+ }
+}

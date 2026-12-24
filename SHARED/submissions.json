@@ -59,9 +59,10 @@
       "not_before_utc": "2026-12-25T00:00Z",
       "file": "v10_test.csv",
       "sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f",
-      "message": "S-04 13-model bagged blend, OOF 0.836966",
+      "message": "13-model bagged blend, OOF 0.836966",
       "oof_auc": 0.836966,
-      "question": "Does the second generation carry over? The stable offset predicts about 0.83844."
+      "question": "Does the second generation carry over? The stable offset predicts about 0.83844.",
+      "dataset": "mytivi268/s6e12-private-bank"
     },
     {
       "id": "S-05",
@@ -69,9 +70,21 @@
       "not_before_utc": "2026-12-25T00:00Z",
       "file": "v13ridge_test.csv from V-13",
       "sha256": "db2c1f173b982f6fc110d545095511794e27e4358e50a2411f9f98a24f120ce7",
-      "message": "S-05 ridge stack of 13 models and the generative family, OOF 0.837055",
+      "message": "ridge stack of 13 models and the generative family, OOF 0.837055",
       "oof_auc": 0.837055,
-      "question": "Does the generative family carry over? The offset predicts about 0.83853. Best file of the independent track so far, although below the reference rule."
+      "question": "Does the generative family carry over? The offset predicts about 0.83853. Best file of the independent track so far, although below the reference rule.",
+      "dataset": "mytivi268/s6e12-private-bank"
+    },
+    {
+      "id": "S-06",
+      "status": "READY",
+      "not_before_utc": "2026-12-25T00:00Z",
+      "file": "p02own_test.csv",
+      "sha256": "1e1e028c351596766a2ddc1ff3085ebd8336a2bbf735ef87f5aefb9e5251d477",
+      "message": "19 own models, nested ridge stack, OOF 0.837095",
+      "oof_auc": 0.837095,
+      "question": "Best file of the independent track: +0.000129 against V-10, PASS.",
+      "dataset": "mytivi268/s6e12-private-bank"
     }
   ],
   "next_candidates": [

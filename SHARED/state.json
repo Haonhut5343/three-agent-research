@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T16:30Z",
+  "updated_utc": "2026-12-24T16:35Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1203,7 +1203,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x26b5f10.py",
       "what": "X-26 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1218,7 +1218,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x27b5f10.py",
       "what": "X-27 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1256,7 +1256,7 @@
         "F10-X-27",
         "F10-X-28"
       ],
-      "code": "EXEC/compare_blends.py",
+      "code": "tools/build_blend.py",
       "action": "A = the five F10 models. B = the same five models in their B5 version. Use --id V-15. Commit v15_result.json to ANTIGRAVITY/experiments/V-15/. Also report the single AUC of every F10 model beside its B5 version.",
       "note": "PASS means all members of the final blend are rebuilt with the 90 percent share."
     },
@@ -1294,7 +1294,7 @@
       "id": "X-41",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "dropped",
       "requires": [],
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 10 CU",
       "code": "EXEC/kernels/x41.py",
@@ -1303,7 +1303,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Highest priority. Do not wait for X-40, run both in parallel."
+      "note": "Highest priority. Do not wait for X-40, run both in parallel.",
+      "result": "Stopped on Colab after 3 folds (0.834796, 0.835208, 0.833594), no files kept. X-40 family is weaker than X-34, not repeated"
     },
     {
       "id": "X-36",
@@ -1324,7 +1325,7 @@
       "id": "B5-X-36",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "running",
       "requires": [
         "X-36"
       ],
@@ -1335,38 +1336,41 @@
       "estimate": "2 to 5 h",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "note": "Finished on Kaggle, result not collected yet"
     },
     {
       "id": "V-16",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-40",
         "X-41"
       ],
       "platform": "VM CPU",
       "code": "EXEC/compare_blends.py",
-      "action": "A = the 13 models of V-10 plus X-31, X-40 and X-41 listed twice (4 of 17 shares for the generative family, fixed before any score of X-40 and X-41). B = the 13 models of V-10. Use --id V-16. Commit v16_result.json to ANTIGRAVITY/experiments/V-16/."
+      "action": "A = the 13 models of V-10 plus X-31, X-40 and X-41 listed twice (4 of 17 shares for the generative family, fixed before any score of X-40 and X-41). B = the 13 models of V-10. Use --id V-16. Commit v16_result.json to ANTIGRAVITY/experiments/V-16/.",
+      "result": "Covered by the variant own of P-03 and its successors"
     },
     {
       "id": "V-17",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-40",
         "X-41"
       ],
       "platform": "VM CPU",
       "code": "EXEC/stack.py",
-      "action": "--models = the 13 models of V-10 plus X-30, X-31, X-40 and X-41. --ref = the 13 models of V-10. Use --id V-17. Commit v17_result.json to ANTIGRAVITY/experiments/V-17/."
+      "action": "--models = the 13 models of V-10 plus X-30, X-31, X-40 and X-41. --ref = the 13 models of V-10. Use --id V-17. Commit v17_result.json to ANTIGRAVITY/experiments/V-17/.",
+      "result": "Covered by the variant own of P-03 and its successors"
     },
     {
       "id": "X-42",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
@@ -1376,7 +1380,7 @@
       "code": "EXEC/kernels/x42.py",
       "what": "X-41 with a recurrent (GRU) body",
       "estimate": "1 to 2 h, not measured",
-      "note": "After X-41 has started."
+      "note": "Finished on Kaggle, result not collected yet"
     },
     {
       "id": "X-37",
@@ -1409,7 +1413,7 @@
       "id": "P-02",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "completed",
       "platform": "VM CPU or Kaggle CPU",
       "requires": [
         "P-01"
@@ -1417,7 +1421,8 @@
       "code": "EXEC/public/stack_bank.py",
       "what": "Nested ridge stack: own, public, all",
       "estimate": "1 to 2 h with 300 public models",
-      "action": "--own = the 13 models of V-10 plus X-30, X-31, X-40, X-41 and B5-X-35 as far as finished. --ref = the 13 models of V-10. Commit p02_result.json to ANTIGRAVITY/experiments/P-02/. Keep the three test files, Claude writes the submission entries from the result."
+      "action": "--own = the 13 models of V-10 plus X-30, X-31, X-40, X-41 and B5-X-35 as far as finished. --ref = the 13 models of V-10. Commit p02_result.json to ANTIGRAVITY/experiments/P-02/. Keep the three test files, Claude writes the submission entries from the result.",
+      "result": "Stopped half way. Variant own: 19 models, OOF 0.837095, +0.000129 against V-10, PASS, new best independent file (S-06). Variants public and all move to P-03"
     },
     {
       "id": "Q-01",
@@ -1451,7 +1456,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x46.py",
       "what": "Generative transformer with a random column order in every batch, 32 scoring orders, fine-tuning",
@@ -1496,14 +1501,15 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-44",
         "X-45",
         "X-46"
       ],
       "code": "EXEC/stack.py",
-      "action": "--models = the 13 models of V-10, B5-X-36 if finished, X-30, X-31, X-34, X-41, X-44, X-45 and X-46. --ref = the 13 models of V-10. Use --id V-19. Commit v19_result.json."
+      "action": "--models = the 13 models of V-10, B5-X-36 if finished, X-30, X-31, X-34, X-41, X-44, X-45 and X-46. --ref = the 13 models of V-10. Use --id V-19. Commit v19_result.json.",
+      "result": "Covered by the variant own of P-03 and its successors"
     },
     {
       "id": "X-50",
@@ -1558,6 +1564,21 @@
         "mytivi268/x01-s6e12-cpu"
       ],
       "note": "Low GPU priority."
+    },
+    {
+      "id": "P-03",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/p03.py",
+      "what": "Nested ridge stack: own 21 models, public 419, all",
+      "estimate": "3 to 5 h, not measured",
+      "extra_input": [
+        "mytivi268/s6e12-private-bank"
+      ],
+      "note": "Highest priority on the CPU."
     }
   ],
   "x03_design": {
@@ -1567,11 +1588,9 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "Q-01: which blends form the first portfolio? Three of them fill the open uploads of 2026-12-25 UTC.",
-    "P-02: how far does the public bank lift the stack? Best file goes out as S-06.",
-    "V-16 and V-17: is a blend with the generative family 0.0001 better than V-10? Then it becomes the next submission.",
-    "V-15: does the 90 percent training share pay off?",
-    "S-04 on 2026-12-25 UTC."
+    "P-03: how far does the public bank lift the stack? Best variants go out as S-07 and S-08.",
+    "X-46 then X-50.",
+    "S-04, S-05, S-06 on 2026-12-25 UTC."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -1608,5 +1627,5 @@
       "YannickMagayane/kaggle-competitions: CV 0.837765, public 0.83883, rank 613 of 2528 on 2026-12-22. The Top 5 percent line (about rank 126) is therefore well above 0.8389."
     ]
   },
-  "runner_note": "D-026: Claude is the only runner. Some queue items may already run on Kaggle, see ANTIGRAVITY/HANDOFF.json when it exists. Check the kernel list before any push."
+  "runner_note": "D-026: Claude is the only runner. Handover in ANTIGRAVITY/HANDOFF.json, all prediction files in the private data set mytivi268/s6e12-private-bank. X-46, F10-X-26 and F10-X-27 were running at 16:14Z. Waiting for the secret KAGGLE_API_TOKEN."
 }

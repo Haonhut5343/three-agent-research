@@ -1,8 +1,33 @@
 {
-  "note": "2026-12-24 23:25 ICT",
+  "note": "first live run",
   "jobs": [
     {
       "mode": "inventory"
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x46-s6e12",
+        "x26b5f10-s6e12",
+        "x27b5f10-s6e12"
+      ]
+    },
+    {
+      "mode": "collect",
+      "slug": "x42-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x36b5-s6e12"
+    },
+    {
+      "mode": "push",
+      "slug": "p03-s6e12",
+      "code": "EXEC/kernels/p03.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-private-bank"
+      ]
     }
   ]
 }

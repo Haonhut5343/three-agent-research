@@ -1553,6 +1553,22 @@
         "Family PASS +0.000213, OOF 0.836339, best own neural model. 20 min"
       ],
       "source": "ANTIGRAVITY/experiments/X-38/x38_tabm_ple_result.json"
+    },
+    {
+      "id": "P-02",
+      "what": "Nested ridge stack of 19 own models (variant own)",
+      "status": "completed",
+      "metrics": {
+        "auc": 0.837095,
+        "against_v10": {
+          "delta": 0.000129,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "First independent blend above the 0.0001 rule since V-10. New reference of the independent track."
+      ],
+      "source": "ANTIGRAVITY/HANDOFF.json"
     }
   ],
   "submissions": [

@@ -1,17 +1,24 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-24T06:32Z (All ready jobs in Wave 1 + Wave 2 + V-01..V-06 complete; 0 active Colab sessions; 0 running Kaggle jobs).
+Updated: 2026-12-24T07:35Z (S-03 submitted, X-19, X-20, V-07 complete; polling main for new ready work).
 Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
 ## Submission Log (`ANTIGRAVITY/submissions-log.json`)
 
 - **`S-02`** (`x01_test_blend.csv`, `299867` rows, SHA-256 `e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676`): **COMPLETE**
-  - Ref: `60374659` at `2026-12-24T04:48:56Z` (1/2 repo daily UTC cap; 4 Kaggle uploads remaining today).
+  - Ref: `60374659` at `2026-12-24T04:48:56Z`.
   - Honest OOF AUC: `0.836531` · **Public score: `0.83803`** (`public - oof = +0.001499`).
-- **`S-03`**: `PLANNED` (not uploaded; awaiting Claude setting status `READY` in `SHARED/submissions.json`).
+- **`S-03`** (`combined_test.csv` from `V-02` batch 3, `299867` rows, SHA-256 `175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063`): **COMPLETE**
+  - Ref: `60380765` at `2026-12-24T07:17:59Z` (2/2 repo daily UTC cap; 3 Kaggle uploads remaining today).
+  - Honest OOF AUC: `0.836802` · **Public score: `0.83827`** (`public - oof = +0.001468`, `+0.00024` public vs `S-02` matching `+0.000271` OOF).
 
 ## Blend & Validation Summary (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
+- **`V-07`** (`ANTIGRAVITY/experiments/V-07/v07_result.json`, 7 `B5` + `X-19` + `X-20` vs 7 `B5`):
+  - `auc_a`: `0.836855` (`lower90 = 0.836093`) · `auc_b` (7 `B5`): **`0.836861`**.
+  - `a_minus_b`: `delta = -0.000006` (`lower95 = -0.000021`, `upper95 = +0.000008`, `1/5` folds up, **`REJECT`**, `spearman_a_b = 0.999954`).
+  - `X-19` (`x19_lgb_student`, 12.8m CPU): `0.836349` standalone (`+0.000266` vs `lgb_te`, `PASS`), `+0.000039` vs `REF` (`REJECT`).
+  - `X-20` (`x20_cat_student`, 4.3m GPU): `0.836424` standalone (`+0.000342` vs `lgb_te`, `PASS`), `+0.000137` vs `REF` (`PASS`).
 - **`V-01`** (`ANTIGRAVITY/experiments/V-01/v01_result.json`): **`PASS`** (`s02_gate = PASS`).
   - `(a)` `x01_blend` (`0.836531`) - `a004_B` (`0.836028`) = **`+0.000503`** (`5/5`, **`PASS`**).
   - `(b)` `rankmean(raw, te, glm)` - `x01_blend` = `-0.000056` (`0/5`, `REJECT`).

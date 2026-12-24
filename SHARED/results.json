@@ -1392,6 +1392,27 @@
         "Below X-23 by 0.00069. The simple ridge start stays."
       ],
       "source": "ANTIGRAVITY/experiments/X-39/x39_cyclic_gamstart_result.json"
+    },
+    {
+      "id": "X-40",
+      "what": "Regularised generative transformer, 8 column orders",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834777,
+        "ref_plus_model": 0.83661,
+        "spearman_with_ref": 0.9914,
+        "against_ref": {
+          "delta": 7.9e-05,
+          "lower95": 3e-05,
+          "upper95": 0.000128,
+          "folds_up": 5,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "reading": [
+        "Regularisation removes the overfitting and adds 0.000774 alone, but less to the blend than X-30."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-40/x40_gentf_regularised_result.json"
     }
   ],
   "submissions": [

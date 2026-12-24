@@ -1149,7 +1149,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 8 CU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x40.py",
       "what": "X-34 against overfitting: 10 epochs, dropout 0.2, token dropout, weight decay 0.3, averaged weights, 8 column orders",
@@ -1157,7 +1157,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Highest priority on the GPU."
+      "note": "Highest priority on the GPU.",
+      "result": "Family INCONCLUSIVE +0.000079, OOF 0.834777 (X-30 0.834003). Overfitting is gone, but the model moved closer to REF (Spearman 0.9914, X-30 0.9865). 60 min. Still an input of V-16 and V-17, as fixed in advance"
     },
     {
       "id": "F10-X-23",

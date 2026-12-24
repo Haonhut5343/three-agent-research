@@ -21,7 +21,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-37 | Attention network on encodings from the X-23 start (draft by D5) | Ready | - |
 | X-41 | X-40 plus discriminative fine-tuning | Ready | - |
 | X-36 | Averaged one-dependence estimators with a LightGBM correction (draft by D4) | Ready | - |
-| X-40 | Regularised generative classifier with 8 column orders, replaces X-34 | Ready | - |
+| X-40 | Regularised generative classifier with 8 column orders, replaces X-34 | Completed | INCONCLUSIVE, 0.834777, no overfitting but closer to REF |
 | X-38 | TabM with 32 members on encodings from the X-23 start (draft by D4) | Ready | - |
 | X-39 | X-23 with a cyclic boosted additive start (draft by D5) | Completed | Passes, 0.836025, below X-23 |
 | F10-* | The five best models trained on 90 instead of 80 percent of the rows (`tools/build_kernel.py <name>:5:2`) | Ready | - |

@@ -68,7 +68,7 @@ Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions unde
 
 ## Resource State
 
-- **Colab:** **`0` active sessions**, usage rate **`0.00/hr`**, balance **`198.42 compute units`** (`-0.05 CU` from aborted `X-03` probe when `X-03` moved to `dropped`).
+- **Colab:** **`0` active sessions**, usage rate **`0.00/hr`**, balance **`198.31 compute units`** (`-0.16 CU` settled from aborted `X-03` probe after `X-03` moved to `dropped`; earlier `198.42` before billing settled).
 - **Kaggle:** `0` running batch kernels from this queue.
 
 ## Private Artifacts on VM (NOT in Git)

@@ -86,11 +86,25 @@ def load_ref(folder, ids, fold, y):
     return out
 
 
-def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
+def load_teacher(folder, f, n, digest):
+    """Fold-strict soft labels for the test rows: mean test prediction of bagged models that never saw fold f."""
+    ps = []
+    for name in TEACHER:
+        hits = sorted(glob.glob(f"{folder}/**/{name}_s*_fold{f}_bag*.npz", recursive=True))
+        assert len(hits) == 5, f"teacher {name}, fold {f}: expected 5 files, found {len(hits)}"
+        for h in hits:
+            z = np.load(h)
+            assert str(z["key"]).startswith(digest) and len(z["pte"]) == n, h
+            ps.append(z["pte"])
+    return np.mean(ps, 0)
+
+
+def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher=None):
     """Saves every finished fold, so a restarted kernel in the same folder resumes."""
     oof, test, info = np.full(len(y), np.nan), np.zeros(len(Xt)), []
     for f in fold_list:
         tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
+        kw = {} if teacher is None else dict(soft=(Xt.copy(), load_teacher(teacher, f, len(Xt), digest)))
         rows, pvas, ptes = [], [], []
         for b in range(BAGS):
             i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f + 100 * b).split(tr, y[tr]))
@@ -101,7 +115,7 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
                 p1, p2, row = z["pva"], z["pte"], json.loads(str(z["row"]))
             else:
                 t0 = time.time()
-                (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f + 100 * b)
+                (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f + 100 * b, **kw)
                 assert len(p1) == len(va) and len(p2) == len(Xt) and np.isfinite(p1).all() and np.isfinite(p2).all()
                 row = dict(auc=round(auc(y[va], p1), 6), sec=round(time.time() - t0, 1),
                            info={k: (u if isinstance(u, (int, float, str)) else str(u)[:80]) for k, u in extra.items()})
@@ -132,6 +146,7 @@ def summarize(y, fold, p, old):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data"); ap.add_argument("--ref", help="folder with x01_oof_*.csv"); ap.add_argument("--out", default=".")
+    ap.add_argument("--teacher", default="/kaggle/input", help="folder searched for teacher npz files")
     ap.add_argument("--seed", type=int, default=1001)
     ap.add_argument("--any-data", action="store_true", help="tests only: skip the official split check")
     a = ap.parse_args()
@@ -153,7 +168,7 @@ def main():
     if a.ref or glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True):
         old = load_ref(a.ref, ids, fold, y)
     X, Xt, num, cat = encode(train, test)
-    p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest)
+    p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest, teacher=a.teacher if "TEACHER" in globals() else None)
     res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,
                minutes=round((time.time() - t0) / 60, 1))
     pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=p)).to_csv(f"{a.out}/{NAME}_oof.csv", index=False)

@@ -599,6 +599,156 @@
         }
       },
       "source": "ANTIGRAVITY/experiments/V-02/combined_result.json"
+    },
+    {
+      "id": "B5-raw",
+      "what": "raw bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835971,
+        "ref_plus_model": {
+          "delta": -3.3e-05,
+          "lower95": -5.6e-05,
+          "upper95": -1e-05,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-raw/lgb_raw_b5_result.json"
+    },
+    {
+      "id": "B5-te",
+      "what": "te bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83635,
+        "ref_plus_model": {
+          "delta": 3.5e-05,
+          "lower95": 1.5e-05,
+          "upper95": 5.4e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-te/lgb_te_b5_result.json"
+    },
+    {
+      "id": "B5-res",
+      "what": "res bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83604,
+        "ref_plus_model": {
+          "delta": 5e-05,
+          "lower95": 2.1e-05,
+          "upper95": 7.8e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-res/lgb_res_b5_result.json"
+    },
+    {
+      "id": "B5-X-05",
+      "what": "X-05 bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836366,
+        "ref_plus_model": {
+          "delta": 0.000154,
+          "lower95": 0.000123,
+          "upper95": 0.000184,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-X-05/xgb_hist_te_b5_result.json"
+    },
+    {
+      "id": "B5-X-12",
+      "what": "X-12 bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836515,
+        "ref_plus_model": {
+          "delta": 0.000151,
+          "lower95": 0.000124,
+          "upper95": 0.000178,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-X-12/X12_LinTE_b5_result.json"
+    },
+    {
+      "id": "B5-X-18",
+      "what": "X-18 bagged over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836261,
+        "ref_plus_model": {
+          "delta": 0.000132,
+          "lower95": 0.000102,
+          "upper95": 0.000163,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/B5-X-18/x18_cat_from_glm_b5_result.json"
+    },
+    {
+      "id": "V-03",
+      "what": "Seven bagged models against the seven single ones, equal rank mean",
+      "status": "completed",
+      "metrics": {
+        "auc_bagged": 0.836861,
+        "auc_single": 0.836802,
+        "lower90_one_sided_bagged": 0.836099,
+        "a_minus_b": {
+          "delta": 5.9e-05,
+          "lower95": 2.3e-05,
+          "upper95": 9.5e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "Positive in 5 of 5 folds and lower95 > 0, but below the 0.0001 threshold, so REJECT under the fixed rule.",
+        "Bagging lifts every single model by 0.00015 to 0.00027. Most of that gain is already in the blend."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-03/v03_result.json"
+    },
+    {
+      "id": "V-06",
+      "what": "Cross-fitted logistic stack of 17 single models against the equal blend of 7",
+      "status": "completed",
+      "metrics": {
+        "ridge": {
+          "auc": 0.836867,
+          "against_ref": {
+            "delta": 6.4e-05,
+            "lower95": 3.7e-05,
+            "upper95": 9.1e-05,
+            "folds_up": 5,
+            "verdict": "REJECT"
+          }
+        },
+        "nonneg": {
+          "auc": 0.836826,
+          "against_ref": {
+            "delta": 2.4e-05,
+            "lower95": -2e-06,
+            "upper95": 5e-05,
+            "folds_up": 4,
+            "verdict": "REJECT"
+          }
+        }
+      },
+      "reading": [
+        "Learned weights add 0.000064, below the threshold. Equal weights stay.",
+        "Blend, bagging and stack all end near 0.83686. This feature set is close to its ceiling."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-06/v06_result.json"
     }
   ],
   "submissions": [

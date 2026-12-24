@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T06:00Z",
+  "updated_utc": "2026-12-24T06:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -23,7 +23,7 @@
       "X-12",
       "X-18"
     ],
-    "note": "REF for the family test stays the X-01 blend 0.836531."
+    "note": "The bagged version scores 0.836861. It did not pass the 0.0001 threshold and is a candidate for the second final pick. REF for the family test stays the X-01 blend."
   },
   "agents": {
     "Claude": "active",
@@ -50,20 +50,16 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "B5-res",
-      "B5-X-12",
-      "B5-X-05",
-      "B5-te",
-      "B5-raw"
+      "X-19"
     ],
     "kaggle_gpu": [
-      "B5-X-18"
+      "X-20"
     ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-06",
-      "V-03"
+      "S-03",
+      "V-07"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
@@ -362,7 +358,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/resb5.py",
       "what": "res bagged over 5 inner splits",
@@ -374,7 +370,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x12b5.py",
       "what": "X-12 bagged over 5 inner splits",
@@ -386,7 +382,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x05b5.py",
       "what": "X-05 bagged over 5 inner splits",
@@ -398,7 +394,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/teb5.py",
       "what": "te bagged over 5 inner splits",
@@ -410,7 +406,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/rawb5.py",
       "what": "raw bagged over 5 inner splits",
@@ -446,7 +442,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "B5-res",
         "B5-X-12",
@@ -515,7 +511,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-18"
       ],
@@ -544,11 +540,76 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/stack.py",
       "estimate": "10 min",
       "action": "--models = all single-run OOF files: x01_oof_lgb_raw, lgb_te, lgb_res, glm, and X-05 to X-18 without X-15. --ref = the seven members of the current best blend (V-02). Use --id V-06. Commit v06_result.json to ANTIGRAVITY/experiments/V-06/. Keep all CSV files private. Needs scipy."
+    },
+    {
+      "id": "X-19",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x19.py",
+      "what": "LightGBM student: true labels plus fold-strict soft labels on the test rows",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/teb5-s6e12",
+        "mytivi268/resb5-s6e12",
+        "mytivi268/x05b5-s6e12",
+        "mytivi268/x10b5-s6e12",
+        "mytivi268/x12b5-s6e12",
+        "mytivi268/x18b5-s6e12"
+      ],
+      "sanity": "The script stops if a teacher file is missing or comes from another split."
+    },
+    {
+      "id": "X-20",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x20.py",
+      "what": "CatBoost student, same idea",
+      "estimate": "30 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/teb5-s6e12",
+        "mytivi268/resb5-s6e12",
+        "mytivi268/x05b5-s6e12",
+        "mytivi268/x10b5-s6e12",
+        "mytivi268/x12b5-s6e12",
+        "mytivi268/x18b5-s6e12"
+      ],
+      "sanity": "The script stops if a teacher file is missing or comes from another split."
+    },
+    {
+      "id": "V-07",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-19",
+        "X-20"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the seven bagged models plus X-19 and X-20. B = the seven bagged models. Use --id V-07. Commit v07_result.json to ANTIGRAVITY/experiments/V-07/. Keep both CSV files private."
+    },
+    {
+      "id": "S-03",
+      "runner": "Antigravity",
+      "platform": "Kaggle CLI",
+      "status": "ready",
+      "requires": [
+        "V-02"
+      ],
+      "action": "Follow SHARED/submissions.json."
     }
   ],
   "x03_design": {
@@ -558,8 +619,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-03 PASS: the bagged blend becomes the reference and S-03. Otherwise S-03 is the V-02 batch 3 blend.",
-    "V-06 ridge PASS against the equal blend: repeat the stack on the bagged files before any submission. Not PASS: stay with equal weights."
+    "V-07 PASS: the students join the blend and get bagged.",
+    "V-07 not PASS: this data representation is exhausted. The next lever needs an owner decision: reuse of V8 files or of the source data set."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -575,6 +636,7 @@
     "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",
     "The additive start is what makes lgb_res valuable in the blend (V-01).",
     "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14).",
-    "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16)."
+    "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16).",
+    "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed."
   ]
 }

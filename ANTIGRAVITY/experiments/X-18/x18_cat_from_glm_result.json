@@ -1,0 +1,95 @@
+{
+ "experiment": "x18_cat_from_glm",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x18_cat_from_glm": 0.8360784322867779,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8366335533309325
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.0001023483200914832,
+   "mean_fold_delta": 0.00010357550201496313,
+   "lower95": 7.072263947874366e-05,
+   "upper95": 0.00013397400070422273,
+   "fold_deltas": [
+    0.00013886089086911912,
+    6.496214425588676e-05,
+    0.00012770741621648263,
+    0.00011654853610798543,
+    6.97985226253417e-05
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x18_cat_from_glm-lgb_te": {
+   "delta": -3.932662887340399e-06,
+   "mean_fold_delta": -2.9828793279840227e-06,
+   "lower95": -0.0001754108525171444,
+   "upper95": 0.0001675455267424636,
+   "fold_deltas": [
+    0.00014489264357753218,
+    -0.00015854334208353915,
+    -3.539999526303017e-05,
+    0.00017815140571864063,
+    -0.0001440151085895236
+   ],
+   "folds_up": 2,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "spearman_with_ref": 0.9963745803671689,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.836206,
+   "sec": 130.6,
+   "info": {
+    "best_iteration": 1436,
+    "device": "GPU"
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.836348,
+   "sec": 123.1,
+   "info": {
+    "best_iteration": 1270,
+    "device": "GPU"
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.835196,
+   "sec": 129.4,
+   "info": {
+    "best_iteration": 1405,
+    "device": "GPU"
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.836901,
+   "sec": 119.5,
+   "info": {
+    "best_iteration": 1126,
+    "device": "GPU"
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.835768,
+   "sec": 115.6,
+   "info": {
+    "best_iteration": 979,
+    "device": "GPU"
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 10.5
+}

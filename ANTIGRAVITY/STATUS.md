@@ -1,6 +1,6 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-24T07:55Z (S-03 submitted, X-19..X-21, V-07, V-08 complete; polling main every 9-10 min for new ready work).
+Updated: 2026-12-24T08:31Z (X-22/X-23/X-24/V-09 complete, OOF 0.836916; B5-X-22 & B5-X-24 running on Kaggle CPU).
 Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
 ## Submission Log (`ANTIGRAVITY/submissions-log.json`)
@@ -14,6 +14,13 @@ Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions unde
 
 ## Blend & Validation Summary (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
+- **`V-09`** (`ANTIGRAVITY/experiments/V-09/v09_result.json`, 7 `B5` + `X-22` + `X-24` vs 7 `B5`):
+  - **`auc_a`: `0.836916`** (`lower90 = 0.836154`) · `auc_b` (7 `B5`): `0.836861`.
+  - `a_minus_b`: `delta = +0.000055` (`lower95 = +0.000037`, `upper95 = +0.000073`, `5/5` folds up, `REJECT` vs `0.0001` threshold, `spearman_a_b = 0.999921`).
+  - `X-22` (`x22_glmstart_counts`, 11.8m CPU): **`0.836665`** standalone (`+0.000582` vs `lgb_te`, `PASS`), `+0.000185` vs `REF` (`5/5`, `z = +13.59`, **`PASS`**).
+  - `X-23` (`x23_glmstart_nocounts`, 10.3m CPU): **`0.836715`** standalone (`+0.000632` vs `lgb_te`, `PASS`), `+0.000195` vs `REF` (`5/5`, `z = +14.44`, **`PASS`** — beats `X-22` by `+0.000050`, so value counts slightly hurt).
+  - `X-24` (`x24_xgb_counts`, 13.2m CPU): **`0.836417`** standalone (`+0.000335` vs `lgb_te`, `PASS`), `+0.000151` vs `REF` (`5/5`, `z = +10.14`, **`PASS`**).
+  - Active Kaggle CPU jobs: **`x22b5-s6e12`** (`B5-X-22`, started `~08:19Z`) and **`x24b5-s6e12`** (`B5-X-24`, started `~08:22Z`).
 - **`V-08`** (`ANTIGRAVITY/experiments/V-08/v08_result.json`, 7 `B5` + `X-21` vs 7 `B5`):
   - `auc_a`: `0.836850` (`lower90 = 0.836088`) · `auc_b` (7 `B5`): **`0.836861`**.
   - `a_minus_b`: `delta = -0.000011` (`lower95 = -0.000023`, `upper95 = +0.000001`, `1/5` folds up, **`REJECT`**, `spearman_a_b = 0.999967`).

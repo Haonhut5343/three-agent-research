@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T08:10Z",
+  "updated_utc": "2026-12-24T08:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -50,17 +50,21 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "X-22",
-      "X-24",
-      "X-23",
-      "B5-X-22",
-      "B5-X-24"
+      "B5-X-23",
+      "X-25",
+      "X-27",
+      "B5-X-25",
+      "B5-X-27"
     ],
-    "kaggle_gpu": [],
+    "kaggle_gpu": [
+      "X-26",
+      "B5-X-26"
+    ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-09"
+      "V-10",
+      "V-11"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
@@ -688,7 +692,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x22.py",
       "what": "Very shallow LightGBM from an additive logit on encodings, with value counts and digits",
@@ -702,7 +706,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x23.py",
       "what": "X-22 without value counts, the control",
@@ -716,7 +720,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x24.py",
       "what": "XGBoost depth 3 on the X-22 features",
@@ -730,7 +734,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-22",
         "X-24"
@@ -743,7 +747,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [
         "X-22"
       ],
@@ -760,7 +764,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [
         "X-24"
       ],
@@ -771,6 +775,141 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]
+    },
+    {
+      "id": "B5-X-23",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x23b5.py",
+      "what": "X-23 bagged over 5 inner splits. Highest priority",
+      "estimate": "55 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-25",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x25.py",
+      "what": "X-23 with 4 leaves and 12 encoded pairs",
+      "estimate": "15 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-26",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x26.py",
+      "what": "CatBoost depth 4 from the X-23 start",
+      "estimate": "15 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-27",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x27.py",
+      "what": "Linear-leaf LightGBM from the X-23 start",
+      "estimate": "20 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "B5-X-25",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-25"
+      ],
+      "code": "EXEC/kernels/x25b5.py",
+      "what": "X-25 bagged over 5 inner splits",
+      "estimate": "75 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "start_if": "X-25 ref_plus_model-ref is PASS with z >= 2.58"
+    },
+    {
+      "id": "B5-X-26",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-26"
+      ],
+      "code": "EXEC/kernels/x26b5.py",
+      "what": "X-26 bagged over 5 inner splits",
+      "estimate": "75 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "start_if": "X-26 ref_plus_model-ref is PASS with z >= 2.58"
+    },
+    {
+      "id": "B5-X-27",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-27"
+      ],
+      "code": "EXEC/kernels/x27b5.py",
+      "what": "X-27 bagged over 5 inner splits",
+      "estimate": "100 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "start_if": "X-27 ref_plus_model-ref is PASS with z >= 2.58"
+    },
+    {
+      "id": "V-10",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "B5-X-23",
+        "B5-X-24",
+        "B5-X-25",
+        "B5-X-26",
+        "B5-X-27"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the seven bagged models plus every finished bagged model of X-23 to X-27 (not X-22, X-23 replaces it). B = the seven bagged models. Use --id V-10. Skip members whose start_if failed. Commit v10_result.json to ANTIGRAVITY/experiments/V-10/."
+    },
+    {
+      "id": "V-11",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "V-10"
+      ],
+      "code": "EXEC/stack.py",
+      "action": "--models and --ref = the members of A in V-10. Use --id V-11. Commit v11_result.json to ANTIGRAVITY/experiments/V-11/. Keep all CSV files private."
     }
   ],
   "x03_design": {
@@ -780,8 +919,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "X-22 against X-23 isolates the value counts. If counts help, add them to CatBoost and the linear-leaf model.",
-    "V-09 PASS: the new members join and get bagged. S-04 follows on the next UTC day."
+    "V-10 PASS: its blend becomes the reference and S-04 on the next UTC day (from 2026-12-25 00:00 UTC).",
+    "V-11 ridge PASS against the equal blend: use the stack instead, after checking weight stability."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -799,7 +938,7 @@
     "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14).",
     "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16).",
     "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed.",
-    "Value counts and digit features were never tested before X-22. Public work reports a better single model with them."
+    "Value counts do not help (X-22 against X-23). The additive start on nested encodings with very shallow trees does: X-23 is the best single model."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

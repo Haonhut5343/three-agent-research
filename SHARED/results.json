@@ -840,6 +840,86 @@
         }
       },
       "source": "ANTIGRAVITY/experiments/V-08/v08_result.json"
+    },
+    {
+      "id": "X-22",
+      "what": "Very shallow LightGBM from an additive logit on encodings, with counts and digits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836665,
+        "ref_plus_model": {
+          "delta": 0.000185,
+          "lower95": 0.000158,
+          "upper95": 0.000212,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "reading": [
+        "Adding value counts lowers the score slightly against X-23, so counts are not the useful part."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-22/x22_glmstart_counts_result.json"
+    },
+    {
+      "id": "X-23",
+      "what": "X-22 without value counts",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836715,
+        "ref_plus_model": {
+          "delta": 0.000195,
+          "lower95": 0.000168,
+          "upper95": 0.000221,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "reading": [
+        "Best single model by a wide margin: 0.836715 unbagged against 0.836515 for the best bagged one before. The gain comes from the additive start on nested encodings with digits and 4 pairs, plus 6-leaf trees."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-23/x23_glmstart_nocounts_result.json"
+    },
+    {
+      "id": "X-24",
+      "what": "XGBoost depth 3 on the X-22 features",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836417,
+        "ref_plus_model": {
+          "delta": 0.000151,
+          "lower95": 0.000122,
+          "upper95": 0.00018,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "reading": [
+        "Passes. Without the additive start it stays 0.0003 below X-23."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-24/x24_xgb_counts_result.json"
+    },
+    {
+      "id": "V-09",
+      "what": "Seven bagged models plus unbagged X-22 and X-24 against the seven bagged models",
+      "status": "completed",
+      "metrics": {
+        "auc_with": 0.836916,
+        "auc_without": 0.836861,
+        "a_minus_b": {
+          "delta": 5.5e-05,
+          "lower95": 3.7e-05,
+          "upper95": 7.3e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "Below the 0.0001 threshold. Two unbagged newcomers in nine members have limited weight. Retested with bagged second-generation models in V-10."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-09/v09_result.json"
     }
   ],
   "submissions": [

@@ -100,9 +100,20 @@ def load_teacher(folder, f, n, digest):
     return np.mean(ps, 0)
 
 
+def add_fields(folder, X, Xt, digest):
+    """Second level: appends the OOF per-column evidence of FIELDS_FROM as extra columns behind the raw ones. num and cat do not list them."""
+    for name in FIELDS_FROM:
+        hits = sorted(glob.glob(f"{folder}/**/{name}_fields.npz", recursive=True))
+        assert hits, f"missing {name}_fields.npz"
+        z = np.load(hits[0]); assert str(z["digest"]) == digest and len(z["oof"]) == len(X) and len(z["test"]) == len(Xt), hits[0]
+        X, Xt = np.hstack([X, z["oof"]]), np.hstack([Xt, z["test"]])
+    return X, Xt
+
+
 def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher=None):
     """Saves every finished fold, so a restarted kernel in the same folder resumes."""
     oof, test, info = np.full(len(y), np.nan), np.zeros(len(Xt)), []
+    Fo = Ft = None  # per-column evidence of generative models, saved for a second level
     for f, h in [(f, h) for f in fold_list for h in range(HALVES)]:
         va = np.flatnonzero(fold == f)
         if HALVES > 1:  # 90 percent of the rows for training instead of 80, the official folds stay the reporting unit
@@ -111,29 +122,39 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher
         tr = np.setdiff1d(np.arange(len(y)), va)
         tag, sf = f"fold{f}" + (f"h{h}" if HALVES > 1 else ""), f + 10 * h
         kw = {} if teacher is None else dict(soft=(Xt.copy(), load_teacher(teacher, f, len(Xt), digest)))
-        rows, pvas, ptes = [], [], []
+        rows, pvas, ptes, fv, ft = [], [], [], [], []
         for b in range(BAGS):
             i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + sf + 100 * b).split(tr, y[tr]))
             i, v = tr[i], tr[v]
             path, key = f"{out}/{NAME}_s{seed}_{tag}_bag{b}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
             if os.path.exists(path) and str(np.load(path)["key"]) == key:
                 z = np.load(path)
-                p1, p2, row = z["pva"], z["pte"], json.loads(str(z["row"]))
+                p1, p2, row, fields = z["pva"], z["pte"], json.loads(str(z["row"])), [z["fva"], z["fte"]] if "fva" in z else None
             else:
                 t0 = time.time()
                 (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + sf + 100 * b, **kw)
+                fields = extra.pop("fields", None)  # [rows x columns] for va and test, their row sum plus a constant is the logit
                 assert len(p1) == len(va) and len(p2) == len(Xt) and np.isfinite(p1).all() and np.isfinite(p2).all()
                 row = dict(auc=round(auc(y[va], p1), 6), sec=round(time.time() - t0, 1),
                            info={k: (u if isinstance(u, (int, float, str)) else str(u)[:80]) for k, u in extra.items()})
-                np.savez_compressed(path, pva=p1, pte=p2, row=json.dumps(row), key=key)
+                np.savez_compressed(path, pva=p1, pte=p2, row=json.dumps(row), key=key, **({} if fields is None else dict(fva=fields[0].astype(np.float32), fte=fields[1].astype(np.float32))))
             print(json.dumps(dict(fold=int(f), bag=b, **row)), flush=True)
             rows.append(row); pvas.append(p1); ptes.append(p2)
+            if fields is not None:
+                fv.append(fields[0]); ft.append(fields[1])
         pva, pte = np.mean(pvas, 0), np.mean(ptes, 0)
         row = dict(fold=int(f), **rows[0]) if BAGS == 1 else dict(fold=int(f), auc=round(auc(y[va], pva), 6), bag_auc=[q["auc"] for q in rows],
                    sec=round(sum(q["sec"] for q in rows), 1), info=[q["info"] for q in rows])
         oof[va] = pva
+        if fv:
+            if Fo is None:
+                Fo, Ft = np.zeros((len(y), fv[0].shape[1]), np.float32), np.zeros((len(Xt), fv[0].shape[1]), np.float32)
+            Fo[va] = np.mean(fv, 0)
+            Ft += np.mean(ft, 0).astype(np.float32) / len(fold_list) / HALVES
         test += pte / len(fold_list) / HALVES
         info.append(row)
+    if Fo is not None:
+        np.savez(f"{out}/{NAME}_fields.npz", oof=Fo, test=Ft, digest=digest)
     return oof, test, info
 
 
@@ -174,6 +195,8 @@ def main():
     if a.ref or glob.glob("/kaggle/input/**/x01_oof_blend.csv", recursive=True):
         old = load_ref(a.ref, ids, fold, y)
     X, Xt, num, cat = encode(train, test)
+    if "FIELDS_FROM" in globals() and not a.any_data:
+        X, Xt = add_fields("/kaggle/input", X, Xt, digest)
     p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest, teacher=a.teacher if "TEACHER" in globals() else None)
     res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,
                minutes=round((time.time() - t0) / 60, 1))

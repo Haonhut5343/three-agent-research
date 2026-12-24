@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T16:05Z",
+  "updated_utc": "2026-12-24T16:30Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -39,8 +39,8 @@
     "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 120: X-43 masked pseudo-likelihood classifier",
-    "D5": "round 120: review of the harness and its 90 percent mode"
+    "D4": "round 121: X-51 second-level network on per-column evidence",
+    "D5": "round 121: review of the second level"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -1504,6 +1504,60 @@
       ],
       "code": "EXEC/stack.py",
       "action": "--models = the 13 models of V-10, B5-X-36 if finished, X-30, X-31, X-34, X-41, X-44, X-45 and X-46. --ref = the 13 models of V-10. Use --id V-19. Commit v19_result.json."
+    },
+    {
+      "id": "X-50",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-46"
+      ],
+      "code": "EXEC/kernels/x50.py",
+      "what": "X-23 on top of the per-column evidence of X-46 (second level)",
+      "estimate": "30 to 60 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x46-s6e12"
+      ],
+      "note": "Needs x46_gentf_random_fields.npz. If X-46 already ran with the old kernel, run X-45 with the new one and set FIELDS_FROM."
+    },
+    {
+      "id": "B5-X-50",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-50"
+      ],
+      "start_if": "X-50 is above X-23 (0.836715)",
+      "code": "EXEC/kernels/x50b5.py",
+      "what": "X-50 over 5 inner splits",
+      "estimate": "3 h",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x46-s6e12"
+      ]
+    },
+    {
+      "id": "X-43",
+      "owner": "D4, reviewed by Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-46",
+        "X-45"
+      ],
+      "code": "EXEC/kernels/x43.py",
+      "what": "Masked pseudo-likelihood classifier",
+      "estimate": "1.5 to 3 h, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Low GPU priority."
     }
   ],
   "x03_design": {
@@ -1537,7 +1591,8 @@
     "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed.",
     "Value counts do not help (X-22 against X-23). The additive start on nested encodings with very shallow trees does: X-23 is the best single model.",
     "2026-12-24: more boosted trees or small networks on the same encodings no longer move the blend (V-14 +0.000001). Generative classifiers do (V-12, V-13). Work goes there and into the 90 percent training share.",
-    "2026-12-24: for generative transformers, random column orders with averaged scoring and averaged weights matter more than dropout (X-34 0.835691, X-40 0.834777)."
+    "2026-12-24: for generative transformers, random column orders with averaged scoring and averaged weights matter more than dropout (X-34 0.835691, X-40 0.834777).",
+    "2026-12-24: D5-120 asked to stop the 90 percent mode. Rejected: a row is never scored by a model that saw its label, as in any 10-fold OOF, halves of 70000 rows need no stratification, and offsets between halves can only hurt the 90 percent side. The DeLong limits it names are already stated in the harness."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

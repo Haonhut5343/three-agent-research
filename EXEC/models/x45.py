@@ -201,7 +201,7 @@ class GenTF(nn.Module):
             nn.init.normal_(e.weight, 0.0, 0.02)
         nn.init.zeros_(self.out.weight)
 
-    def forward(self, x, y, smooth, order_id):
+    def forward(self, x, y, smooth, order_id, fields=False):
         b = x.shape[0]
         e = self.emb(x + self.shift_buf)
 
@@ -224,15 +224,17 @@ class GenTF(nn.Module):
             h = blk(h)
         h = self.norm(h)
 
-        ll = torch.zeros(b, device=x.device, dtype=torch.float32)
+        ll = torch.zeros((b, self.k) if fields else b, device=x.device, dtype=torch.float32)
         for t, c in enumerate(o_list):
             a, z = self.off[c], self.off[c + 1]
             logits = (
                 h[:, t] @ self.out.weight[a:z].T + self.bias[a:z]
             ).float()
-            ll = ll - F.cross_entropy(
-                logits, x[:, c], reduction="none"
-            )
+            ce = F.cross_entropy(logits, x[:, c], reduction="none")
+            if fields:
+                ll[:, c] = -ce
+            else:
+                ll = ll - ce
         return ll
 
 
@@ -271,6 +273,22 @@ def _score_logits(net, X, S, prior, dev, k=None):
             out[a:b] = acc / float(k or len(net.orders)) + prior
 
     return out
+
+
+def _score_fields(net, X, S, dev):
+    """Log-likelihood ratio of every column, averaged over all orders. Rows x columns."""
+    net.eval()
+    amp, out = dev.type == "cuda", []
+    with torch.no_grad(), torch.autocast(dev.type, torch.float16 if amp else torch.bfloat16, enabled=amp):
+        for a in range(0, len(X), INFER_BATCH):
+            z, s = X[a:a + INFER_BATCH], S[a:a + INFER_BATCH]
+            one = torch.ones(len(z), dtype=torch.long, device=dev)
+            acc = 0
+            for oi in range(len(net.orders)):
+                ll = net(torch.cat([z, z]), torch.cat([one, 0 * one]), torch.cat([s, s]), oi, True)
+                acc = acc + (ll[:len(z)] - ll[len(z):])
+            out.append((acc / len(net.orders)).cpu().numpy())
+    return np.concatenate(out)
 
 
 def _train(
@@ -459,12 +477,11 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
         prior, int(seed), dev,
     )
 
-    probs = []
-    for z, s in zip(T[2:], S[2:]):
-        logits = _score_logits(net, z, s, prior, dev)
-        probs.append(_sigmoid(logits))
+    fields = [_score_fields(net, z, s, dev) for z, s in zip(T[2:], S[2:])]
+    probs = [_sigmoid(f.sum(1, dtype=np.float64) + prior) for f in fields]
 
     info = {
+        "fields": fields,
         "inner_auc": round(best, 6),
         "tokens": len(tok.sizes),
         "vocab": int(sum(tok.sizes)),

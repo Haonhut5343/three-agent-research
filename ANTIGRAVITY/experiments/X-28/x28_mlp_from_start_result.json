@@ -1,0 +1,105 @@
+{
+ "experiment": "x28_mlp_from_start",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x28_mlp_from_start": 0.8359306117062685,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8367282965299199
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.00019709151907887357,
+   "mean_fold_delta": 0.00019880949556394523,
+   "lower95": 0.0001567999135171715,
+   "upper95": 0.00023738312464057564,
+   "fold_deltas": [
+    0.0002022117513355015,
+    0.00016278190875851362,
+    0.00024215646150616,
+    0.00014426907680431533,
+    0.00024262827941523568
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x28_mlp_from_start-lgb_te": {
+   "delta": -0.00015175324339677942,
+   "mean_fold_delta": -0.0001268261612373367,
+   "lower95": -0.00031966595253677787,
+   "upper95": 1.615946574321905e-05,
+   "fold_deltas": [
+    -9.13292410682498e-05,
+    -0.00034498825384077225,
+    3.7229783469316935e-05,
+    -0.00026176410324363353,
+    2.6721008496655152e-05
+   ],
+   "folds_up": 2,
+   "verdict": "REJECT"
+  }
+ },
+ "spearman_with_ref": 0.9938392390838142,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.83597,
+   "sec": 79.1,
+   "info": {
+    "best_epochs": "[8, 8, 8, 8]",
+    "last_auc_inner": 0.834108,
+    "start_auc_inner": 0.832368,
+    "device": "cuda"
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.836161,
+   "sec": 68.0,
+   "info": {
+    "best_epochs": "[8, 7, 7, 9]",
+    "last_auc_inner": 0.838635,
+    "start_auc_inner": 0.836772,
+    "device": "cuda"
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.835269,
+   "sec": 74.1,
+   "info": {
+    "best_epochs": "[5, 7, 5, 10]",
+    "last_auc_inner": 0.839758,
+    "start_auc_inner": 0.838279,
+    "device": "cuda"
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.836461,
+   "sec": 67.8,
+   "info": {
+    "best_epochs": "[7, 6, 7, 6]",
+    "last_auc_inner": 0.835758,
+    "start_auc_inner": 0.833841,
+    "device": "cuda"
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.835939,
+   "sec": 66.4,
+   "info": {
+    "best_epochs": "[3, 8, 6, 6]",
+    "last_auc_inner": 0.832666,
+    "start_auc_inner": 0.8311,
+    "device": "cuda"
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 6.4
+}

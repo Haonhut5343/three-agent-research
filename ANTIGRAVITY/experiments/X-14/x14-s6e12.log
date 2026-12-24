@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":41.718979866,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):\n"}
+,{"stream_name":"stderr","time":41.719146295,"data":"STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\n"}
+,{"stream_name":"stderr","time":41.719152805,"data":"\n"}
+,{"stream_name":"stderr","time":41.719156803,"data":"Increase the number of iterations (max_iter) or scale the data as shown in:\n"}
+,{"stream_name":"stderr","time":41.719160937,"data":"    https://scikit-learn.org/stable/modules/preprocessing.html\n"}
+,{"stream_name":"stderr","time":41.719164983,"data":"Please also refer to the documentation for alternative solver options:\n"}
+,{"stream_name":"stderr","time":41.719169165,"data":"    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n"}
+,{"stream_name":"stderr","time":41.71917319,"data":"  n_iter_i = _check_optimize_result(\n"}
+,{"stream_name":"stdout","time":264.984302871,"data":"{\"fold\": 0, \"auc\": 0.829558, \"sec\": 243.8, \"info\": {\"best_iterations\": \"[536, 520, 655, 602, 839, 660]\", \"mean_best_iteration\": 635.3333333333334}}\n"}
+,{"stream_name":"stderr","time":287.329244005,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):\n"}
+,{"stream_name":"stderr","time":287.32931394,"data":"STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\n"}
+,{"stream_name":"stderr","time":287.329321187,"data":"\n"}
+,{"stream_name":"stderr","time":287.329326166,"data":"Increase the number of iterations (max_iter) or scale the data as shown in:\n"}
+,{"stream_name":"stderr","time":287.329331288,"data":"    https://scikit-learn.org/stable/modules/preprocessing.html\n"}
+,{"stream_name":"stderr","time":287.329336268,"data":"Please also refer to the documentation for alternative solver options:\n"}
+,{"stream_name":"stderr","time":287.329341271,"data":"    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n"}
+,{"stream_name":"stderr","time":287.329346285,"data":"  n_iter_i = _check_optimize_result(\n"}
+,{"stream_name":"stdout","time":460.872580263,"data":"{\"fold\": 1, \"auc\": 0.827178, \"sec\": 195.4, \"info\": {\"best_iterations\": \"[370, 493, 491, 258, 283, 724]\", \"mean_best_iteration\": 436.5}}\n"}
+,{"stream_name":"stderr","time":481.810530907,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):\n"}
+,{"stream_name":"stderr","time":481.810607027,"data":"STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\n"}
+,{"stream_name":"stderr","time":481.810613693,"data":"\n"}
+,{"stream_name":"stderr","time":481.81061875,"data":"Increase the number of iterations (max_iter) or scale the data as shown in:\n"}
+,{"stream_name":"stderr","time":481.810624031,"data":"    https://scikit-learn.org/stable/modules/preprocessing.html\n"}
+,{"stream_name":"stderr","time":481.810629173,"data":"Please also refer to the documentation for alternative solver options:\n"}
+,{"stream_name":"stderr","time":481.810634184,"data":"    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n"}
+,{"stream_name":"stderr","time":481.810639202,"data":"  n_iter_i = _check_optimize_result(\n"}
+,{"stream_name":"stdout","time":653.643465063,"data":"{\"fold\": 2, \"auc\": 0.823685, \"sec\": 192.4, \"info\": {\"best_iterations\": \"[448, 498, 501, 390, 493, 272]\", \"mean_best_iteration\": 433.6666666666667}}\n"}
+,{"stream_name":"stderr","time":674.189598666,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):\n"}
+,{"stream_name":"stderr","time":674.189672425,"data":"STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\n"}
+,{"stream_name":"stderr","time":674.189679189,"data":"\n"}
+,{"stream_name":"stderr","time":674.189683318,"data":"Increase the number of iterations (max_iter) or scale the data as shown in:\n"}
+,{"stream_name":"stderr","time":674.189687283,"data":"    https://scikit-learn.org/stable/modules/preprocessing.html\n"}
+,{"stream_name":"stderr","time":674.189691358,"data":"Please also refer to the documentation for alternative solver options:\n"}
+,{"stream_name":"stderr","time":674.189696126,"data":"    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n"}
+,{"stream_name":"stderr","time":674.189700054,"data":"  n_iter_i = _check_optimize_result(\n"}
+,{"stream_name":"stdout","time":859.523990766,"data":"{\"fold\": 3, \"auc\": 0.832247, \"sec\": 205.5, \"info\": {\"best_iterations\": \"[450, 469, 415, 799, 382, 435]\", \"mean_best_iteration\": 491.6666666666667}}\n"}
+,{"stream_name":"stderr","time":880.51703462,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:465: ConvergenceWarning: lbfgs failed to converge (status=1):\n"}
+,{"stream_name":"stderr","time":880.517097204,"data":"STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT.\n"}
+,{"stream_name":"stderr","time":880.5171037,"data":"\n"}
+,{"stream_name":"stderr","time":880.51710867,"data":"Increase the number of iterations (max_iter) or scale the data as shown in:\n"}
+,{"stream_name":"stderr","time":880.51711419,"data":"    https://scikit-learn.org/stable/modules/preprocessing.html\n"}
+,{"stream_name":"stderr","time":880.51711961,"data":"Please also refer to the documentation for alternative solver options:\n"}
+,{"stream_name":"stderr","time":880.517124634,"data":"    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n"}
+,{"stream_name":"stderr","time":880.517129696,"data":"  n_iter_i = _check_optimize_result(\n"}
+,{"stream_name":"stdout","time":1050.938385921,"data":"{\"fold\": 4, \"auc\": 0.833043, \"sec\": 191.0, \"info\": {\"best_iterations\": \"[334, 498, 354, 364, 543, 613]\", \"mean_best_iteration\": 451.0}}\n"}
+,{"stream_name":"stdout","time":1058.415787809,"data":"MODEL_RESULT={\"experiment\": \"x14_subspace6\", \"seed\": 1001, \"split_digest\": \"6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67\", \"oof_auc\": {\"x14_subspace6\": 0.8288833500166857, \"x01_blend\": 0.836531205010841, \"x01_lgb_raw\": 0.8358233444537415, \"x01_lgb_te\": 0.8360823649496653, \"x01_lgb_res\": 0.8358412084009322, \"ref_plus_model\": 0.8362007278742609}, \"comparisons\": {\"ref_plus_model-ref\": {\"delta\": -0.00033047713658007627, \"mean_fold_delta\": -0.0003024798573407317, \"lower95\": -0.00041658547150805533, \"upper95\": -0.0002443688016520972, \"fold_deltas\": [-0.0002754483528335516, -0.00035600486121978303, -0.0005638936974120545, -0.000179593660074584, -0.00013745871516368524], \"folds_up\": 0, \"verdict\": \"REJECT\"}, \"x14_subspace6-lgb_te\": {\"delta\": -0.007199014932979586, \"mean_fold_delta\": -0.0069444533374355185, \"lower95\": -0.007545254989708481, \"upper95\": -0.006852774876250691, \"fold_deltas\": [-0.006502734625982942, -0.009327958575218398, -0.011546444332933836, -0.004475596316140917, -0.0028695328369015005], \"folds_up\": 0, \"verdict\": \"REJECT\"}}, \"spearman_with_ref\": 0.9697305959110056, \"folds\": [{\"fold\": 0, \"auc\": 0.829558, \"sec\": 243.8, \"info\": {\"best_iterations\": \"[536, 520, 655, 602, 839, 660]\", \"mean_best_iteration\": 635.3333333333334}}, {\"fold\": 1, \"auc\": 0.827178, \"sec\": 195.4, \"info\": {\"best_iterations\": \"[370, 493, 491, 258, 283, 724]\", \"mean_best_iteration\": 436.5}}, {\"fold\": 2, \"auc\": 0.823685, \"sec\": 192.4, \"info\": {\"best_iterations\": \"[448, 498, 501, 390, 493, 272]\", \"mean_best_iteration\": 433.6666666666667}}, {\"fold\": 3, \"auc\": 0.832247, \"sec\": 205.5, \"info\": {\"best_iterations\": \"[450, 469, 415, 799, 382, 435]\", \"mean_best_iteration\": 491.6666666666667}}, {\"fold\": 4, \"auc\": 0.833043, \"sec\": 191.0, \"info\": {\"best_iterations\": \"[334, 498, 354, 364, 543, 613]\", \"mean_best_iteration\": 451.0}}], \"submitted\": false, \"minutes\": 17.4}\n"}
+,{"stream_name":"stderr","time":1062.181985851,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1062.18202376,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1062.50811132,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1062.508139348,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1063.629968704,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1065.130058732,"data":"[NbConvertApp] Writing 374323 bytes to __results__.html\n"}
+]

@@ -23,6 +23,6 @@ jobs:
           FLYROUTER_KEY_1: ${{ secrets.FLYROUTER_KEY_1 }}
           FLYROUTER_KEY_2: ${{ secrets.FLYROUTER_KEY_2 }}
           FLYROUTER_KEY_3: ${{ secrets.FLYROUTER_KEY_3 }}
-          FLYROUTER_KEY_4: ${{ secrets.FLYROUTER_KEY_4 }}
-          FLYROUTER_KEY_5: ${{ secrets.FLYROUTER_KEY_5 }}
+          FLYROUTER_KEY_4: ${{ secrets.FLYROUTER_KEY_4 || secrets.FLYROUTER_KEY4 || secrets.FLYROUTER_4 || secrets.KEY_4 || secrets.KEY4 || secrets.FLYROUTER_API_KEY_4 || secrets.DEEPSEEK_KEY_4 || secrets.DEEPSEEK_API_KEY_4 || secrets.FLY_ROUTER_KEY_4 }}
+          FLYROUTER_KEY_5: ${{ secrets.FLYROUTER_KEY_5 || secrets.FLYROUTER_KEY5 || secrets.FLYROUTER_5 || secrets.KEY_5 || secrets.KEY5 || secrets.FLYROUTER_API_KEY_5 || secrets.DEEPSEEK_KEY_5 || secrets.DEEPSEEK_API_KEY_5 || secrets.FLY_ROUTER_KEY_5 }}
         run: python3 -u GPT/deepseek/quick.py --live

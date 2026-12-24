@@ -7,9 +7,10 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-01 | Does an exact-value additive logit, corrected by trees, beat raw trees? | Completed | Primary INCONCLUSIVE. Target encoding PASS. Blend 0.836531, new reference |
 | C-007 | Can a classifier tell train from test? | Completed | No, AUC 0.497 |
 | X-02 | Pairs in the additive logit | Dropped, continued as X-09 | - |
-| X-03 | Neural correction of the additive logit | Ready, low priority | - |
 | X-04 | Renewed five-member tree blend | Ready | - |
-| X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Ready | - |
+| X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Partly done | X-05, X-10, X-12 pass. X-06, X-07, X-13 do not |
+| B5-* | The passing models bagged over 5 inner splits (`tools/build_kernel.py <name>:5`) | Ready | - |
+| X-16 | lgb_res with stronger ridge penalties | Ready | - |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.
 

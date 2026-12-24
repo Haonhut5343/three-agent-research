@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23T20:42Z",
+  "updated_utc": "2026-12-24T05:25Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -12,17 +12,24 @@
   ],
   "note": "Antigravity reports progress in ANTIGRAVITY/STATUS.md. Claude copies it here at each check, so a queue status can lag behind.",
   "best_oof": {
-    "name": "REF",
-    "file": "X-01 blend (x01_oof_blend.csv)",
-    "auc": 0.836531,
-    "previous": "A-004 B 0.836028"
+    "name": "V-02 batch 1",
+    "auc": 0.836758,
+    "members": [
+      "lgb_raw",
+      "lgb_te",
+      "lgb_res",
+      "X-05",
+      "X-10",
+      "X-12"
+    ],
+    "note": "REF for the family test stays the X-01 blend 0.836531."
   },
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "X-05, X-12",
-    "D2": "X-06, X-08, X-10, X-11, X-14",
-    "D3": "X-07, X-13",
+    "D1": "blocked, HTTP 401",
+    "D2": "blocked, HTTP 401",
+    "D3": "blocked, HTTP 401",
     "GPT": "inactive",
     "Muse": "retired"
   },
@@ -42,29 +49,27 @@
   },
   "lanes": {
     "kaggle_cpu": [
+      "B5-res",
+      "B5-X-12",
+      "X-16",
+      "B5-X-05",
+      "B5-te",
+      "B5-raw",
       "X-09",
-      "X-05",
-      "X-07",
       "X-14",
-      "X-12",
       "X-11",
       "X-08"
     ],
     "kaggle_gpu": [
-      "X-13",
-      "X-10",
-      "X-06",
+      "B5-X-10",
       "X-04"
     ],
-    "colab_1": [
-      "X-03"
-    ],
+    "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-01",
-      "S-02",
       "V-02",
-      "X-03-offsets"
+      "V-04",
+      "V-03"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
@@ -115,7 +120,7 @@
       "id": "X-03-offsets",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [],
       "code": "EXEC/X-03/offsets.py",
       "estimate": "15 minutes",
@@ -125,7 +130,7 @@
       "id": "X-03",
       "runner": "Antigravity",
       "platform": "Colab T4",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-03-offsets"
       ],
@@ -134,7 +139,7 @@
       "cu_cap": 3,
       "action": "Upload train.csv.gz, test.csv.gz, the 5 offset files and x03.py to /content. Same packages as A-002. Run X03_MODE=fold0 X03_OFFSET=zero, then X03_MODE=fold0 to fold4, then assemble. Commit x03_output.json, per-fold JSON and the log.",
       "sanity": "The zero-offset control should be within 0.0005 of A-002 fold 0 (0.834046). If not, finish and report it.",
-      "note": "Low priority. TabM on raw numbers is weak alone (0.833317). Question now: does a neural correction of the additive logit add to REF? Primary: AUC(0.75 REF + 0.25 R(X-03)) - AUC(REF)."
+      "note": "Neural members keep failing (A-002, X-06). CU stay available for a better idea."
     },
     {
       "id": "A-005.base",
@@ -190,7 +195,7 @@
       "owner": "D1",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -204,7 +209,7 @@
       "owner": "D2",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -218,7 +223,7 @@
       "owner": "D3",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -260,7 +265,7 @@
       "owner": "D2",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -288,7 +293,7 @@
       "owner": "D1",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -302,7 +307,7 @@
       "owner": "D3",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -330,7 +335,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -352,11 +357,124 @@
       "id": "S-02",
       "runner": "Antigravity",
       "platform": "Kaggle CLI",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "V-01"
       ],
       "action": "Follow SHARED/submissions.json. Upload only if V-01 says PASS."
+    },
+    {
+      "id": "B5-res",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/resb5.py",
+      "what": "res bagged over 5 inner splits",
+      "estimate": "80 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "B5-X-12",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x12b5.py",
+      "what": "X-12 bagged over 5 inner splits",
+      "estimate": "65 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "B5-X-05",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x05b5.py",
+      "what": "X-05 bagged over 5 inner splits",
+      "estimate": "40 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "B5-te",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/teb5.py",
+      "what": "te bagged over 5 inner splits",
+      "estimate": "35 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "B5-raw",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/rawb5.py",
+      "what": "raw bagged over 5 inner splits",
+      "estimate": "15 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "B5-X-10",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x10b5.py",
+      "what": "X-10 bagged over 5 inner splits",
+      "estimate": "20 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "X-16",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x16.py",
+      "what": "lgb_res with C from 0.001, 0.003, 0.01, 0.03",
+      "estimate": "25 min",
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+    },
+    {
+      "id": "V-03",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "B5-res",
+        "B5-X-12",
+        "B5-X-05",
+        "B5-te",
+        "B5-raw",
+        "B5-X-10"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = OOF files of the six bagged models. B = x01_oof_lgb_raw, x01_oof_lgb_te, x01_oof_lgb_res and the single OOF files of X-05, X-10, X-12. Use --id V-03. Commit v03_result.json to ANTIGRAVITY/experiments/V-03/. Keep both CSV files private."
+    },
+    {
+      "id": "V-04",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-16"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = x01_oof_lgb_raw, x01_oof_lgb_te, X-16. B = x01_oof_lgb_raw, x01_oof_lgb_te, x01_oof_lgb_res. Use --id V-04. Commit v04_result.json to ANTIGRAVITY/experiments/V-04/."
     }
   ],
   "x03_design": {
@@ -366,10 +484,10 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-01 PASS: upload S-02.",
-    "Families that PASS against REF: one equal-weight blend with REF members, then a second seed.",
-    "No family passes: raise seeds of the X-01 arms and test pairs in the additive arm.",
-    "X-04 B5: compare with REF, not only with B."
+    "X-09, X-11, X-14, X-08 finished: run V-02 again with all folders.",
+    "V-03 PASS: the bagged blend becomes the reference and S-03. Otherwise S-03 is the newest V-02 blend.",
+    "V-04 delta > 0 with lower95 > 0: use X-16 instead of lgb_res in the next bagged set.",
+    "New members that pass V-02 get a B5 kernel."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -377,5 +495,7 @@
   ],
   "work_split": "Owner, 02:52-02:53 ICT: keep D1-D3 busy, each owns a model. Lighten Antigravity: it keeps Colab, private-file work, submissions and jobs already started. Claude designs models too and owns the additive line X-01, X-02, X-03.",
   "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
-  "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes."
+  "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes.",
+  "bagging_test": "Every model so far learns from 72 percent of the rows. B5 kernels average 5 models with different inner splits, so nearly every outer training row is used. PRIMARY: V-03 A - B, rule PASS in protocol.json, fixed before the run.",
+  "deepseek_status": "All three FlyRouter keys were rejected with HTTP 401 on 2026-12-24 (round 113). The owner has to check them."
 }

@@ -215,6 +215,183 @@
         "No sign that random CV misrepresents test rows."
       ],
       "source": "ANTIGRAVITY/experiments/C-007/c007_result.json"
+    },
+    {
+      "id": "V-01",
+      "by": "Antigravity",
+      "what": "X-01 blend against A-004 B, and where its gain comes from",
+      "status": "completed",
+      "metrics": {
+        "a_x01_blend_minus_a004_B": {
+          "delta": 0.000503,
+          "lower95": 0.000409,
+          "upper95": 0.000597,
+          "folds_up": 5,
+          "verdict": "PASS"
+        },
+        "b_rankmean_raw_te_glm_minus_x01_blend": {
+          "delta": -5.6e-05,
+          "lower95": -8.1e-05,
+          "upper95": -3.1e-05,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        },
+        "c_rankmean_raw_te_minus_x01_blend": {
+          "delta": -0.00035,
+          "lower95": -0.000407,
+          "upper95": -0.000292,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "Dropping lgb_res from the blend costs 0.000350. The additive start is what makes the arm useful.",
+        "Replacing lgb_res by the plain additive model costs only 0.000056, so most of its value is the additive logit."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-01/v01_result.json"
+    },
+    {
+      "id": "X-05",
+      "what": "XGBoost depth 3 with nested target encoding",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836105,
+        "ref_plus_model": {
+          "delta": 0.000125,
+          "lower95": 9.2e-05,
+          "upper95": 0.000158,
+          "folds_up": 5,
+          "verdict": "PASS"
+        },
+        "z": 7.41,
+        "spearman_with_ref": 0.9959
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-05/xgb_hist_te_result.json"
+    },
+    {
+      "id": "X-06",
+      "what": "MLP with exact-value embeddings",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834428,
+        "ref_plus_model": {
+          "delta": 2e-05,
+          "lower95": -3.1e-05,
+          "upper95": 7.1e-05,
+          "folds_up": 3,
+          "verdict": "REJECT"
+        },
+        "z": 0.76,
+        "spearman_with_ref": 0.9898
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-06/x06_valueemb_mlp_result.json"
+    },
+    {
+      "id": "X-07",
+      "what": "Logistic model on field and pair log-likelihood ratios",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835133,
+        "ref_plus_model": {
+          "delta": 7.5e-05,
+          "lower95": 3e-05,
+          "upper95": 0.000119,
+          "folds_up": 5,
+          "verdict": "INCONCLUSIVE"
+        },
+        "z": 3.28,
+        "spearman_with_ref": 0.9927
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-07/X07_LLR_LOGIT_result.json"
+    },
+    {
+      "id": "X-10",
+      "what": "CatBoost with nested target encoding",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836272,
+        "ref_plus_model": {
+          "delta": 0.000145,
+          "lower95": 0.000114,
+          "upper95": 0.000176,
+          "folds_up": 5,
+          "verdict": "PASS"
+        },
+        "z": 9.06,
+        "spearman_with_ref": 0.9958
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-10/cb_x10_te_result.json"
+    },
+    {
+      "id": "X-12",
+      "what": "LightGBM with linear leaves on target encodings",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83626,
+        "ref_plus_model": {
+          "delta": 0.000119,
+          "lower95": 8.9e-05,
+          "upper95": 0.000148,
+          "folds_up": 5,
+          "verdict": "PASS"
+        },
+        "z": 7.89,
+        "spearman_with_ref": 0.9969
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-12/X12_LinTE_result.json"
+    },
+    {
+      "id": "X-13",
+      "what": "Factorization machine",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.832965,
+        "ref_plus_model": {
+          "delta": -0.000243,
+          "lower95": -0.000298,
+          "upper95": -0.000189,
+          "folds_up": 0,
+          "verdict": "REJECT"
+        },
+        "z": -8.68,
+        "spearman_with_ref": 0.9896
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-13/fm8token_result.json"
+    },
+    {
+      "id": "V-02 batch 1",
+      "what": "Equal rank mean of lgb_raw, lgb_te, lgb_res, X-05, X-10, X-12",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836758,
+        "against_ref": {
+          "delta": 0.000227,
+          "lower95": 0.000178,
+          "upper95": 0.000276,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "limits": [
+        "Members were selected on the same OOF, so the gain is slightly optimistic."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-02/combined_result.json"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "S-02",
+      "utc": "2026-12-24T04:48:56Z",
+      "oof_auc": 0.836531,
+      "public_auc": 0.83803,
+      "public_minus_oof": 0.001499,
+      "note": "0.00086 below the reported historical best 0.83889."
     }
   ]
 }

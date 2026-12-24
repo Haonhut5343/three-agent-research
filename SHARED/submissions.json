@@ -30,13 +30,20 @@
     },
     {
       "id": "S-02",
-      "status": "READY",
+      "status": "DONE",
       "file": "x01_test_blend.csv",
-      "sha256": "Not recorded by the run. Compute it on the VM from the X-01 kernel output, write it to the log, and check that x01_oof_blend.csv from the same folder gives AUC 0.836531.",
+      "sha256": "e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676",
       "condition": "V-01 verdict is PASS",
       "message": "S-02 X-01 blend, OOF 0.836531",
       "oof_auc": 0.836531,
-      "question": "How far is the public score from an honest OOF of 0.836531?"
+      "question": "How far is the public score from an honest OOF of 0.836531?",
+      "public_score": 0.83803
+    },
+    {
+      "id": "S-03",
+      "status": "PLANNED",
+      "file": "Decided after V-03",
+      "note": "Do not upload before the status is READY."
     }
   ],
   "next_candidates": [

@@ -14,6 +14,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
 CODE = "dev"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
 
@@ -90,23 +91,29 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5)):
     oof, test, info = np.full(len(y), np.nan), np.zeros(len(Xt)), []
     for f in fold_list:
         tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
-        i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f).split(tr, y[tr]))
-        i, v = tr[i], tr[v]
-        path, key = f"{out}/{NAME}_s{seed}_fold{f}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
-        if os.path.exists(path) and str(np.load(path)["key"]) == key:
-            z = np.load(path)
-            pva, pte, row = z["pva"], z["pte"], json.loads(str(z["row"]))
-        else:
-            t0 = time.time()
-            (pva, pte), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f)
-            assert len(pva) == len(va) and len(pte) == len(Xt) and np.isfinite(pva).all() and np.isfinite(pte).all()
-            row = dict(fold=int(f), auc=round(auc(y[va], pva), 6), sec=round(time.time() - t0, 1),
-                       info={k: (v if isinstance(v, (int, float, str)) else str(v)[:80]) for k, v in extra.items()})
-            np.savez_compressed(path, pva=pva, pte=pte, row=json.dumps(row), key=key)
+        rows, pvas, ptes = [], [], []
+        for b in range(BAGS):
+            i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f + 100 * b).split(tr, y[tr]))
+            i, v = tr[i], tr[v]
+            path, key = f"{out}/{NAME}_s{seed}_fold{f}_bag{b}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
+            if os.path.exists(path) and str(np.load(path)["key"]) == key:
+                z = np.load(path)
+                p1, p2, row = z["pva"], z["pte"], json.loads(str(z["row"]))
+            else:
+                t0 = time.time()
+                (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f + 100 * b)
+                assert len(p1) == len(va) and len(p2) == len(Xt) and np.isfinite(p1).all() and np.isfinite(p2).all()
+                row = dict(auc=round(auc(y[va], p1), 6), sec=round(time.time() - t0, 1),
+                           info={k: (u if isinstance(u, (int, float, str)) else str(u)[:80]) for k, u in extra.items()})
+                np.savez_compressed(path, pva=p1, pte=p2, row=json.dumps(row), key=key)
+            print(json.dumps(dict(fold=int(f), bag=b, **row)), flush=True)
+            rows.append(row); pvas.append(p1); ptes.append(p2)
+        pva, pte = np.mean(pvas, 0), np.mean(ptes, 0)
+        row = dict(fold=int(f), **rows[0]) if BAGS == 1 else dict(fold=int(f), auc=round(auc(y[va], pva), 6), bag_auc=[q["auc"] for q in rows],
+                   sec=round(sum(q["sec"] for q in rows), 1), info=[q["info"] for q in rows])
         oof[va] = pva
         test += pte / len(fold_list)
         info.append(row)
-        print(json.dumps(row), flush=True)
     return oof, test, info
 
 

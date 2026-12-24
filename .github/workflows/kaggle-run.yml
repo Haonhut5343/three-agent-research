@@ -1,6 +1,6 @@
 name: Kaggle run
-# Second runner beside Antigravity. Pushes one reviewed script as a private Kaggle kernel, or collects a finished one.
-# Needs the repository secret KAGGLE_API_TOKEN. Job file: EXEC/kaggle_job.json
+# Claude's runner for kernels, results and checked uploads. Job file: EXEC/kaggle_job.json
+# Needs the repository secret KAGGLE_API_TOKEN of the account mytivi268.
 on:
   push:
     branches: [main]
@@ -15,7 +15,7 @@ jobs:
   run:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:

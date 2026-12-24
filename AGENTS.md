@@ -15,8 +15,8 @@ Read other files only when a queue item points to them.
 
 | Agent | Role | Writes to |
 |---|---|---|
-| Claude | Coordinator and research lead. Designs, codes, tests, reviews, decides | `EXEC/`, `SHARED/`, `GPT/deepseek/`, `tools/`, root files |
-| Antigravity | Runner. Has the Kaggle CLI, Colab CLI and private files. Runs reviewed code, reports | `ANTIGRAVITY/` |
+| Claude | Coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
+| Antigravity | Former runner, stopped 2026-12-24 (D-026). Its results stay in `ANTIGRAVITY/`, Claude adds new ones there | nothing |
 | D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
 | Muse | Retired 2026-12-24. Files kept as record | nothing (`CLAUDE/`) |
@@ -62,6 +62,8 @@ IDs: `X-###` Claude, `A-###` Antigravity, `C-###` and `P-###` Muse (closed), `D#
 | Code of `X-###` and C-007 | `EXEC/` |
 | Reports from runs | `ANTIGRAVITY/experiments/<ID>/` |
 | Start or collect a Kaggle job without Antigravity | edit `EXEC/kaggle_job.json` and push to main. Claude only, reviewed code only |
+| Run on Kaggle | edit `EXEC/kaggle_job.json` (modes in `tools/kaggle_run.py`) and push to main, then read the run log |
+| Blend, stack, portfolio | write `EXEC/blends/<ID>.json`, build with `tools/build_blend.py`, run as a kernel |
 | Ask D1-D5 | edit `GPT/deepseek/quick.json` and push to main. The push starts a run |
 
 ## Writing rules

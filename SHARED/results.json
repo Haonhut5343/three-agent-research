@@ -1511,6 +1511,48 @@
         "The larger training share adds about 0.00006 per model."
       ],
       "source": "ANTIGRAVITY/experiments/F10-X-25/x25_glmstart_12pairs_b5f10_result.json"
+    },
+    {
+      "id": "F10-X-23",
+      "what": "F10-X-23",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836921,
+        "ref_plus_model": 0.836777,
+        "spearman_with_ref": 0.9974,
+        "against_ref": {
+          "delta": 0.000246,
+          "lower95": 0.000219,
+          "upper95": 0.000272,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "OOF 0.836921, B5 version 0.836829 (+0.000092). Best own single model. 128 min"
+      ],
+      "source": "ANTIGRAVITY/experiments/F10-X-23/x23_glmstart_nocounts_b5f10_result.json"
+    },
+    {
+      "id": "X-38",
+      "what": "X-38",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836339,
+        "ref_plus_model": 0.836744,
+        "spearman_with_ref": 0.9954,
+        "against_ref": {
+          "delta": 0.000213,
+          "lower95": 0.000178,
+          "upper95": 0.000248,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Family PASS +0.000213, OOF 0.836339, best own neural model. 20 min"
+      ],
+      "source": "ANTIGRAVITY/experiments/X-38/x38_tabm_ple_result.json"
     }
   ],
   "submissions": [

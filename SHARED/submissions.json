@@ -1,6 +1,6 @@
 {
   "competition": "playground-series-s6e12",
-  "authority": "Owner, 2026-12-24 02:33 ICT: Claude may decide submissions when the evidence is sound. Antigravity uploads only entries below with status READY. Nobody else submits.",
+  "authority": "Owner, 2026-12-24 02:33 and 22:52 ICT: Claude decides and uploads through tools/kaggle_run.py (mode submit), entries below with status READY only. Nobody else submits.",
   "rules": [
     "A file qualifies only with a full honest 5-fold OOF on the official split, matching digest, and its test file from the same run.",
     "Goal since D-022: any single submission may count for the owner, by its PRIVATE score (D-023), so uploads form a portfolio of different directions. An entry needs a full honest OOF and must be either the best file of its track or a clearly different direction. The old PASS rule still decides the reference of the independent track.",

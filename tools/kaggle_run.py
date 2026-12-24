@@ -1,12 +1,17 @@
-"""Run EXEC/kaggle_job.json: {"jobs": [{"mode": "push" | "collect", "slug", "code", "gpu", "kernel_sources"}]}.
+"""Claude's Kaggle runner. Runs EXEC/kaggle_job.json inside the workflow "Kaggle run": {"jobs": [...]}.
 
-push: private script kernel, internet off, competition data attached. collect: print status and the
-*_RESULT= line of the log. Predictions stay on Kaggle. Never submits to the competition.
+{"mode": "push", "slug", "code", "gpu": false, "kernel_sources": [], "dataset_sources": []}   private script kernel, internet off
+{"mode": "status", "slugs": [...]}                                                            one status line per kernel
+{"mode": "collect", "slug"}                                                                   status, result JSON or log tail
+{"mode": "inventory"}                                                                         own kernels, private bank, submissions
+{"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
+Only the account mytivi268. Predictions stay on Kaggle and on the short-lived runner, they are never printed or committed.
 """
-import json, pathlib, re, subprocess, sys, tempfile
+import csv, datetime as dt, hashlib, io, json, math, pathlib, re, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OWNER, COMP = "mytivi268", "playground-series-s6e12"
+OWNER, COMP, ROWS, CAP = "mytivi268", "playground-series-s6e12", 299867, 5
+BANK, ANCHOR = f"{OWNER}/s6e12-private-bank", f"{OWNER}/x01-s6e12-cpu"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{4,48}")
 
 
@@ -15,46 +20,113 @@ def kaggle(*a):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+def status(k):
+    rc, s = kaggle("kernels", "status", k)
+    return s.splitlines()[-1][:300] if s else f"rc={rc}"
+
+
 def metadata(j):
     assert SLUG.fullmatch(j["slug"]), "bad slug"
     code = (ROOT / j["code"]).resolve()
     assert code.is_relative_to(ROOT / "EXEC") and code.suffix == ".py", "code must be a .py file in EXEC/"
     return code, dict(id=f"{OWNER}/{j['slug']}", title=j["slug"], code_file="script.py", language="python", kernel_type="script",
-                      is_private=True, enable_gpu=bool(j.get("gpu")), enable_internet=False, dataset_sources=[],
+                      is_private=True, enable_gpu=bool(j.get("gpu")), enable_internet=False, dataset_sources=j.get("dataset_sources", []),
                       competition_sources=[COMP], kernel_sources=j.get("kernel_sources", []), model_sources=[])
 
 
 def push(j):
     code, meta = metadata(j)
-    code_now, status = kaggle("kernels", "status", meta["id"])
-    if code_now == 0 and re.search("running|queued", status, re.I):
-        return f"SKIPPED, already active: {status}"
+    s = status(meta["id"])
+    if re.search("running|queued", s, re.I):
+        return f"SKIPPED, already active: {s}"
     with tempfile.TemporaryDirectory() as t:
         (pathlib.Path(t) / "script.py").write_text(code.read_text(encoding="utf8"), encoding="utf8")
         (pathlib.Path(t) / "kernel-metadata.json").write_text(json.dumps(meta))
-        rc, out = kaggle("kernels", "push", "-p", t)
+        rc, out = kaggle("kernels", "push", "-p", t, *(["--accelerator", "NvidiaTeslaT4"] if j.get("gpu") else []))
     return f"rc={rc} {out}"
 
 
 def collect(j):
     k = f"{OWNER}/{j['slug']}"
-    rc, status = kaggle("kernels", "status", k)
-    out = [f"rc={rc} {status}"]
-    if re.search("complete|error", status, re.I):
-        rc, log = kaggle("kernels", "logs", k)
-        hits = re.findall(r"[A-Z0-9]+_RESULT=\{.*\}", log.replace('\\"', '"').replace("\\n", "\n"))
-        out += hits or ["LOG TAIL: " + log[-3000:]]
+    s = status(k); out = [s]
+    if not re.search("complete|error|cancel", s, re.I):
+        return s
+    with tempfile.TemporaryDirectory() as t:
+        kaggle("kernels", "output", k, "-p", t, "-o")
+        for f in sorted(pathlib.Path(t).rglob("*")):
+            if f.is_file() and f.suffix in (".json", ".csv"):
+                out.append(f"FILE {f.name} {f.stat().st_size} {hashlib.sha256(f.read_bytes()).hexdigest()}")
+            if f.name.endswith("_result.json"):
+                out.append("RESULT_JSON " + f.name + " " + json.dumps(json.loads(f.read_text())))
+        logs = "\n".join(f.read_text(errors="replace") for f in pathlib.Path(t).glob("*.log"))
+    if not any(x.startswith("RESULT_JSON") for x in out):
+        out.append("LOG TAIL: " + (logs or kaggle("kernels", "logs", k)[1])[-3000:])
+    return "\n".join(out)
+
+
+def submissions():
+    rc, s = kaggle("competitions", "submissions", "-c", COMP, "-v")
+    assert rc == 0, s[-300:]
+    rows = list(csv.DictReader(io.StringIO(s[s.index("fileName") if "fileName" in s else 0:])))
+    return rows
+
+
+def inventory(_):
+    out = ["KERNELS\n" + kaggle("kernels", "list", "--mine", "--page-size", "100", "--sort-by", "dateRun", "-v")[1]]
+    out.append("BANK\n" + kaggle("datasets", "files", BANK, "--page-size", "200", "-v")[1])
+    out.append("SUBMISSIONS\n" + json.dumps(submissions()))
+    return "\n".join(out)
+
+
+def check_file(path, sha):
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == sha, "sha256 differs from the entry"
+    rows = list(csv.reader(io.StringIO(raw.decode())))
+    assert rows[0] == ["id", "attrition"] and len(rows) == ROWS + 1, "header or row count"
+    ids, p = [r[0] for r in rows[1:]], [float(r[1]) for r in rows[1:]]
+    assert len(set(ids)) == ROWS and all(map(math.isfinite, p)) and len(set(p)) > 1000, "ids or values"
+
+
+def submit(j):
+    now = dt.datetime.now(dt.timezone.utc)
+    assert now >= dt.datetime.fromisoformat(j["not_before_utc"].replace("Z", "+00:00")), "too early"
+    assert "rc=" not in status(ANCHOR) and re.search("complete", status(ANCHOR), re.I), f"the token does not belong to {OWNER}"
+    old = submissions(); note = f"{j['id']} "
+    assert not any(r["description"].startswith(note) for r in old), "already uploaded"
+    today = [r for r in old if r["date"][:10] == now.date().isoformat()]
+    assert len(today) < CAP, f"{len(today)} uploads today"
+    with tempfile.TemporaryDirectory() as t:
+        if "dataset" in j:
+            rc, o = kaggle("datasets", "download", j["dataset"], "-f", j["file"], "-p", t, "-q", "--unzip")
+        else:
+            rc, o = kaggle("kernels", "output", f"{OWNER}/{j['slug']}", "-p", t, "-o")
+        hits = [f for f in pathlib.Path(t).rglob("*") if f.name == pathlib.Path(j["file"]).name]
+        if not hits:
+            for z in pathlib.Path(t).rglob("*.zip"):
+                subprocess.run(["unzip", "-oq", str(z), "-d", t])
+            hits = [f for f in pathlib.Path(t).rglob("*") if f.name == pathlib.Path(j["file"]).name]
+        assert len(hits) == 1, f"{len(hits)} files named {j['file']}: {o[-200:]}"
+        check_file(hits[0], j["sha256"])
+        rc, o = kaggle("competitions", "submit", "-c", COMP, "-f", str(hits[0]), "-m", note + j["message"])
+    out = [f"rc={rc} {o[-300:]}"]
+    for _ in range(20):  # never upload again when the answer is unclear, only list
+        time.sleep(15)
+        r = [r for r in submissions() if r["description"].startswith(note)]
+        if r and re.search("complete|error", r[0]["status"], re.I):
+            out.append("SCORE " + json.dumps(r[0])); break
     return "\n".join(out)
 
 
 def main():
     bad = 0
+    act = dict(push=push, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
+        name = j.get("slug") or j.get("id") or ""
         try:
-            print("JOB", j["mode"], j["slug"], {"push": push, "collect": collect}[j["mode"]](j), flush=True)
+            print("JOB", j["mode"], name, act[j["mode"]](j), flush=True)
         except Exception as e:
             bad = 1
-            print("JOB", j.get("slug"), "FAILED", type(e).__name__, e, flush=True)
+            print("JOB", j.get("mode"), name, "FAILED", type(e).__name__, str(e)[:400], flush=True)
     return bad
 
 

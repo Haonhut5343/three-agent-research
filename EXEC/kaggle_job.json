@@ -1,67 +1,7 @@
 {
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x09-s6e12",
-      "code": "EXEC/kernels/x09.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x05-s6e12",
-      "code": "EXEC/kernels/x05.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x07-s6e12",
-      "code": "EXEC/kernels/x07.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x14-s6e12",
-      "code": "EXEC/kernels/x14.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x11-s6e12",
-      "code": "EXEC/kernels/x11.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x13-s6e12",
-      "code": "EXEC/kernels/x13.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x10-s6e12",
-      "code": "EXEC/kernels/x10.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
+      "mode": "inventory"
     }
   ]
 }

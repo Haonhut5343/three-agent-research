@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T15:50Z",
+  "updated_utc": "2026-12-24T16:05Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -965,7 +965,7 @@
     },
     {
       "id": "S-04",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CLI",
       "status": "ready",
       "requires": [
@@ -1171,7 +1171,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x23b5f10.py",
       "what": "X-23 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1179,7 +1179,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved.",
+      "result": "OOF 0.836921, B5 version 0.836829 (+0.000092). Best own single model. 128 min"
     },
     {
       "id": "F10-X-25",
@@ -1200,7 +1201,7 @@
     {
       "id": "F10-X-26",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [],
@@ -1215,7 +1216,7 @@
     {
       "id": "F10-X-27",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [],
@@ -1245,7 +1246,7 @@
     {
       "id": "V-15",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "VM CPU",
       "status": "ready",
       "requires": [
@@ -1264,14 +1265,15 @@
       "owner": "D4, reviewed by Claude",
       "runner": "Antigravity",
       "platform": "Colab T4 or Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x38.py",
       "what": "TabM with 32 members on encodings, corrects the X-23 start",
       "estimate": "20 to 60 min, not measured. Cap 5 CU",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "Family PASS +0.000213, OOF 0.836339, best own neural model. 20 min"
     },
     {
       "id": "X-39",
@@ -1291,7 +1293,7 @@
     {
       "id": "X-41",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [],
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 10 CU",
@@ -1321,7 +1323,7 @@
     {
       "id": "B5-X-36",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [
         "X-36"
@@ -1338,7 +1340,7 @@
     {
       "id": "V-16",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [
         "X-40",
@@ -1351,7 +1353,7 @@
     {
       "id": "V-17",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [
         "X-40",
@@ -1363,7 +1365,7 @@
     },
     {
       "id": "X-42",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [],
       "extra_input": [
@@ -1378,7 +1380,7 @@
     },
     {
       "id": "X-37",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "requires": [],
       "extra_input": [
@@ -1406,7 +1408,7 @@
     {
       "id": "P-02",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "status": "ready",
       "platform": "VM CPU or Kaggle CPU",
       "requires": [
@@ -1433,7 +1435,7 @@
     {
       "id": "Q-02",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "VM CPU",
       "status": "ready",
       "code": "EXEC/portfolio.py",
@@ -1447,7 +1449,7 @@
     {
       "id": "X-46",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
       "status": "ready",
       "requires": [],
@@ -1462,7 +1464,7 @@
     {
       "id": "X-45",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
       "status": "ready",
       "requires": [],
@@ -1477,7 +1479,7 @@
     {
       "id": "X-44",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
       "status": "ready",
       "requires": [],
@@ -1492,7 +1494,7 @@
     {
       "id": "V-19",
       "owner": "Claude",
-      "runner": "Antigravity",
+      "runner": "Claude (tools/kaggle_run.py)",
       "platform": "VM CPU",
       "status": "ready",
       "requires": [
@@ -1550,5 +1552,6 @@
       "Kaggle leaderboard snapshot found by search, date unknown: rank 49 of 2597 at 0.83956.",
       "YannickMagayane/kaggle-competitions: CV 0.837765, public 0.83883, rank 613 of 2528 on 2026-12-22. The Top 5 percent line (about rank 126) is therefore well above 0.8389."
     ]
-  }
+  },
+  "runner_note": "D-026: Claude is the only runner. Some queue items may already run on Kaggle, see ANTIGRAVITY/HANDOFF.json when it exists. Check the kernel list before any push."
 }

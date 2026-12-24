@@ -1270,14 +1270,15 @@
       "owner": "D5, reviewed by Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x39.py",
       "what": "X-23 with a cyclic boosted additive start on exact levels",
       "estimate": "1.5 to 2 h (0.63 s per boosting round measured on full-size synthetic data)",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "Family PASS +0.000146, OOF 0.836025, below X-23 (0.836715). The boosted additive start does not beat the ridge start"
     },
     {
       "id": "X-41",

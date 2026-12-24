@@ -1371,6 +1371,27 @@
         "INCONCLUSIVE. 0.837055, +0.000089 against V-10, 5 of 5 folds, lower95 +0.000055. Best blend so far, just under the 0.0001 rule"
       ],
       "source": "ANTIGRAVITY/experiments/V-13/v13_result.json"
+    },
+    {
+      "id": "X-39",
+      "what": "X-23 with a cyclic boosted additive start",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836025,
+        "ref_plus_model": 0.836677,
+        "spearman_with_ref": 0.9951,
+        "against_ref": {
+          "delta": 0.000146,
+          "lower95": 0.00011,
+          "upper95": 0.000182,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Below X-23 by 0.00069. The simple ridge start stays."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-39/x39_cyclic_gamstart_result.json"
     }
   ],
   "submissions": [

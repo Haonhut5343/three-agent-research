@@ -23,7 +23,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-36 | Averaged one-dependence estimators with a LightGBM correction (draft by D4) | Ready | - |
 | X-40 | Regularised generative classifier with 8 column orders, replaces X-34 | Ready | - |
 | X-38 | TabM with 32 members on encodings from the X-23 start (draft by D4) | Ready | - |
-| X-39 | X-23 with a cyclic boosted additive start (draft by D5) | Ready | - |
+| X-39 | X-23 with a cyclic boosted additive start (draft by D5) | Completed | Passes, 0.836025, below X-23 |
 | F10-* | The five best models trained on 90 instead of 80 percent of the rows (`tools/build_kernel.py <name>:5:2`) | Ready | - |
 | X-32 | RealMLP-style network on exact-value and digit tokens (draft by D2) | Completed | REJECT, 0.834754, overfits after 2 epochs |
 | X-33 | X-23 with hierarchical target encodings (draft by D3, rewritten) | Completed | Passes, 0.836522, below X-23 |

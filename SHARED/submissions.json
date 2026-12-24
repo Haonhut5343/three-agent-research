@@ -49,6 +49,16 @@
       "question": "Does an OOF gain of 0.000271 over S-02 appear on the public board?",
       "note": "Second and last upload of UTC day 2026-12-24 under the repo cap.",
       "public_score": 0.83827
+    },
+    {
+      "id": "S-04",
+      "status": "READY",
+      "not_before_utc": "2026-12-25T00:00Z",
+      "file": "v10_test.csv",
+      "sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f",
+      "message": "S-04 13-model bagged blend, OOF 0.836966",
+      "oof_auc": 0.836966,
+      "question": "Does the second generation carry over? The stable offset predicts about 0.83844."
     }
   ],
   "next_candidates": [

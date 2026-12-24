@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T09:45Z",
+  "updated_utc": "2026-12-24T10:50Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -12,18 +12,24 @@
   ],
   "note": "Antigravity reports progress in ANTIGRAVITY/STATUS.md. Claude copies it here at each check, so a queue status can lag behind. Fields: start_if is a condition the runner checks by itself. If it fails, mark the job dropped in STATUS.md and go on.",
   "best_oof": {
-    "name": "V-02 batch 3",
-    "auc": 0.836802,
+    "name": "V-10",
+    "auc": 0.836966,
     "members": [
-      "lgb_raw",
-      "lgb_te",
-      "lgb_res",
-      "X-05",
-      "X-10",
-      "X-12",
-      "X-18"
+      "lgb_raw_b5",
+      "lgb_te_b5",
+      "lgb_res_b5",
+      "xgb_hist_te_b5",
+      "cb_x10_te_b5",
+      "X12_LinTE_b5",
+      "x18_cat_from_glm_b5",
+      "x23_glmstart_nocounts_b5",
+      "x24_xgb_counts_b5",
+      "x25_glmstart_12pairs_b5",
+      "x26_cat_from_start_b5",
+      "x27_linear_from_start_b5",
+      "x28_mlp_from_start_b5"
     ],
-    "note": "The bagged version scores 0.836861. It did not pass the 0.0001 threshold and is a candidate for the second final pick. REF for the family test stays the X-01 blend."
+    "note": "REF for the family test stays the X-01 blend 0.836531."
   },
   "agents": {
     "Claude": "active",
@@ -49,18 +55,12 @@
     ]
   },
   "lanes": {
-    "kaggle_cpu": [
-      "B5-X-25",
-      "B5-X-27"
-    ],
-    "kaggle_gpu": [
-      "B5-X-28"
-    ],
+    "kaggle_cpu": [],
+    "kaggle_gpu": [],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-10",
-      "V-11"
+      "S-04"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
@@ -833,7 +833,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-25"
       ],
@@ -867,7 +867,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-27"
       ],
@@ -884,7 +884,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "B5-X-23",
         "B5-X-24",
@@ -901,7 +901,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "V-10"
       ],
@@ -927,7 +927,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x28b5.py",
       "what": "X-28 bagged over 5 inner splits",
@@ -935,6 +935,17 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]
+    },
+    {
+      "id": "S-04",
+      "runner": "Antigravity",
+      "platform": "Kaggle CLI",
+      "status": "ready",
+      "requires": [
+        "V-10"
+      ],
+      "not_before_utc": "2026-12-25T00:00Z",
+      "action": "Follow SHARED/submissions.json. Wait until the UTC day changes, because the repo cap for 2026-12-24 is used."
     }
   ],
   "x03_design": {

@@ -1056,6 +1056,108 @@
       },
       "family_passed": true,
       "source": "ANTIGRAVITY/experiments/X-28/x28_mlp_from_start_result.json"
+    },
+    {
+      "id": "B5-X-25",
+      "what": "X-25 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836802,
+        "ref_plus_model": {
+          "delta": 0.000222,
+          "lower95": 0.000195,
+          "upper95": 0.000249,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-25/x25_glmstart_12pairs_b5_result.json"
+    },
+    {
+      "id": "B5-X-27",
+      "what": "X-27 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836704,
+        "ref_plus_model": {
+          "delta": 0.000223,
+          "lower95": 0.000194,
+          "upper95": 0.000252,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-27/x27_linear_from_start_b5_result.json"
+    },
+    {
+      "id": "B5-X-28",
+      "what": "X-28 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836031,
+        "ref_plus_model": {
+          "delta": 0.000206,
+          "lower95": 0.000167,
+          "upper95": 0.000245,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-28/x28_mlp_from_start_b5_result.json"
+    },
+    {
+      "id": "V-10",
+      "what": "13 bagged models against the first 7, equal rank mean",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836966,
+        "lower90_one_sided": 0.836205,
+        "a_minus_b": {
+          "delta": 0.000105,
+          "lower95": 7.2e-05,
+          "upper95": 0.000139,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "PASS. New reference."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-10/v10_result.json"
+    },
+    {
+      "id": "V-11",
+      "what": "Cross-fitted logistic stack of the same 13 models against their equal blend",
+      "status": "completed",
+      "metrics": {
+        "ridge": {
+          "auc": 0.836981,
+          "against_ref": {
+            "delta": 1.5e-05,
+            "lower95": -0.0,
+            "upper95": 3e-05,
+            "folds_up": 5,
+            "verdict": "REJECT"
+          }
+        },
+        "nonneg": {
+          "auc": 0.836982,
+          "against_ref": {
+            "delta": 1.5e-05,
+            "lower95": -0.0,
+            "upper95": 3e-05,
+            "folds_up": 5,
+            "verdict": "REJECT"
+          }
+        }
+      },
+      "reading": [
+        "Learned weights add 0.000015. Equal weights stay."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-11/v11_result.json"
     }
   ],
   "submissions": [

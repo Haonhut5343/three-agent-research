@@ -1,0 +1,63 @@
+{
+ "experiment": "V-10",
+ "a": [
+  "lgb_raw_b5",
+  "lgb_te_b5",
+  "lgb_res_b5",
+  "xgb_hist_te_b5",
+  "cb_x10_te_b5",
+  "X12_LinTE_b5",
+  "x18_cat_from_glm_b5",
+  "x23_glmstart_nocounts_b5",
+  "x24_xgb_counts_b5",
+  "x25_glmstart_12pairs_b5",
+  "x26_cat_from_start_b5",
+  "x27_linear_from_start_b5",
+  "x28_mlp_from_start_b5"
+ ],
+ "b": [
+  "lgb_raw_b5",
+  "lgb_te_b5",
+  "lgb_res_b5",
+  "xgb_hist_te_b5",
+  "cb_x10_te_b5",
+  "X12_LinTE_b5",
+  "x18_cat_from_glm_b5"
+ ],
+ "auc_a": 0.8369664570659924,
+ "auc_b": 0.8368612410898912,
+ "lower90_one_sided_a": 0.8362047310161559,
+ "a_minus_b": {
+  "delta": 0.0001052159761011362,
+  "mean_fold_delta": 0.00010578320549399222,
+  "lower95": 7.17488049752704e-05,
+  "upper95": 0.00013868314722700198,
+  "fold_deltas": [
+   0.0001271945328653601,
+   6.385938372532873e-05,
+   0.00011067425611099857,
+   8.436926135679812e-05,
+   0.00014281859341147563
+  ],
+  "folds_up": 5,
+  "verdict": "PASS"
+ },
+ "members": {
+  "lgb_raw_b5": 0.8359710898860477,
+  "lgb_te_b5": 0.8363495757897884,
+  "lgb_res_b5": 0.8360403506936798,
+  "xgb_hist_te_b5": 0.8363655685662601,
+  "cb_x10_te_b5": 0.836452029074366,
+  "X12_LinTE_b5": 0.8365149196018736,
+  "x18_cat_from_glm_b5": 0.8362612997773341,
+  "x23_glmstart_nocounts_b5": 0.8368294473736511,
+  "x24_xgb_counts_b5": 0.8366545436444974,
+  "x25_glmstart_12pairs_b5": 0.8368020425792438,
+  "x26_cat_from_start_b5": 0.8365911387197849,
+  "x27_linear_from_start_b5": 0.8367040092407949,
+  "x28_mlp_from_start_b5": 0.8360308102514619
+ },
+ "spearman_a_b": 0.999726695337958,
+ "test_sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f",
+ "submitted": false
+}

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T15:45Z",
+  "updated_utc": "2026-12-24T15:50Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1186,7 +1186,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x25b5f10.py",
       "what": "X-25 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1194,7 +1194,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved.",
+      "result": "OOF 0.836864, B5 version 0.836802 (+0.000062). F10-X-28 showed the same gain (+0.000059)"
     },
     {
       "id": "F10-X-26",

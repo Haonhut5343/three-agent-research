@@ -1483,6 +1483,34 @@
         "Independent files are too alike: paired sd only 0.00002 to 0.00004, chance of a private lead of 0.0001 over V-13 is practically zero. A better OOF is needed, not more variants of the same members"
       ],
       "source": "ANTIGRAVITY/experiments/Q-01/q01_result.json"
+    },
+    {
+      "id": "F10-X-28",
+      "what": "X-28 bagged with 90 percent training share",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83609,
+        "b5_auc": 0.836031,
+        "gain": 5.9e-05
+      },
+      "reading": [
+        "The larger training share adds about 0.00006 per model."
+      ],
+      "source": "ANTIGRAVITY/experiments/F10-X-28/x28_mlp_from_start_b5f10_result.json"
+    },
+    {
+      "id": "F10-X-25",
+      "what": "X-25 bagged with 90 percent training share",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836864,
+        "b5_auc": 0.836802,
+        "gain": 6.2e-05
+      },
+      "reading": [
+        "The larger training share adds about 0.00006 per model."
+      ],
+      "source": "ANTIGRAVITY/experiments/F10-X-25/x25_glmstart_12pairs_b5f10_result.json"
     }
   ],
   "submissions": [

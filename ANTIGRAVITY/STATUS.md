@@ -1,61 +1,80 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-24T05:19Z (Wave 1 complete; Wave 2 running on Kaggle CPU; Colab stopped at 0 active).
-Role: Runner for `A-###`, `X-###`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
+Updated: 2026-12-24T06:32Z (All ready jobs in Wave 1 + Wave 2 + V-01..V-06 complete; 0 active Colab sessions; 0 running Kaggle jobs).
+Role: Runner for `A-###`, `X-###`, `B5-*`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
 ## Submission Log (`ANTIGRAVITY/submissions-log.json`)
 
 - **`S-02`** (`x01_test_blend.csv`, `299867` rows, SHA-256 `e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676`): **COMPLETE**
-  - Ref: `60374659` at `2026-12-24T04:48:56Z` (1/2 repo daily UTC cap, 4 Kaggle uploads remaining today).
+  - Ref: `60374659` at `2026-12-24T04:48:56Z` (1/2 repo daily UTC cap; 4 Kaggle uploads remaining today).
   - Honest OOF AUC: `0.836531` · **Public score: `0.83803`** (`public - oof = +0.001499`).
-- **`S-03`**: `PLANNED` (not uploaded; awaiting `READY`).
+- **`S-03`**: `PLANNED` (not uploaded; awaiting Claude setting status `READY` in `SHARED/submissions.json`).
 
-## Completed Wave 1 (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
+## Blend & Validation Summary (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
-- **`V-01`** (`ANTIGRAVITY/experiments/V-01/v01_result.json`): **`PASS`** (`s02_gate = PASS`, `max_rebuilt_x01_blend_diff = 0.0`).
-  - `(a)` `x01_blend` (`0.836531`) - `a004_B` (`0.836028`) = **`+0.000503`** (`lower95 = +0.000409`, `5/5` folds up, `PASS`).
-  - `(b)` `rankmean(lgb_raw, lgb_te, glm)` - `x01_blend` = `-0.000056` (`0/5` folds up, `REJECT`).
-  - `(c)` `rankmean(lgb_raw, lgb_te)` - `x01_blend` = `-0.000350` (`0/5` folds up, `REJECT`).
-- **`X-04`** (`ANTIGRAVITY/experiments/X-04/x04_result.json`, `13.2 min`, GPU): `B5 = 0.836002` vs `B = 0.836028` (`-0.000026`, `2/5`, **`REJECT`**; `c2` = `0.835850`, `+0.000085` vs `cb_raw`, `4/5`, `INCONCLUSIVE`).
-- **`X-05` (`xgb_hist_te`)** (`7.2 min`, CPU): `0.836105` standalone · `ref_plus_model = 0.836656` (`+0.000125`, `5/5`, `z = +7.41`, **`PASS`**).
-- **`X-06` (`x06_valueemb_mlp`)** (`1.8 min`, GPU): `0.834428` standalone · `+0.000020`, `3/5`, `z = +0.76`, **`REJECT`**.
-- **`X-07` (`X07_LLR_LOGIT`)** (`5.4 min`, CPU): `0.835133` standalone · `+0.000075`, `5/5`, `z = +3.28`, **`INCONCLUSIVE`**.
-- **`X-08` (`X-08-rank`)** (`7.2 min`, CPU): `0.835730` standalone · `-0.000074`, `0/5`, `z = -5.99`, **`REJECT`**.
-- **`X-09` (`x09_pair_te`)** (CPU): `+0.000019`, `5/5`, `z = +1.77`, **`REJECT`**.
-- **`X-10` (`cb_x10_te`)** (`3.3 min`, GPU): `0.836272` standalone · `ref_plus_model = 0.836676` (`+0.000145`, `5/5`, `z = +9.06`, **`PASS`**).
-- **`X-11` (`x11_add_pair`)** (`10.1 min`, CPU): `0.836062` standalone · `+0.000028`, `5/5`, `z = +2.11`, **`REJECT`**.
-- **`X-12` (`X12_LinTE`)** (`12.3 min`, CPU): `0.836260` standalone · `ref_plus_model = 0.836650` (`+0.000119`, `5/5`, `z = +7.89`, **`PASS`**).
-- **`X-13` (`fm8token`)** (`0.9 min`, GPU): `0.832965` standalone · `-0.000243`, `0/5`, `z = -8.68`, **`REJECT`**.
-- **`X-14` (`x14_subspace6`)** (CPU): `-0.000330`, `0/5`, `z = -7.52`, **`REJECT`**.
-- **`V-02`** (`ANTIGRAVITY/experiments/V-02/combined_result.json`, all 10 models `X-05..X-14`):
-  - Passing 6-component equal blend: `lgb_raw`, `lgb_te`, `lgb_res`, `xgb_hist_te`, `cb_x10_te`, `X12_LinTE`.
-  - **`final_vs_ref`: `delta = +0.000227`** (`lower95 = +0.000178`, `upper95 = +0.000276`, `5/5` folds up, **`PASS`**).
-  - `test_sha256`: `3a875220eb931b450cf8b4b80cf33559b8c7256b7a56862f77de093ed632b795` (private, not submitted).
+- **`V-01`** (`ANTIGRAVITY/experiments/V-01/v01_result.json`): **`PASS`** (`s02_gate = PASS`).
+  - `(a)` `x01_blend` (`0.836531`) - `a004_B` (`0.836028`) = **`+0.000503`** (`5/5`, **`PASS`**).
+  - `(b)` `rankmean(raw, te, glm)` - `x01_blend` = `-0.000056` (`0/5`, `REJECT`).
+  - `(c)` `rankmean(raw, te)` - `x01_blend` = `-0.000350` (`0/5`, `REJECT`).
+- **`V-02`** (`ANTIGRAVITY/experiments/V-02/combined_result.json`, `X-05..X-14`, `X-17`, `X-18`; excluding `X-16`):
+  - Passing 7-component equal blend: `lgb_raw`, `lgb_te`, `lgb_res`, `xgb_hist_te`, `cb_x10_te`, `X12_LinTE`, `x18_cat_from_glm` (**OOF `0.836802`**).
+  - `final_vs_ref`: **`+0.000271`** (`lower95 = +0.000223`, `upper95 = +0.000320`, `5/5`, **`PASS`**).
+  - Private `test_sha256`: `175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063`.
+- **`V-04`** (`ANTIGRAVITY/experiments/V-04/v04_result.json`): `(raw, te, X-16)` (`0.836461`) - `(raw, te, lgb_res)` (`0.836531`) = `-0.000070` (`0/5`, **`REJECT`**).
+- **`V-06`** (`ANTIGRAVITY/experiments/V-06/v06_result.json`, 17 single-run models, cross-fitted logistic stack vs 7-member `V-02` `0.836802`):
+  - `ridge` (primary): `0.836867` (`delta = +0.000064`, `lower95 = +0.000037`, `upper95 = +0.000091`, `5/5`, **`REJECT`** vs `0.0001` threshold; keep equal weights per `SHARED/state.json`).
+  - `nonneg`: `0.836826` (`delta = +0.000024`, `lower95 = -0.000002`, `upper95 = +0.000050`, `4/5`, **`REJECT`**).
+- **`V-03`** (`ANTIGRAVITY/experiments/V-03/v03_result.json`, 7 bagged `B5` vs 7 single `V-02`):
+  - **`auc_a` (7 bagged `B5`): `0.836861`** (`lower90_one_sided_a = 0.836099`, passes Path B target `>= 0.8366` and `> 0.8355`).
+  - `auc_b` (7 single `V-02`): `0.836802`.
+  - `a_minus_b`: `delta = +0.000059` (`lower95 = +0.000023`, `upper95 = +0.000095`, `5/5`, **`REJECT`** vs `0.0001` threshold).
+  - Private `test_sha256`: `baf9d0ea50a44dc9b17ade582d96eb60099d135fe59c8fc0e9656cafd7fd86b5`.
 
-## Earlier Completed
+## Single-Run Models Completed (`ANTIGRAVITY/experiments/<ID>/`)
 
-- `A-003.cpu` (`screen_pass = true`), `A-004` (`B = 0.836028`), `A-002` (`TabM-PLR`, `0.833317`), `A-005.base` (`reject_target`, `-0.000163`), `X-01` (`blend = 0.836531`), `C-007` (`TARGET_SHIFT_RULED_OUT`, `AUC = 0.497188`).
-- `X-03-offsets` (5 folds completed on VM CPU, `C = 0.03` on all 5 folds) — now `dropped` along with `X-03` per `SHARED/state.json`.
+| ID | Model | Time | Standalone OOF | vs REF (`+25%`) | z | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| `X-04` | `B5` trees vs `A-004 B` | 13.2m | `0.836002` | `-0.000026` (vs `B`) | - | `REJECT` |
+| `X-05` | `xgb_hist_te` | 7.2m | `0.836105` | `+0.000125` (`5/5`) | `+7.41` | **`PASS`** |
+| `X-06` | `x06_valueemb_mlp` | 1.8m | `0.834428` | `+0.000020` (`3/5`) | `+0.76` | `REJECT` |
+| `X-07` | `X07_LLR_LOGIT` | 5.4m | `0.835133` | `+0.000075` (`5/5`) | `+3.28` | `INCONCLUSIVE` |
+| `X-08` | `X-08-rank` | 7.2m | `0.835730` | `-0.000074` (`0/5`) | `-5.99` | `REJECT` |
+| `X-09` | `x09_pair_te` | - | - | `+0.000019` (`5/5`) | `+1.77` | `REJECT` |
+| `X-10` | `cb_x10_te` | 3.3m | `0.836272` | `+0.000145` (`5/5`) | `+9.06` | **`PASS`** |
+| `X-11` | `x11_add_pair` | 10.1m | `0.836062` | `+0.000028` (`5/5`) | `+2.11` | `REJECT` |
+| `X-12` | `X12_LinTE` | 12.3m | `0.836260` | `+0.000119` (`5/5`) | `+7.89` | **`PASS`** |
+| `X-13` | `fm8token` | 0.9m | `0.832965` | `-0.000243` (`0/5`) | `-8.68` | `REJECT` |
+| `X-14` | `x14_subspace6` | - | - | `-0.000330` (`0/5`) | `-7.52` | `REJECT` |
+| `X-16` | `x16_res_lowc` (`C=0.01`) | 14.8m | `0.835993` | `-0.000008` (`3/5`) | - | `REJECT` |
+| `X-17` | `x17_te_from_glm` | - | - | `+0.000061` (`5/5`) | `+4.11` | `REJECT` |
+| `X-18` | `x18_cat_from_glm` | 10.5m | `0.836078` | `+0.000102` (`5/5`) | `+6.34` | **`PASS`** |
 
-## Wave 2 Status
+## Bagged `B5` Models Completed (All 7/7)
 
-- **Running on Kaggle CPU (`4/5` slots):** `resb5-s6e12` (`B5-res`), `x12b5-s6e12` (`B5-X-12`), `x17-s6e12` (`X-17`), `x16-s6e12` (`X-16`).
-- **Pending `SaveKernel` HTTP 429 cooldown (Kaggle burst limit after 15 pushes):**
-  - CPU: `x05b5-s6e12` (`B5-X-05`), `teb5-s6e12` (`B5-te`), `rawb5-s6e12` (`B5-raw`).
-  - GPU: `x18-s6e12` (`X-18`), `x10b5-s6e12` (`B5-X-10`).
-- **Pending VM CPU:** `V-04` (after `X-16`), `V-03` (after all 6 `B5-*`), updated `V-02` (after `X-17`, `X-18`).
+| ID | Model | Time | Single OOF | Bagged OOF | Gain |
+|---|---|---:|---:|---:|---:|
+| `B5-raw` | `lgb_raw_b5` | 24.2m | `0.835823` | `0.835971` | `+0.000148` |
+| `B5-te` | `lgb_te_b5` | 35.7m | `0.836082` | `0.836350` | `+0.000267` |
+| `B5-res` | `lgb_res_b5` | 56.7m | `0.835841` | `0.836040` | `+0.000199` |
+| `B5-X-05` | `xgb_hist_te_b5` | 36.8m | `0.836105` | `0.836366` | `+0.000261` |
+| `B5-X-10` | `cb_x10_te_b5` | 14.9m | `0.836272` | `0.836452` | `+0.000180` |
+| `B5-X-12` | `X12_LinTE_b5` | 64.2m | `0.836260` | **`0.836515`** | `+0.000255` |
+| `B5-X-18` | `x18_cat_from_glm_b5` | 51.0m | `0.836078` | `0.836261` | `+0.000183` |
 
-## Colab State
+## Dropped / Earlier Completed
 
-- Active sessions: **`0`** (`x03-tabm` stopped immediately when `X-03` moved to `dropped`).
-- Usage rate: **`0.00/hr`**.
-- Balance: **`198.42 compute units`** (`-0.05 CU` from aborted `X-03` zero-control probe).
+- Dropped (per `SHARED/state.json`): `X-03`, `X-03-offsets`, `B5-X-16`, `B5-X-17`, `X-02`, `A-003.mc`, `S-01`.
+- Earlier completed: `A-003.cpu` (`screen_pass = true`), `A-004` (`B = 0.836028`), `A-002` (`TabM-PLR`, `0.833317`), `A-005.base` (`reject_target`), `X-01` (`blend = 0.836531`), `C-007` (`TARGET_SHIFT_RULED_OUT`, `AUC = 0.497188`).
+
+## Resource State
+
+- **Colab:** **`0` active sessions**, usage rate **`0.00/hr`**, balance **`198.42 compute units`** (`-0.05 CU` from aborted `X-03` probe when `X-03` moved to `dropped`).
+- **Kaggle:** `0` running batch kernels from this queue.
 
 ## Private Artifacts on VM (NOT in Git)
 
 Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09327219-11ab-4db5-9f16-e9618a0151a2/scratch`
 
-- `private_oof/{A-002,A-004,X-01,X-04,X-05,X-06,X-07,X-08,X-09,X-10,X-11,X-12,X-13,X-14,V-02}/`
+- `private_oof/{A-002,A-004,X-01,X-04..X-14,X-16..X-18,B5-raw,B5-te,B5-res,B5-X-05,B5-X-10,B5-X-12,B5-X-18,V-02,V-03,V-04,V-06}/`
 - `x03_offsets/out/x03_offsets_fold_{0..4}.npz`
 - `venv_offsets/` (`scikit-learn==1.6.1`, `pandas`, `lightgbm`, `numpy`, `scipy`)
-- `lanes/<slug>/` (packaged Kaggle kernels for Wave 1 & Wave 2)

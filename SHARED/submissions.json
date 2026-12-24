@@ -2,6 +2,9 @@
   "competition": "playground-series-s6e12",
   "authority": "Owner, 2026-12-24 02:33 and 22:52 ICT: Claude decides and uploads through tools/kaggle_run.py (mode submit), entries below with status READY only. Nobody else submits.",
   "rules": [
+    "Choose the compliant portfolio most likely to maximize the best private ROC AUC. Keep the OOF, READY and final-pick checks.",
+    "Rotation among accounts of distinct registered members of the same team is eligible only after verifying current competition rules, membership, authorization and a supported submission route for each member. Each member controls their own credentials. No personal alternate accounts, credential sharing or rotation to increase quota.",
+    "Count all team uploads together against the daily and overall caps. Reconcile team history before upload. If history is unclear, stop. If rotation eligibility is unverified, keep the existing authorized route only.",
     "A file qualifies only with a full honest 5-fold OOF on the official split, matching digest, and its test file from the same run.",
     "Goal since D-022: any single submission may count for the owner, by its PRIVATE score (D-023), so uploads form a portfolio of different directions. An entry needs a full honest OOF and must be either the best file of its track or a clearly different direction. The old PASS rule still decides the reference of the independent track.",
     "At most 5 submissions per UTC day, the Kaggle limit, and 30 in total.",

@@ -32,6 +32,8 @@ Read other files only when a queue item points to them.
 
 ## Hard rules
 
+- Maximize the best private ROC AUC within competition rules, verified access and shared submission limits. Follow the account rotation conditions in `SHARED/submissions.json` (D-027).
+
 - Never commit row-level data, predictions, models, tokens or keys.
 - Never use outer validation labels for fitting, early stopping, encoding or tuning.
 - Never use V0-V9 artifacts. Public predictions of others only in track P (`EXEC/public`, D-022), never in the independent track, always with source and licence.

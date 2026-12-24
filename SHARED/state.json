@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T15:10Z",
+  "updated_utc": "2026-12-24T15:25Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -71,11 +71,13 @@
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
+      "Q-01",
       "P-01",
       "P-02",
       "V-15",
       "V-16",
       "V-17",
+      "Q-02",
       "S-04",
       "S-05"
     ],
@@ -1411,6 +1413,32 @@
       "what": "Nested ridge stack: own, public, all",
       "estimate": "1 to 2 h with 300 public models",
       "action": "--own = the 13 models of V-10 plus X-30, X-31, X-40, X-41 and B5-X-35 as far as finished. --ref = the 13 models of V-10. Commit p02_result.json to ANTIGRAVITY/experiments/P-02/. Keep the three test files, Claude writes the submission entries from the result."
+    },
+    {
+      "id": "Q-01",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "code": "EXEC/portfolio.py",
+      "requires": [],
+      "what": "Portfolio of independent submissions, first pass",
+      "estimate": "10 to 20 min, not measured",
+      "action": "--family trees=lgb_raw_b5,lgb_te_b5,lgb_res_b5,xgb_hist_te_b5,cb_x10_te_b5,X12_LinTE_b5,x18_b5,x23_b5,x24_b5,x25_b5,x26_b5,x27_b5,x33_b5,x36 --family neural=x28_b5,x35_b5 --family generative=x30,x31,x40 --file V-10=<v10_oof.csv> --file V-13=<v13ridge_oof.csv> --n 10. Every name stands for the path of its OOF file, separated by commas. Commit q01_result.json to ANTIGRAVITY/experiments/Q-01/. Keep the ten test files, upload nothing before Claude adds entries."
+    },
+    {
+      "id": "Q-02",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "code": "EXEC/portfolio.py",
+      "requires": [
+        "V-17",
+        "P-02"
+      ],
+      "what": "Portfolio over both tracks",
+      "action": "As Q-01, with x41 added to the generative family, a family public=<p02public_oof.csv> and the files V-17 ridge and P-02 all. Use --id Q-02 --n 20."
     }
   ],
   "x03_design": {
@@ -1420,6 +1448,7 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
+    "Q-01: which blends form the first portfolio? Three of them fill the open uploads of 2026-12-25 UTC.",
     "P-02: how far does the public bank lift the stack? Best file goes out as S-06.",
     "V-16 and V-17: is a blend with the generative family 0.0001 better than V-10? Then it becomes the next submission.",
     "V-15: does the 90 percent training share pay off?",

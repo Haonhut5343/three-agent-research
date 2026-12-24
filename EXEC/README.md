@@ -29,6 +29,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-33 | X-23 with hierarchical target encodings (draft by D3, rewritten) | Completed | Passes, 0.836522, below X-23 |
 | X-34 | Order-agnostic generative classifier, 8 column orders (draft by D2) | Waits for X-30 and X-31 | - |
 | X-35 | X-32 against overfitting, corrects the X-23 start | Completed | Passes, 0.836012 |
+| Q-01, Q-02 | Which set of submissions gives the best chance of one high private score? `portfolio.py` | Ready | - |
 | P-01, P-02 | Track P (D-022): bank of public single-model predictions and a nested stack, `public/` | Ready | - |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 

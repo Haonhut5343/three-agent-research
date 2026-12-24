@@ -2,23 +2,21 @@
   "context": "Kaggle playground-series-s6e12: 699689 train rows, 299867 test rows, 20 numeric and 7 categorical columns, binary target with 17.8 percent positives, metric ROC AUC. Honest 5-fold OOF AUC so far: LightGBM depth 4 0.835828, CatBoost raw 0.835765, HGB 0.835127, CatBoost with all columns tokenised 0.835481, rank blend of three trees 0.836028, TabM on raw numbers fold 0 0.834046. Reported history, not reproduced: 10-fold OOF 0.8372 for models with fold-nested target encoding, whole-number flags (real columns have a 0.1 step and pile up on integers), digit features and per-field log-likelihood ratios. Numeric columns: age, job_level, monthly_income (5446 levels), stock_option_level, salary_hike_pct, years_at_company, total_working_years, years_since_promotion, num_prior_companies, commute_minutes, overtime_hours_per_week, business_travel_days_per_year, training_hours, manager_support_score, burnout_score, engagement_score, work_life_balance_score, performance_rating, last_review_score, perceived_ai_job_risk. You own one model family from design to code. The coordinator plugs your file into a shared harness, runs synthetic checks, then runs it on Kaggle. New results: nested target encoding of every column lifts LightGBM depth 4 from 0.835823 to 0.836082 (PASS). An additive exact-value logistic model scores 0.835372, LightGBM started from its logit 0.835841. The equal rank blend of raw, target-encoded and logit-started LightGBM scores 0.836531 and is the reference REF. TabM alone 0.833317 lowers the tree blend. Train and test are indistinguishable (AUC 0.497). A new model is judged only by AUC(0.75 REF + 0.25 rank(model)) - AUC(REF). Contract facts for reviews: Xi and Xv are both inside the outer training part. The scored outer validation rows arrive only in others, without labels. So early stopping or choosing settings on Xv is allowed and is not leakage. The harness joins its own helpers and imports (np, pd, StratifiedKFold, auc) with the model file in one module. The data has no missing or infinite values, and categorical columns are already integer codes.",
   "rules": "English. Think briefly, then answer. Code must run as is. Never invent scores and never claim you executed anything.",
   "tasks": {
-    "D1-112": {
+    "D2-113": {
       "files": [
-        "EXEC/models/x13.py"
+        "EXEC/X-01/x01.py"
       ],
-      "ask": "Another worker wrote this model. Review as a hostile reviewer. At most 3 real defects that change the score or the run time limit: quoted line, consequence, fix as code. Then RUN or FIX FIRST."
+      "ask": "Write x15.py, a self-contained Kaggle CPU script derived from the attached file: seed averaging of the three LightGBM arms lgb_raw, lgb_te and lgb_res. Same outer folds and inner split. For LightGBM seeds 1002, 1003 and 1004, also vary the cross-fit seeds of the additive logit and of the target encoding (add 100 times the seed index). Keep C fixed at the inner-validation choice, computed once per fold. Save every finished fold and seed to an npz file and resume from it. Output: OOF and test CSV of each arm averaged over the three new seeds (mean of probabilities), the equal rank blend of the averaged arms, and one JSON with AUC per seed and arm, the AUC of the averaged blend, and compare() of the averaged blend against each single-seed blend. Print X15_RESULT= with the JSON. State the expected run time, given that the attached script took 26 minutes for one seed. Return one Python code block."
     },
-    "D3-112": {
+    "D1-113": {
       "files": [
-        "EXEC/models/x14.py"
+        "EXEC/combine.py"
       ],
-      "ask": "Another worker wrote this model. Review as a hostile reviewer. At most 3 real defects that change the score or the run time limit: quoted line, consequence, fix as code. Then RUN or FIX FIRST."
+      "ask": "Review this script as a hostile reviewer. At most 3 real defects that could change a decision or the uploaded test file: quoted line, consequence, fix as code. Consider that OOF ranks are computed over 699689 rows and test ranks over 299867 rows, and that fold-averaged test predictions are smoother than OOF predictions. Then RUN or FIX FIRST."
     },
-    "D2-112": {
-      "files": [
-        "EXEC/harness.py"
-      ],
-      "ask": "Write combine.py, a CPU script run by the runner after several model kernels finish. Arguments: --ref folder with x01_oof_{lgb_raw,lgb_te,lgb_res,blend}.csv and x01_test_{same}.csv, --models list of folders each holding <NAME>_oof.csv, <NAME>_test.csv and <NAME>_result.json, --out. OOF columns are id, fold, y, p_yes. Test columns are id, attrition. Steps: join by id and require identical folds and labels, recompute for each model the test AUC(0.75 REF + 0.25 R(model)) - AUC(REF) with compare() copied from the attached file, mark it passing when the verdict is PASS and delta divided by ((upper95 - lower95) / 3.92) is at least 2.58, then form once the equal rank mean of the three X-01 arms and all passing models, compare it with REF, and write its OOF and test CSV plus one aggregate JSON with SHA-256 of the test file. No weight search. Return one Python code block under 110 lines."
+    "D3-113": {
+      "files": [],
+      "ask": "Plan the last week for a blend built from REF (three LightGBM arms) and up to 10 further families tested on one OOF. (1) When is equal-weight ranking better than a nested logistic stack here, and what is the smallest nested design that would show a stack is better, with its cost in extra fits? (2) How should the 2 final picks differ? (3) Which checks must pass before the final file is frozen? At most 12 numbered points, no scores invented."
     }
   }
 }

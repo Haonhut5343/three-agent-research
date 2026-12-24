@@ -1,0 +1,73 @@
+{
+ "experiment": "V-14",
+ "a": [
+  "lgb_raw_b5",
+  "lgb_te_b5",
+  "lgb_res_b5",
+  "xgb_hist_te_b5",
+  "cb_x10_te_b5",
+  "X12_LinTE_b5",
+  "x18_cat_from_glm_b5",
+  "x23_glmstart_nocounts_b5",
+  "x24_xgb_counts_b5",
+  "x25_glmstart_12pairs_b5",
+  "x26_cat_from_start_b5",
+  "x27_linear_from_start_b5",
+  "x28_mlp_from_start_b5",
+  "x33_hierarchical_b5",
+  "x35_tokens_from_start_b5"
+ ],
+ "b": [
+  "lgb_raw_b5",
+  "lgb_te_b5",
+  "lgb_res_b5",
+  "xgb_hist_te_b5",
+  "cb_x10_te_b5",
+  "X12_LinTE_b5",
+  "x18_cat_from_glm_b5",
+  "x23_glmstart_nocounts_b5",
+  "x24_xgb_counts_b5",
+  "x25_glmstart_12pairs_b5",
+  "x26_cat_from_start_b5",
+  "x27_linear_from_start_b5",
+  "x28_mlp_from_start_b5"
+ ],
+ "auc_a": 0.8369679524887105,
+ "auc_b": 0.8369664570659924,
+ "lower90_one_sided_a": 0.83620624251599,
+ "a_minus_b": {
+  "delta": 1.4954227181007695e-06,
+  "mean_fold_delta": 1.0669631818283066e-06,
+  "lower95": -7.834228542084297e-06,
+  "upper95": 1.0825073978285836e-05,
+  "fold_deltas": [
+   -9.123741709471389e-06,
+   1.1343752104986393e-05,
+   -4.889909104632828e-06,
+   1.1209853029270356e-05,
+   -3.2051384110109993e-06
+  ],
+  "folds_up": 2,
+  "verdict": "REJECT"
+ },
+ "members": {
+  "lgb_raw_b5": 0.8359710898860477,
+  "lgb_te_b5": 0.8363495757897884,
+  "lgb_res_b5": 0.8360403506936798,
+  "xgb_hist_te_b5": 0.8363655685662601,
+  "cb_x10_te_b5": 0.836452029074366,
+  "X12_LinTE_b5": 0.8365149196018736,
+  "x18_cat_from_glm_b5": 0.8362612997773341,
+  "x23_glmstart_nocounts_b5": 0.8368294473736511,
+  "x24_xgb_counts_b5": 0.8366545436444974,
+  "x25_glmstart_12pairs_b5": 0.8368020425792438,
+  "x26_cat_from_start_b5": 0.8365911387197849,
+  "x27_linear_from_start_b5": 0.8367040092407949,
+  "x28_mlp_from_start_b5": 0.8360308102514619,
+  "x33_hierarchical_b5": 0.8366929817132457,
+  "x35_tokens_from_start_b5": 0.8361158245302239
+ },
+ "spearman_a_b": 0.999979889358611,
+ "test_sha256": "57967976d50ece0f16600d47861199d2d8421eca5f6119f548528ac2c02c1da2",
+ "submitted": false
+}

@@ -16,7 +16,9 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-22, X-23, X-24 | Value counts, digits, additive start on encodings, very shallow trees. X-23 is the control without counts | Completed | All pass. X-23 is the best single model, 0.836715. Counts do not help |
 | X-25, X-26, X-27 | Second generation on the X-23 start: 4 leaves, CatBoost, linear leaves | Completed | All pass, V-10 blend 0.836966 |
 | X-28 | Neural correction of the X-23 start, fed with encodings | Completed | Passes, most diverse member |
-| X-30, X-31 | Generative classifier: class-conditional autoregressive transformer, without and with discriminative fine-tuning | Ready | - |
+| X-30, X-31 | Generative classifier: class-conditional autoregressive transformer, without and with discriminative fine-tuning | X-31 running | X-30 passes, 0.834003, most different member, overfits |
+| X-40 | Regularised generative classifier with 8 column orders, replaces X-34 | Ready | - |
+| F10-* | The five best models trained on 90 instead of 80 percent of the rows (`tools/build_kernel.py <name>:5:2`) | Ready | - |
 | X-32 | RealMLP-style network on exact-value and digit tokens (draft by D2) | Completed | REJECT, 0.834754, overfits after 2 epochs |
 | X-33 | X-23 with hierarchical target encodings (draft by D3, rewritten) | Completed | Passes, 0.836522, below X-23 |
 | X-34 | Order-agnostic generative classifier, 8 column orders (draft by D2) | Waits for X-30 and X-31 | - |

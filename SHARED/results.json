@@ -1218,6 +1218,28 @@
         "The start, the encodings and strong token decay remove the overfitting of X-32."
       ],
       "source": "ANTIGRAVITY/experiments/X-35/x35_tokens_from_start_result.json"
+    },
+    {
+      "id": "X-30",
+      "what": "Class-conditional autoregressive transformer, two column orders",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834003,
+        "ref_plus_model": 0.836658,
+        "spearman_with_ref": 0.9865,
+        "against_ref": {
+          "delta": 0.000126,
+          "lower95": 6.7e-05,
+          "upper95": 0.000186,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Weak alone but the most different member so far.",
+        "Overfits from epoch 7 on, so X-40 regularises it."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-30/x30_gentf_result.json"
     }
   ],
   "submissions": [

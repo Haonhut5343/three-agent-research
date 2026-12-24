@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T13:15Z",
+  "updated_utc": "2026-12-24T13:40Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -58,12 +58,15 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "B5-X-33"
+      "B5-X-33",
+      "F10-X-23",
+      "F10-X-25",
+      "F10-X-26",
+      "F10-X-27"
     ],
     "kaggle_gpu": [
-      "X-30",
       "X-31",
-      "X-34"
+      "X-40"
     ],
     "colab_1": [],
     "colab_2": [],
@@ -71,12 +74,13 @@
       "V-12",
       "V-13",
       "V-14",
+      "V-15",
       "S-04"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
     "colab": [
-      "X-35",
-      "B5-X-35"
+      "B5-X-35",
+      "F10-X-28"
     ]
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
@@ -967,7 +971,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x30.py",
       "what": "Generative classifier: class-conditional autoregressive transformer (GenTF idea)",
@@ -975,7 +979,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes."
+      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes.",
+      "result": "Family PASS +0.000126, OOF 0.834003, Spearman with REF 0.9865, the most different model so far. 135 min. Strong overfitting: inner AUC falls on every epoch from 7 to 20"
     },
     {
       "id": "X-31",
@@ -1115,7 +1120,8 @@
       "estimate": "1.5 to 3 h, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "note": "Replaced by X-40. If it already runs, let it finish. If not, do not start it."
     },
     {
       "id": "V-14",
@@ -1129,6 +1135,113 @@
       ],
       "code": "EXEC/compare_blends.py",
       "action": "A = the 13 models of V-10 plus B5-X-33 and B5-X-35. B = the 13 models of V-10. Use --id V-14. Commit v14_result.json to ANTIGRAVITY/experiments/V-14/."
+    },
+    {
+      "id": "X-40",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4 or Colab L4 with a cap of 8 CU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x40.py",
+      "what": "X-34 against overfitting: 10 epochs, dropout 0.2, token dropout, weight decay 0.3, averaged weights, 8 column orders",
+      "estimate": "1 to 2 h, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Highest priority on the GPU."
+    },
+    {
+      "id": "F10-X-23",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x23b5f10.py",
+      "what": "X-23 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
+      "estimate": "about 2 h, scaled from the bagged run",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+    },
+    {
+      "id": "F10-X-25",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x25b5f10.py",
+      "what": "X-25 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
+      "estimate": "about 3 h, scaled from the bagged run",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+    },
+    {
+      "id": "F10-X-26",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x26b5f10.py",
+      "what": "X-26 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
+      "estimate": "about 1.2 h, scaled from the bagged run",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+    },
+    {
+      "id": "F10-X-27",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x27b5f10.py",
+      "what": "X-27 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
+      "estimate": "about 3 h, scaled from the bagged run",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+    },
+    {
+      "id": "F10-X-28",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab T4 or Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x28b5f10.py",
+      "what": "X-28 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
+      "estimate": "about 1 h, scaled from the bagged run",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+    },
+    {
+      "id": "V-15",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "F10-X-23",
+        "F10-X-25",
+        "F10-X-26",
+        "F10-X-27",
+        "F10-X-28"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the five F10 models. B = the same five models in their B5 version. Use --id V-15. Commit v15_result.json to ANTIGRAVITY/experiments/V-15/. Also report the single AUC of every F10 model beside its B5 version.",
+      "note": "PASS means all members of the final blend are rebuilt with the 90 percent share."
     }
   ],
   "x03_design": {
@@ -1138,6 +1251,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
+    "V-15: does the 90 percent training share pay off for the whole blend?",
+    "X-40: does regularisation lift the generative model?",
     "V-12 PASS: the generative family joins. V-13 shows whether a learned weight is better.",
     "S-04 on 2026-12-25 UTC."
   ],

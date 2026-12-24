@@ -15,6 +15,7 @@ warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
 CODE = "dev"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
+HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
 
@@ -102,20 +103,25 @@ def load_teacher(folder, f, n, digest):
 def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher=None):
     """Saves every finished fold, so a restarted kernel in the same folder resumes."""
     oof, test, info = np.full(len(y), np.nan), np.zeros(len(Xt)), []
-    for f in fold_list:
-        tr, va = np.flatnonzero(fold != f), np.flatnonzero(fold == f)
+    for f, h in [(f, h) for f in fold_list for h in range(HALVES)]:
+        va = np.flatnonzero(fold == f)
+        if HALVES > 1:  # 90 percent of the rows for training instead of 80, the official folds stay the reporting unit
+            va = va[np.array_split(np.random.RandomState(7000 + f).permutation(len(va)), HALVES)[h]]
+            va.sort()
+        tr = np.setdiff1d(np.arange(len(y)), va)
+        tag, sf = f"fold{f}" + (f"h{h}" if HALVES > 1 else ""), f + 10 * h
         kw = {} if teacher is None else dict(soft=(Xt.copy(), load_teacher(teacher, f, len(Xt), digest)))
         rows, pvas, ptes = [], [], []
         for b in range(BAGS):
-            i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + f + 100 * b).split(tr, y[tr]))
+            i, v = next(StratifiedShuffleSplit(1, test_size=0.1, random_state=2000 + sf + 100 * b).split(tr, y[tr]))
             i, v = tr[i], tr[v]
-            path, key = f"{out}/{NAME}_s{seed}_fold{f}_bag{b}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
+            path, key = f"{out}/{NAME}_s{seed}_{tag}_bag{b}.npz", f"{digest}-{CODE}-{seed}-{len(Xt)}"
             if os.path.exists(path) and str(np.load(path)["key"]) == key:
                 z = np.load(path)
                 p1, p2, row = z["pva"], z["pte"], json.loads(str(z["row"]))
             else:
                 t0 = time.time()
-                (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + f + 100 * b, **kw)
+                (p1, p2), extra = fit_predict(X[i].copy(), y[i].copy(), X[v].copy(), y[v].copy(), [X[va].copy(), Xt.copy()], list(num), list(cat), seed + sf + 100 * b, **kw)
                 assert len(p1) == len(va) and len(p2) == len(Xt) and np.isfinite(p1).all() and np.isfinite(p2).all()
                 row = dict(auc=round(auc(y[va], p1), 6), sec=round(time.time() - t0, 1),
                            info={k: (u if isinstance(u, (int, float, str)) else str(u)[:80]) for k, u in extra.items()})
@@ -126,7 +132,7 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher
         row = dict(fold=int(f), **rows[0]) if BAGS == 1 else dict(fold=int(f), auc=round(auc(y[va], pva), 6), bag_auc=[q["auc"] for q in rows],
                    sec=round(sum(q["sec"] for q in rows), 1), info=[q["info"] for q in rows])
         oof[va] = pva
-        test += pte / len(fold_list)
+        test += pte / len(fold_list) / HALVES
         info.append(row)
     return oof, test, info
 

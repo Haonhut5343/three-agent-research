@@ -445,6 +445,51 @@
         "Half of the columns is far too few. The signal is spread over many columns."
       ],
       "source": "ANTIGRAVITY/experiments/X-14/x14_subspace6_result.json"
+    },
+    {
+      "id": "X-04",
+      "what": "Renewed five-member tree blend without target encoding",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": {
+          "lgbm_shallow": 0.835828,
+          "catboost_raw": 0.835765,
+          "B": 0.836028,
+          "l2": 0.834247,
+          "c2": 0.83585,
+          "h1": 0.835286,
+          "B5": 0.836002
+        },
+        "B5-B": {
+          "delta": -2.6e-05,
+          "lower95": -8.4e-05,
+          "upper95": 3.3e-05,
+          "folds_up": 2,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "More tree settings on raw columns add nothing. Gains come from the representation."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-04/x04_result.json"
+    },
+    {
+      "id": "X-11",
+      "what": "Depth 1 then depth 2 boosting",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836062,
+        "ref_plus_model": {
+          "delta": 2.8e-05,
+          "lower95": 2e-06,
+          "upper95": 5.5e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        },
+        "spearman_with_ref": 0.9975
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-11/x11_add_pair_result.json"
     }
   ],
   "submissions": [

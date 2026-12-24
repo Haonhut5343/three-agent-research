@@ -12,7 +12,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-17, X-18 | LightGBM and CatBoost with target encodings, started from the additive logit | Completed | X-18 passes, X-17 does not |
 | B5-* | The passing models bagged over 5 inner splits (`tools/build_kernel.py <name>:5`) | Completed | Each model +0.00015 to +0.00027, blend +0.000059 |
 | X-19, X-20 | Students trained on true labels plus fold-strict soft labels of the test rows | Completed | X-20 passes alone, the blend gains nothing (V-07) |
-| X-21 | Target encodings at several resolutions | Ready | - |
+| X-21 | Target encodings at several resolutions | Completed | Blend gains nothing (V-08) |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 
 Rule for every comparison: PASS needs delta AUC >= 0.0001, lower 95% > 0 and at least 4 of 5 folds up. REJECT when upper 95% < 0.0001. Otherwise INCONCLUSIVE, and the simpler model stays.

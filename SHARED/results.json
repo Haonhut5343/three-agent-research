@@ -806,6 +806,40 @@
         "Students improve single models but copy the blend they learned from, so the blend gains nothing."
       ],
       "source": "ANTIGRAVITY/experiments/V-07/v07_result.json"
+    },
+    {
+      "id": "X-21",
+      "what": "LightGBM on several resolutions of target encoding",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836203,
+        "ref_plus_model": {
+          "delta": 4e-05,
+          "lower95": 1.6e-05,
+          "upper95": 6.4e-05,
+          "folds_up": 4,
+          "verdict": "REJECT"
+        }
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-21/x21_multi_te_result.json"
+    },
+    {
+      "id": "V-08",
+      "what": "Seven bagged models plus X-21 against the seven bagged models",
+      "status": "completed",
+      "metrics": {
+        "auc_with": 0.83685,
+        "auc_without": 0.836861,
+        "a_minus_b": {
+          "delta": -1.1e-05,
+          "lower95": -2.3e-05,
+          "upper95": 1e-06,
+          "folds_up": 1,
+          "verdict": "REJECT"
+        }
+      },
+      "source": "ANTIGRAVITY/experiments/V-08/v08_result.json"
     }
   ],
   "submissions": [

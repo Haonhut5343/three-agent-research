@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T07:50Z",
+  "updated_utc": "2026-12-24T07:58Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -49,15 +49,11 @@
     ]
   },
   "lanes": {
-    "kaggle_cpu": [
-      "X-21"
-    ],
+    "kaggle_cpu": [],
     "kaggle_gpu": [],
     "colab_1": [],
     "colab_2": [],
-    "vm_cpu": [
-      "V-08"
-    ],
+    "vm_cpu": [],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
@@ -613,7 +609,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x21.py",
       "what": "LightGBM on several resolutions of target encoding",
@@ -672,7 +668,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-21"
       ],
@@ -687,8 +683,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-08 is the last test of this representation. PASS: bag X-21 and add it.",
-    "Not PASS: the self-built line stops near OOF 0.83686, about public 0.8383. The next lever needs the owner: V8 files or the source data set."
+    "Queue empty. Five independent attempts (V-03, V-06, V-07, V-08, X-21) end near OOF 0.83686.",
+    "Waiting for the owner: V8 files, source data set, account of the 0.83889 submission."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

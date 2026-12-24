@@ -1,0 +1,90 @@
+{
+ "experiment": "x19_lgb_student",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x19_lgb_student": 0.8363486611770763,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8365701806175808
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 3.89756067398217e-05,
+   "mean_fold_delta": 3.889416810145541e-05,
+   "lower95": 1.900971348609794e-05,
+   "upper95": 5.894149999354546e-05,
+   "fold_deltas": [
+    2.5516241212053536e-05,
+    3.5945419560645675e-05,
+    4.5825528657506e-05,
+    2.4939548908919917e-05,
+    6.22441021681519e-05
+   ],
+   "folds_up": 5,
+   "verdict": "REJECT"
+  },
+  "x19_lgb_student-lgb_te": {
+   "delta": 0.00026629622741103365,
+   "mean_fold_delta": 0.00026670502769496893,
+   "lower95": 0.00018645115939967122,
+   "upper95": 0.0003461412954223961,
+   "fold_deltas": [
+    0.0002466807399440496,
+    0.00025773278509211295,
+    0.00021946356153956792,
+    0.00027812641083257983,
+    0.0003315216410665345
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  }
+ },
+ "spearman_with_ref": 0.9985524754429584,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.836308,
+   "sec": 175.1,
+   "info": {
+    "best_iteration": 2001
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.836764,
+   "sec": 144.6,
+   "info": {
+    "best_iteration": 1874
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.835451,
+   "sec": 144.5,
+   "info": {
+    "best_iteration": 1606
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.837001,
+   "sec": 136.3,
+   "info": {
+    "best_iteration": 1749
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.836244,
+   "sec": 133.3,
+   "info": {
+    "best_iteration": 1711
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 12.8
+}

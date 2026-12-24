@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T07:58Z",
+  "updated_utc": "2026-12-24T08:10Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -49,11 +49,19 @@
     ]
   },
   "lanes": {
-    "kaggle_cpu": [],
+    "kaggle_cpu": [
+      "X-22",
+      "X-24",
+      "X-23",
+      "B5-X-22",
+      "B5-X-24"
+    ],
     "kaggle_gpu": [],
     "colab_1": [],
     "colab_2": [],
-    "vm_cpu": [],
+    "vm_cpu": [
+      "V-09"
+    ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
@@ -674,6 +682,95 @@
       ],
       "code": "EXEC/compare_blends.py",
       "action": "A = the seven bagged models plus X-21. B = the seven bagged models. Use --id V-08. Commit v08_result.json to ANTIGRAVITY/experiments/V-08/. Keep both CSV files private."
+    },
+    {
+      "id": "X-22",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x22.py",
+      "what": "Very shallow LightGBM from an additive logit on encodings, with value counts and digits",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-23",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x23.py",
+      "what": "X-22 without value counts, the control",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-24",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x24.py",
+      "what": "XGBoost depth 3 on the X-22 features",
+      "estimate": "25 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "V-09",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-22",
+        "X-24"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the seven bagged models plus X-22 and X-24. B = the seven bagged models. Use --id V-09. Commit v09_result.json to ANTIGRAVITY/experiments/V-09/. Keep both CSV files private."
+    },
+    {
+      "id": "B5-X-22",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-22"
+      ],
+      "start_if": "X-22 ref_plus_model-ref is PASS with z >= 2.58",
+      "code": "EXEC/kernels/x22b5.py",
+      "what": "X-22 bagged over 5 inner splits",
+      "estimate": "110 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "B5-X-24",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-24"
+      ],
+      "start_if": "X-24 ref_plus_model-ref is PASS with z >= 2.58",
+      "code": "EXEC/kernels/x24b5.py",
+      "what": "X-24 bagged over 5 inner splits",
+      "estimate": "110 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ],
   "x03_design": {
@@ -683,8 +780,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "Queue empty. Five independent attempts (V-03, V-06, V-07, V-08, X-21) end near OOF 0.83686.",
-    "Waiting for the owner: V8 files, source data set, account of the 0.83889 submission."
+    "X-22 against X-23 isolates the value counts. If counts help, add them to CatBoost and the linear-leaf model.",
+    "V-09 PASS: the new members join and get bagged. S-04 follows on the next UTC day."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -701,6 +798,16 @@
     "The additive start is what makes lgb_res valuable in the blend (V-01).",
     "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14).",
     "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16).",
-    "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed."
-  ]
+    "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed.",
+    "Value counts and digit features were never tested before X-22. Public work reports a better single model with them."
+  ],
+  "public_evidence": {
+    "checked": "2026-12-24",
+    "note": "Reported by others, not reproduced here.",
+    "items": [
+      "id-drias/employee-attrition-prediction: single GLM-start LightGBM with 6 leaves CV 0.83685, blend CV 0.83692, public 0.83849. Uses value counts over train and test, digit features, nested encodings, 4 encoded pairs.",
+      "Original data set: uditjain13/employee-attrition-and-hr-analytics-2026 (named on the competition data page). One team reports +0.00014 CV from adding its rows, another reports no use for its label rates. Not used here.",
+      "rizkyfd2/kaggle-employee-attrition: on 2026-12-06 the median public score was 0.83759 and the top 0.83945."
+    ]
+  }
 }

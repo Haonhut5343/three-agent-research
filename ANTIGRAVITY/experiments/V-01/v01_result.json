@@ -1,0 +1,65 @@
+{
+  "experiment": "V-01",
+  "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+  "max_rebuilt_x01_blend_diff": 0.0,
+  "oof_auc": {
+    "x01_blend": 0.8365312048572208,
+    "a004_B": 0.8360278867894272,
+    "rankmean_lgb_raw_lgb_te_glm": 0.8364751681712803,
+    "rankmean_lgb_raw_lgb_te": 0.836181681442644
+  },
+  "comparisons": {
+    "a_x01_blend_minus_a004_B": {
+      "delta": 0.0005033180677935789,
+      "mean_fold_delta": 0.000503159640163342,
+      "se": 4.7906496337219946e-05,
+      "lower95": 0.0004094213349726278,
+      "upper95": 0.00059721480061453,
+      "fold_deltas": [
+        0.0006535077263869482,
+        0.0005521166028631397,
+        0.00037545483905343513,
+        0.0005316452950011596,
+        0.00040307373751202746
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    },
+    "b_rankmean_raw_te_glm_minus_x01_blend": {
+      "delta": -5.6036685940452635e-05,
+      "mean_fold_delta": -5.554835922705337e-05,
+      "se": 1.292425838000411e-05,
+      "lower95": -8.13682323652607e-05,
+      "upper95": -3.070513951564458e-05,
+      "fold_deltas": [
+        -5.697433143270203e-05,
+        -9.43713029663007e-05,
+        -5.479100208682919e-05,
+        -1.3203906709891022e-05,
+        -5.84012529395439e-05
+      ],
+      "folds_up": 0,
+      "verdict": "REJECT"
+    },
+    "c_rankmean_raw_te_minus_x01_blend": {
+      "delta": -0.00034952341457672453,
+      "mean_fold_delta": -0.0003493592263366319,
+      "se": 2.9176894357826624e-05,
+      "lower95": -0.0004067101275180647,
+      "upper95": -0.00029233670163538437,
+      "fold_deltas": [
+        -0.0003799178488755883,
+        -0.0003480280463248331,
+        -0.00029478286010542476,
+        -0.0004327779035265822,
+        -0.0002912894728507309
+      ],
+      "folds_up": 0,
+      "verdict": "REJECT"
+    }
+  },
+  "s02_gate": "PASS",
+  "elapsed_seconds": 19.195,
+  "method": "Exact paired DeLong compare() from EXEC/X-01/x01.py (pure numpy/scipy replica, no pandas/sklearn needed).",
+  "submitted": false
+}

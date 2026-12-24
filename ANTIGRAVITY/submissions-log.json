@@ -1,0 +1,27 @@
+{
+  "competition": "playground-series-s6e12",
+  "submissions": [
+    {
+      "id": "S-02",
+      "ref": 60374659,
+      "status": "COMPLETE",
+      "utc_time": "2026-12-24T04:48:56Z",
+      "file": "x01_test_blend.csv",
+      "sha256": "e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676",
+      "rows": 299867,
+      "header": [
+        "id",
+        "attrition"
+      ],
+      "description": "S-02 X-01 blend, OOF 0.836531",
+      "oof_auc": 0.8365312048572208,
+      "public_score": 0.83803,
+      "public_minus_oof": 0.0014987951427792,
+      "v01_gate": "PASS (delta=+0.000503, lower95=+0.000409, 5/5 folds up vs A-004 B)",
+      "uploads_used_today_utc": 1,
+      "repo_daily_cap_utc": 2,
+      "kaggle_remaining_today": 4,
+      "error": null
+    }
+  ]
+}

@@ -11,7 +11,7 @@ One loop: one hypothesis, one self-contained script, tests on synthetic data, on
 | X-05 to X-14 | One model family each, `models/` + `harness.py`, built into `kernels/` | Partly done | X-05, X-10, X-12 pass. X-06, X-07, X-08, X-09, X-11, X-13, X-14 do not |
 | X-17, X-18 | LightGBM and CatBoost with target encodings, started from the additive logit | Completed | X-18 passes, X-17 does not |
 | B5-* | The passing models bagged over 5 inner splits (`tools/build_kernel.py <name>:5`) | Completed | Each model +0.00015 to +0.00027, blend +0.000059 |
-| X-19, X-20 | Students trained on true labels plus fold-strict soft labels of the test rows | X-20 completed, X-19 running | X-20 passes |
+| X-19, X-20 | Students trained on true labels plus fold-strict soft labels of the test rows | Completed | X-20 passes alone, the blend gains nothing (V-07) |
 | X-21 | Target encodings at several resolutions | Ready | - |
 | X-16 | lgb_res with stronger ridge penalties | Completed | Better alone, worse in the blend |
 

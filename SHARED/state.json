@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T07:45Z",
+  "updated_utc": "2026-12-24T07:50Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -50,17 +50,13 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "X-19",
-      "X-21",
-      "B5-X-19"
+      "X-21"
     ],
-    "kaggle_gpu": [
-      "B5-X-20"
-    ],
+    "kaggle_gpu": [],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-07"
+      "V-08"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
   },
@@ -552,7 +548,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x19.py",
       "what": "LightGBM student: true labels plus fold-strict soft labels on the test rows",
@@ -594,7 +590,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-19",
         "X-20"
@@ -631,7 +627,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "dropped",
       "requires": [],
       "code": "EXEC/kernels/x20b5.py",
       "what": "X-20 bagged over 5 inner splits",
@@ -644,14 +640,15 @@
         "mytivi268/x10b5-s6e12",
         "mytivi268/x12b5-s6e12",
         "mytivi268/x18b5-s6e12"
-      ]
+      ],
+      "note": "V-07 shows no blend gain. If it already runs, let it finish and report it."
     },
     {
       "id": "B5-X-19",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-19"
       ],
@@ -667,7 +664,20 @@
         "mytivi268/x10b5-s6e12",
         "mytivi268/x12b5-s6e12",
         "mytivi268/x18b5-s6e12"
-      ]
+      ],
+      "note": "start_if not met"
+    },
+    {
+      "id": "V-08",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [
+        "X-21"
+      ],
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the seven bagged models plus X-21. B = the seven bagged models. Use --id V-08. Commit v08_result.json to ANTIGRAVITY/experiments/V-08/. Keep both CSV files private."
     }
   ],
   "x03_design": {
@@ -677,8 +687,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-07 PASS: the students join the blend and get bagged.",
-    "V-07 not PASS: this data representation is exhausted. The next lever needs an owner decision: reuse of V8 files or of the source data set."
+    "V-08 is the last test of this representation. PASS: bag X-21 and add it.",
+    "Not PASS: the self-built line stops near OOF 0.83686, about public 0.8383. The next lever needs the owner: V8 files or the source data set."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

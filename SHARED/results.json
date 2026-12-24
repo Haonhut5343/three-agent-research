@@ -769,6 +769,43 @@
         "Best single unbagged model so far (0.836424 against 0.836272 for X-10)."
       ],
       "source": "ANTIGRAVITY/experiments/X-20/x20_cat_student_result.json"
+    },
+    {
+      "id": "X-19",
+      "what": "LightGBM student with soft labels on test rows",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836349,
+        "ref_plus_model": {
+          "delta": 3.9e-05,
+          "lower95": 1.9e-05,
+          "upper95": 5.9e-05,
+          "folds_up": 5,
+          "verdict": "REJECT"
+        }
+      },
+      "family_passed": false,
+      "source": "ANTIGRAVITY/experiments/X-19/x19_lgb_student_result.json"
+    },
+    {
+      "id": "V-07",
+      "what": "Seven bagged models plus X-19 and X-20 against the seven bagged models",
+      "status": "completed",
+      "metrics": {
+        "auc_with": 0.836855,
+        "auc_without": 0.836861,
+        "a_minus_b": {
+          "delta": -6e-06,
+          "lower95": -2.1e-05,
+          "upper95": 8e-06,
+          "folds_up": 1,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "Students improve single models but copy the blend they learned from, so the blend gains nothing."
+      ],
+      "source": "ANTIGRAVITY/experiments/V-07/v07_result.json"
     }
   ],
   "submissions": [

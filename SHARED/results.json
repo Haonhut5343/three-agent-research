@@ -1240,6 +1240,26 @@
         "Overfits from epoch 7 on, so X-40 regularises it."
       ],
       "source": "ANTIGRAVITY/experiments/X-30/x30_gentf_result.json"
+    },
+    {
+      "id": "B5-X-35",
+      "what": "X-35 over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836116,
+        "ref_plus_model": 0.836661,
+        "against_ref": {
+          "delta": 0.00013,
+          "lower95": 9.7e-05,
+          "upper95": 0.000163,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Bagging adds 0.000104."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-35/x35_tokens_from_start_b5_result.json"
     }
   ],
   "submissions": [

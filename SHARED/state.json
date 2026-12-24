@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T13:40Z",
+  "updated_utc": "2026-12-24T14:05Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -34,13 +34,13 @@
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "round 116: review of X-34",
-    "D2": "round 116: X-36 averaged one-dependence estimators",
-    "D3": "round 116: X-37 attention network on encodings",
+    "D1": "paused, always HTTP 429",
+    "D2": "paused, HTTP 401 at 20:01 ICT",
+    "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 117: X-38 TabM from the start",
-    "D5": "round 117: X-39 boosted additive start"
+    "D4": "round 118: X-36 one-dependence estimators",
+    "D5": "round 118: X-37 attention network on encodings"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -62,7 +62,8 @@
       "F10-X-23",
       "F10-X-25",
       "F10-X-26",
-      "F10-X-27"
+      "F10-X-27",
+      "X-39"
     ],
     "kaggle_gpu": [
       "X-31",
@@ -79,8 +80,8 @@
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
     "colab": [
-      "B5-X-35",
-      "F10-X-28"
+      "F10-X-28",
+      "X-38"
     ]
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
@@ -1092,7 +1093,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab T4 or Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-35"
       ],
@@ -1102,7 +1103,8 @@
       "estimate": "about 45 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "PASS +0.000130, OOF 0.836116. 40 min on Colab T4"
     },
     {
       "id": "X-34",
@@ -1242,6 +1244,34 @@
       "code": "EXEC/compare_blends.py",
       "action": "A = the five F10 models. B = the same five models in their B5 version. Use --id V-15. Commit v15_result.json to ANTIGRAVITY/experiments/V-15/. Also report the single AUC of every F10 model beside its B5 version.",
       "note": "PASS means all members of the final blend are rebuilt with the 90 percent share."
+    },
+    {
+      "id": "X-38",
+      "owner": "D4, reviewed by Claude",
+      "runner": "Antigravity",
+      "platform": "Colab T4 or Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x38.py",
+      "what": "TabM with 32 members on encodings, corrects the X-23 start",
+      "estimate": "20 to 60 min, not measured. Cap 5 CU",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-39",
+      "owner": "D5, reviewed by Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x39.py",
+      "what": "X-23 with a cyclic boosted additive start on exact levels",
+      "estimate": "1.5 to 2 h (0.63 s per boosting round measured on full-size synthetic data)",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ],
   "x03_design": {
@@ -1264,7 +1294,7 @@
   "family_test": "Every new model: AUC(0.75 REF + 0.25 R(model)) - AUC(REF), rule in protocol.json, plus a stricter bound because about 10 families share one OOF: delta / SE >= 2.58, with SE = (upper95 - lower95) / 3.92. Fixed before any family result. Combine all passing families once, with equal weights, and check on a new model seed.",
   "actions_runner": "Disabled: the KAGGLE_API_TOKEN repository secret is missing (checked 2026-12-23T20:21Z). Antigravity runs all Kaggle jobs until this line changes.",
   "bagging_test": "Every model so far learns from 72 percent of the rows. B5 kernels average 5 models with different inner splits, so nearly every outer training row is used. PRIMARY: V-03 A - B, rule PASS in protocol.json, fixed before the run.",
-  "deepseek_status": "The new keys work since 2026-12-24 19:02 ICT. The free service is often full (HTTP 429 'Free capacity unavailable'), quick.py waits up to about 35 minutes. Never switch to the paid model name. Workers stop at 2026-12-25 22:50 ICT (END in run.py, end of the free period).",
+  "deepseek_status": "Keys 4 and 5 work (round 117, 20:20 ICT). Keys 2 and 3 were rejected with HTTP 401 at 20:01 ICT, key 1 gets HTTP 429. Never switch to the paid model name. Workers stop at 2026-12-25 22:50 ICT (END in run.py).",
   "learned": [
     "Pairs add nothing (X-09). The signal is close to additive.",
     "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",

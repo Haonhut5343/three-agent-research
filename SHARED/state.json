@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T05:30Z",
+  "updated_utc": "2026-12-24T06:00Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -12,15 +12,16 @@
   ],
   "note": "Antigravity reports progress in ANTIGRAVITY/STATUS.md. Claude copies it here at each check, so a queue status can lag behind. Fields: start_if is a condition the runner checks by itself. If it fails, mark the job dropped in STATUS.md and go on.",
   "best_oof": {
-    "name": "V-02 batch 1",
-    "auc": 0.836758,
+    "name": "V-02 batch 3",
+    "auc": 0.836802,
     "members": [
       "lgb_raw",
       "lgb_te",
       "lgb_res",
       "X-05",
       "X-10",
-      "X-12"
+      "X-12",
+      "X-18"
     ],
     "note": "REF for the family test stays the X-01 blend 0.836531."
   },
@@ -51,24 +52,17 @@
     "kaggle_cpu": [
       "B5-res",
       "B5-X-12",
-      "X-17",
-      "X-16",
       "B5-X-05",
       "B5-te",
-      "B5-raw",
-      "B5-X-17",
-      "B5-X-16"
+      "B5-raw"
     ],
     "kaggle_gpu": [
-      "X-18",
-      "B5-X-10",
       "B5-X-18"
     ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-02",
-      "V-04",
+      "V-06",
       "V-03"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
@@ -346,7 +340,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-01"
       ],
@@ -428,7 +422,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x10b5.py",
       "what": "X-10 bagged over 5 inner splits",
@@ -440,7 +434,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x16.py",
       "what": "lgb_res with C from 0.001, 0.003, 0.01, 0.03",
@@ -459,17 +453,18 @@
         "B5-X-05",
         "B5-te",
         "B5-raw",
-        "B5-X-10"
+        "B5-X-10",
+        "B5-X-18"
       ],
       "code": "EXEC/compare_blends.py",
-      "action": "A = OOF files of the six bagged models. B = x01_oof_lgb_raw, x01_oof_lgb_te, x01_oof_lgb_res and the single OOF files of X-05, X-10, X-12. Use --id V-03. Commit v03_result.json to ANTIGRAVITY/experiments/V-03/. Keep both CSV files private."
+      "action": "A = OOF files of the seven bagged models raw, te, res, X-05, X-10, X-12, X-18. B = the seven single versions: x01_oof_lgb_raw, x01_oof_lgb_te, x01_oof_lgb_res, X-05, X-10, X-12, X-18. Use --id V-03. Commit v03_result.json to ANTIGRAVITY/experiments/V-03/. Keep both CSV files private."
     },
     {
       "id": "V-04",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-16"
       ],
@@ -481,7 +476,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x17.py",
       "what": "LightGBM with target encodings, started from the additive logit",
@@ -493,7 +488,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x18.py",
       "what": "CatBoost with target encodings, started from the additive logit",
@@ -505,14 +500,15 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-17"
       ],
       "start_if": "X-17 ref_plus_model-ref is PASS with z >= 2.58",
       "code": "EXEC/kernels/x17b5.py",
       "estimate": "120 min",
-      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu",
+      "note": "start_if not met"
     },
     {
       "id": "B5-X-18",
@@ -533,14 +529,26 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "X-16"
       ],
       "start_if": "V-04 delta > 0 and lower95 > 0",
       "code": "EXEC/kernels/x16b5.py",
       "estimate": "110 min",
-      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu"
+      "extra_input": "Kernel output of mytivi268/x01-s6e12-cpu",
+      "note": "start_if not met"
+    },
+    {
+      "id": "V-06",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "VM CPU",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/stack.py",
+      "estimate": "10 min",
+      "action": "--models = all single-run OOF files: x01_oof_lgb_raw, lgb_te, lgb_res, glm, and X-05 to X-18 without X-15. --ref = the seven members of the current best blend (V-02). Use --id V-06. Commit v06_result.json to ANTIGRAVITY/experiments/V-06/. Keep all CSV files private. Needs scipy."
     }
   ],
   "x03_design": {
@@ -550,10 +558,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "X-11, X-17, X-18 finished: run V-02 again with all folders. A model that passes against REF must also raise the current best blend, checked with compare_blends.py.",
-    "V-03 PASS: the bagged blend becomes the reference and S-03. Otherwise S-03 is the newest V-02 blend.",
-    "V-04 delta > 0 with lower95 > 0: use X-16 instead of lgb_res in the next bagged set.",
-    "New members that pass V-02 get a B5 kernel."
+    "V-03 PASS: the bagged blend becomes the reference and S-03. Otherwise S-03 is the V-02 batch 3 blend.",
+    "V-06 ridge PASS against the equal blend: repeat the stack on the bagged files before any submission. Not PASS: stay with equal weights."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -568,6 +574,7 @@
     "Pairs add nothing (X-09). The signal is close to additive.",
     "Nested target encoding helps every tree library (lgb_te, X-05, X-10, X-12).",
     "The additive start is what makes lgb_res valuable in the blend (V-01).",
-    "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14)."
+    "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14).",
+    "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16)."
   ]
 }

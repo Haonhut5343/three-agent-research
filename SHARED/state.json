@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T16:55Z",
+  "updated_utc": "2026-12-24T17:20Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -39,8 +39,8 @@
     "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 123: X-53 pairwise logistic model on evidence",
-    "D5": "round 123: X-54 TabM on evidence"
+    "D4": "idle until new results exist",
+    "D5": "idle until new results exist"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -1609,6 +1609,40 @@
       "code": "EXEC/kernels/x52.py",
       "what": "X-26 CatBoost with the per-column evidence of X-46 (second level)",
       "estimate": "10 to 20 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x46-s6e12"
+      ]
+    },
+    {
+      "id": "X-53",
+      "owner": "D4, reviewed by Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "X-46"
+      ],
+      "code": "EXEC/kernels/x53.py",
+      "what": "Second-degree logistic model on the evidence of X-46",
+      "estimate": "30 to 60 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x46-s6e12"
+      ]
+    },
+    {
+      "id": "X-54",
+      "owner": "D5, reviewed by Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-46"
+      ],
+      "code": "EXEC/kernels/x54.py",
+      "what": "TabM with the evidence of X-46 (second level)",
+      "estimate": "20 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x46-s6e12"

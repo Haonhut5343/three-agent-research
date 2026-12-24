@@ -17,7 +17,7 @@ Read other files only when a queue item points to them.
 |---|---|---|
 | Claude | Coordinator and research lead. Designs, codes, tests, reviews, decides | `EXEC/`, `SHARED/`, `GPT/deepseek/`, `tools/`, root files |
 | Antigravity | Runner. Has the Kaggle CLI, Colab CLI and private files. Runs reviewed code, reports | `ANTIGRAVITY/` |
-| D1, D2, D3 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
+| D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
 | Muse | Retired 2026-12-24. Files kept as record | nothing (`CLAUDE/`) |
 
@@ -62,7 +62,7 @@ IDs: `X-###` Claude, `A-###` Antigravity, `C-###` and `P-###` Muse (closed), `D#
 | Code of `X-###` and C-007 | `EXEC/` |
 | Reports from runs | `ANTIGRAVITY/experiments/<ID>/` |
 | Start or collect a Kaggle job without Antigravity | edit `EXEC/kaggle_job.json` and push to main. Claude only, reviewed code only |
-| Ask D1-D3 | edit `GPT/deepseek/quick.json` and push to main. The push starts a run |
+| Ask D1-D5 | edit `GPT/deepseek/quick.json` and push to main. The push starts a run |
 
 ## Writing rules
 

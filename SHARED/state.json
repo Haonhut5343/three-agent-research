@@ -39,7 +39,8 @@
     "D3": "round 116: X-37 attention network on encodings",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "no key: secret FLYROUTER_KEY_4 does not exist in the repo"
+    "D4": "round 117: X-38 TabM from the start",
+    "D5": "round 117: X-39 boosted additive start"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,

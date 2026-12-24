@@ -1260,6 +1260,117 @@
         "Bagging adds 0.000104."
       ],
       "source": "ANTIGRAVITY/experiments/B5-X-35/x35_tokens_from_start_b5_result.json"
+    },
+    {
+      "id": "B5-X-33",
+      "what": "X-33 over 5 inner splits",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836693,
+        "ref_plus_model": 0.836762,
+        "spearman_with_ref": 0.9967,
+        "against_ref": {
+          "delta": 0.000231,
+          "lower95": 0.000201,
+          "upper95": 0.000261,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Passes alone, adds nothing to V-10 (V-14)."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-33/x33_hierarchical_b5_result.json"
+    },
+    {
+      "id": "X-31",
+      "what": "Generative transformer with discriminative fine-tuning",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83489,
+        "ref_plus_model": 0.836698,
+        "spearman_with_ref": 0.9902,
+        "against_ref": {
+          "delta": 0.000167,
+          "lower95": 0.000115,
+          "upper95": 0.000219,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Fine-tuning adds 0.000887 alone and lifts the family test."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-31/x31_gentf_ft_result.json"
+    },
+    {
+      "id": "V-12",
+      "what": "V-10 plus X-30 twice and X-31 twice",
+      "status": "completed",
+      "metrics": {
+        "auc": 0.837034,
+        "against_v10": {
+          "delta": 6.7e-05,
+          "lower95": 2e-05,
+          "upper95": 0.000115,
+          "folds_up": 5,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "reading": [
+        "INCONCLUSIVE. 0.837034, +0.000067 against V-10, 5 of 5 folds, lower95 +0.000020"
+      ],
+      "source": "ANTIGRAVITY/experiments/V-12/v12_result.json"
+    },
+    {
+      "id": "V-14",
+      "what": "V-10 plus B5-X-33 and B5-X-35",
+      "status": "completed",
+      "metrics": {
+        "auc": 0.836968,
+        "against_v10": {
+          "delta": 1e-06,
+          "lower95": -8e-06,
+          "upper95": 1.1e-05,
+          "folds_up": 2,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "REJECT. 0.836968, +0.000001. More models of the same kind add nothing"
+      ],
+      "source": "ANTIGRAVITY/experiments/V-14/v14_result.json"
+    },
+    {
+      "id": "V-13",
+      "what": "Cross-fitted logistic stack of V-10, X-30 and X-31",
+      "status": "completed",
+      "metrics": {
+        "ridge": {
+          "auc": 0.837055,
+          "against_v10": {
+            "delta": 8.9e-05,
+            "lower95": 5.5e-05,
+            "upper95": 0.000122,
+            "folds_up": 5,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "nonneg": {
+          "auc": 0.837055,
+          "against_v10": {
+            "delta": 8.9e-05,
+            "lower95": 5.5e-05,
+            "upper95": 0.000123,
+            "folds_up": 5,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      },
+      "reading": [
+        "INCONCLUSIVE. 0.837055, +0.000089 against V-10, 5 of 5 folds, lower95 +0.000055. Best blend so far, just under the 0.0001 rule"
+      ],
+      "source": "ANTIGRAVITY/experiments/V-13/v13_result.json"
     }
   ],
   "submissions": [

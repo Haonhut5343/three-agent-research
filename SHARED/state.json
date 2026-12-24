@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T14:05Z",
+  "updated_utc": "2026-12-24T14:30Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -39,8 +39,8 @@
     "D3": "paused, HTTP 401 at 20:01 ICT",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "round 118: X-36 one-dependence estimators",
-    "D5": "round 118: X-37 attention network on encodings"
+    "D4": "round 119: X-42 recurrent generative classifier",
+    "D5": "round 119: X-37 attention network, second try"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -58,24 +58,23 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "B5-X-33",
       "F10-X-23",
       "F10-X-25",
       "F10-X-26",
       "F10-X-27",
+      "X-36",
       "X-39"
     ],
     "kaggle_gpu": [
-      "X-31",
-      "X-40"
+      "X-40",
+      "X-41"
     ],
     "colab_1": [],
     "colab_2": [],
     "vm_cpu": [
-      "V-12",
-      "V-13",
-      "V-14",
       "V-15",
+      "V-16",
+      "V-17",
       "S-04"
     ],
     "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
@@ -988,7 +987,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x31.py",
       "what": "X-30 plus a short discriminative fine-tuning",
@@ -996,33 +995,36 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes."
+      "note": "Highest priority. Run X-30 and X-31 at the same time. If Kaggle GPU quota or time runs out, use Colab L4 with --data and --out, cap 6 CU per job. Each finished fold is saved, so a restart in the same folder resumes.",
+      "result": "Family PASS +0.000167, OOF 0.834890 (X-30 0.834003), Spearman with REF 0.9902. Fine-tuning peaks after its first epoch. 186 min"
     },
     {
       "id": "V-12",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-30",
         "X-31"
       ],
       "code": "EXEC/compare_blends.py",
-      "action": "A = the 13 models of V-10, plus the X-30 OOF file listed twice and the X-31 OOF file listed twice (this gives the generative family 4 of 17 shares, fixed before any score). B = the 13 models of V-10. Use --id V-12. Commit v12_result.json to ANTIGRAVITY/experiments/V-12/."
+      "action": "A = the 13 models of V-10, plus the X-30 OOF file listed twice and the X-31 OOF file listed twice (this gives the generative family 4 of 17 shares, fixed before any score). B = the 13 models of V-10. Use --id V-12. Commit v12_result.json to ANTIGRAVITY/experiments/V-12/.",
+      "result": "INCONCLUSIVE. 0.837034, +0.000067 against V-10, 5 of 5 folds, lower95 +0.000020"
     },
     {
       "id": "V-13",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-30",
         "X-31"
       ],
       "code": "EXEC/stack.py",
-      "action": "--models = the 13 models of V-10 plus X-30 and X-31. --ref = the 13 models of V-10. Use --id V-13. Commit v13_result.json to ANTIGRAVITY/experiments/V-13/."
+      "action": "--models = the 13 models of V-10 plus X-30 and X-31. --ref = the 13 models of V-10. Use --id V-13. Commit v13_result.json to ANTIGRAVITY/experiments/V-13/.",
+      "result": "INCONCLUSIVE. 0.837055, +0.000089 against V-10, 5 of 5 folds, lower95 +0.000055. Best blend so far, just under the 0.0001 rule"
     },
     {
       "id": "X-32",
@@ -1060,7 +1062,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "X-33"
       ],
@@ -1070,7 +1072,8 @@
       "estimate": "2 to 3 h, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "PASS +0.000231, OOF 0.836693"
     },
     {
       "id": "X-35",
@@ -1130,13 +1133,14 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [
         "B5-X-33",
         "B5-X-35"
       ],
       "code": "EXEC/compare_blends.py",
-      "action": "A = the 13 models of V-10 plus B5-X-33 and B5-X-35. B = the 13 models of V-10. Use --id V-14. Commit v14_result.json to ANTIGRAVITY/experiments/V-14/."
+      "action": "A = the 13 models of V-10 plus B5-X-33 and B5-X-35. B = the 13 models of V-10. Use --id V-14. Commit v14_result.json to ANTIGRAVITY/experiments/V-14/.",
+      "result": "REJECT. 0.836968, +0.000001. More models of the same kind add nothing"
     },
     {
       "id": "X-40",
@@ -1272,6 +1276,78 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]
+    },
+    {
+      "id": "X-41",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [],
+      "platform": "Kaggle GPU T4 or Colab L4 with a cap of 10 CU",
+      "code": "EXEC/kernels/x41.py",
+      "what": "X-40 plus discriminative fine-tuning",
+      "estimate": "1.5 to 3 h, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Highest priority. Do not wait for X-40, run both in parallel."
+    },
+    {
+      "id": "X-36",
+      "owner": "D4, reviewed by Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [],
+      "platform": "Kaggle CPU",
+      "code": "EXEC/kernels/x36.py",
+      "what": "Averaged one-dependence estimators with a LightGBM correction",
+      "estimate": "30 to 60 min, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "B5-X-36",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [
+        "X-36"
+      ],
+      "platform": "Kaggle CPU",
+      "code": "EXEC/kernels/x36b5.py",
+      "what": "X-36 over 5 inner splits",
+      "start_if": "X-36 family test is PASS and its Spearman with REF is below 0.996",
+      "estimate": "2 to 5 h",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "V-16",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [
+        "X-40",
+        "X-41"
+      ],
+      "platform": "VM CPU",
+      "code": "EXEC/compare_blends.py",
+      "action": "A = the 13 models of V-10 plus X-31, X-40 and X-41 listed twice (4 of 17 shares for the generative family, fixed before any score of X-40 and X-41). B = the 13 models of V-10. Use --id V-16. Commit v16_result.json to ANTIGRAVITY/experiments/V-16/."
+    },
+    {
+      "id": "V-17",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "status": "ready",
+      "requires": [
+        "X-40",
+        "X-41"
+      ],
+      "platform": "VM CPU",
+      "code": "EXEC/stack.py",
+      "action": "--models = the 13 models of V-10 plus X-30, X-31, X-40 and X-41. --ref = the 13 models of V-10. Use --id V-17. Commit v17_result.json to ANTIGRAVITY/experiments/V-17/."
     }
   ],
   "x03_design": {
@@ -1281,9 +1357,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "V-15: does the 90 percent training share pay off for the whole blend?",
-    "X-40: does regularisation lift the generative model?",
-    "V-12 PASS: the generative family joins. V-13 shows whether a learned weight is better.",
+    "V-16 and V-17: is a blend with the generative family 0.0001 better than V-10? Then it becomes the next submission.",
+    "V-15: does the 90 percent training share pay off?",
     "S-04 on 2026-12-25 UTC."
   ],
   "standing_limits": [
@@ -1302,7 +1377,8 @@
     "Neural and factorization models failed (A-002, X-06, X-13). Random halves of the columns failed (X-14).",
     "Bagging over inner splits lifts CatBoost by 0.00018. A better single model is not always a better blend member (X-16).",
     "Bagging, more members and learned weights all converge near 0.83686. More of the same will not reach the reported historical level. New signal is needed.",
-    "Value counts do not help (X-22 against X-23). The additive start on nested encodings with very shallow trees does: X-23 is the best single model."
+    "Value counts do not help (X-22 against X-23). The additive start on nested encodings with very shallow trees does: X-23 is the best single model.",
+    "2026-12-24: more boosted trees or small networks on the same encodings no longer move the blend (V-14 +0.000001). Generative classifiers do (V-12, V-13). Work goes there and into the 90 percent training share."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

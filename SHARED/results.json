@@ -1158,6 +1158,46 @@
         "Learned weights add 0.000015. Equal weights stay."
       ],
       "source": "ANTIGRAVITY/experiments/V-11/v11_result.json"
+    },
+    {
+      "id": "X-32",
+      "what": "RealMLP-style network on exact-value and digit tokens",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834754,
+        "ref_plus_model": 0.83654,
+        "against_ref": {
+          "delta": 9e-06,
+          "lower95": -3.7e-05,
+          "upper95": 5.6e-05,
+          "folds_up": 3,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [
+        "Overfits after 2 epochs. Tokens alone are not enough, X-35 adds the start and the encodings."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-32/x32_realmlp_tokens_result.json"
+    },
+    {
+      "id": "X-33",
+      "what": "X-23 with hierarchical target encodings",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836522,
+        "ref_plus_model": 0.836736,
+        "against_ref": {
+          "delta": 0.000205,
+          "lower95": 0.000173,
+          "upper95": 0.000236,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Passes the family test but is 0.000192 below X-23. The hierarchy does not help the single model."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-33/x33_hierarchical_result.json"
     }
   ],
   "submissions": [

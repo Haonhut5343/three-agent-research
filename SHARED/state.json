@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T12:30Z",
+  "updated_utc": "2026-12-24T13:05Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -34,9 +34,9 @@
   "agents": {
     "Claude": "active",
     "Antigravity": "active, runs the queue on its VM",
-    "D1": "round 115: review of X-30",
-    "D2": "round 115: X-34 order-agnostic generative model",
-    "D3": "round 115: review of X-32 and X-33",
+    "D1": "round 116: review of X-34",
+    "D2": "round 116: X-36 averaged one-dependence estimators",
+    "D3": "round 116: X-37 attention network on encodings",
     "GPT": "inactive",
     "Muse": "retired",
     "D4": "no key: secret FLYROUTER_KEY_4 does not exist in the repo"
@@ -57,13 +57,12 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "X-33",
       "B5-X-33"
     ],
     "kaggle_gpu": [
       "X-30",
       "X-31",
-      "X-32"
+      "X-34"
     ],
     "colab_1": [],
     "colab_2": [],
@@ -72,7 +71,11 @@
       "V-13",
       "S-04"
     ],
-    "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002."
+    "rule": "Run lanes side by side. Never leave a free lane idle while a ready job fits it. If Colab refuses a second session, run X-03 after A-002.",
+    "colab": [
+      "X-35",
+      "B5-X-35"
+    ]
   },
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
   "queue": [
@@ -1018,21 +1021,22 @@
       "owner": "D2, reviewed by Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4 (after X-30 or X-31), or Colab L4 with a cap of 5 CU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x32.py",
       "what": "RealMLP-style network on exact-value and digit tokens",
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "REJECT. OOF 0.834754, best after 2 to 3 of 5 epochs, so it memorises rare values. 3.8 min on Colab T4"
     },
     {
       "id": "X-33",
       "owner": "D3, reviewed by Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x33.py",
       "what": "X-23 with hierarchical target encodings. Compare its single AUC with X-23 (0.836715) by compare() as well",
@@ -1040,7 +1044,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Start now, in parallel with the GPU jobs."
+      "note": "Start now, in parallel with the GPU jobs.",
+      "result": "Family PASS +0.000205, OOF 0.836522, but 0.000192 below X-23. 15.7 min"
     },
     {
       "id": "B5-X-33",
@@ -1055,6 +1060,56 @@
       "code": "EXEC/kernels/x33b5.py",
       "what": "X-33 over 5 inner splits",
       "estimate": "2 to 3 h, not measured",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-35",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab T4 or Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x35.py",
+      "what": "X-32 against overfitting: starts at the X-23 additive logit, sees the encodings, small and strongly decayed token vectors, token dropout",
+      "estimate": "about 10 min, X-32 took 3.8",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "note": "Start now."
+    },
+    {
+      "id": "B5-X-35",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab T4 or Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-35"
+      ],
+      "start_if": "X-35 family test is PASS",
+      "code": "EXEC/kernels/x35b5.py",
+      "what": "X-35 over 5 inner splits",
+      "estimate": "about 45 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "X-34",
+      "owner": "D2, reviewed by Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [
+        "X-30",
+        "X-31"
+      ],
+      "start_if": "X-30 or X-31 passes the family test",
+      "code": "EXEC/kernels/x34.py",
+      "what": "Order-agnostic generative classifier: one network, 8 column orders, averaged weights",
+      "estimate": "1.5 to 3 h, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]

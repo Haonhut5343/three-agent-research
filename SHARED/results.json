@@ -971,6 +971,91 @@
       },
       "family_passed": true,
       "source": "ANTIGRAVITY/experiments/X-27/x27_linear_from_start_result.json"
+    },
+    {
+      "id": "B5-X-22",
+      "what": "X-22 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836822,
+        "ref_plus_model": {
+          "delta": 0.00021,
+          "lower95": 0.000184,
+          "upper95": 0.000235,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-22/x22_glmstart_counts_b5_result.json"
+    },
+    {
+      "id": "B5-X-23",
+      "what": "X-23 bagged. Best single model",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836829,
+        "ref_plus_model": {
+          "delta": 0.000212,
+          "lower95": 0.000186,
+          "upper95": 0.000237,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-23/x23_glmstart_nocounts_b5_result.json"
+    },
+    {
+      "id": "B5-X-24",
+      "what": "X-24 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836655,
+        "ref_plus_model": {
+          "delta": 0.000173,
+          "lower95": 0.000147,
+          "upper95": 0.000199,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-24/x24_xgb_counts_b5_result.json"
+    },
+    {
+      "id": "B5-X-26",
+      "what": "X-26 bagged",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836591,
+        "ref_plus_model": {
+          "delta": 0.000214,
+          "lower95": 0.000183,
+          "upper95": 0.000244,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/B5-X-26/x26_cat_from_start_b5_result.json"
+    },
+    {
+      "id": "X-28",
+      "what": "Neural correction of the X-23 start, fed with encodings. First neural model that helps the blend, and the least correlated member (0.9938)",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835931,
+        "ref_plus_model": {
+          "delta": 0.000197,
+          "lower95": 0.000157,
+          "upper95": 0.000237,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "family_passed": true,
+      "source": "ANTIGRAVITY/experiments/X-28/x28_mlp_from_start_result.json"
     }
   ],
   "submissions": [

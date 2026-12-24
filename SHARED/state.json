@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T09:30Z",
+  "updated_utc": "2026-12-24T09:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -50,13 +50,11 @@
   },
   "lanes": {
     "kaggle_cpu": [
-      "B5-X-23",
       "B5-X-25",
       "B5-X-27"
     ],
     "kaggle_gpu": [
-      "B5-X-26",
-      "X-28"
+      "B5-X-28"
     ],
     "colab_1": [],
     "colab_2": [],
@@ -745,7 +743,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-22"
       ],
@@ -762,7 +760,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-24"
       ],
@@ -779,7 +777,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x23b5.py",
       "what": "X-23 bagged over 5 inner splits. Highest priority",
@@ -852,7 +850,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-26"
       ],
@@ -892,10 +890,11 @@
         "B5-X-24",
         "B5-X-25",
         "B5-X-26",
-        "B5-X-27"
+        "B5-X-27",
+        "B5-X-28"
       ],
       "code": "EXEC/compare_blends.py",
-      "action": "A = the seven bagged models plus every finished bagged model of X-23 to X-27 (not X-22, X-23 replaces it). B = the seven bagged models. Use --id V-10. Skip members whose start_if failed. Commit v10_result.json to ANTIGRAVITY/experiments/V-10/."
+      "action": "A = the seven bagged models plus every finished bagged model of X-23 to X-28 (not X-22, X-23 replaces it). B = the seven bagged models. Use --id V-10. Skip members whose start_if failed. Commit v10_result.json to ANTIGRAVITY/experiments/V-10/."
     },
     {
       "id": "V-11",
@@ -914,11 +913,25 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x28.py",
       "what": "Neural correction of the X-23 start, fed with encodings",
       "estimate": "20 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "id": "B5-X-28",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Kaggle GPU T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x28b5.py",
+      "what": "X-28 bagged over 5 inner splits",
+      "estimate": "35 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ]

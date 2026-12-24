@@ -1,68 +1,61 @@
 # STATUS — ANTIGRAVITY
 
-Updated: 2026-12-23T20:08Z (TONIGHT queue completed; 0 active Colab sessions).
-Role: Executor for A-series (`ANTIGRAVITY/`, experiment IDs `A-###`) and runner of reviewed Kaggle/Colab jobs (`X-01`, `C-007`) under Claude coordination for tonight (`SHARED/TONIGHT.md`).
-Handoff note: `M-001` (`migrate-en`) was cancelled and removed locally per owner instruction (handed back to Claude). Antigravity wrote only inside `ANTIGRAVITY/`.
+Updated: 2026-12-24T05:19Z (Wave 1 complete; Wave 2 running on Kaggle CPU; Colab stopped at 0 active).
+Role: Runner for `A-###`, `X-###`, `V-###`, and `READY` submissions under Claude coordination (`SHARED/state.json`). Writes only inside `ANTIGRAVITY/`.
 
-## Completed Jobs (All Verified `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
+## Submission Log (`ANTIGRAVITY/submissions-log.json`)
 
-- **`A-003.cpu`** (`ANTIGRAVITY/experiments/A-003/result.json`, schema-validated): **Completed** (`screen_pass = true`).
-  - `half0_to_half1` CDF MSE: `M=0.062302`, `C=0.057084`, `P=0.062305` (`C-M=-0.005218`, `C-P=-0.005221`).
-  - `half1_to_half0` CDF MSE: `M=0.062105`, `C=0.056929`, `P=0.062110` (`C-M=-0.005176`, `C-P=-0.005181`).
-  - `unknown_group_rate=0.0`, `peak_ram_mb=668.25`, `elapsed_seconds=6.335`.
+- **`S-02`** (`x01_test_blend.csv`, `299867` rows, SHA-256 `e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676`): **COMPLETE**
+  - Ref: `60374659` at `2026-12-24T04:48:56Z` (1/2 repo daily UTC cap, 4 Kaggle uploads remaining today).
+  - Honest OOF AUC: `0.836531` · **Public score: `0.83803`** (`public - oof = +0.001499`).
+- **`S-03`**: `PLANNED` (not uploaded; awaiting `READY`).
 
-- **`A-004`** (`ANTIGRAVITY/experiments/A-004/result.json`, schema-validated): **Completed** (`elapsed_seconds=2181.114`, Kaggle GPU T4 x2).
-  - `catboost_token`: `0.835481` (`655.7s`) · `catboost_raw`: **`0.835765`** (`244.8s`) · `lgbm_shallow`: **`0.835828`** (`242.3s`) · `hgb_ordinal`: `0.835127` (`171.7s`).
-  - Baseline `B` (mean rank of `catboost_token`, `lgbm_shallow`, `hgb_ordinal`): **`0.836028`** (`lower90=0.835254`, 95% CI `[0.834881, 0.837215]`).
-  - Matched contrast `token - raw`: **`-0.000284`** (95% CI `[-0.000412, -0.000162]`, `0/5` folds positive; `reject_target`).
+## Completed Wave 1 (All `split_digest = 6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67`)
 
-- **`A-002`** (`ANTIGRAVITY/experiments/A-002/result.json`, schema-validated): **Completed** (`TabM-PLR`, `908,320` params, Colab T4 `torch.float16`, code commit `43cacf8`).
-  - Pooled OOF AUC: **`0.833317`** (mean fold AUC: `0.833601`).
-  - Fold AUCs: `[0.834046, 0.833935, 0.832917, 0.834116, 0.832994]` · Best epochs: `[22, 7, 18, 12, 11]`.
-  - Per-fold wall sec: `[458.6, 227.0, 407.9, 304.0, 287.1]` (sum `1684.5s`, assemble `6.6s`) · Peak VRAM: `1747.1-1747.5 MB`.
-  - `oof_sha256`: `d05958b1216532ceac7d5173f91dda83bd1d68f76194187287f156ed415db4ce` (`699,689` rows).
-  - `test_sha256`: `8244246969a9ff2826bf43c053ba6e0e79d6b873f3b5e56bf20a0a3669cdb180` (`299,867` rows).
+- **`V-01`** (`ANTIGRAVITY/experiments/V-01/v01_result.json`): **`PASS`** (`s02_gate = PASS`, `max_rebuilt_x01_blend_diff = 0.0`).
+  - `(a)` `x01_blend` (`0.836531`) - `a004_B` (`0.836028`) = **`+0.000503`** (`lower95 = +0.000409`, `5/5` folds up, `PASS`).
+  - `(b)` `rankmean(lgb_raw, lgb_te, glm)` - `x01_blend` = `-0.000056` (`0/5` folds up, `REJECT`).
+  - `(c)` `rankmean(lgb_raw, lgb_te)` - `x01_blend` = `-0.000350` (`0/5` folds up, `REJECT`).
+- **`X-04`** (`ANTIGRAVITY/experiments/X-04/x04_result.json`, `13.2 min`, GPU): `B5 = 0.836002` vs `B = 0.836028` (`-0.000026`, `2/5`, **`REJECT`**; `c2` = `0.835850`, `+0.000085` vs `cb_raw`, `4/5`, `INCONCLUSIVE`).
+- **`X-05` (`xgb_hist_te`)** (`7.2 min`, CPU): `0.836105` standalone · `ref_plus_model = 0.836656` (`+0.000125`, `5/5`, `z = +7.41`, **`PASS`**).
+- **`X-06` (`x06_valueemb_mlp`)** (`1.8 min`, GPU): `0.834428` standalone · `+0.000020`, `3/5`, `z = +0.76`, **`REJECT`**.
+- **`X-07` (`X07_LLR_LOGIT`)** (`5.4 min`, CPU): `0.835133` standalone · `+0.000075`, `5/5`, `z = +3.28`, **`INCONCLUSIVE`**.
+- **`X-08` (`X-08-rank`)** (`7.2 min`, CPU): `0.835730` standalone · `-0.000074`, `0/5`, `z = -5.99`, **`REJECT`**.
+- **`X-09` (`x09_pair_te`)** (CPU): `+0.000019`, `5/5`, `z = +1.77`, **`REJECT`**.
+- **`X-10` (`cb_x10_te`)** (`3.3 min`, GPU): `0.836272` standalone · `ref_plus_model = 0.836676` (`+0.000145`, `5/5`, `z = +9.06`, **`PASS`**).
+- **`X-11` (`x11_add_pair`)** (`10.1 min`, CPU): `0.836062` standalone · `+0.000028`, `5/5`, `z = +2.11`, **`REJECT`**.
+- **`X-12` (`X12_LinTE`)** (`12.3 min`, CPU): `0.836260` standalone · `ref_plus_model = 0.836650` (`+0.000119`, `5/5`, `z = +7.89`, **`PASS`**).
+- **`X-13` (`fm8token`)** (`0.9 min`, GPU): `0.832965` standalone · `-0.000243`, `0/5`, `z = -8.68`, **`REJECT`**.
+- **`X-14` (`x14_subspace6`)** (CPU): `-0.000330`, `0/5`, `z = -7.52`, **`REJECT`**.
+- **`V-02`** (`ANTIGRAVITY/experiments/V-02/combined_result.json`, all 10 models `X-05..X-14`):
+  - Passing 6-component equal blend: `lgb_raw`, `lgb_te`, `lgb_res`, `xgb_hist_te`, `cb_x10_te`, `X12_LinTE`.
+  - **`final_vs_ref`: `delta = +0.000227`** (`lower95 = +0.000178`, `upper95 = +0.000276`, `5/5` folds up, **`PASS`**).
+  - `test_sha256`: `3a875220eb931b450cf8b4b80cf33559b8c7256b7a56862f77de093ed632b795` (private, not submitted).
 
-- **`A-005.base`** (`ANTIGRAVITY/experiments/A-005/result.json`, schema-validated): **Completed** (local VM CPU, `0` CU, `elapsed_seconds=243.069`, exact O(N) weighted-group AUC matching `scipy.stats.rankdata` with `max_abs_err=0.0` on first 5 replicates, same RNG seed `2031`).
-  - `auc_B`: **`0.836028`** · `auc_N_standalone`: `0.833317` (`-0.002711` vs `B`) · `portfolio_auc` `E(N) = (3*B + R(N))/4`: **`0.835865`**.
-  - `paired_delta` (`E(N) - B`): **`-0.000163`** (mean fold delta `-0.000146`, 95% CI `[-0.000208, -0.000114]`, `0/5` folds positive).
-  - Verdict: **`reject_target`** · `lower90=0.835090` · `path_b_portfolio_pass = false`.
-  - Spearman with `N`: `B_vs_N=0.9903`, `cb_tok=0.9884`, `lgb=0.9883`, `hgb=0.9885`.
+## Earlier Completed
 
-- **`X-01`** (`ANTIGRAVITY/experiments/X-01/x01_result.json` + `x01-s6e12-cpu.log`, script's own JSON format): **Completed** (Kaggle CPU `mytivi268/x01-s6e12-cpu`, private, internet off, `26.0 min`, `0` CU).
-  - Sanity check: `lgb_raw = 0.835823` vs `A-004 lgbm_shallow = 0.835828` (diff `-0.000004`, well within `0.0003` tolerance).
-  - Standalone OOF AUC: `lgb_raw = 0.835823` · `glm = 0.835372` · `lgb_te = 0.836082` · `lgb_res = 0.835841` · `blend = 0.836531`.
-  - Contrasts:
-    - `lgb_res - lgb_raw` (primary): `+0.000018` (95% CI `[-0.000170, +0.000206]`, `3/5` folds up) → **`INCONCLUSIVE`**.
-    - `lgb_te - lgb_raw`: **`+0.000259`** (95% CI `[+0.000145, +0.000373]`, `5/5` folds up) → **`PASS`**.
-    - `glm - lgb_raw`: `-0.000452` (95% CI `[-0.000660, -0.000244]`, `0/5` folds up) → **`REJECT`**.
-    - `blend - lgb_raw`: **`+0.000708`** (95% CI `[+0.000622, +0.000794]`, `5/5` folds up) → **`PASS`**.
-    - `blend - lgb_res`: **`+0.000690`** (95% CI `[+0.000576, +0.000804]`, `5/5` folds up) → **`PASS`**.
-  - `X-03` gate (`lgb_res-lgb_raw` or `glm-lgb_raw` passes): **NOT MET** (neither passed).
+- `A-003.cpu` (`screen_pass = true`), `A-004` (`B = 0.836028`), `A-002` (`TabM-PLR`, `0.833317`), `A-005.base` (`reject_target`, `-0.000163`), `X-01` (`blend = 0.836531`), `C-007` (`TARGET_SHIFT_RULED_OUT`, `AUC = 0.497188`).
+- `X-03-offsets` (5 folds completed on VM CPU, `C = 0.03` on all 5 folds) — now `dropped` along with `X-03` per `SHARED/state.json`.
 
-- **`C-007`** (`ANTIGRAVITY/experiments/C-007/c007_result.json` + `c007-s6e12-shift-cpu.log`, script's own JSON format): **Completed** (Kaggle CPU `mytivi268/c007-s6e12-shift-cpu`, private, internet off, `33.6s`, `0` CU).
-  - Adversarial AUC: **`0.497188`** (95% CI `[0.492764, 0.501431]`, `permutation_p=0.886`, `null_mean=0.499952`, `null_p95=0.503712`, `duplicate_profile_share=0.0`).
-  - Decision: **`TARGET_SHIFT_RULED_OUT`**.
+## Wave 2 Status
 
-## Not Run / Gated
-
-- `A-003.mc`, `A-003.p`, `X-03`, and Kaggle submissions: **Not run** (`submitted = false`, `submission_approved = false`).
-- `M-001` (`migrate-en`): **Cancelled** per owner instruction and handed back to Claude.
+- **Running on Kaggle CPU (`4/5` slots):** `resb5-s6e12` (`B5-res`), `x12b5-s6e12` (`B5-X-12`), `x17-s6e12` (`X-17`), `x16-s6e12` (`X-16`).
+- **Pending `SaveKernel` HTTP 429 cooldown (Kaggle burst limit after 15 pushes):**
+  - CPU: `x05b5-s6e12` (`B5-X-05`), `teb5-s6e12` (`B5-te`), `rawb5-s6e12` (`B5-raw`).
+  - GPU: `x18-s6e12` (`X-18`), `x10b5-s6e12` (`B5-X-10`).
+- **Pending VM CPU:** `V-04` (after `X-16`), `V-03` (after all 6 `B5-*`), updated `V-02` (after `X-17`, `X-18`).
 
 ## Colab State
 
-- Active sessions: **`0`** (`colab sessions` verified empty).
+- Active sessions: **`0`** (`x03-tabm` stopped immediately when `X-03` moved to `dropped`).
 - Usage rate: **`0.00/hr`**.
-- Balance history: `199.27 CU` (initial) → `199.00 CU` (after `A-002` fold 0, `-0.27 CU`) → `198.94 CU` (after aborted L4 setup, `-0.06 CU`) → **`198.47 CU`** (after `A-002` folds 1–4 + assemble + stop, `-0.47 CU` tonight; `0.74 CU` total `A-002` T4).
+- Balance: **`198.42 compute units`** (`-0.05 CU` from aborted `X-03` zero-control probe).
 
 ## Private Artifacts on VM (NOT in Git)
 
-Base scratch directory: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09327219-11ab-4db5-9f16-e9618a0151a2/scratch`
+Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09327219-11ab-4db5-9f16-e9618a0151a2/scratch`
 
-- `private_oof/A-004/` (5 OOF CSVs + 5 test CSVs + `a004_output.json` + log)
-- `private_oof/A-002/` (`a002_fold_{0..4}.{npz,json}`, `a002_oof_tabm_plr.csv`, `a002_test_tabm_plr.csv`, `a002_output.json`)
-- `private_oof/X-01/` (5 OOF CSVs + 5 test CSVs + `x01_result.json` + log)
-- `round1/out_a003/a003_cpu_output.json`
-- `round1/out_c007/{c007_result.json,c007-s6e12-shift-cpu.log}`
-- `round1/a005_base_output.json`
-- `round1/data/{train.csv.gz,test.csv.gz,test.csv}`
+- `private_oof/{A-002,A-004,X-01,X-04,X-05,X-06,X-07,X-08,X-09,X-10,X-11,X-12,X-13,X-14,V-02}/`
+- `x03_offsets/out/x03_offsets_fold_{0..4}.npz`
+- `venv_offsets/` (`scikit-learn==1.6.1`, `pandas`, `lightgbm`, `numpy`, `scipy`)
+- `lanes/<slug>/` (packaged Kaggle kernels for Wave 1 & Wave 2)

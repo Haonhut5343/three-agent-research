@@ -1747,26 +1747,6 @@
       "result": "Family PASS +0.000248, OOF 0.834347, Spearman 0.9868, 222.8 min. Weaker alone than X-55 (0.836040), so noise from two class passes is not what holds the generative models back; the class-difference head overfits. It is the most different strong input so far and adds more to the reference than X-55 (+0.000218)."
     },
     {
-      "id": "X-58",
-      "owner": "Claude",
-      "runner": "Claude (tools/kaggle_run.py)",
-      "platform": "Kaggle GPU",
-      "status": "design",
-      "requires": [],
-      "code": "EXEC/kernels/x58.py",
-      "what": "Generative transformer, modelling change against X-55"
-    },
-    {
-      "id": "X-59",
-      "owner": "Claude",
-      "runner": "Claude (tools/kaggle_run.py)",
-      "platform": "Kaggle GPU",
-      "status": "design",
-      "requires": [],
-      "code": "EXEC/kernels/x59.py",
-      "what": "New model family"
-    },
-    {
       "id": "B5-X-60",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
@@ -1789,7 +1769,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4, or T4",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x61.py",
       "what": "Generative transformer with a class-difference head and one fixed column order per network, 8 networks (X-57 uses random orders)",
@@ -1803,7 +1783,30 @@
         "Every finished fold is saved in x61_out. After a disconnect start the same command again with the same folder, it resumes. Copy x61_out out of the session after every fold.",
         "Look at the log once per finished fold, not more often.",
         "At the end upload x61_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x61. Do not change s6e12-private-bank.",
-        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. End the Colab session. Stop and wait for the next item."
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. Then do the next item with runner Antigravity and status ready. End the Colab session when there is none."
+      ]
+    },
+    {
+      "id": "X-62",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab A100, or L4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x62.py",
+      "what": "Joint autoregressive transformer over the columns and the class, class at a random place, score = mean of three chain-rule estimates. Compare with X-55 (0.836040)",
+      "estimate": "2 to 4 h on A100, not measured. Cap 35 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "Start it as soon as a Colab session is free. If Colab allows two sessions, run it beside the other item, else after it. Same folders D and R as for X-61.",
+        "Run: python x62.py --data D --ref R --out x62_out",
+        "Every finished fold is saved in x62_out. After a disconnect start the same command again with the same folder, it resumes. Copy x62_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often.",
+        "At the end upload x62_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x62.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-62/, set this item to completed with AUC, minutes and CU used, push. End the Colab session when no ready item is left."
       ]
     }
   ],

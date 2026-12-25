@@ -1835,6 +1835,27 @@
         "Healthy at ridge 0.003: OOF 0.837832, weights sum 4.6, spread ratio of the correction 0.92 (own stack, proven on the public part, 0.82), gain on 5 of 5 folds and from many sources. The last 0.0003 at weaker ridge come with weights of 8 to 55, a falling ratio, and lean on amanatar, whose single models are weak (0.836041), so they are not used"
       ],
       "source": "ANTIGRAVITY/experiments/P-04/p04_result.json"
+    },
+    {
+      "id": "X-45",
+      "what": "X-45",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835439,
+        "ref_plus_model": 0.836671,
+        "spearman_with_ref": 0.9928,
+        "against_ref": {
+          "delta": 0.00014,
+          "lower95": 9.6e-05,
+          "upper95": 0.000183,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-46 plus unlabelled rows (X-46 0.835662)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-45/x45_gentf_semi_result.json"
     }
   ],
   "submissions": [

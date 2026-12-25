@@ -1472,7 +1472,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x45.py",
       "what": "X-46 plus unlabelled rows in the generative phase",
@@ -1480,7 +1480,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Second priority. Every finished fold is saved."
+      "result": "Family PASS +0.000140, OOF 0.835439, Spearman 0.9928, 186.5 min. X-46 plus unlabelled rows (X-46 0.835662)."
     },
     {
       "id": "X-44",

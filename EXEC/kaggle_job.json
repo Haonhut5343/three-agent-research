@@ -1,34 +1,14 @@
 {
-  "note": "second level on X-44 evidence",
+  "note": "status 2026-12-25T06:32",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x50-s6e12",
-      "code": "EXEC/kernels/x50.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x44-s6e12"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x53-s6e12",
-      "code": "EXEC/kernels/x53.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x44-s6e12"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x51-s6e12",
-      "code": "EXEC/kernels/x51.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x44-s6e12"
+      "mode": "status",
+      "slugs": [
+        "p04-s6e12",
+        "x45-s6e12",
+        "x50-s6e12",
+        "x51-s6e12",
+        "x53-s6e12"
       ]
     }
   ]

@@ -1898,6 +1898,199 @@
         "X-51 network with the evidence of X-55 (X-51 single 0.836547)."
       ],
       "source": "ANTIGRAVITY/experiments/B5-X-56/x56_mlp_evidence4_b5_result.json"
+    },
+    {
+      "id": "P-05",
+      "kind": "stack",
+      "track": "P",
+      "kernel": "p05-s6e12",
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.837097,
+          "folds": [
+            0.83714,
+            0.83741,
+            0.83617,
+            0.83784,
+            0.83695
+          ],
+          "sum_abs": 1.59,
+          "ratio_total": 1.0011,
+          "ratio_correction": 0.8975,
+          "sd_correction": 0.0062
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837146,
+          "folds": [
+            0.8372,
+            0.83746,
+            0.8362,
+            0.8379,
+            0.83701
+          ],
+          "sum_abs": 1.84,
+          "ratio_total": 1.0011,
+          "ratio_correction": 0.8489,
+          "sd_correction": 0.022
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.837183,
+          "folds": [
+            0.83723,
+            0.83751,
+            0.83619,
+            0.83795,
+            0.83707
+          ],
+          "sum_abs": 3.06,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.8167,
+          "sd_correction": 0.0433
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837179,
+          "folds": [
+            0.83722,
+            0.83752,
+            0.83617,
+            0.83794,
+            0.83708
+          ],
+          "sum_abs": 3.81,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.8093,
+          "sd_correction": 0.0517
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837701,
+          "folds": [
+            0.83771,
+            0.83803,
+            0.8368,
+            0.83844,
+            0.83754
+          ],
+          "sum_abs": 2.64,
+          "ratio_total": 1.0043,
+          "ratio_correction": 0.9168,
+          "sd_correction": 0.0836
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837833,
+          "folds": [
+            0.83782,
+            0.83818,
+            0.83693,
+            0.83857,
+            0.83769
+          ],
+          "sum_abs": 4.62,
+          "ratio_total": 1.0044,
+          "ratio_correction": 0.9158,
+          "sd_correction": 0.0997
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837943,
+          "folds": [
+            0.83791,
+            0.83832,
+            0.83704,
+            0.83868,
+            0.8378
+          ],
+          "sum_abs": 8.33,
+          "ratio_total": 1.0044,
+          "ratio_correction": 0.8965,
+          "sd_correction": 0.1135
+        },
+        {
+          "lam": 0.0003,
+          "auc": 0.838025,
+          "folds": [
+            0.83797,
+            0.83845,
+            0.83714,
+            0.83879,
+            0.83786
+          ],
+          "sum_abs": 15.9,
+          "ratio_total": 1.0042,
+          "ratio_correction": 0.8624,
+          "sd_correction": 0.1302
+        }
+      ],
+      "all_x0.4": [
+        {
+          "lam": 0.01,
+          "auc": 0.837459,
+          "folds": [
+            0.8375,
+            0.83778,
+            0.83654,
+            0.8382,
+            0.83729
+          ],
+          "sum_abs": 3.78,
+          "ratio_total": 1.0033,
+          "ratio_correction": 0.8914,
+          "sd_correction": 0.0503
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837629,
+          "folds": [
+            0.83765,
+            0.83796,
+            0.83672,
+            0.83837,
+            0.83747
+          ],
+          "sum_abs": 5.23,
+          "ratio_total": 1.004,
+          "ratio_correction": 0.9168,
+          "sd_correction": 0.0712
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837758,
+          "folds": [
+            0.83776,
+            0.8381,
+            0.83684,
+            0.8385,
+            0.83761
+          ],
+          "sum_abs": 8.17,
+          "ratio_total": 1.0044,
+          "ratio_correction": 0.9202,
+          "sd_correction": 0.0903
+        },
+        {
+          "lam": 0.0003,
+          "auc": 0.837881,
+          "folds": [
+            0.83786,
+            0.83825,
+            0.83696,
+            0.83863,
+            0.83774
+          ],
+          "sum_abs": 14.83,
+          "ratio_total": 1.0045,
+          "ratio_correction": 0.9074,
+          "sd_correction": 0.1069
+        }
+      ],
+      "reading": "Six more own models and stronger second-level networks add nothing to track P: ridge 0.003 0.837833 (P-04 0.837832), 0.001 0.837943 (0.837942). Own stack 0.837183 (P-03 0.837149). Shrinking the public columns lowers OOF (0.837629 at 0.003). Best healthy file, ridge 0.001, is 0.837943 against a gate of 0.83795: gate not passed, not uploaded."
     }
   ],
   "submissions": [

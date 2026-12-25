@@ -1710,7 +1710,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "B5-X-56"
       ],
@@ -1728,7 +1728,8 @@
         "mytivi268/x26b5f10-s6e12",
         "mytivi268/x27b5f10-s6e12",
         "mytivi268/x36b5-s6e12"
-      ]
+      ],
+      "result": "Six more own models and stronger second-level networks add nothing to track P: ridge 0.003 0.837833 (P-04 0.837832), 0.001 0.837943 (0.837942). Own stack 0.837183 (P-03 0.837149). Shrinking the public columns lowers OOF (0.837629 at 0.003). Best healthy file, ridge 0.001, is 0.837943 against a gate of 0.83795: gate not passed, not uploaded."
     }
   ],
   "x03_design": {
@@ -1738,7 +1739,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "X-55 done: X-51 again on its evidence, then P-05 = stack of track P with X-55, X-46, X-50, X-51, X-53, F10-X-26, F10-X-27, B5-X-36 added. Upload only when it passes the gate."
+    "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
+    "Both tracks are saturated for models of the present kinds. Next: find what the public GenTFs (0.8370) do that X-55 (0.8360) does not."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

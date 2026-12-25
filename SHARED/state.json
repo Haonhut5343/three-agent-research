@@ -43,8 +43,7 @@
     "D5": "stopped, free period over (25 Dec)"
   },
   "colab_pool": {
-    "last_balance_cu": 198.42,
-    "cap_tonight_cu": 15,
+    "last_balance_cu": 194.37,
     "rates_cu_per_hour": {
       "T4": 1.32,
       "L4": 2.73
@@ -54,7 +53,8 @@
       "Stop a session at its cap or after 20 minutes without progress.",
       "Download each fold file as it appears.",
       "Confirm 0 sessions when the lane is empty."
-    ]
+    ],
+    "plan": "D-032: the whole pool is for this competition. X-61 up to 25 CU, X-62 up to 35 CU, the rest for the better of the two with more seeds and its successors. Keep 10 CU until 31 Dec."
   },
   "lanes": {
     "kaggle_cpu": [

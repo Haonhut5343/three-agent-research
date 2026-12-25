@@ -1,0 +1,21 @@
+name: Groq review
+on:
+  push:
+    branches: [main]
+    paths: ['EXEC/review/tasks.json']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ask the free Groq models
+        env:
+          GPT_OSS_120B: ${{ secrets.GPT_OSS_120B }}
+          QWEN38_27B: ${{ secrets.QWEN38_27B }}
+          GPT_OSS_20B: ${{ secrets.GPT_OSS_20B }}
+        run: python3 -u EXEC/review/groq.py --live

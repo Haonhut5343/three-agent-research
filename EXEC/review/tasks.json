@@ -1,0 +1,36 @@
+{
+  "context": "Kaggle binary classification, metric ROC AUC, 699689 train rows, 299867 test rows, fixed 5-fold split shared by all models.",
+  "rules": "You are a strict tester. English. Report only real errors that change results: use of labels or predictions of scored rows in fitting, choice made on the reported score, different treatment of train and test, wrong sign, wrong shape or order. For each: function, exact line, effect, and how large the effect can be. No style remarks. If you are not sure, say so. At most 12 lines. If there is none, answer NO ERROR FOUND.",
+  "tasks": {
+    "R1": {
+      "model": "openai/gpt-oss-120b",
+      "files": [
+        "EXEC/public/robust.py::run,main",
+        "EXEC/public/stack_bank.py::fit",
+        "EXEC/public/bank.py::read,normal_scores,main"
+      ],
+      "ask": "This stacks 27 own models and 419 public out-of-fold files. Measured: own stack OOF 0.837095 gave public score 0.83865; full stack OOF 0.837832 gave only 0.83888, so about a third of the OOF gain arrived. Find leaks or biases in this code, and name the most likely reasons inside the public files themselves together with one cheap test for each reason that uses only the OOF and test prediction columns."
+    },
+    "R2": {
+      "model": "openai/gpt-oss-120b",
+      "files": [
+        "EXEC/harness.py::run,add_fields"
+      ],
+      "ask": "Second-level models read the out-of-fold evidence of a first-level model through add_fields and are scored by run on the same 5 folds. Is the reported OOF score of the second level biased, and by which mechanism?"
+    },
+    "R3": {
+      "model": "qwen/qwen3.8-27b",
+      "files": [
+        "EXEC/models/x57.py::GenTF,_score_fields,_ratio,fit_predict"
+      ],
+      "ask": "Class-conditional generative transformer. forward with y gives the log-likelihood given the class, without y the log-likelihood ratio of every column. fit_predict receives training rows (Xi, yi), more training rows (Xv, yv) and scored matrices in others. Check it."
+    },
+    "R4": {
+      "model": "qwen/qwen3.8-27b",
+      "files": [
+        "EXEC/models/x61.py::_make_orders,_train,_score_fields,fit_predict"
+      ],
+      "ask": "Eight networks, each trained and scored on one fixed column order out of four, two seeds per order, on one or two GPUs. Check that all four orders are used twice with one GPU and with two GPUs, and that every network is scored on the order it was trained on."
+    }
+  }
+}

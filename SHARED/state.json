@@ -1736,14 +1736,15 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 x2",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x57.py",
       "what": "X-55 with one body shared by both classes and a regularised class-difference head that starts at the additive evidence. Only this change against X-55",
       "estimate": "4 to 5 h",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
-      ]
+      ],
+      "result": "Family PASS +0.000248, OOF 0.834347, Spearman 0.9868, 222.8 min. Weaker alone than X-55 (0.836040), so noise from two class passes is not what holds the generative models back; the class-difference head overfits. It is the most different strong input so far and adds more to the reference than X-55 (+0.000218)."
     },
     {
       "id": "X-58",
@@ -1766,16 +1767,16 @@
       "what": "New model family"
     },
     {
-      "id": "X-60",
+      "id": "B5-X-60",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "planned",
+      "status": "running",
       "requires": [
         "X-57"
       ],
       "code": "EXEC/kernels/x60b5.py",
-      "what": "X-56 with the averaged evidence of X-55 and X-57",
+      "what": "X-56 with the evidence of X-55 and X-57 side by side",
       "estimate": "35 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
@@ -1814,7 +1815,7 @@
   },
   "next_decisions": [
     "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "X-57 (Kaggle) and X-61 (Colab, Antigravity) test two reasons why X-55 (0.8360) is below the public GenTFs (about 0.8370). After X-57: X-60, the second level on the mean evidence, then the stacks again."
+    "X-57 done: weaker alone (0.834347), adds more to REF than X-55 (+0.000248). X-60 = second level on both. X-61 (Colab, Antigravity) tests fixed orders with stronger regularisation. Then the stacks again (P-06)."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

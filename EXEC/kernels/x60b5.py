@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "7ca719837ed6"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "f185f17c19a8"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 5  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
@@ -212,15 +212,16 @@ def main():
 
 
 # ---- model x60 ----
-"""X-60: X-56 with the averaged evidence of two generative transformers, X-55 (two class passes) and X-57 (class-difference head).
+"""X-60: X-56 with the evidence of two generative transformers side by side, X-55 (two class passes) and X-57 (class-difference head).
 
-Both use the same tokens in the same column order, so their per-column evidence can be averaged. Everything else equals X-56.
+X-57 is weaker alone (0.834347) but its errors differ (Spearman with REF 0.987), so the network gets both blocks and the row sum of each
+block and learns the weights itself. Everything else equals X-56.
 """
 import torch
 from torch import nn
 from sklearn.linear_model import LogisticRegression
 
-NAME = "x60_mlp_evidence_mean"
+NAME = "x60_mlp_evidence2"
 FIELDS_FROM = ["x55_gentf_4seeds", "x57_gentf_delta"]
 PIP = []
 TRANSDUCTIVE = True
@@ -361,10 +362,8 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     d = max(num + cat) + 1
     all_X = [Xi, Xv] + others
     E = [X[:, d:] for X in all_X]
-    if E[0].shape[1]:
-        assert E[0].shape[1] % len(FIELDS_FROM) == 0
-        E = [e.reshape(len(e), len(FIELDS_FROM), -1).mean(1) for e in E]
-    E = [np.hstack([e, e.sum(1, keepdims=True)]) if e.shape[1] else e for e in E]
+    assert E[0].shape[1] % len(FIELDS_FROM) == 0
+    E = [np.hstack([e, e.reshape(len(e), len(FIELDS_FROM), -1).sum(2)]) if e.shape[1] else e for e in E]
     Xi, Xv = Xi[:, :d], Xv[:, :d]
     others = [X[:, :d] for X in others]
 

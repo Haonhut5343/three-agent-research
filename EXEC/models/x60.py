@@ -1,12 +1,13 @@
-"""X-60: X-56 with the averaged evidence of two generative transformers, X-55 (two class passes) and X-57 (class-difference head).
+"""X-60: X-56 with the evidence of two generative transformers side by side, X-55 (two class passes) and X-57 (class-difference head).
 
-Both use the same tokens in the same column order, so their per-column evidence can be averaged. Everything else equals X-56.
+X-57 is weaker alone (0.834347) but its errors differ (Spearman with REF 0.987), so the network gets both blocks and the row sum of each
+block and learns the weights itself. Everything else equals X-56.
 """
 import torch
 from torch import nn
 from sklearn.linear_model import LogisticRegression
 
-NAME = "x60_mlp_evidence_mean"
+NAME = "x60_mlp_evidence2"
 FIELDS_FROM = ["x55_gentf_4seeds", "x57_gentf_delta"]
 PIP = []
 TRANSDUCTIVE = True
@@ -147,10 +148,8 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     d = max(num + cat) + 1
     all_X = [Xi, Xv] + others
     E = [X[:, d:] for X in all_X]
-    if E[0].shape[1]:
-        assert E[0].shape[1] % len(FIELDS_FROM) == 0
-        E = [e.reshape(len(e), len(FIELDS_FROM), -1).mean(1) for e in E]
-    E = [np.hstack([e, e.sum(1, keepdims=True)]) if e.shape[1] else e for e in E]
+    assert E[0].shape[1] % len(FIELDS_FROM) == 0
+    E = [np.hstack([e, e.reshape(len(e), len(FIELDS_FROM), -1).sum(2)]) if e.shape[1] else e for e in E]
     Xi, Xv = Xi[:, :d], Xv[:, :d]
     others = [X[:, :d] for X in others]
 

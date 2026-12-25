@@ -2091,6 +2091,27 @@
         }
       ],
       "reading": "Six more own models and stronger second-level networks add nothing to track P: ridge 0.003 0.837833 (P-04 0.837832), 0.001 0.837943 (0.837942). Own stack 0.837183 (P-03 0.837149). Shrinking the public columns lowers OOF (0.837629 at 0.003). Best healthy file, ridge 0.001, is 0.837943 against a gate of 0.83795: gate not passed, not uploaded."
+    },
+    {
+      "id": "X-57",
+      "what": "X-57",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834347,
+        "ref_plus_model": 0.83678,
+        "spearman_with_ref": 0.9868,
+        "against_ref": {
+          "delta": 0.000248,
+          "lower95": 0.000187,
+          "upper95": 0.00031,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Weaker alone than X-55 (0.836040), so noise from two class passes is not what holds the generative models back; the class-difference head overfits. It is the most different strong input so far and adds more to the reference than X-55 (+0.000218)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-57/x57_gentf_delta_result.json"
     }
   ],
   "submissions": [

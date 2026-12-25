@@ -16,7 +16,7 @@ Read other files only when a queue item points to them.
 | Agent | Role | Writes to |
 |---|---|---|
 | Claude | Coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
-| Antigravity | Former runner, stopped 2026-12-24 (D-026). Its results stay in `ANTIGRAVITY/`, Claude adds new ones there | nothing |
+| Antigravity | Colab runner (D-030). Runs queue items with `runner` Antigravity and status `ready`, follows their `steps`, nothing else. No uploads to the competition | `ANTIGRAVITY/`, its own queue items in `SHARED/state.json` |
 | D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
 | Muse | Retired 2026-12-24. Files kept as record | nothing (`CLAUDE/`) |
@@ -46,7 +46,7 @@ Read other files only when a queue item points to them.
 
 1. One hypothesis, one self-contained script, tests on synthetic data, a decision rule fixed before the run.
 2. D1 or D3 reviews. Claude accepts or rejects each point.
-3. Antigravity runs it and commits `<name>_result.json` and a clean log.
+3. Claude (Kaggle) or Antigravity (Colab) runs it and commits `<name>_result.json` and a clean log.
 4. Claude applies the rule, updates `SHARED/results.json` and `SHARED/state.json`, and picks the next step.
 
 IDs: `X-###` Claude, `A-###` Antigravity, `C-###` and `P-###` Muse (closed), `D#-###` DeepSeek questions, `S-##` submissions, `M-###` repo maintenance.

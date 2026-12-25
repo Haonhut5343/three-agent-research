@@ -33,14 +33,14 @@
   },
   "agents": {
     "Claude": "active",
-    "Antigravity": "active, runs the queue on its VM",
-    "D1": "paused, always HTTP 429",
-    "D2": "paused, HTTP 401 at 20:01 ICT",
-    "D3": "paused, HTTP 401 at 20:01 ICT",
+    "Antigravity": "active, runs Colab items from the queue (D-030)",
+    "D1": "stopped, free period over (25 Dec)",
+    "D2": "stopped, free period over (25 Dec)",
+    "D3": "stopped, free period over (25 Dec)",
     "GPT": "inactive",
     "Muse": "retired",
-    "D4": "idle until new results exist",
-    "D5": "idle until new results exist"
+    "D4": "stopped, free period over (25 Dec)",
+    "D5": "stopped, free period over (25 Dec)"
   },
   "colab_pool": {
     "last_balance_cu": 198.42,
@@ -1769,21 +1769,41 @@
       "id": "X-60",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "platform": "Kaggle GPU",
-      "status": "design",
-      "requires": [],
-      "code": "EXEC/kernels/x60.py",
-      "what": "Second-level network, successor of X-56"
+      "platform": "Kaggle GPU T4",
+      "status": "planned",
+      "requires": [
+        "X-57"
+      ],
+      "code": "EXEC/kernels/x60b5.py",
+      "what": "X-56 with the averaged evidence of X-55 and X-57",
+      "estimate": "35 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x57-s6e12"
+      ]
     },
     {
       "id": "X-61",
       "owner": "Claude",
-      "runner": "Claude (tools/kaggle_run.py)",
-      "platform": "Kaggle GPU",
-      "status": "design",
+      "runner": "Antigravity",
+      "platform": "Colab A100, or L4, or T4",
+      "status": "ready",
       "requires": [],
       "code": "EXEC/kernels/x61.py",
-      "what": "X-57 with one fixed column order per seed. Written only if X-57 does not beat X-55"
+      "what": "Generative transformer with a class-difference head and one fixed column order per network, 8 networks (X-57 uses random orders)",
+      "estimate": "1.5 to 3 h on A100 or L4, not measured. Cap 25 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "Colab, one session: data of playground-series-s6e12 in D, x01_oof_*.csv in R. Run: python x61.py --data D --ref R --out x61_out",
+        "Every finished fold is saved in x61_out. After a disconnect start the same command again with the same folder, it resumes. Copy x61_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often.",
+        "At the end upload x61_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x61. Do not change s6e12-private-bank.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. End the Colab session. Stop and wait for the next item."
+      ]
     }
   ],
   "x03_design": {
@@ -1794,7 +1814,7 @@
   },
   "next_decisions": [
     "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "X-57 tests whether the noise of two separate class passes explains why X-55 (0.8360) is below the public GenTFs (about 0.8370). If it beats X-55 clearly: second level on its evidence (as X-56), then the stacks again. If not: one model per fixed column order."
+    "X-57 (Kaggle) and X-61 (Colab, Antigravity) test two reasons why X-55 (0.8360) is below the public GenTFs (about 0.8370). After X-57: X-60, the second level on the mean evidence, then the stacks again."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

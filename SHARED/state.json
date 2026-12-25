@@ -1692,7 +1692,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-55"
       ],
@@ -1702,7 +1702,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x55-s6e12"
-      ]
+      ],
+      "result": "Family PASS +0.000284, OOF 0.836782, Spearman 0.9962, 31.7 min. X-51 network with the evidence of X-55 (X-51 single 0.836547)."
     },
     {
       "id": "P-05",

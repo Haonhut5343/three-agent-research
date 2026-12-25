@@ -1877,6 +1877,27 @@
         "4 seeds, all rows, random orders (X-46 with one seed 0.835662)."
       ],
       "source": "ANTIGRAVITY/experiments/X-55/x55_gentf_4seeds_result.json"
+    },
+    {
+      "id": "B5-X-56",
+      "what": "B5-X-56",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836782,
+        "ref_plus_model": 0.836815,
+        "spearman_with_ref": 0.9962,
+        "against_ref": {
+          "delta": 0.000284,
+          "lower95": 0.000252,
+          "upper95": 0.000316,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-51 network with the evidence of X-55 (X-51 single 0.836547)."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-56/x56_mlp_evidence4_b5_result.json"
     }
   ],
   "submissions": [

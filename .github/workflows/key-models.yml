@@ -24,7 +24,7 @@ jobs:
               k = os.environ.get(n, '').strip()
               if not k: print('KEY', n, 'MISSING'); continue
               try:
-                  q = urllib.request.Request('https://mkp-api.fptcloud.com/v1/models', headers={'Authorization': 'Bearer ' + k})
+                  q = urllib.request.Request('https://token-api.fpt.ai/v1/models', headers={'Authorization': 'Bearer ' + k})
                   with urllib.request.build_opener(NoRedirect).open(q, timeout=40) as r:
                       ids = sorted(str(m.get('id')) for m in json.load(r).get('data', []))
                   print('KEY', n, 'models', len(ids), ' '.join(ids)[:1500])

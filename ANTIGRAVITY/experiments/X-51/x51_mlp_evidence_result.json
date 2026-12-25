@@ -1,0 +1,110 @@
+{
+  "experiment": "x51_mlp_evidence",
+  "seed": 1001,
+  "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+  "oof_auc": {
+    "x51_mlp_evidence": 0.836546749858771,
+    "x01_blend": 0.836531205010841,
+    "x01_lgb_raw": 0.8358233444537415,
+    "x01_lgb_te": 0.8360823649496653,
+    "x01_lgb_res": 0.8358412084009322,
+    "ref_plus_model": 0.8367717406896127
+  },
+  "comparisons": {
+    "ref_plus_model-ref": {
+      "delta": 0.00024053567877169169,
+      "mean_fold_delta": 0.00024407145527247654,
+      "lower95": 0.00020747185558367715,
+      "upper95": 0.00027359950195970624,
+      "fold_deltas": [
+        0.0002363390213112604,
+        0.000192810792003284,
+        0.0002767063262060221,
+        0.00022701802771174506,
+        0.00028748310913007113
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    },
+    "x51_mlp_evidence-lgb_te": {
+      "delta": 0.0004643849091057195,
+      "mean_fold_delta": 0.000490339725134703,
+      "lower95": 0.0003077147163346016,
+      "upper95": 0.0006210551018768374,
+      "fold_deltas": [
+        0.0005089904089360386,
+        0.0002835756473195117,
+        0.0005468516345017438,
+        0.0005092268108961573,
+        0.0006030541240200638
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    }
+  },
+  "spearman_with_ref": 0.995819300005497,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.83657,
+      "sec": 89.4,
+      "info": {
+        "evidence_columns": 29,
+        "best_epochs": "[4, 7, 7, 9]",
+        "start_auc_inner": 0.835078,
+        "last_auc_inner": 0.835314,
+        "device": "cuda"
+      }
+    },
+    {
+      "fold": 1,
+      "auc": 0.83679,
+      "sec": 77.4,
+      "info": {
+        "evidence_columns": 29,
+        "best_epochs": "[5, 5, 3, 3]",
+        "start_auc_inner": 0.839252,
+        "last_auc_inner": 0.839322,
+        "device": "cuda"
+      }
+    },
+    {
+      "fold": 2,
+      "auc": 0.835778,
+      "sec": 75.7,
+      "info": {
+        "evidence_columns": 29,
+        "best_epochs": "[4, 0, 3, 5]",
+        "start_auc_inner": 0.84023,
+        "last_auc_inner": 0.840256,
+        "device": "cuda"
+      }
+    },
+    {
+      "fold": 3,
+      "auc": 0.837232,
+      "sec": 79.5,
+      "info": {
+        "evidence_columns": 29,
+        "best_epochs": "[3, 6, 5, 4]",
+        "start_auc_inner": 0.836298,
+        "last_auc_inner": 0.83633,
+        "device": "cuda"
+      }
+    },
+    {
+      "fold": 4,
+      "auc": 0.836515,
+      "sec": 76.9,
+      "info": {
+        "evidence_columns": 29,
+        "best_epochs": "[5, 4, 4, 1]",
+        "start_auc_inner": 0.833477,
+        "last_auc_inner": 0.833604,
+        "device": "cuda"
+      }
+    }
+  ],
+  "submitted": false,
+  "minutes": 7.1
+}

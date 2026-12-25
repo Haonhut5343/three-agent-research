@@ -1,0 +1,105 @@
+{
+  "experiment": "x50_field_evidence",
+  "seed": 1001,
+  "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+  "oof_auc": {
+    "x50_field_evidence": 0.8366005412390033,
+    "x01_blend": 0.836531205010841,
+    "x01_lgb_raw": 0.8358233444537415,
+    "x01_lgb_te": 0.8360823649496653,
+    "x01_lgb_res": 0.8358412084009322,
+    "ref_plus_model": 0.8367696842669106
+  },
+  "comparisons": {
+    "ref_plus_model-ref": {
+      "delta": 0.0002384792560695681,
+      "mean_fold_delta": 0.00023982476492425686,
+      "lower95": 0.00020651790581355334,
+      "upper95": 0.0002704406063255829,
+      "fold_deltas": [
+        0.00022091381579325553,
+        0.00020373627369041358,
+        0.00027444431556133964,
+        0.0002285978391280974,
+        0.00027143158044817817
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    },
+    "x50_field_evidence-lgb_te": {
+      "delta": 0.0005181762893380348,
+      "mean_fold_delta": 0.0005238244791852864,
+      "lower95": 0.0003652217661682237,
+      "upper95": 0.000671130812507846,
+      "fold_deltas": [
+        0.0005538654480424787,
+        0.0003786066514170905,
+        0.0006023473546757918,
+        0.00056306573657805,
+        0.000521237205213021
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    }
+  },
+  "spearman_with_ref": 0.9962143366334042,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.836615,
+      "sec": 94.4,
+      "info": {
+        "evidence_columns": 29,
+        "best_iteration": 673,
+        "start_auc_inner": 0.835078,
+        "auc_inner": 0.835282
+      }
+    },
+    {
+      "fold": 1,
+      "auc": 0.836885,
+      "sec": 75.3,
+      "info": {
+        "evidence_columns": 29,
+        "best_iteration": 159,
+        "start_auc_inner": 0.839252,
+        "auc_inner": 0.839362
+      }
+    },
+    {
+      "fold": 2,
+      "auc": 0.835834,
+      "sec": 95.2,
+      "info": {
+        "evidence_columns": 29,
+        "best_iteration": 664,
+        "start_auc_inner": 0.84023,
+        "auc_inner": 0.840328
+      }
+    },
+    {
+      "fold": 3,
+      "auc": 0.837285,
+      "sec": 79.1,
+      "info": {
+        "evidence_columns": 29,
+        "best_iteration": 238,
+        "start_auc_inner": 0.836298,
+        "auc_inner": 0.836362
+      }
+    },
+    {
+      "fold": 4,
+      "auc": 0.836434,
+      "sec": 70.9,
+      "info": {
+        "evidence_columns": 29,
+        "best_iteration": 25,
+        "start_auc_inner": 0.833477,
+        "auc_inner": 0.833494
+      }
+    }
+  ],
+  "submitted": false,
+  "minutes": 7.2
+}

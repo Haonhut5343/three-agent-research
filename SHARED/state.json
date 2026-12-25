@@ -1517,7 +1517,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-44"
       ],
@@ -1528,7 +1528,7 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
       ],
-      "note": "Evidence from X-44, which finished first"
+      "result": "Family PASS +0.000238, OOF 0.836601, Spearman 0.9962, 7.2 min. X-23 plus evidence of X-44 (X-23 alone 0.836715)."
     },
     {
       "id": "B5-X-50",
@@ -1587,7 +1587,7 @@
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-44"
       ],
@@ -1598,7 +1598,7 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
       ],
-      "note": "Evidence from X-44, which finished first"
+      "result": "Family PASS +0.000241, OOF 0.836547, Spearman 0.9958, 7.1 min. X-28 plus evidence of X-44 (X-28 alone 0.835931)."
     },
     {
       "id": "X-52",

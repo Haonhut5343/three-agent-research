@@ -1711,6 +1711,48 @@
         "Fine-tuned X-34 (0.835691)."
       ],
       "source": "ANTIGRAVITY/experiments/X-44/x44_gentf_ft_result.json"
+    },
+    {
+      "id": "X-50",
+      "what": "X-50",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836601,
+        "ref_plus_model": 0.83677,
+        "spearman_with_ref": 0.9962,
+        "against_ref": {
+          "delta": 0.000238,
+          "lower95": 0.000207,
+          "upper95": 0.00027,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-23 plus evidence of X-44 (X-23 alone 0.836715)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-50/x50_field_evidence_result.json"
+    },
+    {
+      "id": "X-51",
+      "what": "X-51",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836547,
+        "ref_plus_model": 0.836772,
+        "spearman_with_ref": 0.9958,
+        "against_ref": {
+          "delta": 0.000241,
+          "lower95": 0.000207,
+          "upper95": 0.000274,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-28 plus evidence of X-44 (X-28 alone 0.835931)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-51/x51_mlp_evidence_result.json"
     }
   ],
   "submissions": [

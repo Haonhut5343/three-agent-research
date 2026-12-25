@@ -10,23 +10,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: List the models of two keys without printing values
+      - name: List the models of the keys without printing values
         env:
-          REF: ${{ secrets.FLYROUTER_KEY_1 }}
+          KEY_1: ${{ secrets.FLYROUTER_KEY_1 }}
+          KEY_4: ${{ secrets.KEY_4 }}
+          KEY_5: ${{ secrets.KEY_5 }}
           GLM54: ${{ secrets.GLM54 }}
           QWEN: ${{ secrets.QWEN }}
         run: |
           python3 -I - <<'PY'
-          # A key goes to FlyRouter only when it has the same form as the known FlyRouter key. No model is called.
+          # A key goes to FlyRouter only when it has the same form as a key that already works there (1, 4, 5). No model is called.
           import json, os, urllib.request, urllib.error
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *a): return None
-          ref = os.environ['REF'].strip()
-          for n in ('GLM54', 'QWEN'):
+          form = lambda k: (len(k), k[:3], '-' in k[3:])
+          known = {n: os.environ.get(n, '').strip() for n in ('KEY_1', 'KEY_4', 'KEY_5')}
+          for n in ('KEY_1', 'KEY_4', 'KEY_5', 'GLM54', 'QWEN'):
               k = os.environ.get(n, '').strip()
               if not k: print('KEY', n, 'MISSING'); continue
-              same = len(k) == len(ref) and k[:3] == ref[:3] and ('-' in k[3:]) == ('-' in ref[3:])
-              print('KEY', n, 'same form as FlyRouter:', same, 'length', len(k), 'against', len(ref), 'same value as key 1:', k == ref)
+              like = [m for m, v in known.items() if v and form(v) == form(k)]
+              same = bool(like)
+              print('KEY', n, 'length', len(k), 'form like', like, 'same value as', [m for m, v in known.items() if m != n and v == k])
               if not same: continue
               try:
                   q = urllib.request.Request('https://api.flyrouter.ai/v1/models', headers={'Authorization': 'Bearer ' + k})

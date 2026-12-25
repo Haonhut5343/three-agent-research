@@ -98,5 +98,10 @@
     "P-02 public against own, as a different direction",
     "V-16, V-17: blends with X-41",
     "F10 rebuild of the blend"
-  ]
+  ],
+  "upload_gate": {
+    "by": "owner, 2026-12-25 11:55 ICT",
+    "applies_to": "the 2 uploads left on 2026-12-25 UTC",
+    "rule": "Upload only a file expected to beat public 0.83889: honest nested OOF of at least 0.83735 (observed offset +0.00141 to +0.00155), better than the variant own on all 5 folds, no single odd public model dominating the weights, normal spread of test predictions. Otherwise improve first."
+  }
 }

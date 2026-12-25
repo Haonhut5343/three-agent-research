@@ -11,27 +11,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check three S6E12 keys without printing values
+      - name: Check five S6E12 keys without printing values
         env:
           D1: ${{ secrets.FLYROUTER_KEY_1 }}
           D2: ${{ secrets.FLYROUTER_KEY_2 }}
           D3: ${{ secrets.FLYROUTER_KEY_3 }}
+          D4: ${{ secrets.KEY_4 }}
+          D5: ${{ secrets.KEY_5 }}
         run: |
           python3 -I - <<'PY'
           import concurrent.futures, datetime, json, os, sys, urllib.request, urllib.error
           class RejectRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args):
                   return None
-          keys = {n:os.environ.get(n,'').strip() for n in ('D1','D2','D3')}
-          deadline = datetime.datetime.fromisoformat('2026-12-25T22:45:00+07:00')
+          keys = {n:os.environ.get(n,'').strip() for n in ('D1','D2','D3','D4','D5')}
           def check(name):
               key = keys[name]
               if not key:
                   return 'MISSING'
               if list(keys.values()).count(key)>1:
                   return 'DUPLICATE'
-              if datetime.datetime.now(datetime.timezone.utc)>=deadline:
-                  return 'PROMOTION_CUTOFF'
+              # listing costs nothing; the only model called is the one named free
+              try:
+                  q = urllib.request.Request('https://api.flyrouter.ai/v1/models',headers={'Authorization':'Bearer '+key})
+                  with urllib.request.build_opener(RejectRedirect).open(q,timeout=40) as resp:
+                      free = [m for m in json.load(resp).get('data',[]) if 'free' in str(m.get('id'))]
+                  if not free: return 'LISTED_NO_FREE_MODEL'
+                  if name=='D4': print('FREE', json.dumps(free)[:600])
+              except urllib.error.HTTPError as e:
+                  return 'LIST_HTTP_'+str(e.code)
+              except Exception:
+                  return 'LIST_NETWORK_ERROR'
               payload = dict(model='deepseek-v4.1-flash-1214-free',max_tokens=128,
                              messages=[dict(role='user',content='Reply with OK only.')])
               try:
@@ -41,12 +51,12 @@ jobs:
                       choice=json.load(resp)['choices'][0]
                   return 'PASS' if (choice['message'].get('content') or '').strip() else 'EMPTY_OUTPUT'
               except urllib.error.HTTPError as e:
-                  return 'HTTP_'+str(e.code)
+                  return 'CALL_HTTP_'+str(e.code)+' '+e.read(300).decode('utf8','replace').replace(key,'<key>').replace('\n',' ')
               except Exception:
                   return 'NETWORK_OR_RESPONSE_ERROR'
-          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
               statuses=dict(zip(keys,pool.map(check,keys)))
           for name,status in statuses.items():
-              print(name,status)
+              print('KEY',name,status)
           sys.exit(int(any(v!='PASS' for v in statuses.values())))
           PY

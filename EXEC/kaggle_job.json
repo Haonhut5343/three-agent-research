@@ -1,12 +1,10 @@
 {
-  "note": "Read published training scripts of generative models",
+  "note": "status 2026-12-25T18:37",
   "jobs": [
     {
-      "mode": "public",
-      "scripts": [
-        "jinusun/s6e12-generative-field-token-oof",
-        "vedant26s/s6e12-gpt2-fixed-order-oof",
-        "sametsssx/s6e12-oof-bank-glmboost-token-te"
+      "mode": "status",
+      "slugs": [
+        "x60b5-s6e12"
       ]
     }
   ]

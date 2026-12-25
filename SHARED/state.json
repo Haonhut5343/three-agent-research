@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T06:15Z",
+  "updated_utc": "2026-12-25T07:00Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1386,7 +1386,7 @@
     {
       "id": "X-37",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "ready",
+      "status": "paused",
       "requires": [],
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
@@ -1396,7 +1396,7 @@
       "code": "EXEC/kernels/x37.py",
       "what": "Attention network on the encodings, corrects the X-23 start",
       "estimate": "30 to 60 min, not measured. Cap 5 CU",
-      "note": "Lower priority than X-40, X-41 and X-42."
+      "note": "D-028: GPU and CPU time goes to X-55 and the stack first"
     },
     {
       "id": "P-01",
@@ -1535,7 +1535,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "paused",
       "requires": [
         "X-50"
       ],
@@ -1546,14 +1546,15 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
-      ]
+      ],
+      "note": "D-028: GPU and CPU time goes to X-55 and the stack first"
     },
     {
       "id": "X-43",
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "paused",
       "requires": [
         "X-46",
         "X-45"
@@ -1564,7 +1565,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Low GPU priority."
+      "note": "D-028: GPU and CPU time goes to X-55 and the stack first"
     },
     {
       "id": "P-03",
@@ -1605,7 +1606,7 @@
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "paused",
       "requires": [
         "X-44"
       ],
@@ -1615,14 +1616,15 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
-      ]
+      ],
+      "note": "D-028: GPU and CPU time goes to X-55 and the stack first"
     },
     {
       "id": "X-53",
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-44"
       ],
@@ -1633,14 +1635,14 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
       ],
-      "note": "Evidence from X-44, which finished first"
+      "result": "Family PASS +0.000236, OOF 0.836494, Spearman 0.9956, 25.9 min. Second-degree logistic model on X-44 evidence."
     },
     {
       "id": "X-54",
       "owner": "D5, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "paused",
       "requires": [
         "X-44"
       ],
@@ -1650,7 +1652,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x44-s6e12"
-      ]
+      ],
+      "note": "D-028: GPU and CPU time goes to X-55 and the stack first"
     },
     {
       "id": "P-04",
@@ -1667,6 +1670,20 @@
       "extra_input": [
         "mytivi268/s6e12-private-bank"
       ]
+    },
+    {
+      "id": "X-55",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4 x2",
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/x55.py",
+      "what": "Generative transformer: all rows, 4 seeds, random orders, two cards in parallel",
+      "estimate": "5 h, scaled from X-46",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ],
   "x03_design": {
@@ -1676,8 +1693,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "P-04: which ridge strength keeps the gain with a healthy spread ratio? That file takes one of the 2 gated uploads.",
-    "X-46 then X-50."
+    "P-04: healthy ridge strength of the public stack, then upload.",
+    "X-55: does the seed ensemble reach 0.8365 to 0.837? Then second level and stack again."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

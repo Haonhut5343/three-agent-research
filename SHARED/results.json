@@ -1753,6 +1753,27 @@
         "X-28 plus evidence of X-44 (X-28 alone 0.835931)."
       ],
       "source": "ANTIGRAVITY/experiments/X-51/x51_mlp_evidence_result.json"
+    },
+    {
+      "id": "X-53",
+      "what": "X-53",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836494,
+        "ref_plus_model": 0.836767,
+        "spearman_with_ref": 0.9956,
+        "against_ref": {
+          "delta": 0.000236,
+          "lower95": 0.000202,
+          "upper95": 0.00027,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Second-degree logistic model on X-44 evidence."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-53/x53_evidence_poly2_result.json"
     }
   ],
   "submissions": [

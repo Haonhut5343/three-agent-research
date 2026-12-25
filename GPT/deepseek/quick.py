@@ -44,9 +44,9 @@ def request(key, text, url=URL, model=MODEL):
                     break  # limit probably not accepted, try the next one
                 why = e.read(600).decode("utf8", "replace").replace(key, "<key>").replace("\n", " ")
                 wait = {k: v for k, v in e.headers.items() if k.lower() == "retry-after" or "ratelimit" in k.lower()}
-                if attempt in (0, TRIES - 1) or e.code != 429:
+                if attempt in (0, TRIES - 1) or e.code not in (429, 529):
                     print(f"  HTTP {e.code} at limit {limit}, attempt {attempt + 1}: {why} {wait}", flush=True)
-                if e.code not in (429, 500, 502, 503, 504) or attempt == TRIES - 1:
+                if e.code not in (429, 500, 502, 503, 504, 529) or attempt == TRIES - 1:
                     raise ValueError(f"HTTP {e.code}") from None
             except OSError as e:
                 if attempt == TRIES - 1:

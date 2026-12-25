@@ -16,5 +16,6 @@
       ],
       "ask": "Propose one model family that is NOT a tree ensemble, NOT target encoding plus network, and NOT an autoregressive transformer, and whose errors should differ from all of them on this data while its own AUC stays above 0.8355. Use the fact that the rows come from a tabular generator. Write it as x59.py with the interface of x51.py or x57.py (NAME, PIP, FAST sizes, fit_predict, same signature and return value). Budget: 2 Tesla T4, at most 5 hours for 5 folds. Answer: at most 12 lines of reasons, then the full file in one Python code block."
     }
-  }
+  },
+  "round": "glm-1b"
 }

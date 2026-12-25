@@ -1,0 +1,38 @@
+name: Key models
+on:
+  push:
+    paths: ['.github/workflows/key-models.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: List the models of two keys without printing values
+        env:
+          REF: ${{ secrets.FLYROUTER_KEY_1 }}
+          GLM54: ${{ secrets.GLM54 }}
+          QWEN: ${{ secrets.QWEN }}
+        run: |
+          python3 -I - <<'PY'
+          # A key goes to FlyRouter only when it has the same form as the known FlyRouter key. No model is called.
+          import json, os, urllib.request, urllib.error
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a): return None
+          ref = os.environ['REF'].strip()
+          for n in ('GLM54', 'QWEN'):
+              k = os.environ.get(n, '').strip()
+              if not k: print('KEY', n, 'MISSING'); continue
+              same = len(k) == len(ref) and k[:3] == ref[:3] and ('-' in k[3:]) == ('-' in ref[3:])
+              print('KEY', n, 'same form as FlyRouter:', same, 'length', len(k), 'against', len(ref), 'same value as key 1:', k == ref)
+              if not same: continue
+              try:
+                  q = urllib.request.Request('https://api.flyrouter.ai/v1/models', headers={'Authorization': 'Bearer ' + k})
+                  with urllib.request.build_opener(NoRedirect).open(q, timeout=40) as r:
+                      ids = sorted(str(m.get('id')) for m in json.load(r).get('data', []))
+                  print('KEY', n, 'models', len(ids), ' '.join(ids)[:1500])
+              except urllib.error.HTTPError as e: print('KEY', n, 'HTTP', e.code)
+              except Exception as e: print('KEY', n, type(e).__name__)
+          PY

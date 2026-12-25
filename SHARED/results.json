@@ -1774,6 +1774,67 @@
         "Second-degree logistic model on X-44 evidence."
       ],
       "source": "ANTIGRAVITY/experiments/X-53/x53_evidence_poly2_result.json"
+    },
+    {
+      "id": "P-04",
+      "what": "Leak and stability check of the public stack",
+      "status": "completed",
+      "metrics": {
+        "path": [
+          {
+            "lam": 0.1,
+            "auc": 0.837396,
+            "sum_abs": 1.62,
+            "ratio_correction": 0.8621
+          },
+          {
+            "lam": 0.03,
+            "auc": 0.837564,
+            "sum_abs": 1.91,
+            "ratio_correction": 0.9012
+          },
+          {
+            "lam": 0.01,
+            "auc": 0.837701,
+            "sum_abs": 2.63,
+            "ratio_correction": 0.9225
+          },
+          {
+            "lam": 0.003,
+            "auc": 0.837832,
+            "sum_abs": 4.57,
+            "ratio_correction": 0.9231
+          },
+          {
+            "lam": 0.001,
+            "auc": 0.837942,
+            "sum_abs": 8.26,
+            "ratio_correction": 0.9048
+          },
+          {
+            "lam": 0.0003,
+            "auc": 0.838027,
+            "sum_abs": 15.77,
+            "ratio_correction": 0.8709
+          },
+          {
+            "lam": 0.0001,
+            "auc": 0.838064,
+            "sum_abs": 26.1,
+            "ratio_correction": 0.8402
+          },
+          {
+            "lam": 1e-05,
+            "auc": 0.838112,
+            "sum_abs": 55.29,
+            "ratio_correction": 0.794
+          }
+        ]
+      },
+      "reading": [
+        "Healthy at ridge 0.003: OOF 0.837832, weights sum 4.6, spread ratio of the correction 0.92 (own stack, proven on the public part, 0.82), gain on 5 of 5 folds and from many sources. The last 0.0003 at weaker ridge come with weights of 8 to 55, a falling ratio, and lean on amanatar, whose single models are weak (0.836041), so they are not used"
+      ],
+      "source": "ANTIGRAVITY/experiments/P-04/p04_result.json"
     }
   ],
   "submissions": [

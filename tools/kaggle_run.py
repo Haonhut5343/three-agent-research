@@ -5,6 +5,7 @@
 {"mode": "collect", "slug"}                                                                   status, result JSON or log tail
 {"mode": "inventory"}                                                                         own kernels, private bank, submissions
 {"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
+{"mode": "public", "search": ["gentf"], "pull": ["user/notebook"]}                             lists public notebooks of the competition, prints source code for reading
 Only the account mytivi268. Predictions stay on Kaggle and on the short-lived runner, they are never printed or committed.
 """
 import csv, datetime as dt, hashlib, io, json, math, pathlib, re, subprocess, sys, tempfile, time
@@ -23,6 +24,25 @@ def kaggle(*a):
 def status(k):
     rc, s = kaggle("kernels", "status", k)
     return s.splitlines()[-1][:300] if s else f"rc={rc}"
+
+
+def public(j):
+    """Public notebooks: list by search word, or print the code of named ones. For reading only, nothing is stored."""
+    for w in j.get("search", []):
+        rc, t = kaggle("kernels", "list", "--competition", COMP, "-s", w, "--sort-by", "voteCount", "--page-size", "20", "-v")
+        print("PUBLIC", w, rc, "\n" + "\n".join("  " + x[:200] for x in t.splitlines()), flush=True)
+    for ref in j.get("pull", []):
+        assert re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref), "bad notebook name"
+        with tempfile.TemporaryDirectory() as d:
+            rc, t = kaggle("kernels", "pull", ref, "-p", d)
+            for f in sorted(pathlib.Path(d).iterdir()):
+                c = f.read_text(encoding="utf8", errors="replace")
+                if f.suffix == ".ipynb":
+                    c = "\n\n".join("# --- cell\n" + "".join(q["source"]) for q in json.loads(c)["cells"] if q["cell_type"] in ("code", "markdown"))
+                print("SOURCE", ref, f.name, len(c), json.dumps(c[:60000]), flush=True)
+            if rc:
+                print("SOURCE", ref, "failed", t[-300:], flush=True)
+    return "ok"
 
 
 def metadata(j):
@@ -135,7 +155,7 @@ def main():
         print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
         return 1
     print("ACCOUNT OK", OWNER, flush=True)
-    act = dict(push=push, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
+    act = dict(push=push, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
         name = j.get("slug") or j.get("id") or ""
         try:

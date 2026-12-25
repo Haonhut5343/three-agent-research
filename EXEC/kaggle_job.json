@@ -1,10 +1,13 @@
 {
-  "note": "status 2026-12-25T18:11",
+  "note": "List public notebooks about generative models",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x60b5-s6e12"
+      "mode": "public",
+      "search": [
+        "gentf",
+        "generative",
+        "autoregressive",
+        "gpt"
       ]
     }
   ]

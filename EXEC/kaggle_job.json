@@ -1,10 +1,15 @@
 {
-  "note": "status 2026-12-25T17:11",
+  "note": "X-60 on Kaggle CPU",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x60b5-s6e12"
+      "mode": "push",
+      "slug": "x60b5-s6e12",
+      "code": "EXEC/kernels/x60b5.py",
+      "gpu": false,
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x57-s6e12"
       ]
     }
   ]

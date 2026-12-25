@@ -1,14 +1,10 @@
 {
-  "note": "X-56 bagged",
+  "note": "status 2026-12-25T11:41",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x56b5-s6e12",
-      "code": "EXEC/kernels/x56b5.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x55-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x56b5-s6e12"
       ]
     }
   ]

@@ -1517,18 +1517,18 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [
-        "X-45"
+        "X-44"
       ],
       "code": "EXEC/kernels/x50.py",
-      "what": "X-23 on top of the per-column evidence of X-45 (second level)",
+      "what": "X-23 on top of the per-column evidence of X-44 (second level)",
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
+        "mytivi268/x44-s6e12"
       ],
-      "note": "X-46 ran with a kernel that did not save the evidence yet, so the evidence comes from X-45."
+      "note": "Evidence from X-44, which finished first"
     },
     {
       "id": "B5-X-50",
@@ -1545,7 +1545,7 @@
       "estimate": "3 h",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
+        "mytivi268/x44-s6e12"
       ]
     },
     {
@@ -1587,17 +1587,18 @@
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4",
-      "status": "ready",
+      "status": "running",
       "requires": [
-        "X-45"
+        "X-44"
       ],
       "code": "EXEC/kernels/x51.py",
-      "what": "X-28 network with the per-column evidence of X-45 (second level)",
+      "what": "X-28 network with the per-column evidence of X-44 (second level)",
       "estimate": "about 10 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
-      ]
+        "mytivi268/x44-s6e12"
+      ],
+      "note": "Evidence from X-44, which finished first"
     },
     {
       "id": "X-52",
@@ -1606,14 +1607,14 @@
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
-        "X-45"
+        "X-44"
       ],
       "code": "EXEC/kernels/x52.py",
-      "what": "X-26 CatBoost with the per-column evidence of X-45 (second level)",
+      "what": "X-26 CatBoost with the per-column evidence of X-44 (second level)",
       "estimate": "10 to 20 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
+        "mytivi268/x44-s6e12"
       ]
     },
     {
@@ -1621,17 +1622,18 @@
       "owner": "D4, reviewed by Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [
-        "X-45"
+        "X-44"
       ],
       "code": "EXEC/kernels/x53.py",
-      "what": "Second-degree logistic model on the evidence of X-45",
+      "what": "Second-degree logistic model on the evidence of X-44",
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
-      ]
+        "mytivi268/x44-s6e12"
+      ],
+      "note": "Evidence from X-44, which finished first"
     },
     {
       "id": "X-54",
@@ -1640,14 +1642,14 @@
       "platform": "Kaggle GPU T4",
       "status": "ready",
       "requires": [
-        "X-45"
+        "X-44"
       ],
       "code": "EXEC/kernels/x54.py",
-      "what": "TabM with the evidence of X-45 (second level)",
+      "what": "TabM with the evidence of X-44 (second level)",
       "estimate": "20 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x45-s6e12"
+        "mytivi268/x44-s6e12"
       ]
     },
     {

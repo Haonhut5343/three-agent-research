@@ -9,7 +9,7 @@ from catboost import CatBoostClassifier, Pool
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x52_cat_evidence"
-FIELDS_FROM = ["x45_gentf_semi"]
+FIELDS_FROM = ["x44_gentf_ft"]
 PIP = []
 M_TE = 20.0
 PAIRS = [(15, 17), (13, 17), (4, 15), (10, 16)]  # engagement x performance, manager x performance, hike x engagement, overtime x balance

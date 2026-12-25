@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "e89ff5d911d4"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "0cb7304cb3ed"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
@@ -227,7 +227,7 @@ import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x54_tabm_evidence"
-FIELDS_FROM = ["x45_gentf_semi"]
+FIELDS_FROM = ["x44_gentf_ft"]
 PIP = []
 
 M_TE = 20.0

@@ -1765,26 +1765,49 @@
       ]
     },
     {
-      "id": "X-61",
+      "id": "X-63",
       "owner": "Claude",
       "runner": "Antigravity",
-      "platform": "Colab A100, or L4, or T4",
-      "status": "running",
+      "platform": "Colab A100, or L4. Not T4",
+      "status": "ready",
       "requires": [],
-      "code": "EXEC/kernels/x61.py",
-      "what": "Generative transformer with a class-difference head and one fixed column order per network, 8 networks (X-57 uses random orders)",
-      "estimate": "1.5 to 3 h on A100 or L4, not measured. Cap 25 CU, stop there",
+      "code": "EXEC/kernels/x63.py",
+      "what": "Generative transformer on integer and decimal tokens with four fixed column orders per network, 4 networks. The most important job. X-55 with whole values reached 0.836040, public models with these tokens 0.8367 to 0.8370",
+      "estimate": "1.5 to 3.5 h, not measured. Cap 25 CU, stop there",
       "extra_input": [
         "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
       ],
       "steps": [
         "git pull. Do only this item. Do not read other files.",
-        "Colab, one session: data of playground-series-s6e12 in D, x01_oof_*.csv in R. Run: python x61.py --data D --ref R --out x61_out",
-        "Every finished fold is saved in x61_out. After a disconnect start the same command again with the same folder, it resumes. Copy x61_out out of the session after every fold.",
-        "Look at the log once per finished fold, not more often.",
-        "At the end upload x61_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x61. Do not change s6e12-private-bank.",
-        "After every finished fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan while the job runs.",
-        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. Then do the next item with runner Antigravity and status ready. End the Colab session when there is none."
+        "One Colab session, A100 first choice, then L4. Same folders D (competition data) and R (x01_oof_*.csv) as for X-61. Run: python x63.py --data D --ref R --out x63_out",
+        "Every finished fold is saved in x63_out. After a disconnect start the same command again with the same folder, it resumes. Copy x63_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan.",
+        "At the end upload x63_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-63/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
+      ]
+    },
+    {
+      "id": "X-64",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab A100, or L4. Not T4",
+      "status": "ready",
+      "requires": [
+        "X-63"
+      ],
+      "code": "EXEC/kernels/x63.py",
+      "what": "Second bag of X-63, other starts and other column orders",
+      "estimate": "1.5 to 3.5 h, not measured. Cap 25 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "One Colab session, A100 first choice, then L4. Same folders D (competition data) and R (x01_oof_*.csv) as for X-61. Run: python x63.py --data D --ref R --out x63s2_out --seed 2002",
+        "Every finished fold is saved in x63s2_out. After a disconnect start the same command again with the same folder, it resumes. Copy x63s2_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan.",
+        "At the end upload x63s2_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63s2.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-64/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
       ]
     },
     {
@@ -1805,11 +1828,35 @@
       ]
     },
     {
+      "id": "X-61",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab A100, or L4, or T4",
+      "status": "paused",
+      "requires": [],
+      "code": "EXEC/kernels/x61.py",
+      "what": "Generative transformer with a class-difference head and one fixed column order per network, 8 networks (X-57 uses random orders)",
+      "estimate": "1.5 to 3 h on A100 or L4, not measured. Cap 25 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "Colab, one session: data of playground-series-s6e12 in D, x01_oof_*.csv in R. Run: python x61.py --data D --ref R --out x61_out",
+        "Every finished fold is saved in x61_out. After a disconnect start the same command again with the same folder, it resumes. Copy x61_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often.",
+        "At the end upload x61_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x61. Do not change s6e12-private-bank.",
+        "After every finished fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan while the job runs.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. Then do the next item with runner Antigravity and status ready. End the Colab session when there is none."
+      ],
+      "note": "Replaced by X-63 as first item. If it is running, stop it, keep finished folds in ANTIGRAVITY/STATUS.md, and start X-63"
+    },
+    {
       "id": "X-62",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4",
-      "status": "ready",
+      "status": "paused",
       "requires": [],
       "code": "EXEC/kernels/x62.py",
       "what": "Joint autoregressive transformer over the columns and the class, class at a random place, score = mean of three chain-rule estimates. Compare with X-55 (0.836040)",
@@ -1826,7 +1873,8 @@
         "At the end upload x62_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x62.",
         "After every finished fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan while the job runs.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-62/, set this item to completed with AUC, minutes and CU used, push. End the Colab session when no ready item is left."
-      ]
+      ],
+      "note": "Uses the old tokens. To be rewritten on the tokens of X-63 if X-63 confirms them"
     }
   ],
   "x03_design": {
@@ -1837,7 +1885,7 @@
   },
   "next_decisions": [
     "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "X-57 done: weaker alone (0.834347), adds more to REF than X-55 (+0.000248). X-60 = second level on both. X-61 (Colab, Antigravity) tests fixed orders with stronger regularisation. Then the stacks again (P-06)."
+    "X-63 (Colab) is the main job: tokens split into integer and decimal part explain the lead of the public generative models. Then X-64 (second bag), second level on their 39 evidence columns, P-06 with a cleaned public bank (no 10-fold and no label-leaking members), X-60 as before."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",
@@ -1865,6 +1913,8 @@
     "checked": "2026-12-24",
     "note": "Reported by others, not reproduced here.",
     "items": [
+      "Read on Kaggle 2026-12-26: public scores of 0.841 to 0.8451 come from files that reorder test rows with the public scores of 300 to 950 files. They fit the public 20 percent, their author expects a loss of 0.0013 to 0.0022 on the hidden 80 percent (jinusun/s6e12-generative-tf-oof-stack-lb-0-83887). Not used here.",
+      "Same source: 23 public members carry label information and 10-fold members inflate the stack, clean nested stack of 271 five-fold members 0.837753, public 0.83887. Per-token evidence with a logistic model on top: 0.836984 to 0.837211 (samets, 10 folds). GPT-2 small with one fixed order: 0.837029 (vedant26s).",
       "id-drias/employee-attrition-prediction: single GLM-start LightGBM with 6 leaves CV 0.83685, blend CV 0.83692, public 0.83849. Uses value counts over train and test, digit features, nested encodings, 4 encoded pairs.",
       "Original data set: uditjain13/employee-attrition-and-hr-analytics-2026 (named on the competition data page). One team reports +0.00014 CV from adding its rows, another reports no use for its label rates. Not used here.",
       "rizkyfd2/kaggle-employee-attrition: on 2026-12-06 the median public score was 0.83759 and the top 0.83945.",

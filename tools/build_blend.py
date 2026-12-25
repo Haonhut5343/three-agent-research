@@ -8,7 +8,7 @@ Inside "a=@b,@c" every name is replaced as well. --id and --out are added.
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "EXEC"
-FILES = ["combine.py", "compare_blends.py", "stack.py", "portfolio.py", "public/bank.py", "public/stack_bank.py"]
+FILES = ["combine.py", "compare_blends.py", "stack.py", "portfolio.py", "public/bank.py", "public/stack_bank.py", "public/robust.py"]
 BODY = '''"""Built by tools/build_blend.py. {id}: {script}"""
 import glob, os, re, subprocess, sys
 SRC = {src!r}

@@ -1,0 +1,64 @@
+"""P-04: is the gain of the public stack real on test rows? Ridge path, spread check and one-source-at-a-time stacks. Track P.
+
+python EXEC/public/robust.py --id P-04 --bank bank.npz --own <oof.csv> ... --out <folder>
+A leak or a fold artefact in public OOF files shows as (1) a gain that vanishes with a slightly stronger ridge and (2) a correction
+(stack minus own mean) whose spread on test rows differs clearly from its spread on OOF rows. ratio = sd on test / sd on OOF, near 1 is healthy.
+"""
+import argparse, collections, hashlib, json, os, sys
+import numpy as np
+import pandas as pd
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from combine import align_oof, align_test, auc
+from compare_blends import test_path
+from bank import normal_scores
+from stack_bank import fit
+
+PATH = [1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 3e-4, 1e-4, 1e-5]
+
+
+def run(Z, T, y, fold, lams, base, baset):
+    """Cross-fitted AUC for every fixed ridge strength, full-data weights on test, spread ratios."""
+    k, P, W = Z.shape[1], {l: np.empty(len(y)) for l in lams}, {}
+    for f in list(range(5)) + [None]:
+        t, w = (fold != f) if f is not None else np.ones(len(y), bool), None
+        for l in lams:  # strong to weak, warm start
+            w = fit(Z[t], y[t], l, w)
+            if f is None:
+                W[l] = w
+            else:
+                P[l][~t] = Z[~t] @ w[:k] + w[k]
+    out = []
+    for l in lams:
+        w = W[l]; a, b = Z @ w[:k], T @ w[:k]
+        s = float(a @ base / (base @ base)); da, db = a - s * base, b - s * baset
+        out.append(dict(lam=l, auc=round(auc(y, P[l]), 6), folds=[round(auc(y[fold == f], P[l][fold == f]), 5) for f in range(5)], sum_abs=round(float(np.abs(w[:k]).sum()), 2),
+                        ratio_total=round(float(b.std() / a.std()), 4), ratio_correction=round(float(db.std() / da.std()), 4), sd_correction=round(float(da.std()), 4)))
+    return out, P, W
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", required=True); ap.add_argument("--bank", required=True); ap.add_argument("--out", required=True); ap.add_argument("--own", nargs="+", required=True)
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    b = np.load(a.bank); ids, y, fold, tids = b["ids"], b["y"], b["fold"], b["test_ids"]; names = b["names"].tolist(); O, Ot = b["oof"], b["test"]
+    A = np.stack([normal_scores(align_oof(q, ids, fold, y)) for q in a.own], 1); At = np.stack([normal_scores(align_test(test_path(q), tids)) for q in a.own], 1)
+    base, baset = A.mean(1), At.mean(1)
+    res = dict(experiment=a.id, own_mean_auc=round(auc(y, base), 6), submitted=False)
+    res["own"], _, _ = run(A, At, y, fold, [1e-2, 1e-3, 1e-4, 1e-5], base, baset); print("own", json.dumps(res["own"]), flush=True)
+    src = [n.split("_")[0] for n in names]; res["sources"] = {}
+    for s, c in collections.Counter(src).most_common():
+        i = [j for j, q in enumerate(src) if q == s]
+        r, _, _ = run(np.hstack([A, O[:, i]]), np.hstack([At, Ot[:, i]]), y, fold, [1e-3, 1e-5], base, baset)
+        res["sources"][s] = dict(models=c, best_single=round(max(auc(y, O[:, j]) for j in i), 6), path=r); print(s, json.dumps(res["sources"][s]), flush=True)
+    res["all"], P, W = run(np.hstack([A, O]), np.hstack([At, Ot]), y, fold, PATH, base, baset); print("all", json.dumps(res["all"]), flush=True)
+    T, k = np.hstack([At, Ot]), A.shape[1] + O.shape[1]; res["files"] = {}
+    for l in PATH:
+        f = f"{a.out}/{a.id.lower().replace('-', '')}_{l:g}"
+        pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=1 / (1 + np.exp(-P[l])))).to_csv(f + "_oof.csv", index=False)
+        pd.DataFrame(dict(id=tids, attrition=1 / (1 + np.exp(-(T @ W[l][:k] + W[l][k]))))).to_csv(f + "_test.csv", index=False)
+        res["files"][f"{l:g}"] = hashlib.sha256(open(f + "_test.csv", "rb").read()).hexdigest()
+    json.dump(res, open(f"{a.out}/{a.id.lower().replace('-', '')}_result.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

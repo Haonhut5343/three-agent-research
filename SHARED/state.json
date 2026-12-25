@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T04:10Z",
+  "updated_utc": "2026-12-25T06:15Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1571,7 +1571,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/p03.py",
       "what": "Nested ridge stack: own 21 models, public 419, all",
@@ -1579,7 +1579,8 @@
       "extra_input": [
         "mytivi268/s6e12-private-bank"
       ],
-      "note": "Highest priority on the CPU."
+      "note": "Highest priority on the CPU.",
+      "result": "own 0.837149 (+0.000182, PASS, best independent file). public 0.838098, all 0.838059. Public variants are NOT trusted yet: sum of absolute weights 53 with large cancelling pairs from one source, ridge at the weakest edge. P-04 checks them"
     },
     {
       "id": "X-51",
@@ -1648,6 +1649,22 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x45-s6e12"
       ]
+    },
+    {
+      "id": "P-04",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "P-03"
+      ],
+      "code": "EXEC/kernels/p04.py",
+      "what": "Leak and stability check of the public stack: ridge path, spread on test against OOF, one source at a time",
+      "estimate": "1 to 1.5 h",
+      "extra_input": [
+        "mytivi268/s6e12-private-bank"
+      ]
     }
   ],
   "x03_design": {
@@ -1657,9 +1674,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "P-03: how far does the public bank lift the stack? Best variants go out as S-07 and S-08.",
-    "X-46 then X-50.",
-    "S-04, S-05, S-06 on 2026-12-25 UTC."
+    "P-04: which ridge strength keeps the gain with a healthy spread ratio? That file takes one of the 2 gated uploads.",
+    "X-46 then X-50."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

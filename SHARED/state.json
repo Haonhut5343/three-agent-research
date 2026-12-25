@@ -1770,14 +1770,14 @@
       "id": "B5-X-60",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "platform": "Kaggle GPU T4",
+      "platform": "Kaggle CPU (GPU quota of the week used up on 26 Dec 00:10 ICT)",
       "status": "running",
       "requires": [
         "X-57"
       ],
       "code": "EXEC/kernels/x60b5.py",
       "what": "X-56 with the evidence of X-55 and X-57 side by side",
-      "estimate": "35 min",
+      "estimate": "1 to 4 h on CPU, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x55-s6e12",

@@ -1,11 +1,12 @@
 {
-  "note": "status 2026-12-25T17:09",
+  "note": "X-60 on CPU",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
         "x60b5-s6e12"
-      ]
+      ],
+      "gpu": false
     }
   ]
 }

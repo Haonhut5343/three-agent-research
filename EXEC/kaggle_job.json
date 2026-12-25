@@ -1,11 +1,29 @@
 {
-  "note": "status 2026-12-25T12:13",
+  "note": "P-05, collect X-56",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x56b5-s6e12"
+      "mode": "push",
+      "slug": "p05-s6e12",
+      "code": "EXEC/kernels/p05.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-private-bank"
+      ],
+      "kernel_sources": [
+        "mytivi268/x46-s6e12",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x50-s6e12",
+        "mytivi268/x51-s6e12",
+        "mytivi268/x53-s6e12",
+        "mytivi268/x56b5-s6e12",
+        "mytivi268/x26b5f10-s6e12",
+        "mytivi268/x27b5f10-s6e12",
+        "mytivi268/x36b5-s6e12"
       ]
+    },
+    {
+      "mode": "collect",
+      "slug": "x56b5-s6e12"
     }
   ]
 }

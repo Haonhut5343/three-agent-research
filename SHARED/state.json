@@ -1709,7 +1709,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [
         "B5-X-56"
       ],

@@ -4,31 +4,27 @@ from concurrent.futures import ThreadPoolExecutor
 from run import MODEL, NoRedirect, ROOT, URL, remaining
 
 REPO = ROOT.parent.parent
-FPT_URL, FPT_MODEL = "https://token-api.fpt.ai/v1/chat/completions", "GLM-5.4"  # G1, G2: free on the FPT page on 25 Dec, no end date given
-SECRET = {"G1": "GLM54", "G2": "QWEN", "G3": "GLM_54_", "G4": "GLM_54_3", "G5": "QWEN4_35B_A3B", "G6": "QWEN4_35B_A3B_3"}
-SMALL = {"G5": "Qwen4-35B-A3B", "G6": "Qwen4-35B-A3B"}  # reviewers, also free on 25 Dec; every other G worker uses GLM-5.4
 
 
 LIMITS = (96000, 64000, 32000)  # tried in order when the service rejects a limit
 TRIES = 25  # the free service is often full (HTTP 429), so wait up to about 35 minutes
-DEADLINE, FPT_DEADLINE = 1200, 5400  # seconds for one answer; GLM-5.4 at FPT writes only about 13 characters a second
+DEADLINE = 1200  # seconds for one answer
 
 
 def request(key, text, url=URL, model=MODEL):
     """Streamed call, so long thinking does not hit a read timeout. Raises ValueError with the real reason."""
-    top = DEADLINE if url == URL else FPT_DEADLINE
     for limit in LIMITS:
         body = json.dumps(dict(model=model, max_tokens=limit, stream=True, messages=[dict(role="user", content=text)])).encode()
         for attempt in range(TRIES):
-            if url == URL and remaining() < DEADLINE:
+            if remaining() < DEADLINE:
                 raise ValueError("promotion cutoff")
             req = urllib.request.Request(url, body, {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             t0, out, thought, end = time.time(), [], 0, None
             try:
                 with urllib.request.build_opener(NoRedirect).open(req, timeout=180) as resp:
                     for raw in resp:
-                        if time.time() - t0 > top:
-                            raise ValueError(f"over {top}s, {thought} thinking characters, {len(''.join(out))} answer characters")
+                        if time.time() - t0 > DEADLINE:
+                            raise ValueError(f"over {DEADLINE}s, {thought} thinking characters, {len(''.join(out))} answer characters")
                         line = raw.decode("utf8", "replace").strip()
                         if not line.startswith("data:") or line[5:].strip() in ("", "[DONE]"):
                             continue
@@ -74,7 +70,7 @@ def main():
     if "--live" not in sys.argv:
         print({t: len(prompt(cfg, t)) for t in cfg["tasks"]})
         return 0
-    name = lambda t: SECRET.get(t[:2], "FLYROUTER_KEY_" + t[1])
+    name = lambda t: "FLYROUTER_KEY_" + t[1]
     keys = {t: os.environ.get(name(t), "").strip() for t in cfg["tasks"]}
     out = ROOT / "research"
     out.mkdir(exist_ok=True)
@@ -84,7 +80,7 @@ def main():
             print(t, "FAILED secret", name(t), "is missing", flush=True)
             return False
         try:
-            text = request(keys[t], prompt(cfg, t), *((FPT_URL, SMALL.get(t[:2], FPT_MODEL)) if t[0] == "G" else ())).strip()
+            text = request(keys[t], prompt(cfg, t)).strip()
         except Exception as e:  # one failed worker must not lose the others
             print(t, "FAILED", str(e) if type(e) is ValueError else type(e).__name__, flush=True)
             return False

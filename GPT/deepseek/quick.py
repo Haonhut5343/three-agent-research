@@ -5,7 +5,8 @@ from run import MODEL, NoRedirect, ROOT, URL, remaining
 
 REPO = ROOT.parent.parent
 FPT_URL, FPT_MODEL = "https://token-api.fpt.ai/v1/chat/completions", "GLM-5.4"  # G1, G2: free on the FPT page on 25 Dec, no end date given
-SECRET = {"G1": "GLM54", "G2": "QWEN"}
+SECRET = {"G1": "GLM54", "G2": "QWEN", "G3": "GLM_54_", "G4": "GLM_54_3", "G5": "QWEN4_35B_A3B", "G6": "QWEN4_35B_A3B_3"}
+SMALL = {"G5": "Qwen4-35B-A3B", "G6": "Qwen4-35B-A3B"}  # reviewers, also free on 25 Dec; every other G worker uses GLM-5.4
 
 
 LIMITS = (96000, 64000, 32000)  # tried in order when the service rejects a limit
@@ -76,7 +77,7 @@ def main():
             print(t, "FAILED secret", name(t), "is missing", flush=True)
             return False
         try:
-            text = request(keys[t], prompt(cfg, t), *((FPT_URL, FPT_MODEL) if t[0] == "G" else ())).strip()
+            text = request(keys[t], prompt(cfg, t), *((FPT_URL, SMALL.get(t[:2], FPT_MODEL)) if t[0] == "G" else ())).strip()
         except Exception as e:  # one failed worker must not lose the others
             print(t, "FAILED", str(e) if type(e) is ValueError else type(e).__name__, flush=True)
             return False

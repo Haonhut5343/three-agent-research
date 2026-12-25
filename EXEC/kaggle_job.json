@@ -1,13 +1,12 @@
 {
-  "note": "P-04",
+  "note": "status 2026-12-25T06:16",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "p04-s6e12",
-      "code": "EXEC/kernels/p04.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-private-bank"
+      "mode": "status",
+      "slugs": [
+        "p04-s6e12",
+        "x44-s6e12",
+        "x45-s6e12"
       ]
     }
   ]

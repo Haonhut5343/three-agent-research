@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from run import MODEL, NoRedirect, ROOT, URL, remaining
 
 REPO = ROOT.parent.parent
+FPT_URL, FPT_MODEL = "https://token-api.fpt.ai/v1/chat/completions", "GLM-5.4"  # G1, G2: free on the FPT page on 25 Dec, no end date given
+SECRET = {"G1": "GLM54", "G2": "QWEN"}
 
 
 LIMITS = (96000, 64000, 32000)  # tried in order when the service rejects a limit
@@ -11,12 +13,12 @@ TRIES = 25  # the free service is often full (HTTP 429), so wait up to about 35 
 DEADLINE = 1200  # seconds for one answer
 
 
-def request(key, text, url=URL):
+def request(key, text, url=URL, model=MODEL):
     """Streamed call, so long thinking does not hit a read timeout. Raises ValueError with the real reason."""
     for limit in LIMITS:
-        body = json.dumps(dict(model=MODEL, max_tokens=limit, stream=True, messages=[dict(role="user", content=text)])).encode()
+        body = json.dumps(dict(model=model, max_tokens=limit, stream=True, messages=[dict(role="user", content=text)])).encode()
         for attempt in range(TRIES):
-            if remaining() < DEADLINE:
+            if url == URL and remaining() < DEADLINE:
                 raise ValueError("promotion cutoff")
             req = urllib.request.Request(url, body, {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
             t0, out, thought, end = time.time(), [], 0, None
@@ -64,16 +66,17 @@ def main():
     if "--live" not in sys.argv:
         print({t: len(prompt(cfg, t)) for t in cfg["tasks"]})
         return 0
-    keys = {t: os.environ.get("FLYROUTER_KEY_" + t[1], "").strip() for t in cfg["tasks"]}
+    name = lambda t: SECRET.get(t[:2], "FLYROUTER_KEY_" + t[1])
+    keys = {t: os.environ.get(name(t), "").strip() for t in cfg["tasks"]}
     out = ROOT / "research"
     out.mkdir(exist_ok=True)
 
     def one(t):
         if not keys[t]:
-            print(t, "FAILED secret FLYROUTER_KEY_" + t[1], "is missing", flush=True)
+            print(t, "FAILED secret", name(t), "is missing", flush=True)
             return False
         try:
-            text = request(keys[t], prompt(cfg, t)).strip()
+            text = request(keys[t], prompt(cfg, t), *((FPT_URL, FPT_MODEL) if t[0] == "G" else ())).strip()
         except Exception as e:  # one failed worker must not lose the others
             print(t, "FAILED", str(e) if type(e) is ValueError else type(e).__name__, flush=True)
             return False

@@ -18,11 +18,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Ask D1 to D5
+      - name: Ask D1 to D5 (FlyRouter), G1 and G2 (GLM-5.4 at FPT)
         env:
           FLYROUTER_KEY_1: ${{ secrets.FLYROUTER_KEY_1 }}
           FLYROUTER_KEY_2: ${{ secrets.FLYROUTER_KEY_2 }}
           FLYROUTER_KEY_3: ${{ secrets.FLYROUTER_KEY_3 }}
           FLYROUTER_KEY_4: ${{ secrets.FLYROUTER_KEY_4 || secrets.FLYROUTER_KEY4 || secrets.FLYROUTER_4 || secrets.KEY_4 || secrets.KEY4 || secrets.FLYROUTER_API_KEY_4 || secrets.DEEPSEEK_KEY_4 || secrets.DEEPSEEK_API_KEY_4 || secrets.FLY_ROUTER_KEY_4 }}
           FLYROUTER_KEY_5: ${{ secrets.FLYROUTER_KEY_5 || secrets.FLYROUTER_KEY5 || secrets.FLYROUTER_5 || secrets.KEY_5 || secrets.KEY5 || secrets.FLYROUTER_API_KEY_5 || secrets.DEEPSEEK_KEY_5 || secrets.DEEPSEEK_API_KEY_5 || secrets.FLY_ROUTER_KEY_5 }}
+          GLM54: ${{ secrets.GLM54 }}
+          QWEN: ${{ secrets.QWEN }}
         run: python3 -u GPT/deepseek/quick.py --live

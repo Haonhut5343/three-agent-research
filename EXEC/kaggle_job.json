@@ -1,14 +1,10 @@
 {
-  "note": "Read public notebooks with 0.845",
+  "note": "Read the public generative transformer notebook",
   "jobs": [
     {
       "mode": "public",
       "pull": [
-        "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-84505",
-        "realvisheshbhardawaj/s6e12-0-84471-six-ways-to-blend-predictions",
-        "kalidenaiarys/s6e12-wide-oof-residual-fusion-0-84498",
-        "leoprovorov/s6e12-the-0-00001-race-measured",
-        "katsudonchan/road-to-10th-0-84505-s6e12-public-lab"
+        "jinusun/s6e12-generative-tf-oof-stack-lb-0-83887"
       ]
     }
   ]

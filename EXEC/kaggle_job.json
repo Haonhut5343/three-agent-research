@@ -1,28 +1,12 @@
 {
-  "note": "X-45 with evidence, X-44",
+  "note": "status 2026-12-25T04:07",
   "jobs": [
-    {
-      "mode": "push",
-      "slug": "x45-s6e12",
-      "code": "EXEC/kernels/x45.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x44-s6e12",
-      "code": "EXEC/kernels/x44.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
     {
       "mode": "status",
       "slugs": [
-        "p03-s6e12"
+        "p03-s6e12",
+        "x44-s6e12",
+        "x45-s6e12"
       ]
     }
   ]

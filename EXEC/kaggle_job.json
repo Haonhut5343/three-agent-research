@@ -1,13 +1,9 @@
 {
-  "note": "status 2026-12-25T07:09",
+  "note": "collect p04-s6e12",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "p04-s6e12",
-        "x45-s6e12",
-        "x55-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "p04-s6e12"
     }
   ]
 }

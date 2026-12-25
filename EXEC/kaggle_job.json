@@ -1,13 +1,12 @@
 {
-  "note": "X-55",
+  "note": "status 2026-12-25T07:09",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x55-s6e12",
-      "code": "EXEC/kernels/x55.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "p04-s6e12",
+        "x45-s6e12",
+        "x55-s6e12"
       ]
     }
   ]

@@ -39,6 +39,8 @@ def run(Z, T, y, fold, lams, base, baset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", required=True); ap.add_argument("--bank", required=True); ap.add_argument("--out", required=True); ap.add_argument("--own", nargs="+", required=True)
+    ap.add_argument("--scales", type=float, nargs="+", default=[1.0], help="factor on the public columns, below 1 means a stronger ridge on them")
+    ap.add_argument("--path", type=float, nargs="+", default=PATH); ap.add_argument("--skip-sources", action="store_true")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     b = np.load(a.bank); ids, y, fold, tids = b["ids"], b["y"], b["fold"], b["test_ids"]; names = b["names"].tolist(); O, Ot = b["oof"], b["test"]
     A = np.stack([normal_scores(align_oof(q, ids, fold, y)) for q in a.own], 1); At = np.stack([normal_scores(align_test(test_path(q), tids)) for q in a.own], 1)
@@ -46,17 +48,19 @@ def main():
     res = dict(experiment=a.id, own_mean_auc=round(auc(y, base), 6), submitted=False)
     res["own"], _, _ = run(A, At, y, fold, [1e-2, 1e-3, 1e-4, 1e-5], base, baset); print("own", json.dumps(res["own"]), flush=True)
     src = [n.split("_")[0] for n in names]; res["sources"] = {}
-    for s, c in collections.Counter(src).most_common():
+    for s, c in ([] if a.skip_sources else collections.Counter(src).most_common()):
         i = [j for j, q in enumerate(src) if q == s]
         r, _, _ = run(np.hstack([A, O[:, i]]), np.hstack([At, Ot[:, i]]), y, fold, [1e-3, 1e-5], base, baset)
         res["sources"][s] = dict(models=c, best_single=round(max(auc(y, O[:, j]) for j in i), 6), path=r); print(s, json.dumps(res["sources"][s]), flush=True)
-    res["all"], P, W = run(np.hstack([A, O]), np.hstack([At, Ot]), y, fold, PATH, base, baset); print("all", json.dumps(res["all"]), flush=True)
-    T, k = np.hstack([At, Ot]), A.shape[1] + O.shape[1]; res["files"] = {}
-    for l in PATH:
-        f = f"{a.out}/{a.id.lower().replace('-', '')}_{l:g}"
-        pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=1 / (1 + np.exp(-P[l])))).to_csv(f + "_oof.csv", index=False)
-        pd.DataFrame(dict(id=tids, attrition=1 / (1 + np.exp(-(T @ W[l][:k] + W[l][k]))))).to_csv(f + "_test.csv", index=False)
-        res["files"][f"{l:g}"] = hashlib.sha256(open(f + "_test.csv", "rb").read()).hexdigest()
+    res["files"], k = {}, A.shape[1] + O.shape[1]
+    for c in a.scales:
+        key, T = "all" if c == 1 else f"all_x{c:g}", np.hstack([At, Ot * np.float32(c)])
+        res[key], P, W = run(np.hstack([A, O * np.float32(c)]), T, y, fold, a.path, base, baset); print(key, json.dumps(res[key]), flush=True)
+        for l in a.path:
+            tag = f"{l:g}" if c == 1 else f"x{c:g}_{l:g}"; f = f"{a.out}/{a.id.lower().replace('-', '')}_{tag}"
+            pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=1 / (1 + np.exp(-P[l])))).to_csv(f + "_oof.csv", index=False)
+            pd.DataFrame(dict(id=tids, attrition=1 / (1 + np.exp(-(T @ W[l][:k] + W[l][k]))))).to_csv(f + "_test.csv", index=False)
+            res["files"][tag] = hashlib.sha256(open(f + "_test.csv", "rb").read()).hexdigest()
     json.dump(res, open(f"{a.out}/{a.id.lower().replace('-', '')}_result.json", "w"), indent=1)
 
 

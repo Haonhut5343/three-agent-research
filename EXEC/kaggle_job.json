@@ -1,9 +1,15 @@
 {
-  "note": "collect x55-s6e12 25 18:27",
+  "note": "X-56 bagged",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x55-s6e12"
+      "mode": "push",
+      "slug": "x56b5-s6e12",
+      "code": "EXEC/kernels/x56b5.py",
+      "gpu": true,
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x55-s6e12"
+      ]
     }
   ]
 }

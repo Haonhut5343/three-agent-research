@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T07:12Z",
+  "updated_utc": "2026-12-25T11:45Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1677,13 +1677,56 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 x2",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x55.py",
       "what": "Generative transformer: all rows, 4 seeds, random orders, two cards in parallel",
       "estimate": "5 h, scaled from X-46",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
+      ],
+      "result": "Family PASS +0.000218, OOF 0.83604, Spearman 0.9944, 268.9 min. 4 seeds, all rows, random orders (X-46 with one seed 0.835662)."
+    },
+    {
+      "id": "B5-X-56",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4",
+      "status": "running",
+      "requires": [
+        "X-55"
+      ],
+      "code": "EXEC/kernels/x56b5.py",
+      "what": "X-51 network with the evidence of X-55, 5 inner splits",
+      "estimate": "35 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/x55-s6e12"
+      ]
+    },
+    {
+      "id": "P-05",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "ready",
+      "requires": [
+        "B5-X-56"
+      ],
+      "code": "EXEC/kernels/p05.py",
+      "what": "Track P stack with 27 own models, plus a variant with a stronger ridge on the public columns",
+      "estimate": "40 to 60 min",
+      "extra_input": [
+        "mytivi268/s6e12-private-bank",
+        "mytivi268/x46-s6e12",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x50-s6e12",
+        "mytivi268/x51-s6e12",
+        "mytivi268/x53-s6e12",
+        "mytivi268/x56b5-s6e12",
+        "mytivi268/x26b5f10-s6e12",
+        "mytivi268/x27b5f10-s6e12",
+        "mytivi268/x36b5-s6e12"
       ]
     }
   ],

@@ -1856,6 +1856,27 @@
         "X-46 plus unlabelled rows (X-46 0.835662)."
       ],
       "source": "ANTIGRAVITY/experiments/X-45/x45_gentf_semi_result.json"
+    },
+    {
+      "id": "X-55",
+      "what": "X-55",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.83604,
+        "ref_plus_model": 0.836749,
+        "spearman_with_ref": 0.9944,
+        "against_ref": {
+          "delta": 0.000218,
+          "lower95": 0.000179,
+          "upper95": 0.000257,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "4 seeds, all rows, random orders (X-46 with one seed 0.835662)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-55/x55_gentf_4seeds_result.json"
     }
   ],
   "submissions": [

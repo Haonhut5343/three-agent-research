@@ -1777,13 +1777,13 @@
     },
     {
       "id": "X-61",
-      "owner": "GLM-5.4 (G4), reviewed by Claude",
+      "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU",
       "status": "design",
       "requires": [],
       "code": "EXEC/kernels/x61.py",
-      "what": "X-57 with one fixed column order per seed"
+      "what": "X-57 with one fixed column order per seed. Written only if X-57 does not beat X-55"
     }
   ],
   "x03_design": {

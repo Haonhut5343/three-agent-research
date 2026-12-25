@@ -32,7 +32,10 @@ def request(key, text, url=URL, model=MODEL):
                         line = raw.decode("utf8", "replace").strip()
                         if not line.startswith("data:") or line[5:].strip() in ("", "[DONE]"):
                             continue
-                        for c in json.loads(line[5:]).get("choices", []):
+                        part = json.loads(line[5:])
+                        if part.get("error"):
+                            print("  stream error", str(part["error"]).replace(key, "<key>")[:300], flush=True)
+                        for c in part.get("choices", []):
                             d = c.get("delta") or {}
                             thought += len(d.get("reasoning_content") or d.get("reasoning") or "")
                             out.append(d.get("content") or "")
@@ -40,6 +43,9 @@ def request(key, text, url=URL, model=MODEL):
                 if end == "stop":
                     print(f"  limit {limit}, {round(time.time() - t0)}s, {thought} thinking characters", flush=True)
                     return "".join(out)
+                if end is None and attempt < TRIES - 1:  # the service closed the stream before the answer was complete
+                    print(f"  stream closed after {round(time.time() - t0)}s, {thought} thinking characters, {len(''.join(out))} answer characters, attempt {attempt + 1}", flush=True)
+                    raise ConnectionError
                 raise ValueError(f"finish_reason={end} at limit {limit}, {thought} thinking characters, {len(''.join(out))} answer characters")
             except urllib.error.HTTPError as e:
                 if e.code in (400, 413, 422):

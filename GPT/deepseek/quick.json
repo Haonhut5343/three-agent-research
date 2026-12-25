@@ -21,19 +21,7 @@
         "EXEC/models/x56.py"
       ],
       "ask": "x56 is the best own neural network (0.836782): a second-level network on encodings plus the per-column evidence of a generative transformer. Write x60.py, a complete replacement with the same interface and the same FIELDS_FROM mechanism, that should reach at least 0.8370. Change how the evidence and the encodings are combined and how variance is reduced, not only sizes. Budget: 1 Tesla T4, 5 folds times 5 inner splits, at most 3 hours. Answer: at most 10 lines of reasons, then the full file in one Python code block."
-    },
-    "G4": {
-      "files": [
-        "EXEC/models/x57.py"
-      ],
-      "ask": "Write x61.py: the model of x57, but every seed is trained and scored on ONE fixed column order (natural, reversed, sorted by strength of the marginal class signal ascending, the same descending), so each network specialises, and the scores are averaged over the four orders. A network with one fixed order overfitted from epoch 7 on in an earlier test, so choose epochs, dropout, weight decay and averaging of weights to prevent that without an inner holdout. Keep the interface, the token code and the class-difference head unchanged. Budget: 2 Tesla T4, 5 folds, at most 6 hours. Answer: at most 8 lines of reasons, then the full file in one Python code block."
-    },
-    "G5": {
-      "files": [
-        "EXEC/models/x57.py"
-      ],
-      "ask": "Review this file as a strict tester. Look only for real errors: label leakage from the scored rows, wrong sign of the log-likelihood ratio, wrong shapes, wrong column order handling, numerical problems with float16, threads that share state. For each finding give the function, the line of code, and a concrete input that fails. At most 12 lines. If there is no error, answer NO ERROR FOUND."
     }
   },
-  "round": "glm-3"
+  "round": "glm-4"
 }

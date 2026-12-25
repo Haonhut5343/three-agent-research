@@ -1,11 +1,9 @@
 {
-  "note": "status 2026-12-25T12:45",
+  "note": "collect p05-s6e12 25 19:46",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "p05-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "p05-s6e12"
     }
   ]
 }

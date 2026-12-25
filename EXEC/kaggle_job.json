@@ -1,5 +1,5 @@
 {
-  "note": "first live run",
+  "note": "2026-12-25 11:02 ICT, token present as KAGGLE1",
   "jobs": [
     {
       "mode": "inventory"
@@ -9,7 +9,10 @@
       "slugs": [
         "x46-s6e12",
         "x26b5f10-s6e12",
-        "x27b5f10-s6e12"
+        "x27b5f10-s6e12",
+        "x45-s6e12",
+        "x44-s6e12",
+        "p03-s6e12"
       ]
     },
     {

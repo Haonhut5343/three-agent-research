@@ -119,6 +119,11 @@ def submit(j):
 
 def main():
     bad = 0
+    anchor = status(ANCHOR)  # a private kernel, so only its owner can read it
+    if not re.search("complete", anchor, re.I):
+        print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
+        return 1
+    print("ACCOUNT OK", OWNER, flush=True)
     act = dict(push=push, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
         name = j.get("slug") or j.get("id") or ""

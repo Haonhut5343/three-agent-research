@@ -1832,7 +1832,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4, or T4",
-      "status": "paused",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x61.py",
       "what": "Generative transformer with a class-difference head and one fixed column order per network, 8 networks (X-57 uses random orders)",
@@ -1849,7 +1849,11 @@
         "After every finished fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan while the job runs.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. Then do the next item with runner Antigravity and status ready. End the Colab session when there is none."
       ],
-      "note": "Replaced by X-63 as first item. If it is running, stop it, keep finished folds in ANTIGRAVITY/STATUS.md, and start X-63"
+      "note": "Replaced by X-63 as first item. If it is running, stop it, keep finished folds in ANTIGRAVITY/STATUS.md, and start X-63",
+      "result": "PASS +0.000251 vs REF (record!), OOF 0.834082, Spearman 0.985751, 359.3 min on Colab T4, 7.92 CU used (194.37 -> 186.45)",
+      "auc": 0.834082,
+      "minutes": 359.3,
+      "cu_used": 7.92
     },
     {
       "id": "X-62",

@@ -1,0 +1,110 @@
+{
+ "experiment": "x61_gentf_fixed_orders",
+ "seed": 1001,
+ "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+ "oof_auc": {
+  "x61_gentf_fixed_orders": 0.834081784247864,
+  "x01_blend": 0.836531205010841,
+  "x01_lgb_raw": 0.8358233444537415,
+  "x01_lgb_te": 0.8360823649496653,
+  "x01_lgb_res": 0.8358412084009322,
+  "ref_plus_model": 0.8367819023229981
+ },
+ "comparisons": {
+  "ref_plus_model-ref": {
+   "delta": 0.0002506973121570999,
+   "mean_fold_delta": 0.00025157607955397234,
+   "lower95": 0.00018691625887466302,
+   "upper95": 0.0003144783654395368,
+   "fold_deltas": [
+    0.00026724250171605846,
+    0.00022848876987757727,
+    0.00022773007752019403,
+    0.0002886952619259864,
+    0.00024572378673004547
+   ],
+   "folds_up": 5,
+   "verdict": "PASS"
+  },
+  "x61_gentf_fixed_orders-lgb_te": {
+   "delta": -0.0020005807018012023,
+   "mean_fold_delta": -0.002000593285052532,
+   "lower95": -0.002271110740897764,
+   "upper95": -0.0017300506627046406,
+   "fold_deltas": [
+    -0.0019487288611337306,
+    -0.0020862162329501333,
+    -0.0021572605940164413,
+    -0.0017148921005212259,
+    -0.0020958686366411294
+   ],
+   "folds_up": 0,
+   "verdict": "REJECT"
+  }
+ },
+ "spearman_with_ref": 0.9857510105487891,
+ "folds": [
+  {
+   "fold": 0,
+   "auc": 0.834112,
+   "sec": 4255.6,
+   "info": {
+    "tokens": 28,
+    "orders": 4,
+    "seeds": 8,
+    "devices": 1,
+    "rows": 559751
+   }
+  },
+  {
+   "fold": 1,
+   "auc": 0.83442,
+   "sec": 4249.5,
+   "info": {
+    "tokens": 28,
+    "orders": 4,
+    "seeds": 8,
+    "devices": 1,
+    "rows": 559751
+   }
+  },
+  {
+   "fold": 2,
+   "auc": 0.833074,
+   "sec": 4247.9,
+   "info": {
+    "tokens": 28,
+    "orders": 4,
+    "seeds": 8,
+    "devices": 1,
+    "rows": 559751
+   }
+  },
+  {
+   "fold": 3,
+   "auc": 0.835007,
+   "sec": 4367.8,
+   "info": {
+    "tokens": 28,
+    "orders": 4,
+    "seeds": 8,
+    "devices": 1,
+    "rows": 559751
+   }
+  },
+  {
+   "fold": 4,
+   "auc": 0.833817,
+   "sec": 4411.3,
+   "info": {
+    "tokens": 28,
+    "orders": 4,
+    "seeds": 8,
+    "devices": 1,
+    "rows": 559752
+   }
+  }
+ ],
+ "submitted": false,
+ "minutes": 359.3
+}

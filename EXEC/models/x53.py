@@ -6,7 +6,7 @@ Draft by D4 (round 123), reviewed by Claude, unchanged.
 import numpy as np
 
 NAME = "x53_evidence_poly2"
-FIELDS_FROM = ["x46_gentf_random"]
+FIELDS_FROM = ["x45_gentf_semi"]
 PIP = []
 TRANSDUCTIVE = True
 

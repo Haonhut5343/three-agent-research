@@ -7,7 +7,7 @@ import lightgbm as lgb
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x50_field_evidence"
-FIELDS_FROM = ["x46_gentf_random"]
+FIELDS_FROM = ["x45_gentf_semi"]
 PIP = []
 TRANSDUCTIVE = True  # value counts use all rows, never labels
 M_TE = 20.0

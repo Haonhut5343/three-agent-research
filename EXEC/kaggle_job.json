@@ -1,44 +1,29 @@
 {
-  "note": "uploads S-04 to S-06, collect three kernels",
+  "note": "X-45 with evidence, X-44",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-04",
-      "dataset": "mytivi268/s6e12-private-bank",
-      "file": "v10_test.csv",
-      "sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f",
-      "message": "13-model bagged blend, OOF 0.836966",
-      "not_before_utc": "2026-12-25T00:00Z"
+      "mode": "push",
+      "slug": "x45-s6e12",
+      "code": "EXEC/kernels/x45.py",
+      "gpu": true,
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     },
     {
-      "mode": "submit",
-      "id": "S-05",
-      "dataset": "mytivi268/s6e12-private-bank",
-      "file": "v13ridge_test.csv",
-      "sha256": "db2c1f173b982f6fc110d545095511794e27e4358e50a2411f9f98a24f120ce7",
-      "message": "ridge stack of 13 models and the generative family, OOF 0.837055",
-      "not_before_utc": "2026-12-25T00:00Z"
+      "mode": "push",
+      "slug": "x44-s6e12",
+      "code": "EXEC/kernels/x44.py",
+      "gpu": true,
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     },
     {
-      "mode": "submit",
-      "id": "S-06",
-      "dataset": "mytivi268/s6e12-private-bank",
-      "file": "p02own_test.csv",
-      "sha256": "1e1e028c351596766a2ddc1ff3085ebd8336a2bbf735ef87f5aefb9e5251d477",
-      "message": "19 own models, nested ridge stack, OOF 0.837095",
-      "not_before_utc": "2026-12-25T00:00Z"
-    },
-    {
-      "mode": "collect",
-      "slug": "x46-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x26b5f10-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x27b5f10-s6e12"
+      "mode": "status",
+      "slugs": [
+        "p03-s6e12"
+      ]
     }
   ]
 }

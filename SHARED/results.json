@@ -1569,6 +1569,101 @@
         "First independent blend above the 0.0001 rule since V-10. New reference of the independent track."
       ],
       "source": "ANTIGRAVITY/HANDOFF.json"
+    },
+    {
+      "id": "X-42",
+      "what": "X-42",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.834026,
+        "ref_plus_model": 0.836483,
+        "spearman_with_ref": 0.9884,
+        "against_ref": {
+          "delta": -4.8e-05,
+          "lower95": -0.0001,
+          "upper95": 5e-06,
+          "folds_up": 1,
+          "verdict": "REJECT"
+        }
+      },
+      "reading": [],
+      "source": "ANTIGRAVITY/experiments/X-42/x42_gengru_regularised_ft_result.json"
+    },
+    {
+      "id": "B5-X-36",
+      "what": "B5-X-36",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836296,
+        "ref_plus_model": 0.836714,
+        "spearman_with_ref": 0.9958,
+        "against_ref": {
+          "delta": 0.000183,
+          "lower95": 0.000149,
+          "upper95": 0.000217,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [],
+      "source": "ANTIGRAVITY/experiments/B5-X-36/x36_aode_glmstart_b5_result.json"
+    },
+    {
+      "id": "X-46",
+      "what": "X-46",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835662,
+        "ref_plus_model": 0.836709,
+        "spearman_with_ref": 0.9934,
+        "against_ref": {
+          "delta": 0.000178,
+          "lower95": 0.000135,
+          "upper95": 0.00022,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [],
+      "source": "ANTIGRAVITY/experiments/X-46/x46_gentf_random_result.json"
+    },
+    {
+      "id": "F10-X-26",
+      "what": "F10-X-26",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836732,
+        "ref_plus_model": 0.836792,
+        "spearman_with_ref": 0.996,
+        "against_ref": {
+          "delta": 0.000261,
+          "lower95": 0.00023,
+          "upper95": 0.000293,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [],
+      "source": "ANTIGRAVITY/experiments/F10-X-26/x26_cat_from_start_b5f10_result.json"
+    },
+    {
+      "id": "F10-X-27",
+      "what": "F10-X-27",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836762,
+        "ref_plus_model": 0.836782,
+        "spearman_with_ref": 0.9967,
+        "against_ref": {
+          "delta": 0.000251,
+          "lower95": 0.000221,
+          "upper95": 0.000281,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [],
+      "source": "ANTIGRAVITY/experiments/F10-X-27/x27_linear_from_start_b5f10_result.json"
     }
   ],
   "submissions": [

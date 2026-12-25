@@ -9,7 +9,7 @@ from torch import nn
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x51_mlp_evidence"
-FIELDS_FROM = ["x46_gentf_random"]
+FIELDS_FROM = ["x45_gentf_semi"]
 PIP = []
 TRANSDUCTIVE = True
 NETS, EPOCHS, BATCH = 4, 14, 4096

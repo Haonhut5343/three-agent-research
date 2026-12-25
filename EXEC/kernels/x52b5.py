@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "b1f31b5640a2"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "b5b670d8a0ea"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 5  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
@@ -223,7 +223,7 @@ from catboost import CatBoostClassifier, Pool
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x52_cat_evidence"
-FIELDS_FROM = ["x46_gentf_random"]
+FIELDS_FROM = ["x45_gentf_semi"]
 PIP = []
 M_TE = 20.0
 PAIRS = [(15, 17), (13, 17), (4, 15), (10, 16)]  # engagement x performance, manager x performance, hike x engagement, overtime x balance

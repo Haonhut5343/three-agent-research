@@ -1,0 +1,390 @@
+{
+  "experiment": "x26_cat_from_start_b5f10",
+  "seed": 1001,
+  "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+  "oof_auc": {
+    "x26_cat_from_start_b5f10": 0.836732390947884,
+    "x01_blend": 0.836531205010841,
+    "x01_lgb_raw": 0.8358233444537415,
+    "x01_lgb_te": 0.8360823649496653,
+    "x01_lgb_res": 0.8358412084009322,
+    "ref_plus_model": 0.8367924851619949
+  },
+  "comparisons": {
+    "ref_plus_model-ref": {
+      "delta": 0.0002612801511538976,
+      "mean_fold_delta": 0.0002608428375266758,
+      "lower95": 0.00022971902762702133,
+      "upper95": 0.00029284127468077385,
+      "fold_deltas": [
+        0.0002790251235336161,
+        0.00019847158284236333,
+        0.00029177580690564753,
+        0.00027670946837243804,
+        0.00025823220597931407
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    },
+    "x26_cat_from_start_b5f10-lgb_te": {
+      "delta": 0.0006500259982187284,
+      "mean_fold_delta": 0.0006475282182013764,
+      "lower95": 0.0005092318557036984,
+      "upper95": 0.0007908201407337584,
+      "fold_deltas": [
+        0.0007371160726077353,
+        0.00044115937651112436,
+        0.0006716963626057781,
+        0.0007720149112412367,
+        0.0006156543680410076
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    }
+  },
+  "spearman_with_ref": 0.9959851318190636,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.839362,
+      "bag_auc": [
+        0.839006,
+        0.839283,
+        0.839281,
+        0.839211,
+        0.839245
+      ],
+      "sec": 3380.0,
+      "info": [
+        {
+          "best_iteration": 2025,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2178,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2118,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2448,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2753,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 0,
+      "auc": 0.834248,
+      "bag_auc": [
+        0.834105,
+        0.834129,
+        0.834033,
+        0.834201,
+        0.83412
+      ],
+      "sec": 3061.9,
+      "info": [
+        {
+          "best_iteration": 1939,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1791,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1671,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2171,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2213,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "auc": 0.839089,
+      "bag_auc": [
+        0.838863,
+        0.838911,
+        0.839068,
+        0.838903,
+        0.839048
+      ],
+      "sec": 2952.9,
+      "info": [
+        {
+          "best_iteration": 1704,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1504,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2538,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1937,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1643,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "auc": 0.834815,
+      "bag_auc": [
+        0.834626,
+        0.834745,
+        0.834644,
+        0.834708,
+        0.834512
+      ],
+      "sec": 3252.6,
+      "info": [
+        {
+          "best_iteration": 2538,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1802,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2369,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2580,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1317,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "auc": 0.835395,
+      "bag_auc": [
+        0.835265,
+        0.835182,
+        0.835173,
+        0.835321,
+        0.835201
+      ],
+      "sec": 3196.3,
+      "info": [
+        {
+          "best_iteration": 2440,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1518,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1659,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2336,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 3003,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "auc": 0.836415,
+      "bag_auc": [
+        0.836319,
+        0.836266,
+        0.836292,
+        0.836208,
+        0.8362
+      ],
+      "sec": 3244.6,
+      "info": [
+        {
+          "best_iteration": 2546,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1696,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2771,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2085,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1573,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "auc": 0.838049,
+      "bag_auc": [
+        0.837786,
+        0.838006,
+        0.837906,
+        0.837968,
+        0.83788
+      ],
+      "sec": 3127.1,
+      "info": [
+        {
+          "best_iteration": 1933,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1908,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2555,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1536,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2094,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "auc": 0.836922,
+      "bag_auc": [
+        0.836791,
+        0.836649,
+        0.836861,
+        0.836847,
+        0.836706
+      ],
+      "sec": 3461.5,
+      "info": [
+        {
+          "best_iteration": 3044,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1343,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2721,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2256,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1975,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "auc": 0.837355,
+      "bag_auc": [
+        0.837163,
+        0.837153,
+        0.837281,
+        0.837194,
+        0.837305
+      ],
+      "sec": 2948.9,
+      "info": [
+        {
+          "best_iteration": 1610,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2088,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2109,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1985,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1461,
+          "device": "CPU"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "auc": 0.835712,
+      "bag_auc": [
+        0.835593,
+        0.835611,
+        0.835517,
+        0.835574,
+        0.835494
+      ],
+      "sec": 3070.9,
+      "info": [
+        {
+          "best_iteration": 1791,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2616,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1835,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 1312,
+          "device": "CPU"
+        },
+        {
+          "best_iteration": 2424,
+          "device": "CPU"
+        }
+      ]
+    }
+  ],
+  "submitted": false,
+  "minutes": 529.1
+}

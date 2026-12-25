@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24T17:20Z",
+  "updated_utc": "2026-12-25T04:10Z",
   "coordinator": "Claude",
   "status_values": [
     "planned",
@@ -1203,7 +1203,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x26b5f10.py",
       "what": "X-26 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1211,14 +1211,14 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+      "result": "Family PASS +0.000261, OOF 0.836732"
     },
     {
       "id": "F10-X-27",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x27b5f10.py",
       "what": "X-27 bagged, trained on 90 instead of 80 percent of the rows. Each official fold is scored in two halves",
@@ -1226,7 +1226,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Run the CPU jobs side by side, up to the Kaggle limit. Finished parts are saved."
+      "result": "Family PASS +0.000251, OOF 0.836762"
     },
     {
       "id": "F10-X-28",
@@ -1248,7 +1248,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "VM CPU",
-      "status": "ready",
+      "status": "dropped",
       "requires": [
         "F10-X-23",
         "F10-X-25",
@@ -1258,7 +1258,8 @@
       ],
       "code": "tools/build_blend.py",
       "action": "A = the five F10 models. B = the same five models in their B5 version. Use --id V-15. Commit v15_result.json to ANTIGRAVITY/experiments/V-15/. Also report the single AUC of every F10 model beside its B5 version.",
-      "note": "PASS means all members of the final blend are rebuilt with the 90 percent share."
+      "note": "PASS means all members of the final blend are rebuilt with the 90 percent share.",
+      "result": "Not needed: all five F10 models beat their B5 version (+0.00006 to +0.00014), so later stacks take the F10 files"
     },
     {
       "id": "X-38",
@@ -1325,7 +1326,7 @@
       "id": "B5-X-36",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-36"
       ],
@@ -1337,7 +1338,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Finished on Kaggle, result not collected yet"
+      "result": "Family PASS +0.000183, OOF 0.836296"
     },
     {
       "id": "V-16",
@@ -1370,7 +1371,7 @@
     {
       "id": "X-42",
       "runner": "Claude (tools/kaggle_run.py)",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
@@ -1380,7 +1381,7 @@
       "code": "EXEC/kernels/x42.py",
       "what": "X-41 with a recurrent (GRU) body",
       "estimate": "1 to 2 h, not measured",
-      "note": "Finished on Kaggle, result not collected yet"
+      "result": "Family REJECT -0.000048, OOF 0.834026"
     },
     {
       "id": "X-37",
@@ -1456,7 +1457,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x46.py",
       "what": "Generative transformer with a random column order in every batch, 32 scoring orders, fine-tuning",
@@ -1464,14 +1465,14 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Highest priority on the GPU. Two GPU jobs may run side by side."
+      "result": "Family PASS +0.000178, OOF 0.835662"
     },
     {
       "id": "X-45",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x45.py",
       "what": "X-46 plus unlabelled rows in the generative phase",
@@ -1486,7 +1487,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x44.py",
       "what": "X-34 plus discriminative fine-tuning",
@@ -1518,16 +1519,16 @@
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
-        "X-46"
+        "X-45"
       ],
       "code": "EXEC/kernels/x50.py",
-      "what": "X-23 on top of the per-column evidence of X-46 (second level)",
+      "what": "X-23 on top of the per-column evidence of X-45 (second level)",
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ],
-      "note": "Needs x46_gentf_random_fields.npz. If X-46 already ran with the old kernel, run X-45 with the new one and set FIELDS_FROM."
+      "note": "X-46 ran with a kernel that did not save the evidence yet, so the evidence comes from X-45."
     },
     {
       "id": "B5-X-50",
@@ -1544,7 +1545,7 @@
       "estimate": "3 h",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ]
     },
     {
@@ -1570,7 +1571,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/p03.py",
       "what": "Nested ridge stack: own 21 models, public 419, all",
@@ -1587,14 +1588,14 @@
       "platform": "Kaggle GPU T4",
       "status": "ready",
       "requires": [
-        "X-46"
+        "X-45"
       ],
       "code": "EXEC/kernels/x51.py",
-      "what": "X-28 network with the per-column evidence of X-46 (second level)",
+      "what": "X-28 network with the per-column evidence of X-45 (second level)",
       "estimate": "about 10 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ]
     },
     {
@@ -1604,14 +1605,14 @@
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
-        "X-46"
+        "X-45"
       ],
       "code": "EXEC/kernels/x52.py",
-      "what": "X-26 CatBoost with the per-column evidence of X-46 (second level)",
+      "what": "X-26 CatBoost with the per-column evidence of X-45 (second level)",
       "estimate": "10 to 20 min",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ]
     },
     {
@@ -1621,14 +1622,14 @@
       "platform": "Kaggle CPU",
       "status": "ready",
       "requires": [
-        "X-46"
+        "X-45"
       ],
       "code": "EXEC/kernels/x53.py",
-      "what": "Second-degree logistic model on the evidence of X-46",
+      "what": "Second-degree logistic model on the evidence of X-45",
       "estimate": "30 to 60 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ]
     },
     {
@@ -1638,14 +1639,14 @@
       "platform": "Kaggle GPU T4",
       "status": "ready",
       "requires": [
-        "X-46"
+        "X-45"
       ],
       "code": "EXEC/kernels/x54.py",
-      "what": "TabM with the evidence of X-46 (second level)",
+      "what": "TabM with the evidence of X-45 (second level)",
       "estimate": "20 min, not measured",
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
-        "mytivi268/x46-s6e12"
+        "mytivi268/x45-s6e12"
       ]
     }
   ],
@@ -1696,5 +1697,5 @@
       "YannickMagayane/kaggle-competitions: CV 0.837765, public 0.83883, rank 613 of 2528 on 2026-12-22. The Top 5 percent line (about rank 126) is therefore well above 0.8389."
     ]
   },
-  "runner_note": "D-026: Claude is the only runner. Handover in ANTIGRAVITY/HANDOFF.json, all prediction files in the private data set mytivi268/s6e12-private-bank. X-46, F10-X-26 and F10-X-27 were running at 16:14Z. Waiting for the secret KAGGLE_API_TOKEN."
+  "runner_note": "D-026: Claude is the only runner. The Kaggle token is the secret KAGGLE1. Checks are timed to the end of jobs, not every 20 minutes (owner: spend no tokens for nothing)."
 }

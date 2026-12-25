@@ -13,7 +13,7 @@ import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 
 NAME = "x54_tabm_evidence"
-FIELDS_FROM = ["x46_gentf_random"]
+FIELDS_FROM = ["x45_gentf_semi"]
 PIP = []
 
 M_TE = 20.0

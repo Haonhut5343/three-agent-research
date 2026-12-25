@@ -1,14 +1,12 @@
 {
-  "note": "S-07",
+  "note": "status 2026-12-25T07:25",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-07",
-      "slug": "p04-s6e12",
-      "file": "p04_0.003_test.csv",
-      "sha256": "f1d9bde879c20a19b6fc0e21b43d432a8623773f4a51eb4ef2772a5e37b26063",
-      "message": "own 21 plus public 419 single models, ridge 0.003, OOF 0.837832",
-      "not_before_utc": "2026-12-25T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x45-s6e12",
+        "x55-s6e12"
+      ]
     }
   ]
 }

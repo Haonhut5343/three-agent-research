@@ -94,14 +94,16 @@
     },
     {
       "id": "S-07",
-      "status": "READY",
+      "status": "DONE",
       "file": "p04_0.003_test.csv",
       "kernel": "p04-s6e12",
       "sha256": "f1d9bde879c20a19b6fc0e21b43d432a8623773f4a51eb4ef2772a5e37b26063",
       "message": "own 21 plus public 419 single models, ridge 0.003, OOF 0.837832",
       "oof_auc": 0.837832,
       "not_before_utc": "2026-12-25T00:00Z",
-      "question": "Does track P carry over to the test rows?"
+      "question": "Does track P carry over to the test rows?",
+      "public_score": 0.83888,
+      "uploaded_utc": "2026-12-25T07:12Z"
     }
   ],
   "next_candidates": [
@@ -112,7 +114,7 @@
   ],
   "upload_gate": {
     "by": "owner, 2026-12-25 11:55 ICT",
-    "applies_to": "the 2 uploads left on 2026-12-25 UTC",
-    "rule": "Upload only a file expected to beat public 0.83889: honest nested OOF of at least 0.83735 (observed offset +0.00141 to +0.00155), better than the variant own on all 5 folds, no single odd public model dominating the weights, normal spread of test predictions. Otherwise improve first."
+    "applies_to": "the 1 upload left on 2026-12-25 UTC (until 07:00 ICT 26 Dec)",
+    "rule": "Track P: public is OOF plus 0.00105 (S-07), so a file needs a healthy OOF of at least 0.83795 to beat 0.83889. Track I: OOF plus 0.00155, so at least 0.83740. Healthy means: ridge path stable, weights sum below about 10, spread ratio of the correction near 0.9, gain on 5 of 5 folds."
   }
 }

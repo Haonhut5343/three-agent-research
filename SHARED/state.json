@@ -1694,8 +1694,7 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "P-04: healthy ridge strength of the public stack, then upload.",
-    "X-55: does the seed ensemble reach 0.8365 to 0.837? Then second level and stack again."
+    "X-55 done: X-51 again on its evidence, then P-05 = stack of track P with X-55, X-46, X-50, X-51, X-53, F10-X-26, F10-X-27, B5-X-36 added. Upload only when it passes the gate."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

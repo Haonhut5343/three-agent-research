@@ -64,11 +64,22 @@ def collect(j):
     return "\n".join(out)
 
 
+def parse_submissions(s):
+    """Rows of the CSV answer. The header may start with a ref column, so begin at the header LINE, not at a column name."""
+    lines = s.splitlines()
+    start = [i for i, x in enumerate(lines) if "fileName" in x.split(",") and "description" in x.split(",")]
+    if not start:
+        assert "no submissions" in s.lower(), "unknown answer: " + s[-200:]
+        return []
+    rows = list(csv.DictReader(io.StringIO("\n".join(lines[start[0]:]))))
+    assert all(re.match(r"\d{4}-\d\d-\d\d", r["date"]) and None not in r for r in rows), "columns are shifted"
+    return rows
+
+
 def submissions():
     rc, s = kaggle("competitions", "submissions", "-c", COMP, "-v")
     assert rc == 0, s[-300:]
-    rows = list(csv.DictReader(io.StringIO(s[s.index("fileName") if "fileName" in s else 0:])))
-    return rows
+    return parse_submissions(s)
 
 
 def inventory(_):

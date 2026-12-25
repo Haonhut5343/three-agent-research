@@ -14,20 +14,27 @@ jobs:
         env:
           GLM54: ${{ secrets.GLM54 }}
           QWEN: ${{ secrets.QWEN }}
+          GLM_54_: ${{ secrets.GLM_54_ }}
+          GLM_54_3: ${{ secrets.GLM_54_3 }}
+          QWEN4_35B_A3B: ${{ secrets.QWEN4_35B_A3B }}
+          QWEN4_35B_A3B_3: ${{ secrets.QWEN4_35B_A3B_3 }}
         run: |
           python3 -I - <<'PY'
-          # GLM54 and QWEN are FPT AI Factory keys (owner, 25 Dec), so they go to the FPT address only. No model is called.
+          # All of these are FPT AI Factory keys (owner, 25 Dec), so they go to the FPT address only. No model is called.
           import json, os, urllib.request, urllib.error
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *a): return None
-          for n in ('GLM54', 'QWEN'):
+          seen = {}
+          for n in ('GLM54', 'QWEN', 'GLM_54_', 'GLM_54_3', 'QWEN4_35B_A3B', 'QWEN4_35B_A3B_3'):
               k = os.environ.get(n, '').strip()
               if not k: print('KEY', n, 'MISSING'); continue
+              if k in seen: print('KEY', n, 'same value as', seen[k]); continue
+              seen[k] = n
               try:
                   q = urllib.request.Request('https://token-api.fpt.ai/v1/models', headers={'Authorization': 'Bearer ' + k})
                   with urllib.request.build_opener(NoRedirect).open(q, timeout=40) as r:
                       ids = sorted(str(m.get('id')) for m in json.load(r).get('data', []))
-                  print('KEY', n, 'models', len(ids), ' '.join(ids)[:1500])
+                  print('KEY', n, 'models', len(ids), 'GLM-5.4' in ids, 'Qwen4-35B-A3B' in ids)
               except urllib.error.HTTPError as e: print('KEY', n, 'HTTP', e.code)
               except Exception as e: print('KEY', n, type(e).__name__)
           PY

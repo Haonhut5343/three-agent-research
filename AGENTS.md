@@ -16,7 +16,7 @@ Read other files only when a queue item points to them.
 | Agent | Role | Writes to |
 |---|---|---|
 | Claude | Coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
-| Antigravity | Colab runner (D-030). Runs queue items with `runner` Antigravity and status `ready`, follows their `steps`, nothing else. No uploads to the competition | `ANTIGRAVITY/`, its own queue items in `SHARED/state.json` |
+| Antigravity | Colab runner (D-030). Runs queue items with `runner` Antigravity and status `ready`, follows their `steps`, nothing else. Between jobs: `python tools/next_colab_job.py`, it waits without model calls. No uploads to the competition | `ANTIGRAVITY/`, its own queue items in `SHARED/state.json` |
 | D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
 | Muse | Retired 2026-12-24. Files kept as record | nothing (`CLAUDE/`) |

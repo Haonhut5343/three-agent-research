@@ -1730,6 +1730,20 @@
         "mytivi268/x36b5-s6e12"
       ],
       "result": "Six more own models and stronger second-level networks add nothing to track P: ridge 0.003 0.837833 (P-04 0.837832), 0.001 0.837943 (0.837942). Own stack 0.837183 (P-03 0.837149). Shrinking the public columns lowers OOF (0.837629 at 0.003). Best healthy file, ridge 0.001, is 0.837943 against a gate of 0.83795: gate not passed, not uploaded."
+    },
+    {
+      "id": "X-57",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4 x2",
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/x57.py",
+      "what": "X-55 with one body shared by both classes and a regularised class-difference head that starts at the additive evidence. Only this change against X-55",
+      "estimate": "4 to 5 h",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ],
   "x03_design": {
@@ -1740,7 +1754,7 @@
   },
   "next_decisions": [
     "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "Both tracks are saturated for models of the present kinds. Next: find what the public GenTFs (0.8370) do that X-55 (0.8360) does not."
+    "X-57 tests whether the noise of two separate class passes explains why X-55 (0.8360) is below the public GenTFs (about 0.8370). If it beats X-55 clearly: second level on its evidence (as X-56), then the stacks again. If not: one model per fixed column order."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

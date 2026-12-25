@@ -1,7 +1,21 @@
 {
   "context": "Kaggle playground-series-s6e12: 699689 train rows, 299867 test rows, 20 numeric and 7 categorical columns, binary target, 17.8 percent positives, metric ROC AUC. The data is synthetic, very likely sampled from a language-model-like tabular generator. The signal is close to additive. Honest 5-fold OOF AUC: shallow LightGBM on nested target encodings started from an additive logit 0.836921 (bagged), second-level network on the per-column evidence of a generative transformer 0.836782, blend of 27 own models 0.837183. The generative transformer (class-conditional autoregressive model over exact-value tokens, score = log-likelihood ratio) is the only family that adds much to the blend, but it reaches only 0.836040 (file x55.py: 4 seeds, random column orders, all rows). Other people report about 0.8370 for the same idea with 3 to 6 seeds; their design is not published, one of them mentions a reversed fixed order. X-30 with one fixed order and one seed overfitted from epoch 7 on and got 0.834003. X-34 with 8 orders 0.835691. Unlabelled test rows and discriminative fine-tuning did not help. x57.py is running now: one body for both classes plus a regularised class-difference head.",
-  "rules": "English. Think briefly, then answer. Code must run as is. Never invent scores and never claim you executed anything.",
+  "rules": "English. Think for at most 300 words, then answer. Code must run as is. Never invent scores and never claim you executed anything.",
   "tasks": {
+    "G1": {
+      "files": [
+        "EXEC/models/x55.py",
+        "EXEC/models/x57.py"
+      ],
+      "ask": "Find what most likely keeps x55 at 0.8360 instead of 0.8370. Then write x58.py, a complete replacement file with the same interface (NAME, PIP, FAST sizes, fit_predict with the same signature and return value) that fixes it. Budget: 2 Tesla T4, 5 folds, at most 8 hours in total. Change the modelling, not only the hyperparameters. Answer: at most 12 lines of reasons with the expected gain of each change, then the full file in one Python code block."
+    },
+    "G2": {
+      "files": [
+        "EXEC/models/x57.py",
+        "EXEC/models/x51.py"
+      ],
+      "ask": "Propose one model family that is NOT a tree ensemble, NOT target encoding plus network, and NOT an autoregressive transformer, and whose errors should differ from all of them on this data while its own AUC stays above 0.8355. Use the fact that the rows come from a tabular generator. Write it as x59.py with the interface of x51.py or x57.py (NAME, PIP, FAST sizes, fit_predict, same signature and return value). Budget: 2 Tesla T4, at most 5 hours for 5 folds. Answer: at most 12 lines of reasons, then the full file in one Python code block."
+    },
     "G3": {
       "files": [
         "EXEC/models/x56.py"
@@ -19,13 +33,7 @@
         "EXEC/models/x57.py"
       ],
       "ask": "Review this file as a strict tester. Look only for real errors: label leakage from the scored rows, wrong sign of the log-likelihood ratio, wrong shapes, wrong column order handling, numerical problems with float16, threads that share state. For each finding give the function, the line of code, and a concrete input that fails. At most 12 lines. If there is no error, answer NO ERROR FOUND."
-    },
-    "G6": {
-      "files": [
-        "EXEC/public/robust.py"
-      ],
-      "ask": "Review this stacking script as a strict tester. Look only for real errors that would make the out-of-fold AUC too optimistic or the test file inconsistent with the out-of-fold file: use of scored rows in fitting or standardising, choice of the ridge value on the reported score, different transforms for train and test. For each finding give the function, the line of code, and the effect. At most 12 lines. If there is no error, answer NO ERROR FOUND."
     }
   },
-  "round": "glm-2"
+  "round": "glm-3"
 }

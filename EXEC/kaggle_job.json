@@ -1,9 +1,12 @@
 {
-  "note": "collect x53-s6e12",
+  "note": "status 2026-12-25T06:51",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x53-s6e12"
+      "mode": "status",
+      "slugs": [
+        "p04-s6e12",
+        "x45-s6e12"
+      ]
     }
   ]
 }

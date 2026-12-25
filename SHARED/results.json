@@ -1690,6 +1690,27 @@
         "own 0.837149 (+0.000182, PASS, best independent file). public 0.838098, all 0.838059. Public variants are NOT trusted yet: sum of absolute weights 53 with large cancelling pairs from one source, ridge at the weakest edge. P-04 checks them"
       ],
       "source": "ANTIGRAVITY/experiments/P-03/p03_result.json"
+    },
+    {
+      "id": "X-44",
+      "what": "X-44",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.835691,
+        "ref_plus_model": 0.836695,
+        "spearman_with_ref": 0.9938,
+        "against_ref": {
+          "delta": 0.000164,
+          "lower95": 0.000122,
+          "upper95": 0.000205,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Fine-tuned X-34 (0.835691)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-44/x44_gentf_ft_result.json"
     }
   ],
   "submissions": [

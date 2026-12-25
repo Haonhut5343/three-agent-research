@@ -1487,7 +1487,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 or Colab L4 with a cap of 12 CU per job",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x44.py",
       "what": "X-34 plus discriminative fine-tuning",
@@ -1495,7 +1495,7 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu"
       ],
-      "note": "Third priority, before X-42 and X-37."
+      "result": "Family PASS +0.000164, OOF 0.835691, Spearman 0.9938, 122.6 min. Fine-tuned X-34 (0.835691)."
     },
     {
       "id": "V-19",

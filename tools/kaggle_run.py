@@ -5,7 +5,7 @@
 {"mode": "collect", "slug"}                                                                   status, result JSON or log tail
 {"mode": "inventory"}                                                                         own kernels, private bank, submissions
 {"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
-{"mode": "public", "search": ["gentf"], "pull": ["user/notebook"]}                             lists public notebooks of the competition, prints source code for reading
+{"mode": "public", "search": ["gentf"], "pull": ["user/notebook"], "scripts": ["user/dataset"]}                             lists public notebooks of the competition, prints source code for reading
 Only the account mytivi268. Predictions stay on Kaggle and on the short-lived runner, they are never printed or committed.
 """
 import csv, datetime as dt, hashlib, io, json, math, pathlib, re, subprocess, sys, tempfile, time
@@ -42,6 +42,20 @@ def public(j):
                 print("SOURCE", ref, f.name, len(c), json.dumps(c[:60000]), flush=True)
             if rc:
                 print("SOURCE", ref, "failed", t[-300:], flush=True)
+    for ref in j.get("scripts", []):  # training scripts and notes that authors publish with their data sets
+        assert re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref), "bad data set name"
+        rc, t = kaggle("datasets", "files", ref, "--page-size", "200", "-v")
+        print("FILES", ref, rc, json.dumps(t[:6000]), flush=True)
+        names = [x.split(",")[0] for x in t.splitlines()]
+        for n in [n for n in names if re.search(r"\.(py|md|txt|ipynb)$", n)][:12]:
+            with tempfile.TemporaryDirectory() as d:
+                rc, t = kaggle("datasets", "download", ref, "-f", n, "-p", d)
+                for f in pathlib.Path(d).iterdir():
+                    b = f.read_bytes()
+                    if b[:2] == b"PK":
+                        import zipfile
+                        z = zipfile.ZipFile(io.BytesIO(b)); b = z.read(z.namelist()[0])
+                    print("SOURCE", ref, n.replace(" ", "_"), len(b), json.dumps(b.decode("utf8", "replace")[:60000]), flush=True)
     return "ok"
 
 

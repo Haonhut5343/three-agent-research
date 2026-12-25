@@ -1,10 +1,12 @@
 {
-  "note": "Read the public generative transformer notebook",
+  "note": "Read published training scripts of generative models",
   "jobs": [
     {
       "mode": "public",
-      "pull": [
-        "jinusun/s6e12-generative-tf-oof-stack-lb-0-83887"
+      "scripts": [
+        "jinusun/s6e12-generative-field-token-oof",
+        "vedant26s/s6e12-gpt2-fixed-order-oof",
+        "sametsssx/s6e12-oof-bank-glmboost-token-te"
       ]
     }
   ]

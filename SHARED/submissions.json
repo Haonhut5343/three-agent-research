@@ -115,6 +115,17 @@
       "oof_auc": 0.837943,
       "not_before_utc": "2026-12-25T00:00Z",
       "question": "Withdrawn 26 Dec: 71 of its public members carry label information or use other folds (P-06)."
+    },
+    {
+      "id": "S-09",
+      "status": "READY",
+      "file": "p06_0.001_test.csv",
+      "kernel": "p06-s6e12",
+      "sha256": "edde1c08783c99d0789c6e2ee4730dbb5122e5abd630b1f45b3843be37d8d687",
+      "message": "own 30 plus cleaned public 348, ridge 0.001, OOF 0.837831",
+      "oof_auc": 0.837831,
+      "not_before_utc": "2026-12-26T00:00Z",
+      "question": "Same OOF as S-07 (0.837832), but without members that carry label information. Does more of it arrive on the test rows?"
     }
   ],
   "next_candidates": [
@@ -124,8 +135,14 @@
     "F10 rebuild of the blend"
   ],
   "upload_gate": {
-    "by": "owner, 2026-12-25 11:55 ICT",
-    "applies_to": "the 1 upload left on 2026-12-25 UTC (until 07:00 ICT 26 Dec)",
-    "rule": "Track P: public is OOF plus 0.00105 (S-07), so a file needs a healthy OOF of at least 0.83795 to beat 0.83889. Track I: OOF plus 0.00155, so at least 0.83740. Healthy means: ridge path stable, weights sum below about 10, spread ratio of the correction near 0.9, gain on 5 of 5 folds."
-  }
+    "by": "owner, 2026-12-26 11:26 ICT (D-033)",
+    "rule": "Use all 5 slots of every UTC day (07:00 to 07:00 ICT). Best healthy files first, never a file fitted to public scores, never the same file twice. Slots left at about 05:00 ICT go to the most informative or most different own file."
+  },
+  "plan_2026_12_26": [
+    "S-09 now",
+    "X-63 alone (generative model, most different strong single file)",
+    "P-07 own stack with X-63",
+    "P-07 stack with the cleaned public bank and X-63",
+    "best file after X-64 or X-67, else an equal blend of X-63 and the tree family"
+  ]
 }

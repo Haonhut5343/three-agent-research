@@ -60,21 +60,28 @@ def main():
                 for j in range(M.shape[1]):
                     M[i, j] = normal_scores(M[i, j])
         base = A.mean(1)
-    res["own"], _, _ = run(A, At, y, fold, [1e-2, 1e-3, 1e-4, 1e-5], base, baset); print("own", json.dumps(res["own"]), flush=True)
+    res["files"] = {}
+
+    def save(tag, p, t):
+        f = f"{a.out}/{a.id.lower().replace('-', '')}_{tag}"
+        pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=1 / (1 + np.exp(-p)))).to_csv(f + "_oof.csv", index=False)
+        pd.DataFrame(dict(id=tids, attrition=1 / (1 + np.exp(-t)))).to_csv(f + "_test.csv", index=False)
+        res["files"][tag] = hashlib.sha256(open(f + "_test.csv", "rb").read()).hexdigest()
+
+    res["own"], P, W = run(A, At, y, fold, [1e-2, 1e-3, 1e-4, 1e-5], base, baset); print("own", json.dumps(res["own"]), flush=True)
+    for l in (1e-3, 1e-4):
+        save(f"own_{l:g}", P[l], At @ W[l][:-1] + W[l][-1])
     src = [n.split("_")[0] for n in names]; res["sources"] = {}
     for s, c in ([] if a.skip_sources else collections.Counter(src).most_common()):
         i = [j for j, q in enumerate(src) if q == s]
         r, _, _ = run(np.hstack([A, O[:, i]]), np.hstack([At, Ot[:, i]]), y, fold, [1e-3, 1e-5], base, baset)
         res["sources"][s] = dict(models=c, best_single=round(max(auc(y, O[:, j]) for j in i), 6), path=r); print(s, json.dumps(res["sources"][s]), flush=True)
-    res["files"], k = {}, A.shape[1] + O.shape[1]
+    k = A.shape[1] + O.shape[1]
     for c in a.scales:
         key, T = "all" if c == 1 else f"all_x{c:g}", np.hstack([At, Ot * np.float32(c)])
         res[key], P, W = run(np.hstack([A, O * np.float32(c)]), T, y, fold, a.path, base, baset); print(key, json.dumps(res[key]), flush=True)
         for l in a.path:
-            tag = f"{l:g}" if c == 1 else f"x{c:g}_{l:g}"; f = f"{a.out}/{a.id.lower().replace('-', '')}_{tag}"
-            pd.DataFrame(dict(id=ids, fold=fold, y=y, p_yes=1 / (1 + np.exp(-P[l])))).to_csv(f + "_oof.csv", index=False)
-            pd.DataFrame(dict(id=tids, attrition=1 / (1 + np.exp(-(T @ W[l][:k] + W[l][k]))))).to_csv(f + "_test.csv", index=False)
-            res["files"][tag] = hashlib.sha256(open(f + "_test.csv", "rb").read()).hexdigest()
+            save(f"{l:g}" if c == 1 else f"x{c:g}_{l:g}", P[l], T @ W[l][:k] + W[l][k])
     json.dump(res, open(f"{a.out}/{a.id.lower().replace('-', '')}_result.json", "w"), indent=1)
 
 

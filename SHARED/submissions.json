@@ -118,14 +118,17 @@
     },
     {
       "id": "S-09",
-      "status": "READY",
+      "status": "DONE",
       "file": "p06_0.001_test.csv",
       "kernel": "p06-s6e12",
       "sha256": "edde1c08783c99d0789c6e2ee4730dbb5122e5abd630b1f45b3843be37d8d687",
       "message": "own 30 plus cleaned public 348, ridge 0.001, OOF 0.837831",
       "oof_auc": 0.837831,
       "not_before_utc": "2026-12-26T00:00Z",
-      "question": "Same OOF as S-07 (0.837832), but without members that carry label information. Does more of it arrive on the test rows?"
+      "question": "Same OOF as S-07 (0.837832), but without members that carry label information. Does more of it arrive on the test rows?",
+      "public_score": 0.83887,
+      "uploaded_utc": "2026-12-26T04:27Z",
+      "answer": "Public 0.83887 against 0.83888 of S-07. Cleaning did not cost anything on the test rows, the removed OOF gain was not real."
     }
   ],
   "next_candidates": [
@@ -136,7 +139,7 @@
   ],
   "upload_gate": {
     "by": "owner, 2026-12-26 11:26 ICT (D-033)",
-    "rule": "Use all 5 slots of every UTC day (07:00 to 07:00 ICT). Best healthy files first, never a file fitted to public scores, never the same file twice. Slots left at about 05:00 ICT go to the most informative or most different own file."
+    "rule": "Use all 5 slots of every UTC day (07:00 to 07:00 ICT). Best healthy files first, never a file fitted to public scores, never the same file twice. At 06:00 ICT, one hour before the reset, upload all slots that are left: the most informative or most different own file."
   },
   "plan_2026_12_26": [
     "S-09 now",

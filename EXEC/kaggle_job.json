@@ -1,28 +1,13 @@
 {
-  "note": "S-11 public 0.83881; start X-68 and X-69 on the evidence of X-63",
+  "note": "status 2026-12-26T05:32",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x68-s6e12",
-      "code": "EXEC/kernels/x68.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63"
-      ],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x69b5-s6e12",
-      "code": "EXEC/kernels/x69b5.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63"
-      ],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "x67b5-s6e12",
+        "x68-s6e12",
+        "x69b5-s6e12",
+        "x63s2-s6e12"
       ]
     }
   ]

@@ -116,3 +116,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - `private_oof/{A-002,A-004,X-01,X-04..X-14,X-16..X-28,B5-raw,B5-te,B5-res,B5-X-05,B5-X-10,B5-X-12,B5-X-18,B5-X-22..B5-X-28,V-02,V-03,V-04,V-06,V-07,V-08,V-09,V-10,V-11}/`
 - `x03_offsets/out/x03_offsets_fold_{0..4}.npz`
 - `venv_offsets/` (`scikit-learn==1.6.1`, `pandas`, `lightgbm`, `numpy`, `scipy`)
+
+- X-63 | fold 0 | AUC 0.837257 | 63.0 min | NVIDIA L4 | 183.07 CU left

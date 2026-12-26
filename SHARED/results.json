@@ -2133,6 +2133,123 @@
         "X-56 network with the evidence of X-55 and X-57 side by side (X-56 0.836782 with X-55 alone)."
       ],
       "source": "ANTIGRAVITY/experiments/B5-X-60/x60_mlp_evidence2_b5_result.json"
+    },
+    {
+      "id": "P-06",
+      "kind": "stack",
+      "track": "P",
+      "kernel": "p06-s6e12",
+      "public_models": 348,
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.83715,
+          "folds": [
+            0.83719,
+            0.83747,
+            0.83621,
+            0.8379,
+            0.83699
+          ],
+          "sum_abs": 1.59,
+          "ratio_total": 1.0011,
+          "ratio_correction": 0.9122,
+          "sd_correction": 0.0083
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837197,
+          "folds": [
+            0.83723,
+            0.83752,
+            0.83624,
+            0.83795,
+            0.83705
+          ],
+          "sum_abs": 1.82,
+          "ratio_total": 1.0011,
+          "ratio_correction": 0.8911,
+          "sd_correction": 0.0261
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.837228,
+          "folds": [
+            0.83725,
+            0.83757,
+            0.83623,
+            0.83799,
+            0.8371
+          ],
+          "sum_abs": 3.14,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.8492,
+          "sd_correction": 0.044
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837225,
+          "folds": [
+            0.83724,
+            0.83759,
+            0.83621,
+            0.83799,
+            0.83711
+          ],
+          "sum_abs": 4.03,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.8383,
+          "sd_correction": 0.0521
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837631,
+          "folds": [
+            0.83767,
+            0.83796,
+            0.83671,
+            0.83835,
+            0.83747
+          ],
+          "sum_abs": 2.39,
+          "ratio_total": 1.0044,
+          "ratio_correction": 0.904,
+          "sd_correction": 0.073
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837752,
+          "folds": [
+            0.83778,
+            0.83809,
+            0.83682,
+            0.83846,
+            0.83761
+          ],
+          "sum_abs": 4.04,
+          "ratio_total": 1.0047,
+          "ratio_correction": 0.91,
+          "sd_correction": 0.0894
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837831,
+          "folds": [
+            0.83783,
+            0.8382,
+            0.83689,
+            0.83854,
+            0.8377
+          ],
+          "sum_abs": 7.04,
+          "ratio_total": 1.0048,
+          "ratio_correction": 0.8991,
+          "sd_correction": 0.1028
+        }
+      ],
+      "reading": "Cleaned public bank (348 of 419 members: no amanatar, no subodhdahal, no 10-fold members). Honest level of track P: ridge 0.003 0.837752, 0.001 0.837831 (sum 7.0, ratio 0.90). The uncleaned bank gave 0.837833 and 0.837943, so about 0.0001 of its OOF came from members that carry label information. Own stack with X-57, X-60, X-61: 0.837228. Normal scores per fold change nothing. Not uploaded, P-07 adds X-63."
     }
   ],
   "submissions": [

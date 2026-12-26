@@ -1924,12 +1924,13 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/p06.py",
       "what": "Track P stack on a cleaned public bank (no amanatar, no other folds), normal scores per fold, own models X-57, X-60, X-61 added",
       "estimate": "40 min",
-      "extra_input": []
+      "extra_input": [],
+      "result": "Cleaned public bank (348 of 419 members: no amanatar, no subodhdahal, no 10-fold members). Honest level of track P: ridge 0.003 0.837752, 0.001 0.837831 (sum 7.0, ratio 0.90). The uncleaned bank gave 0.837833 and 0.837943, so about 0.0001 of its OOF came from members that carry label information. Own stack with X-57, X-60, X-61: 0.837228. Normal scores per fold change nothing. Not uploaded, P-07 adds X-63."
     }
   ],
   "x03_design": {

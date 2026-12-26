@@ -107,14 +107,14 @@
     },
     {
       "id": "S-08",
-      "status": "WAITING_OWNER",
+      "status": "DROPPED",
       "file": "p05_0.001_test.csv",
       "kernel": "p05-s6e12",
       "sha256": "bb6ec464ca52eb5891c698e225ba1818bcc6c3e61c960fa6c72d0d4a40871426",
       "message": "own 27 plus public 419 single models, ridge 0.001, OOF 0.837943",
       "oof_auc": 0.837943,
       "not_before_utc": "2026-12-25T00:00Z",
-      "question": "Below the gate of 0.83795 by 0.000007. Upload only after a yes of the owner."
+      "question": "Withdrawn 26 Dec: 71 of its public members carry label information or use other folds (P-06)."
     }
   ],
   "next_candidates": [

@@ -1,14 +1,11 @@
 {
-  "note": "D-033: use every upload slot; submit S-09",
+  "note": "status 2026-12-26T04:44",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-09",
-      "slug": "p06-s6e12",
-      "file": "p06_0.001_test.csv",
-      "sha256": "edde1c08783c99d0789c6e2ee4730dbb5122e5abd630b1f45b3843be37d8d687",
-      "message": "own 30 plus cleaned public 348, ridge 0.001, OOF 0.837831",
-      "not_before_utc": "2026-12-26T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x63s2-s6e12"
+      ]
     }
   ]
 }

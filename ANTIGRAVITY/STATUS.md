@@ -128,3 +128,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-71 | waiting for GPU | HTTP 503 on A100, L4, G4 (07:15Z-07:52Z); H100 rejected; 0 active sessions | 164.87 CU left
 - X-71 | waiting for GPU | diagnostic: T4 allocates instantly (stopped right away), only A100/L4/G4 return HTTP 503 (capacity) | 164.87 CU left
 - X-71 | fold 4 speed (part 1) | 145 rows/s (step 200 of 18720 loss 2.2650; step 9360 loss 1.7685) | est ~5.4 h/fold @ 1.32 CU/hr (~7.1 CU/fold) | Tesla T4 | 164.41 CU left
+- X-71 | fold 4 speed (part 2) | 178 rows/s (step 200 of 43730 loss 0.9096) | est 2800000/178 = 15730 s (4.37 h part 2, ~5.0 h total/fold, ~6.6 CU/fold on T4 @ 1.32 CU/hr) | Tesla T4 | 164.08 CU left

@@ -2391,6 +2391,27 @@
         }
       ],
       "reading": "X-63 lifts the own stack from 0.837228 to 0.837493 (ridge 0.0001, 31 models, 5 of 5 folds), the largest step of the own track. Track P does not move: 0.837833 against 0.837831 (P-06) at ridge 0.001, the public bank already holds generative models of this kind."
+    },
+    {
+      "id": "B5-X-69",
+      "what": "B5-X-69",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.837305,
+        "ref_plus_model": 0.836971,
+        "spearman_with_ref": 0.9958,
+        "against_ref": {
+          "delta": 0.00044,
+          "lower95": 0.000406,
+          "upper95": 0.000474,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-23 trees plus the 39 token evidence columns of X-63 (X-50 with the evidence of X-44 had 0.836601)."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-69/x69_trees_evidence_split_b5_result.json"
     }
   ],
   "submissions": [

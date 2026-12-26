@@ -1792,11 +1792,63 @@
       "result": "Family PASS +0.000506 vs REF (ref_plus_model 0.837038), OOF 0.837280, Spearman 0.9946, 314.1 min on L4, 14.20 CU. Private dataset mytivi268/s6e12-x63"
     },
     {
+      "id": "X-71",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab A100. L4 only when no A100 can be had",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x71.py",
+      "what": "GPT-2 small, pretrained, original data first, class first, one fixed column order. The recipe that won S6E10. Public version 0.837029, three orders averaged beat X-63 on fold 0 (0.837352)",
+      "estimate": "2 to 4 h on A100, not measured. Cap 45 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)",
+        "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "One Colab session with A100. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63. Once: kaggle datasets download uditjain13/employee-attrition-and-hr-analytics-2026 --unzip -p D/orig, the file employee_attrition_hr_2026.csv must be there. Internet stays on, the script loads the public GPT-2 weights. pip install -q transformers if it is missing.",
+        "Run: python x71.py --data D --ref R --out x71_out --seed 1001",
+        "In the first 10 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md. Expected time of a fold = 2800000 / speed seconds.",
+        "Every finished fold is saved in the out folder. After a disconnect start the same command again with the same folder, it resumes. Copy the folder out of the session after every fold.",
+        "After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
+        "At the end upload the out folder (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x71.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-71/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
+      ]
+    },
+    {
+      "id": "X-72",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab A100. L4 only when no A100 can be had",
+      "status": "ready",
+      "requires": [
+        "X-71"
+      ],
+      "code": "EXEC/kernels/x71.py",
+      "what": "X-71 with a second column order",
+      "estimate": "2 to 4 h on A100, not measured. Cap 45 CU, stop there",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)",
+        "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "One Colab session with A100. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63. Once: kaggle datasets download uditjain13/employee-attrition-and-hr-analytics-2026 --unzip -p D/orig, the file employee_attrition_hr_2026.csv must be there. Internet stays on, the script loads the public GPT-2 weights. pip install -q transformers if it is missing.",
+        "Run: python x71.py --data D --ref R --out x72_out --seed 2002",
+        "In the first 10 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md. Expected time of a fold = 2800000 / speed seconds.",
+        "Every finished fold is saved in the out folder. After a disconnect start the same command again with the same folder, it resumes. Copy the folder out of the session after every fold.",
+        "After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
+        "At the end upload the out folder (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x72.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-72/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
+      ]
+    },
+    {
       "id": "X-65",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab L4 or A100. Not T4",
-      "status": "running",
+      "status": "paused",
       "requires": [],
       "code": "EXEC/kernels/x65.py",
       "what": "Joint transformer on the tokens of X-63, class at a random place, mean of three chain-rule estimates",
@@ -1813,14 +1865,14 @@
         "At the end upload x65_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x65.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-65/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 22 CU."
       ],
-      "note": "Started 2026-12-26T04:41:22Z on warm L4 session x63 (PID 78121), start balance 171.92 CU, cap 22 CU"
+      "note": "Fold 0 0.836912 against 0.837257 of X-63. Stop it, keep the finished folds, X-71 is worth more"
     },
     {
       "id": "X-66",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab L4 or A100. Not T4",
-      "status": "ready",
+      "status": "paused",
       "requires": [],
       "code": "EXEC/kernels/x63s3003.py",
       "what": "Third bag of X-63, other starts and other column orders",
@@ -1836,7 +1888,8 @@
         "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
         "At the end upload x63s3_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63s3.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-66/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 18 CU."
-      ]
+      ],
+      "note": "Another bag of X-63 adds less than a different model (X-71)"
     },
     {
       "id": "X-64",
@@ -1991,7 +2044,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-63"
       ],
@@ -2001,7 +2054,21 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/s6e12-x63"
-      ]
+      ],
+      "result": "Family PASS +0.000440, OOF 0.837305, Spearman 0.9958, 30.1 min. X-23 trees plus the 39 token evidence columns of X-63 (X-50 with the evidence of X-44 had 0.836601)."
+    },
+    {
+      "id": "X-74",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4 x2",
+      "status": "planned",
+      "requires": [
+        "X-64"
+      ],
+      "code": "",
+      "what": "X-63 trained on all 699689 rows (no fold held out) for the test file only. Test against X-63 alone on the public board",
+      "estimate": "3 h"
     }
   ],
   "x03_design": {
@@ -2011,8 +2078,8 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "X-63 folds 0 to 2: 0.837257, 0.837754, 0.836443, the best single model by far. X-64 (Kaggle), X-66 (Colab) = more bags, X-65 = joint variant. Then X-67 = second level on the 39 evidence columns of X-63, P-07 = stacks with all of them."
+    "D-034: change of direction. Many small models and stacks are saturated. GPU time goes to (1) pretrained GPT-2 readers (X-71, X-72), (2) the best generative models trained on all rows for the final test files (X-74), (3) second-level models on their evidence, which already reach 0.837305 (X-69).",
+    "P-08 = P-07 plus X-64, X-67, X-68, X-69, then with X-71."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

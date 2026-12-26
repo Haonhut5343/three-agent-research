@@ -1770,7 +1770,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4. Not T4",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x63.py",
       "what": "Generative transformer on integer and decimal tokens with four fixed column orders per network, 4 networks. The most important job. X-55 with whole values reached 0.836040, public models with these tokens 0.8367 to 0.8370",
@@ -1785,14 +1785,18 @@
         "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan.",
         "At the end upload x63_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-63/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
-      ]
+      ],
+      "auc": 0.83728,
+      "minutes": 314.1,
+      "cu_used": 14.2,
+      "result": "Family PASS +0.000506 vs REF (ref_plus_model 0.837038), OOF 0.837280, Spearman 0.9946, 314.1 min on L4, 14.20 CU. Private dataset mytivi268/s6e12-x63"
     },
     {
       "id": "X-65",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab L4 or A100. Not T4",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x65.py",
       "what": "Joint transformer on the tokens of X-63, class at a random place, mean of three chain-rule estimates",
@@ -1808,7 +1812,8 @@
         "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
         "At the end upload x65_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x65.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-65/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 22 CU."
-      ]
+      ],
+      "note": "Started 2026-12-26T04:41:22Z on warm L4 session x63 (PID 78121), start balance 171.92 CU, cap 22 CU"
     },
     {
       "id": "X-66",

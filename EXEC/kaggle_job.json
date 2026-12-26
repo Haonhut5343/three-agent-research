@@ -1,16 +1,12 @@
 {
-  "note": "X-71 fold by fold: folds 0 and 1 on Kaggle, the rest on Colab",
+  "note": "status 2026-12-26T08:14",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x71a-s6e12",
-      "code": "EXEC/kernels/x71_0-1.py",
-      "gpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x71a-s6e12",
+        "x63full-s6e12"
+      ]
     }
   ]
 }

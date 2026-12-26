@@ -1,14 +1,11 @@
 {
-  "note": "Record P-09; submit S-12",
+  "note": "status 2026-12-26T07:35",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-12",
-      "slug": "p09-s6e12",
-      "file": "p09_own_0.0001_test.csv",
-      "sha256": "7c93f9867f9f80d8043aeae945da21b7f36588bb079aea6ed2236cb97640ce28",
-      "message": "own 35 models with X-63 and X-64, no public files, OOF 0.837528",
-      "not_before_utc": "2026-12-26T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x63full-s6e12"
+      ]
     }
   ]
 }

@@ -1788,6 +1788,52 @@
       ]
     },
     {
+      "id": "X-65",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab L4 or A100. Not T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x65.py",
+      "what": "Joint transformer on the tokens of X-63, class at a random place, mean of three chain-rule estimates",
+      "estimate": "5 to 7 h on L4, scaled from X-63 (63 min a fold)",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "Start it now in a second Colab session if Colab allows two at the same time, else when the running one ends. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63.",
+        "Run: python x65.py --data D --ref R --out x65_out",
+        "Every finished fold is saved in x65_out. After a disconnect start the same command again with the same folder, it resumes. Copy x65_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
+        "At the end upload x65_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x65.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-65/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 22 CU."
+      ]
+    },
+    {
+      "id": "X-66",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "Colab L4 or A100. Not T4",
+      "status": "ready",
+      "requires": [],
+      "code": "EXEC/kernels/x63s3003.py",
+      "what": "Third bag of X-63, other starts and other column orders",
+      "estimate": "5 to 7 h on L4, scaled from X-63 (63 min a fold)",
+      "extra_input": [
+        "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
+      ],
+      "steps": [
+        "git pull. Do only this item. Do not read other files.",
+        "Start it now in a second Colab session if Colab allows two at the same time, else when the running one ends. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63.",
+        "Run: python x63s3003.py --data D --ref R --out x63s3_out",
+        "Every finished fold is saved in x63s3_out. After a disconnect start the same command again with the same folder, it resumes. Copy x63s3_out out of the session after every fold.",
+        "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
+        "At the end upload x63s3_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63s3.",
+        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-66/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 18 CU."
+      ]
+    },
+    {
       "id": "X-64",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
@@ -1853,7 +1899,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4",
-      "status": "paused",
+      "status": "dropped",
       "requires": [],
       "code": "EXEC/kernels/x62.py",
       "what": "Joint autoregressive transformer over the columns and the class, class at a random place, score = mean of three chain-rule estimates. Compare with X-55 (0.836040)",
@@ -1871,7 +1917,7 @@
         "After every finished fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan while the job runs.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-62/, set this item to completed with AUC, minutes and CU used, push. End the Colab session when no ready item is left."
       ],
-      "note": "Uses the old tokens. To be rewritten on the tokens of X-63 if X-63 confirms them"
+      "note": "Replaced by X-65 on the better tokens"
     },
     {
       "id": "P-06",
@@ -1894,7 +1940,7 @@
   },
   "next_decisions": [
     "P-05 done, gate missed by 0.000007 (0.837943 against 0.83795). The owner decides whether the last upload of 25 Dec UTC goes to p05_0.001_test.csv (S-08).",
-    "X-63 (Colab) is the main job: tokens split into integer and decimal part explain the lead of the public generative models. Then X-64 (second bag), second level on their 39 evidence columns, P-06 with a cleaned public bank (no 10-fold and no label-leaking members), X-60 as before."
+    "X-63 folds 0 to 2: 0.837257, 0.837754, 0.836443, the best single model by far. X-64 (Kaggle), X-66 (Colab) = more bags, X-65 = joint variant. Then X-67 = second level on the 39 evidence columns of X-63, P-07 = stacks with all of them."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

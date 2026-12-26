@@ -1,15 +1,13 @@
 {
-  "note": "List public notebooks for new directions",
+  "note": "Read notebooks with new ideas",
   "jobs": [
     {
       "mode": "public",
-      "search": [
-        "gpt2",
-        "pretrained",
-        "giraffe",
-        "halnet",
-        "distill",
-        "single model"
+      "pull": [
+        "evgendvorkin/s6e12-eda-synthetic-data-5m-oof-0-837310",
+        "vedant26s/s6e12-gpt-2-reads-a-row-cv-0-83703-oof",
+        "superduperspacezebra/s6e12-giraffe-v6-manifold-knn-moe-0-83752",
+        "masayakawamata/s6e12-gpt2-small-target-first"
       ]
     }
   ]

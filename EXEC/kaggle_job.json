@@ -1,10 +1,10 @@
 {
-  "note": "status 2026-12-26T08:07",
+  "note": "Read which data sets hold the GPT-2 weights",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x63full-s6e12"
+      "mode": "public",
+      "pull": [
+        "vedant26s/s6e12-gpt-2-reads-a-row-cv-0-83703-oof"
       ]
     }
   ]

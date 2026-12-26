@@ -35,7 +35,7 @@ def public(j):
     for ref in j.get("pull", []):
         assert re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref), "bad notebook name"
         with tempfile.TemporaryDirectory() as d:
-            rc, t = kaggle("kernels", "pull", ref, "-p", d)
+            rc, t = kaggle("kernels", "pull", ref, "-p", d, "-m")
             for f in sorted(pathlib.Path(d).iterdir()):
                 c = f.read_text(encoding="utf8", errors="replace")
                 if f.suffix == ".ipynb":

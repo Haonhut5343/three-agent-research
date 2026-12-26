@@ -1,16 +1,12 @@
 {
-  "note": "X-71 folds 2 and 3 on Kaggle too, X-72 next on Colab",
+  "note": "status 2026-12-26T10:50",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x71b-s6e12",
-      "code": "EXEC/kernels/x71_2-3.py",
-      "gpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x71a-s6e12",
+        "x71b-s6e12"
+      ]
     }
   ]
 }

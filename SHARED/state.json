@@ -1968,6 +1968,40 @@
       "estimate": "40 min",
       "extra_input": [],
       "result": "X-63 lifts the own stack from 0.837228 to 0.837493 (ridge 0.0001, 31 models, 5 of 5 folds), the largest step of the own track. Track P does not move: 0.837833 against 0.837831 (P-06) at ridge 0.001, the public bank already holds generative models of this kind."
+    },
+    {
+      "id": "X-68",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "X-63"
+      ],
+      "code": "EXEC/kernels/x68.py",
+      "what": "X-53 (second-degree logistic) on the evidence of X-63",
+      "estimate": "30 to 60 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/s6e12-x63"
+      ]
+    },
+    {
+      "id": "B5-X-69",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "X-63"
+      ],
+      "code": "EXEC/kernels/x69b5.py",
+      "what": "X-50 (X-23 trees plus evidence) on the evidence of X-63, 5 inner splits",
+      "estimate": "30 to 60 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/s6e12-x63"
+      ]
     }
   ],
   "x03_design": {

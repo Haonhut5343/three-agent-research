@@ -1,14 +1,29 @@
 {
-  "note": "Record P-07; submit S-11",
+  "note": "S-11 public 0.83881; start X-68 and X-69 on the evidence of X-63",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-11",
-      "slug": "p07-s6e12",
-      "file": "p07_own_0.0001_test.csv",
-      "sha256": "e5a7a00b84114151e52533428e193bcfcc0e743d865735eac820fed585d36e6f",
-      "message": "own 31 models with X-63, no public files, ridge 0.0001, OOF 0.837493",
-      "not_before_utc": "2026-12-26T00:00Z"
+      "mode": "push",
+      "slug": "x68-s6e12",
+      "code": "EXEC/kernels/x68.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "mode": "push",
+      "slug": "x69b5-s6e12",
+      "code": "EXEC/kernels/x69b5.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
     }
   ]
 }

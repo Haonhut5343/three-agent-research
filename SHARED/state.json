@@ -1751,7 +1751,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU (GPU quota of the week used up on 26 Dec 00:10 ICT)",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-57"
       ],
@@ -1762,14 +1762,15 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/x55-s6e12",
         "mytivi268/x57-s6e12"
-      ]
+      ],
+      "result": "Family PASS +0.000318, OOF 0.836884, Spearman 0.9961, 116.5 min. X-56 network with the evidence of X-55 and X-57 side by side (X-56 0.836782 with X-55 alone)."
     },
     {
       "id": "X-63",
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100, or L4. Not T4",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x63.py",
       "what": "Generative transformer on integer and decimal tokens with four fixed column orders per network, 4 networks. The most important job. X-55 with whole values reached 0.836040, public models with these tokens 0.8367 to 0.8370",
@@ -1789,26 +1790,17 @@
     {
       "id": "X-64",
       "owner": "Claude",
-      "runner": "Antigravity",
-      "platform": "Colab A100, or L4. Not T4",
-      "status": "ready",
-      "requires": [
-        "X-63"
-      ],
-      "code": "EXEC/kernels/x63.py",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle GPU T4 x2",
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/x63s2002.py",
       "what": "Second bag of X-63, other starts and other column orders",
-      "estimate": "1.5 to 3.5 h, not measured. Cap 25 CU, stop there",
+      "estimate": "5 to 7 h, scaled from 63 min a fold on L4",
       "extra_input": [
         "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
       ],
-      "steps": [
-        "git pull. Do only this item. Do not read other files.",
-        "One Colab session, A100 first choice, then L4. Same folders D (competition data) and R (x01_oof_*.csv) as for X-61. Run: python x63.py --data D --ref R --out x63s2_out --seed 2002",
-        "Every finished fold is saved in x63s2_out. After a disconnect start the same command again with the same folder, it resumes. Copy x63s2_out out of the session after every fold.",
-        "Look at the log once per finished fold, not more often. After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it, so Claude can plan.",
-        "At the end upload x63s2_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x63s2.",
-        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-64/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
-      ]
+      "steps": []
     },
     {
       "id": "A-010",
@@ -1851,7 +1843,7 @@
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-61/, set this item to completed with AUC, minutes and CU used, push. Then do the next item with runner Antigravity and status ready. End the Colab session when there is none."
       ],
       "note": "Replaced by X-63 as first item. If it is running, stop it, keep finished folds in ANTIGRAVITY/STATUS.md, and start X-63",
-      "result": "PASS +0.000251 vs REF (record!), OOF 0.834082, Spearman 0.985751, 359.3 min on Colab T4, 8.03 CU settled (194.37 -> 186.34)",
+      "result": "Family PASS +0.000251, OOF 0.834082, Spearman 0.9858, 359 min on T4, 7.9 CU. Old tokens",
       "auc": 0.834082,
       "minutes": 359.3,
       "cu_used": 8.03

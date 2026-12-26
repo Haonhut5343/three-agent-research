@@ -2112,6 +2112,27 @@
         "Weaker alone than X-55 (0.836040), so noise from two class passes is not what holds the generative models back; the class-difference head overfits. It is the most different strong input so far and adds more to the reference than X-55 (+0.000218)."
       ],
       "source": "ANTIGRAVITY/experiments/X-57/x57_gentf_delta_result.json"
+    },
+    {
+      "id": "B5-X-60",
+      "what": "B5-X-60",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836884,
+        "ref_plus_model": 0.836849,
+        "spearman_with_ref": 0.9961,
+        "against_ref": {
+          "delta": 0.000318,
+          "lower95": 0.000285,
+          "upper95": 0.00035,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-56 network with the evidence of X-55 and X-57 side by side (X-56 0.836782 with X-55 alone)."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-60/x60_mlp_evidence2_b5_result.json"
     }
   ],
   "submissions": [

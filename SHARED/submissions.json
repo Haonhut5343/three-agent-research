@@ -184,6 +184,28 @@
       "public_score": 0.83864,
       "uploaded_utc": "2026-12-26T10:50Z",
       "answer": "Public 0.83864 against 0.83864 of X-63 with five fold models."
+    },
+    {
+      "id": "S-14",
+      "status": "READY",
+      "file": "p10_0.001_test.csv",
+      "kernel": "p10-s6e12",
+      "sha256": "40f1191add38d6ad29f62b11c982cbaa1a830f1fd811b3a3382f1e0cfe68c4eb",
+      "message": "P-10: own models plus X-71 (GPT-2) and the cleaned public bank, ridge 0.001, OOF 0.837861",
+      "oof_auc": 0.837861,
+      "not_before_utc": "2026-12-27T00:00Z",
+      "question": "Track P. Best OOF so far. Compare with S-09 (P-06) 0.83887."
+    },
+    {
+      "id": "S-15",
+      "status": "READY",
+      "file": "p10_own_0.0001_test.csv",
+      "kernel": "p10-s6e12",
+      "sha256": "bb29b26a83e34366df8ebfed2dac723185dda590de3d5b841100be225b73b42b",
+      "message": "P-10 own track: own models only, with X-71 (GPT-2), ridge 0.0001, OOF 0.837654",
+      "oof_auc": 0.837654,
+      "not_before_utc": "2026-12-27T00:00Z",
+      "question": "Own track. Compare with S-12 (P-09 own, OOF 0.837528) 0.83882."
     }
   ],
   "next_candidates": [

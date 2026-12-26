@@ -2119,6 +2119,21 @@
       "estimate": "40 min",
       "extra_input": [],
       "result": "With X-64: own stack 0.837528 (P-08 0.837494, 5 of 5 folds up), ratio 0.89. Track P 0.837835, unchanged."
+    },
+    {
+      "id": "P-10",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "completed",
+      "requires": [
+        "X-71"
+      ],
+      "code": "EXEC/kernels/p10.py",
+      "what": "P-09 plus X-71 (GPT-2, first order)",
+      "estimate": "40 min",
+      "extra_input": [],
+      "result": "Own 0.837654 (ridge 0.0001; P-09 0.837528, +0.000126, all five folds up), with cleaned public bank 0.837861 (ridge 0.001; P-09 0.837835). Spread ratios unchanged and healthy."
     }
   ],
   "x03_design": {

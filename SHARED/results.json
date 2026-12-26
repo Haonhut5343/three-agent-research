@@ -2728,6 +2728,122 @@
         "Joined from three runs, folds .836770 .837331 .836175 .837541 .836570. Alone below X-63, best family gain so far, correlation with X-63 0.993. Early check: weight 0.3 adds 0.00025 to X-63."
       ],
       "source": "ANTIGRAVITY/experiments/X-71/x71_gpt2_fixed_order_result.json"
+    },
+    {
+      "id": "P-10",
+      "kind": "stack",
+      "track": "I and P",
+      "kernel": "p10-s6e12",
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.837399,
+          "folds": [
+            0.83742,
+            0.83774,
+            0.83648,
+            0.83812,
+            0.83724
+          ],
+          "sum_abs": 1.6,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.9099,
+          "sd_correction": 0.0163
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837604,
+          "folds": [
+            0.8376,
+            0.83798,
+            0.83671,
+            0.83831,
+            0.83742
+          ],
+          "sum_abs": 1.91,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.9129,
+          "sd_correction": 0.0567
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.837654,
+          "folds": [
+            0.83764,
+            0.83806,
+            0.83676,
+            0.83836,
+            0.83745
+          ],
+          "sum_abs": 3.17,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.9077,
+          "sd_correction": 0.0817
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837649,
+          "folds": [
+            0.83763,
+            0.83807,
+            0.83675,
+            0.83836,
+            0.83744
+          ],
+          "sum_abs": 4.3,
+          "ratio_total": 1.0008,
+          "ratio_correction": 0.903,
+          "sd_correction": 0.088
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837657,
+          "folds": [
+            0.83769,
+            0.83799,
+            0.83674,
+            0.83837,
+            0.83749
+          ],
+          "sum_abs": 2.38,
+          "ratio_total": 1.0042,
+          "ratio_correction": 0.8948,
+          "sd_correction": 0.0615
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837781,
+          "folds": [
+            0.8378,
+            0.83813,
+            0.83686,
+            0.83848,
+            0.83763
+          ],
+          "sum_abs": 4.03,
+          "ratio_total": 1.0045,
+          "ratio_correction": 0.9034,
+          "sd_correction": 0.0777
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837861,
+          "folds": [
+            0.83785,
+            0.83824,
+            0.83694,
+            0.83856,
+            0.83771
+          ],
+          "sum_abs": 7.06,
+          "ratio_total": 1.0045,
+          "ratio_correction": 0.8907,
+          "sd_correction": 0.0922
+        }
+      ],
+      "reading": "One GPT-2 order lifts the own stack by 0.000126 (0.837654) and track P by 0.000026 (0.837861)."
     }
   ],
   "submissions": [

@@ -122,3 +122,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-63 | fold 2 | AUC 0.836443 | 62.8 min | NVIDIA L4 | 177.61 CU left
 - X-63 | fold 3 | AUC 0.837870 | 62.8 min | NVIDIA L4 | 174.88 CU left
 - X-63 | fold 4 | AUC 0.837097 | 62.1 min | NVIDIA L4 | 172.14 CU left
+- X-65 | fold 0 | AUC 0.836912 | 75.6 min | NVIDIA L4 | 168.50 CU left

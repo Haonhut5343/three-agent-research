@@ -2591,6 +2591,122 @@
         }
       ],
       "reading": "Second-level models on X-63 in the stack: own 0.837494 (P-07 0.837496), track P 0.837833 (P-07 0.837833)."
+    },
+    {
+      "id": "P-09",
+      "kind": "stack",
+      "track": "I and P",
+      "kernel": "p09-s6e12",
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.837325,
+          "folds": [
+            0.83735,
+            0.83765,
+            0.8364,
+            0.83805,
+            0.83717
+          ],
+          "sum_abs": 1.6,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.8947,
+          "sd_correction": 0.0134
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837475,
+          "folds": [
+            0.83749,
+            0.83783,
+            0.83655,
+            0.83818,
+            0.83732
+          ],
+          "sum_abs": 1.92,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.8946,
+          "sd_correction": 0.0465
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.837528,
+          "folds": [
+            0.83754,
+            0.83793,
+            0.83658,
+            0.83823,
+            0.83736
+          ],
+          "sum_abs": 3.45,
+          "ratio_total": 1.0008,
+          "ratio_correction": 0.892,
+          "sd_correction": 0.0696
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837527,
+          "folds": [
+            0.83753,
+            0.83794,
+            0.83658,
+            0.83823,
+            0.83735
+          ],
+          "sum_abs": 4.58,
+          "ratio_total": 1.0007,
+          "ratio_correction": 0.8883,
+          "sd_correction": 0.077
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837638,
+          "folds": [
+            0.83768,
+            0.83797,
+            0.83672,
+            0.83835,
+            0.83747
+          ],
+          "sum_abs": 2.39,
+          "ratio_total": 1.0043,
+          "ratio_correction": 0.8952,
+          "sd_correction": 0.0631
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837756,
+          "folds": [
+            0.83778,
+            0.8381,
+            0.83683,
+            0.83846,
+            0.83761
+          ],
+          "sum_abs": 4.04,
+          "ratio_total": 1.0046,
+          "ratio_correction": 0.9023,
+          "sd_correction": 0.079
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837835,
+          "folds": [
+            0.83784,
+            0.83821,
+            0.8369,
+            0.83854,
+            0.8377
+          ],
+          "sum_abs": 7.08,
+          "ratio_total": 1.0047,
+          "ratio_correction": 0.8887,
+          "sd_correction": 0.0929
+        }
+      ],
+      "reading": "With X-64: own stack 0.837528 (P-08 0.837494, 5 of 5 folds up), ratio 0.89. Track P 0.837835, unchanged."
     }
   ],
   "submissions": [

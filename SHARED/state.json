@@ -2089,14 +2089,15 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-64"
       ],
       "code": "EXEC/kernels/p09.py",
       "what": "P-08 plus X-64",
       "estimate": "40 min",
-      "extra_input": []
+      "extra_input": [],
+      "result": "With X-64: own stack 0.837528 (P-08 0.837494, 5 of 5 folds up), ratio 0.89. Track P 0.837835, unchanged."
     }
   ],
   "x03_design": {

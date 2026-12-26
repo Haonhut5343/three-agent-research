@@ -2454,6 +2454,27 @@
         "Second-degree logistic model on the 39 token evidence columns of X-63 (X-53 0.836494)."
       ],
       "source": "ANTIGRAVITY/experiments/X-68/x68_evidence_poly2_split_result.json"
+    },
+    {
+      "id": "X-64",
+      "what": "X-64",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.837305,
+        "ref_plus_model": 0.837043,
+        "spearman_with_ref": 0.9946,
+        "against_ref": {
+          "delta": 0.000512,
+          "lower95": 0.000473,
+          "upper95": 0.00055,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Second bag of X-63 with other starts and column orders (X-63 0.837280)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-64/x63_gentf_split_s2002_result.json"
     }
   ],
   "submissions": [

@@ -1896,7 +1896,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 x2",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x63s2002.py",
       "what": "Second bag of X-63, other starts and other column orders",
@@ -1904,7 +1904,8 @@
       "extra_input": [
         "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)"
       ],
-      "steps": []
+      "steps": [],
+      "result": "Family PASS +0.000512, OOF 0.837305, Spearman 0.9946, 239.9 min. Second bag of X-63 with other starts and column orders (X-63 0.837280)."
     },
     {
       "id": "A-010",
@@ -2079,6 +2080,20 @@
       "requires": [],
       "code": "EXEC/kernels/p08.py",
       "what": "P-07 plus X-67, X-68, X-69",
+      "estimate": "40 min",
+      "extra_input": []
+    },
+    {
+      "id": "P-09",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "X-64"
+      ],
+      "code": "EXEC/kernels/p09.py",
+      "what": "P-08 plus X-64",
       "estimate": "40 min",
       "extra_input": []
     }

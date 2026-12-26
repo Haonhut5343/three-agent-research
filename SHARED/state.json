@@ -1840,7 +1840,7 @@
         "After every finished fold: copy x71_gpt2_fixed_order_s2002_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x72-folds (new version when it exists), push.",
         "When folds 0, 1, 2 are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py. git pull before every fold, the split of the folds can change."
       ],
-      "note": "Fold 0 running on Colab T4 (PID 1338, started 2026-12-26T14:11:32Z, start balance 157.70 CU, cap 45 CU; A100/L4 HTTP 503)"
+      "note": "Fold 0 done (AUC 0.836938, 357.6 min T4, 7.91 CU, uploaded to mytivi268/s6e12-x72-folds). Starting fold 1 (Colab folds 0, 1, 2; Kaggle folds 3, 4)"
     },
     {
       "id": "X-73",

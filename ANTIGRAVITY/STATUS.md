@@ -132,3 +132,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-71 | folds 0, 1, 2, 3 | on Kaggle (Claude), do not run them on Colab | after fold 4 go on with X-72, see SHARED/state.json
 - X-71 | fold 4 | AUC 0.836570 | 324.6 min | Tesla T4 | 157.70 CU left
 - X-72 | folds 3, 4 | on Kaggle (Claude), Colab trains only folds 0, 1, 2 | X-73 (seed 3003) is ready, start it in a second Colab session now if allowed
+- X-72 | fold 0 | AUC 0.836938 | 357.6 min | Tesla T4 | 149.79 CU left

@@ -4,6 +4,7 @@
 {"mode": "status", "slugs": [...]}                                                            one status line per kernel
 {"mode": "collect", "slug"}                                                                   status, result JSON or log tail
 {"mode": "inventory"}                                                                         own kernels, private bank, submissions
+{"mode": "filehash", "dataset"}                                                              sha256 of the test files in a private data set
 {"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
 {"mode": "public", "search": ["gentf"], "pull": ["user/notebook"], "scripts": ["user/dataset"]}                             lists public notebooks of the competition, prints source code for reading
 Only the account mytivi268. Predictions stay on Kaggle and on the short-lived runner, they are never printed or committed.
@@ -132,6 +133,18 @@ def check_file(path, sha):
     assert len(set(ids)) == ROWS and all(map(math.isfinite, p)) and len(set(p)) > 1000, "ids or values"
 
 
+def filehash(j):
+    """sha256, rows and mean of prediction files in one of our private data sets, before an upload."""
+    out = []
+    with tempfile.TemporaryDirectory() as t:
+        rc, o = kaggle("datasets", "download", j["dataset"], "-p", t, "-q", "--unzip")
+        for f in sorted(pathlib.Path(t).rglob("*_test.csv")):
+            v = [float(x[1]) for x in list(csv.reader(open(f)))[1:]]
+            out.append(f"FILE {f.name} {hashlib.sha256(f.read_bytes()).hexdigest()} rows {len(v)} mean {sum(v) / len(v):.5f}")
+        out += ["names " + " ".join(sorted(f"{f.name}:{f.stat().st_size}" for f in pathlib.Path(t).rglob("*") if f.is_file()))[:600]]
+    return "\n".join(out)
+
+
 def submit(j):
     now = dt.datetime.now(dt.timezone.utc)
     assert now >= dt.datetime.fromisoformat(j["not_before_utc"].replace("Z", "+00:00")), "too early"
@@ -169,7 +182,7 @@ def main():
         print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
         return 1
     print("ACCOUNT OK", OWNER, flush=True)
-    act = dict(push=push, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
+    act = dict(push=push, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
         name = j.get("slug") or j.get("id") or ""
         try:

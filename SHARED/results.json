@@ -2250,6 +2250,30 @@
         }
       ],
       "reading": "Cleaned public bank (348 of 419 members: no amanatar, no subodhdahal, no 10-fold members). Honest level of track P: ridge 0.003 0.837752, 0.001 0.837831 (sum 7.0, ratio 0.90). The uncleaned bank gave 0.837833 and 0.837943, so about 0.0001 of its OOF came from members that carry label information. Own stack with X-57, X-60, X-61: 0.837228. Normal scores per fold change nothing. Not uploaded, P-07 adds X-63."
+    },
+    {
+      "id": "X-63",
+      "kind": "model",
+      "track": "I",
+      "data_set": "mytivi268/s6e12-x63",
+      "oof_auc": 0.83728,
+      "family_test": {
+        "delta": 0.000506493620559656,
+        "mean_fold_delta": 0.0005074363268233961,
+        "lower95": 0.0004677695719290094,
+        "upper95": 0.0005452176691903025,
+        "fold_deltas": [
+          0.000500929800301142,
+          0.000513673082432442,
+          0.0005203186581222985,
+          0.00048132734128258914,
+          0.000520932751978509
+        ],
+        "folds_up": 5,
+        "verdict": "PASS"
+      },
+      "spearman_with_ref": 0.994555893185457,
+      "reading": "Splitting one-decimal numbers into an integer and a decimal token lifts the generative transformer from 0.836040 (X-55) to 0.837280. It is above the ridge stack of 30 own models (0.837228) and adds twice as much to REF as any model before (+0.000506)."
     }
   ],
   "submissions": [

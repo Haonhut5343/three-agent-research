@@ -1936,6 +1936,37 @@
       "estimate": "40 min",
       "extra_input": [],
       "result": "Cleaned public bank (348 of 419 members: no amanatar, no subodhdahal, no 10-fold members). Honest level of track P: ridge 0.003 0.837752, 0.001 0.837831 (sum 7.0, ratio 0.90). The uncleaned bank gave 0.837833 and 0.837943, so about 0.0001 of its OOF came from members that carry label information. Own stack with X-57, X-60, X-61: 0.837228. Normal scores per fold change nothing. Not uploaded, P-07 adds X-63."
+    },
+    {
+      "id": "B5-X-67",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "X-63"
+      ],
+      "code": "EXEC/kernels/x67b5.py",
+      "what": "X-56 network with the 39 token evidence columns of X-63, 5 inner splits",
+      "estimate": "2 h, X-60 took 117 min",
+      "extra_input": [
+        "mytivi268/x01-s6e12-cpu",
+        "mytivi268/s6e12-x63"
+      ]
+    },
+    {
+      "id": "P-07",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [
+        "X-63"
+      ],
+      "code": "EXEC/kernels/p07.py",
+      "what": "P-06 plus X-63, files of the own track too",
+      "estimate": "40 min",
+      "extra_input": []
     }
   ],
   "x03_design": {
@@ -1986,5 +2017,6 @@
       "YannickMagayane/kaggle-competitions: CV 0.837765, public 0.83883, rank 613 of 2528 on 2026-12-22. The Top 5 percent line (about rank 126) is therefore well above 0.8389."
     ]
   },
-  "runner_note": "D-026: Claude is the only runner. The Kaggle token is the secret KAGGLE1. Checks are timed to the end of jobs, not every 20 minutes (owner: spend no tokens for nothing)."
+  "runner_note": "D-026: Claude is the only runner. The Kaggle token is the secret KAGGLE1. Checks are timed to the end of jobs, not every 20 minutes (owner: spend no tokens for nothing).",
+  "best_single": "X-63 OOF 0.837280 (generative transformer on integer and decimal tokens)"
 }

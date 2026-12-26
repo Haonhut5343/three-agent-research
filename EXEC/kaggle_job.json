@@ -1,11 +1,45 @@
 {
-  "note": "status 2026-12-26T04:44",
+  "note": "Record X-63, start P-07 and X-67",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x63s2-s6e12"
+      "mode": "push",
+      "slug": "p07-s6e12",
+      "code": "EXEC/kernels/p07.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-private-bank",
+        "mytivi268/s6e12-x61",
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x46-s6e12",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x50-s6e12",
+        "mytivi268/x51-s6e12",
+        "mytivi268/x53-s6e12",
+        "mytivi268/x56b5-s6e12",
+        "mytivi268/x26b5f10-s6e12",
+        "mytivi268/x27b5f10-s6e12",
+        "mytivi268/x36b5-s6e12",
+        "mytivi268/x57-s6e12",
+        "mytivi268/x60b5-s6e12"
       ]
+    },
+    {
+      "mode": "push",
+      "slug": "x67b5-s6e12",
+      "code": "EXEC/kernels/x67b5.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "mode": "filehash",
+      "dataset": "mytivi268/s6e12-x63"
     }
   ]
 }

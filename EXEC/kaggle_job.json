@@ -1,19 +1,10 @@
 {
-  "note": "Early blend check of GPT-2 on folds 0, 1, 4",
+  "note": "status 2026-12-26T16:25",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x71p-s6e12",
-      "code": "EXEC/partial.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x71-folds",
-        "mytivi268/s6e12-x63"
-      ],
-      "kernel_sources": [
-        "mytivi268/x71a-s6e12",
-        "mytivi268/x63s2-s6e12",
-        "mytivi268/p09-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x71p-s6e12"
       ]
     }
   ]

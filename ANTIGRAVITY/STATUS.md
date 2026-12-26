@@ -125,3 +125,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-65 | fold 0 | AUC 0.836912 | 75.6 min | NVIDIA L4 | 168.50 CU left
 - X-65 | fold 1 | AUC 0.837533 | 75.6 min | NVIDIA L4 | 165.10 CU left
 - X-65 | paused after fold 1 | stopped per Claude (X-71 priority); folds 0-1 + log saved locally | 164.87 CU left
+- X-71 | waiting for GPU | HTTP 503 on A100, L4, G4 (07:15Z-07:52Z); H100 rejected; 0 active sessions | 164.87 CU left

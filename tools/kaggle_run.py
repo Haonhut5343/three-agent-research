@@ -137,7 +137,8 @@ def filehash(j):
     """sha256, rows and mean of prediction files in one of our private data sets, before an upload."""
     out = []
     with tempfile.TemporaryDirectory() as t:
-        rc, o = kaggle("datasets", "download", j["dataset"], "-p", t, "-q", "--unzip")
+        rc, o = kaggle("datasets", "download", j["dataset"], "-p", t, "--unzip")
+        out += [f"rc={rc} {o[-200:]!r}", "files " + repr(kaggle("datasets", "files", j["dataset"], "-v")[1][:500])]
         for f in sorted(pathlib.Path(t).rglob("*_test.csv")):
             v = [float(x[1]) for x in list(csv.reader(open(f)))[1:]]
             out.append(f"FILE {f.name} {hashlib.sha256(f.read_bytes()).hexdigest()} rows {len(v)} mean {sum(v) / len(v):.5f}")

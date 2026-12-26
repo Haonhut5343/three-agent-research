@@ -1872,6 +1872,18 @@
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-62/, set this item to completed with AUC, minutes and CU used, push. End the Colab session when no ready item is left."
       ],
       "note": "Uses the old tokens. To be rewritten on the tokens of X-63 if X-63 confirms them"
+    },
+    {
+      "id": "P-06",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/p06.py",
+      "what": "Track P stack on a cleaned public bank (no amanatar, no other folds), normal scores per fold, own models X-57, X-60, X-61 added",
+      "estimate": "40 min",
+      "extra_input": []
     }
   ],
   "x03_design": {

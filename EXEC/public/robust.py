@@ -4,7 +4,7 @@ python EXEC/public/robust.py --id P-04 --bank bank.npz --own <oof.csv> ... --out
 A leak or a fold artefact in public OOF files shows as (1) a gain that vanishes with a slightly stronger ridge and (2) a correction
 (stack minus own mean) whose spread on test rows differs clearly from its spread on OOF rows. ratio = sd on test / sd on OOF, near 1 is healthy.
 """
-import argparse, collections, hashlib, json, os, sys
+import argparse, collections, hashlib, json, os, re, sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -41,11 +41,25 @@ def main():
     ap.add_argument("--id", required=True); ap.add_argument("--bank", required=True); ap.add_argument("--out", required=True); ap.add_argument("--own", nargs="+", required=True)
     ap.add_argument("--scales", type=float, nargs="+", default=[1.0], help="factor on the public columns, below 1 means a stronger ridge on them")
     ap.add_argument("--path", type=float, nargs="+", default=PATH); ap.add_argument("--skip-sources", action="store_true")
+    ap.add_argument("--drop", default="", help="regular expression: public members to leave out (other folds, label information)")
+    ap.add_argument("--fold-norm", action="store_true", help="normal scores inside every fold instead of over all out-of-fold rows")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     b = np.load(a.bank); ids, y, fold, tids = b["ids"], b["y"], b["fold"], b["test_ids"]; names = b["names"].tolist(); O, Ot = b["oof"], b["test"]
+    keep = [j for j, n in enumerate(names) if not (a.drop and re.search(a.drop, n))]; dropped = sorted(set(names) - {names[j] for j in keep})
+    names, O, Ot = [names[j] for j in keep], O[:, keep], Ot[:, keep]
     A = np.stack([normal_scores(align_oof(q, ids, fold, y)) for q in a.own], 1); At = np.stack([normal_scores(align_test(test_path(q), tids)) for q in a.own], 1)
     base, baset = A.mean(1), At.mean(1)
-    res = dict(experiment=a.id, own_mean_auc=round(auc(y, base), 6), submitted=False)
+    res = dict(experiment=a.id, own_mean_auc=round(auc(y, base), 6), submitted=False, public_models=len(names), dropped=dropped, own_auc={os.path.basename(q)[:-8]: round(auc(y, A[:, j]), 6) for j, q in enumerate(a.own)})
+    res["public_strong"] = {n: round(auc(y, O[:, j]), 6) for j, n in enumerate(names) if auc(y, O[:, j]) > 0.8368}
+    if a.fold_norm:
+        res["own_global_scale"], _, _ = run(A, At, y, fold, [1e-3, 1e-4], base, baset)
+        A, O = A.copy(), O.copy()
+        for f in range(5):
+            i = np.flatnonzero(fold == f)
+            for M in (A, O):
+                for j in range(M.shape[1]):
+                    M[i, j] = normal_scores(M[i, j])
+        base = A.mean(1)
     res["own"], _, _ = run(A, At, y, fold, [1e-2, 1e-3, 1e-4, 1e-5], base, baset); print("own", json.dumps(res["own"]), flush=True)
     src = [n.split("_")[0] for n in names]; res["sources"] = {}
     for s, c in ([] if a.skip_sources else collections.Counter(src).most_common()):

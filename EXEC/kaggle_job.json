@@ -1,18 +1,10 @@
 {
-  "note": "Join the five folds of X-71",
+  "note": "status 2026-12-26T19:45",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x71-s6e12",
-      "code": "EXEC/kernels/x71_merge.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x71-folds"
-      ],
-      "kernel_sources": [
-        "mytivi268/x71a-s6e12",
-        "mytivi268/x71b-s6e12",
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "x71-s6e12"
       ]
     }
   ]

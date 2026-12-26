@@ -1,9 +1,16 @@
 {
-  "note": "collect x71p-s6e12 26 23:26",
+  "note": "X-72 (GPT-2, second order) folds 3 and 4 on Kaggle",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x71p-s6e12"
+      "mode": "push",
+      "slug": "x72a-s6e12",
+      "code": "EXEC/kernels/x71s2002_3-4.py",
+      "gpu": true,
+      "dataset_sources": [
+        "steubk/gpt2-openai",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ],
+      "kernel_sources": []
     }
   ]
 }

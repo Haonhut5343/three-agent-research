@@ -4,6 +4,7 @@ python tools/build_kernel.py x05:5:2 ->  EXEC/kernels/x05b5f10.py, bagged and 90
 python tools/build_kernel.py x63@2002 ->  EXEC/kernels/x63s2002.py, the same model with another seed, suffix _s2002.
 python tools/build_kernel.py x63@5005!full ->  EXEC/kernels/x63s5005full.py, trained on all labelled rows, test file only, suffix _s5005_full.
 python tools/build_kernel.py x71#0+1 -> EXEC/kernels/x71_0-1.py, trains folds 0 and 1 on one card each; x71#merge joins finished folds. NAME and saved folds stay the same.
+python tools/build_kernel.py x71@2002#3+4 -> EXEC/kernels/x71s2002_3-4.py, folds of another seed; x71@2002#merge joins them, suffix _s2002.
 """
 import hashlib, pathlib, sys
 
@@ -40,7 +41,15 @@ def build(spec):
     if seed:
         assert body.count("default=1001") == 1
         body = body.replace("default=1001", f"default={int(seed)}", 1)
-        m = m.rstrip() + f'\nNAME += "_s{int(seed)}{"_full" if full else ""}"'
+        if folds == "merge":  # finished folds carry the plain model name plus _s<seed>, the joined files get the suffix
+            line = "            shutil.copy(p, a.out)\n"
+            src = 'f"/kaggle/input/**/{NAME}_s{a.seed}_fold*_bag*.npz"'
+            assert body.count(line) == 1 and body.count(src) == 1
+            body = body.replace(src, 'f"/kaggle/input/**/{BASE}_s{a.seed}_fold*_bag*.npz"', 1)
+            body = body.replace(line, "            shutil.copy(p, os.path.join(a.out, os.path.basename(p).replace(BASE, NAME, 1)))\n", 1)
+            m = m.rstrip() + "\nBASE = NAME"
+        if not folds or folds == "merge":
+            m = m.rstrip() + f'\nNAME += "_s{int(seed)}{"_full" if full else ""}"'
     out = ROOT / "kernels" / f"{name}{'b' + bags if bags else ''}{'f' + str(5 * int(halves)) if halves else ''}{'s' + seed if seed else ''}{full}{"_" + folds.replace(",", "").replace("+", "-") if folds else ""}.py"
     out.parent.mkdir(exist_ok=True)
     out.write_text(f"{body}# ---- model {name} ----\n{m.rstrip()}\n\n\n{MARK}\n    main()\n", encoding="utf8")

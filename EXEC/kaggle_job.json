@@ -1,11 +1,10 @@
 {
-  "note": "status 2026-12-26T19:35",
+  "note": "status 2026-12-26T19:36",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "x71b-s6e12",
-        "x72a-s6e12"
+        "x71-s6e12"
       ]
     }
   ]

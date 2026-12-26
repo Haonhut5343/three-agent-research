@@ -39,7 +39,7 @@ def public(j):
                 c = f.read_text(encoding="utf8", errors="replace")
                 if f.suffix == ".ipynb":
                     c = "\n\n".join("# --- cell\n" + "".join(q["source"]) for q in json.loads(c)["cells"] if q["cell_type"] in ("code", "markdown"))
-                print("SOURCE", ref, f.name, len(c), json.dumps(c[:60000]), flush=True)
+                print("SOURCE", ref, f.name, len(c), json.dumps(c[:120000]), flush=True)
             if rc:
                 print("SOURCE", ref, "failed", t[-300:], flush=True)
     for ref in j.get("scripts", []):  # training scripts and notes that authors publish with their data sets

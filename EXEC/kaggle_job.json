@@ -1,10 +1,10 @@
 {
-  "note": "status 2026-12-26T02:22",
+  "note": "Read the leak check of the public notebook",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x63s2-s6e12"
+      "mode": "public",
+      "pull": [
+        "jinusun/s6e12-generative-tf-oof-stack-lb-0-83887"
       ]
     }
   ]

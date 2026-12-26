@@ -2707,6 +2707,27 @@
         }
       ],
       "reading": "With X-64: own stack 0.837528 (P-08 0.837494, 5 of 5 folds up), ratio 0.89. Track P 0.837835, unchanged."
+    },
+    {
+      "id": "X-71",
+      "what": "X-71",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836872,
+        "ref_plus_model": 0.837067,
+        "spearman_with_ref": 0.9921,
+        "against_ref": {
+          "delta": 0.000536,
+          "lower95": 0.00049,
+          "upper95": 0.000582,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Joined from three runs, folds .836770 .837331 .836175 .837541 .836570. Alone below X-63, best family gain so far, correlation with X-63 0.993. Early check: weight 0.3 adds 0.00025 to X-63."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-71/x71_gpt2_fixed_order_result.json"
     }
   ],
   "submissions": [

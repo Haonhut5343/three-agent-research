@@ -1796,7 +1796,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "shared: Kaggle T4 x2 (Claude) folds 0, 1, 2, 3, Colab (Antigravity) fold 4 only",
-      "status": "waiting_merge",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "GPT-2 small, pretrained, original data first, class first, one fixed column order. The recipe that won S6E10. Public version 0.837029, three orders averaged beat X-63 on fold 0 (0.837352)",
@@ -1814,11 +1814,11 @@
         "Fold 4 is the only Colab fold. Claude runs folds 0 to 3 on Kaggle. After fold 4 set this item to waiting_merge, push, then: python tools/next_colab_job.py.",
         "Claude joins the folds."
       ],
-      "note": "Fold 4 finished on Colab T4 (AUC 0.836570, 324.6 min, 7.17 CU). Uploaded to private dataset mytivi268/s6e12-x71-folds. Waiting for Claude to merge with Kaggle folds 0-3.",
       "fold4_auc": 0.83657,
       "minutes": 324.6,
       "cu_used": 7.17,
-      "partial_result": "Folds 0, 1, 4: 0.836770, 0.837331, 0.836570. Early blend check (EXEC/partial.py, fixed weight 0.3, mean of the three folds): +0.000248 on X-63, +0.000113 on P-09 own, 0.2 on P-09 with the public bank +0.000013. More orders averaged are the way to a stronger GPT-2 (public: one order 0.836973, three orders 0.837352 on fold 0)."
+      "partial_result": "Folds 0, 1, 4: 0.836770, 0.837331, 0.836570. Early blend check (EXEC/partial.py, fixed weight 0.3, mean of the three folds): +0.000248 on X-63, +0.000113 on P-09 own, 0.2 on P-09 with the public bank +0.000013. More orders averaged are the way to a stronger GPT-2 (public: one order 0.836973, three orders 0.837352 on fold 0).",
+      "result": "Family PASS +0.000536, OOF 0.836872, Spearman 0.9921, 0.3 min. Joined from three runs, folds .836770 .837331 .836175 .837541 .836570. Alone below X-63, best family gain so far, correlation with X-63 0.993. Early check: weight 0.3 adds 0.00025 to X-63."
     },
     {
       "id": "X-72",

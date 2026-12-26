@@ -1,9 +1,12 @@
 {
-  "note": "collect p08-s6e12 26 13:50",
+  "note": "status 2026-12-26T07:03",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "p08-s6e12"
+      "mode": "status",
+      "slugs": [
+        "p09-s6e12",
+        "x63full-s6e12"
+      ]
     }
   ]
 }

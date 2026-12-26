@@ -1,9 +1,14 @@
 {
-  "note": "collect p07-s6e12 26 12:17",
+  "note": "Record P-07; submit S-11",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "p07-s6e12"
+      "mode": "submit",
+      "id": "S-11",
+      "slug": "p07-s6e12",
+      "file": "p07_own_0.0001_test.csv",
+      "sha256": "e5a7a00b84114151e52533428e193bcfcc0e743d865735eac820fed585d36e6f",
+      "message": "own 31 models with X-63, no public files, ridge 0.0001, OOF 0.837493",
+      "not_before_utc": "2026-12-26T00:00Z"
     }
   ]
 }

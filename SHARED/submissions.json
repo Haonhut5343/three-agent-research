@@ -143,6 +143,17 @@
       "public_score": 0.83864,
       "uploaded_utc": "2026-12-26T04:48Z",
       "answer": "Public 0.83864, OOF plus 0.00136, the usual offset of own models. One model equals the stack of 19 own models (S-06, 0.83865)."
+    },
+    {
+      "id": "S-11",
+      "status": "READY",
+      "file": "p07_own_0.0001_test.csv",
+      "kernel": "p07-s6e12",
+      "sha256": "e5a7a00b84114151e52533428e193bcfcc0e743d865735eac820fed585d36e6f",
+      "message": "own 31 models with X-63, no public files, ridge 0.0001, OOF 0.837493",
+      "oof_auc": 0.837493,
+      "not_before_utc": "2026-12-26T00:00Z",
+      "question": "Does the independent track reach the public stack on the test rows?"
     }
   ],
   "next_candidates": [

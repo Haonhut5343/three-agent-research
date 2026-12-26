@@ -2274,6 +2274,123 @@
       },
       "spearman_with_ref": 0.994555893185457,
       "reading": "Splitting one-decimal numbers into an integer and a decimal token lifts the generative transformer from 0.836040 (X-55) to 0.837280. It is above the ridge stack of 30 own models (0.837228) and adds twice as much to REF as any model before (+0.000506)."
+    },
+    {
+      "id": "P-07",
+      "kind": "stack",
+      "track": "I and P",
+      "kernel": "p07-s6e12",
+      "public_models": 348,
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.837213,
+          "folds": [
+            0.83725,
+            0.83754,
+            0.83627,
+            0.83795,
+            0.83706
+          ],
+          "sum_abs": 1.59,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.8992,
+          "sd_correction": 0.0096
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.83738,
+          "folds": [
+            0.8374,
+            0.83773,
+            0.83643,
+            0.83811,
+            0.83723
+          ],
+          "sum_abs": 1.84,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.8806,
+          "sd_correction": 0.0372
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.837493,
+          "folds": [
+            0.83749,
+            0.8379,
+            0.83655,
+            0.83818,
+            0.83735
+          ],
+          "sum_abs": 3.28,
+          "ratio_total": 1.0008,
+          "ratio_correction": 0.8693,
+          "sd_correction": 0.0716
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837496,
+          "folds": [
+            0.83748,
+            0.83793,
+            0.83655,
+            0.83816,
+            0.83736
+          ],
+          "sum_abs": 4.41,
+          "ratio_total": 1.0007,
+          "ratio_correction": 0.8684,
+          "sd_correction": 0.0825
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837634,
+          "folds": [
+            0.83767,
+            0.83796,
+            0.83671,
+            0.83835,
+            0.83747
+          ],
+          "sum_abs": 2.39,
+          "ratio_total": 1.0044,
+          "ratio_correction": 0.9022,
+          "sd_correction": 0.0705
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837754,
+          "folds": [
+            0.83778,
+            0.8381,
+            0.83682,
+            0.83846,
+            0.83761
+          ],
+          "sum_abs": 4.04,
+          "ratio_total": 1.0046,
+          "ratio_correction": 0.9086,
+          "sd_correction": 0.0868
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837833,
+          "folds": [
+            0.83783,
+            0.83821,
+            0.8369,
+            0.83854,
+            0.8377
+          ],
+          "sum_abs": 7.04,
+          "ratio_total": 1.0047,
+          "ratio_correction": 0.8975,
+          "sd_correction": 0.1003
+        }
+      ],
+      "reading": "X-63 lifts the own stack from 0.837228 to 0.837493 (ridge 0.0001, 31 models, 5 of 5 folds), the largest step of the own track. Track P does not move: 0.837833 against 0.837831 (P-06) at ridge 0.001, the public bank already holds generative models of this kind."
     }
   ],
   "submissions": [

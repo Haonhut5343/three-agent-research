@@ -1795,25 +1795,24 @@
       "id": "X-71",
       "owner": "Claude",
       "runner": "Antigravity",
-      "platform": "Colab A100. L4 only when no A100 can be had",
+      "platform": "shared: Kaggle T4 x2 (Claude) folds 0 and 1, Colab (Antigravity) folds 4, 3, 2",
       "status": "ready",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "GPT-2 small, pretrained, original data first, class first, one fixed column order. The recipe that won S6E10. Public version 0.837029, three orders averaged beat X-63 on fold 0 (0.837352)",
-      "estimate": "2 to 4 h on A100, not measured. Cap 45 CU, stop there",
+      "estimate": "about 5 h a fold on T4, 1 to 2 h on L4 or A100. Cap 45 CU",
       "extra_input": [
         "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)",
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "git pull. Do only this item. Do not read other files.",
-        "One Colab session with A100. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63. Once: kaggle datasets download uditjain13/employee-attrition-and-hr-analytics-2026 --unzip -p D/orig, the file employee_attrition_hr_2026.csv must be there. Internet stays on, the script loads the public GPT-2 weights. pip install -q transformers if it is missing.",
-        "Run: python x71.py --data D --ref R --out x71_out --seed 1001",
-        "In the first 10 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md. Expected time of a fold = 2800000 / speed seconds.",
-        "Every finished fold is saved in the out folder. After a disconnect start the same command again with the same folder, it resumes. Copy the folder out of the session after every fold.",
-        "After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
-        "At the end upload the out folder (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x71.",
-        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-71/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
+        "git pull. The script is new, copy EXEC/kernels/x71.py again. Do only this item.",
+        "Do not wait for A100. Take the best GPU that Colab gives NOW, T4 is fine. Same folders D and R as for X-63. Once: kaggle datasets download uditjain13/employee-attrition-and-hr-analytics-2026 --unzip -p D/orig. Internet stays on.",
+        "Session 1: python x71.py --data D --ref R --out x71_out --folds 4. If Colab allows a second session at the same time: the same command there with --folds 3.",
+        "In the first 45 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md.",
+        "After every finished fold: copy the file x71_gpt2_fixed_order_s1001_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x71-folds (new version when it exists), push.",
+        "Then take the next fold that is not finished and not named in STATUS.md, in the order 4, 3, 2. Use A100 or L4 when one is free at that moment. Claude runs folds 0 and 1 on Kaggle.",
+        "When folds 4, 3 and 2 are done: set this item to waiting_merge, push. Claude joins the folds. Then: python tools/next_colab_job.py."
       ]
     },
     {
@@ -1821,7 +1820,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100. L4 only when no A100 can be had",
-      "status": "ready",
+      "status": "planned",
       "requires": [
         "X-71"
       ],
@@ -2107,7 +2106,7 @@
     "more_seeds": "Seeds 2 and 3 cost about 2 CU. Claude decides after seed 1. Repeated looks: stop after seed 1 on upper95 < 0.0001, or early PASS at one-sided alpha 0.01. After three seeds use alpha 0.04."
   },
   "next_decisions": [
-    "D-034: change of direction. Many small models and stacks are saturated. GPU time goes to (1) pretrained GPT-2 readers (X-71, X-72), (2) the best generative models trained on all rows for the final test files (X-74), (3) second-level models on their evidence, which already reach 0.837305 (X-69).",
+    "D-034: GPT-2 reader X-71 runs fold by fold on every free card (Kaggle T4 x2: folds 0 and 1, Colab: folds 4, 3, 2), then x71_merge.py joins them. X-74 = X-63 on all rows for the test file.",
     "P-08 = P-07 plus X-64, X-67, X-68, X-69, then with X-71."
   ],
   "standing_limits": [

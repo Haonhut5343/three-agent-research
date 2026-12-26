@@ -5,7 +5,7 @@ REF = X-01 blend (OOF 0.836531): rank mean of lgb_raw, lgb_te, lgb_res.
 PRIMARY test, the same for every family: AUC(0.75 REF + 0.25 R(model)) - AUC(REF). A new fourth member with equal share.
 Without the X-01 kernel output attached, only the standalone AUC is reported. No submission.
 """
-import argparse, glob, hashlib, json, os, time, warnings
+import argparse, glob, hashlib, json, os, shutil, subprocess, sys, time, warnings
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
@@ -15,6 +15,7 @@ warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
 CODE = "dev"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
+FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
@@ -157,7 +158,7 @@ def run(X, y, Xt, num, cat, fold, seed, out, digest, fold_list=range(5), teacher
             Ft += np.mean(ft, 0).astype(np.float32) / len(fold_list) / HALVES
         test += pte / len(fold_list) / HALVES
         info.append(row)
-    if Fo is not None:
+    if Fo is not None and len(list(fold_list)) == 5:
         np.savez(f"{out}/{NAME}_fields.npz", oof=Fo, test=Ft, digest=digest)
     return oof, test, info
 
@@ -180,9 +181,22 @@ def main():
     ap.add_argument("--teacher", default="/kaggle/input", help="folder searched for teacher npz files")
     ap.add_argument("--seed", type=int, default=1001)
     ap.add_argument("--any-data", action="store_true", help="tests only: skip the official split check")
+    ap.add_argument("--folds", default=FOLDS, help="'0,1' trains these folds only and stops, '0+1' starts one process per card, 'merge' takes finished folds from the inputs")
     a = ap.parse_args()
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
+    if "+" in a.folds:
+        same = ["--out", a.out, "--seed", str(a.seed)] + (["--data", a.data] if a.data else []) + (["--ref", a.ref] if a.ref else []) + (["--any-data"] if a.any_data else [])
+        ps = [subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), *same, "--folds", part], env={**os.environ, "CUDA_VISIBLE_DEVICES": str(g)}) for g, part in enumerate(a.folds.split("+"))]
+        codes = [p.wait() for p in ps]
+        print("PARTS", a.folds, "exit codes", codes, flush=True)
+        assert not any(codes), "a part failed"
+        return
+    if a.folds == "merge":
+        for p in glob.glob(f"/kaggle/input/**/{NAME}_s{a.seed}_fold*_bag*.npz", recursive=True):
+            shutil.copy(p, a.out)
+        got = glob.glob(f"{a.out}/{NAME}_s{a.seed}_fold*_bag*.npz")
+        assert len(got) == 5 * BAGS * HALVES, f"{len(got)} finished folds found"
     if a.data is None:
         hits = glob.glob("/kaggle/input/**/playground-series-s6e12/train.csv", recursive=True)
         assert len(hits) == 1, "Add the competition playground-series-s6e12 as notebook input"
@@ -201,6 +215,10 @@ def main():
     X, Xt, num, cat = encode(train, test)
     if "FIELDS_FROM" in globals() and not a.any_data:
         X, Xt = add_fields("/kaggle/input", X, Xt, digest)
+    if a.folds and a.folds != "merge":
+        run(X, y, Xt, num, cat, fold, a.seed, a.out, digest, [int(f) for f in a.folds.split(",")])
+        print("FOLDS DONE", a.folds, round((time.time() - t0) / 60, 1), "minutes", flush=True)
+        return
     p, pt, info = run(X, y, Xt, num, cat, fold, a.seed, a.out, digest, teacher=a.teacher if "TEACHER" in globals() else None)
     res = dict(experiment=NAME, seed=a.seed, split_digest=digest, **summarize(y, fold, p, old), folds=info, submitted=False,
                minutes=round((time.time() - t0) / 60, 1))

@@ -7,7 +7,6 @@ Step 2: 5 epochs on the training rows. Score = prior + log p(row | Yes) - log p(
 Needs internet for the weights (Colab) and the original csv in the data folder or in ORIG.
 """
 import re
-import sys
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -52,8 +51,10 @@ def _language():
         torch.manual_seed(1)
         return enc, 0.05 * torch.randn(4096, 32), 0, lambda: GPT2LMHeadModel(cfg)
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("gpt2")
-    make = lambda: GPT2LMHeadModel.from_pretrained("gpt2", attn_implementation="sdpa")
+    local = [os.path.dirname(p) for p in glob.glob("/kaggle/input/**/model.safetensors", recursive=True) if "gpt2" in p]  # Kaggle: steubk/gpt2-openai
+    where = local[0] if local else "gpt2"
+    tok = AutoTokenizer.from_pretrained(where)
+    make = lambda: GPT2LMHeadModel.from_pretrained(where, attn_implementation="sdpa")
     return (lambda s: tok(s, add_special_tokens=False).input_ids), make().transformer.wte.weight.data.clone(), tok.eos_token_id, make
 
 

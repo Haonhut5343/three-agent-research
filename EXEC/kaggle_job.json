@@ -1,11 +1,16 @@
 {
-  "note": "Read which data sets hold the GPT-2 weights",
+  "note": "X-71 fold by fold: folds 0 and 1 on Kaggle, the rest on Colab",
   "jobs": [
     {
-      "mode": "public",
-      "pull": [
-        "vedant26s/s6e12-gpt-2-reads-a-row-cv-0-83703-oof"
-      ]
+      "mode": "push",
+      "slug": "x71a-s6e12",
+      "code": "EXEC/kernels/x71_0-1.py",
+      "gpu": true,
+      "dataset_sources": [
+        "steubk/gpt2-openai",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ],
+      "kernel_sources": []
     }
   ]
 }

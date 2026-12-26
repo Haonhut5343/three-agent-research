@@ -1796,7 +1796,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab A100. L4 only when no A100 can be had",
-      "status": "ready",
+      "status": "checking",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "GPT-2 small, pretrained, original data first, class first, one fixed column order. The recipe that won S6E10. Public version 0.837029, three orders averaged beat X-63 on fold 0 (0.837352)",

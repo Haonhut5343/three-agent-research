@@ -118,3 +118,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - `venv_offsets/` (`scikit-learn==1.6.1`, `pandas`, `lightgbm`, `numpy`, `scipy`)
 
 - X-63 | fold 0 | AUC 0.837257 | 63.0 min | NVIDIA L4 | 183.07 CU left
+- X-63 | fold 1 | AUC 0.837754 | 62.8 min | NVIDIA L4 | 180.57 CU left

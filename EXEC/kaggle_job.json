@@ -1,16 +1,12 @@
 {
-  "note": "X-72 (GPT-2, second order) folds 3 and 4 on Kaggle",
+  "note": "status 2026-12-26T16:28",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x72a-s6e12",
-      "code": "EXEC/kernels/x71s2002_3-4.py",
-      "gpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x71b-s6e12",
+        "x72a-s6e12"
+      ]
     }
   ]
 }

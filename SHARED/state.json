@@ -1824,7 +1824,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab, the best GPU that is free now, T4 is fine",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "X-71 with a second column order",
@@ -1838,7 +1838,8 @@
         "Same script and folders as for X-71 (EXEC/kernels/x71.py, D with D/orig, R), other seed: python x71.py --data D --ref R --out x72_out --seed 2002 --folds 0. Then folds 1, 2, 3, 4, one after another or in parallel sessions. Use A100 or L4 when one is free at that moment.",
         "After every finished fold: copy x71_gpt2_fixed_order_s2002_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x72-folds (new version when it exists), push.",
         "When all five folds are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py."
-      ]
+      ],
+      "note": "Fold 0 running on Colab T4 (PID 1338, started 2026-12-26T14:11:32Z, start balance 157.70 CU, cap 45 CU; A100/L4 HTTP 503)"
     },
     {
       "id": "X-65",

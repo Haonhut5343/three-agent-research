@@ -130,3 +130,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-71 | fold 4 speed (part 1) | 145 rows/s (step 200 of 18720 loss 2.2650; step 9360 loss 1.7685) | est ~5.4 h/fold @ 1.32 CU/hr (~7.1 CU/fold) | Tesla T4 | 164.41 CU left
 - X-71 | fold 4 speed (part 2) | 178 rows/s (step 200 of 43730 loss 0.9096) | est 2800000/178 = 15730 s (4.37 h part 2, ~5.0 h total/fold, ~6.6 CU/fold on T4 @ 1.32 CU/hr) | Tesla T4 | 164.08 CU left
 - X-71 | folds 0, 1, 2, 3 | on Kaggle (Claude), do not run them on Colab | after fold 4 go on with X-72, see SHARED/state.json
+- X-71 | fold 4 | AUC 0.836570 | 324.6 min | Tesla T4 | 157.70 CU left

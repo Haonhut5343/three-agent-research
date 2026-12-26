@@ -1796,7 +1796,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "shared: Kaggle T4 x2 (Claude) folds 0, 1, 2, 3, Colab (Antigravity) fold 4 only",
-      "status": "running",
+      "status": "waiting_merge",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "GPT-2 small, pretrained, original data first, class first, one fixed column order. The recipe that won S6E10. Public version 0.837029, three orders averaged beat X-63 on fold 0 (0.837352)",
@@ -1814,7 +1814,10 @@
         "Fold 4 is the only Colab fold. Claude runs folds 0 to 3 on Kaggle. After fold 4 set this item to waiting_merge, push, then: python tools/next_colab_job.py.",
         "Claude joins the folds."
       ],
-      "note": "Fold 4 running on Colab T4 (PID 1553, started 2026-12-26T08:35:20Z, start balance 164.87 CU, cap 45 CU; 2nd session refused). Order: 4, 3, 2"
+      "note": "Fold 4 finished on Colab T4 (AUC 0.836570, 324.6 min, 7.17 CU). Uploaded to private dataset mytivi268/s6e12-x71-folds. Waiting for Claude to merge with Kaggle folds 0-3.",
+      "fold4_auc": 0.83657,
+      "minutes": 324.6,
+      "cu_used": 7.17
     },
     {
       "id": "X-72",

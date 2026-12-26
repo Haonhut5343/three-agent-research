@@ -1995,7 +1995,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-63"
       ],
@@ -2005,7 +2005,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/s6e12-x63"
-      ]
+      ],
+      "result": "Family PASS +0.000440, OOF 0.837305, Spearman 0.9958, 96.8 min. X-56 network with the 39 token evidence columns of X-63 (X-56 0.836782, X-60 0.836884). Nearly the same as its logistic start: the network stops after 0 epochs in most splits, the trees after 8 to 52 rounds. X-67 and X-69 count as one model."
     },
     {
       "id": "P-07",
@@ -2027,7 +2028,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [
         "X-63"
       ],
@@ -2037,7 +2038,8 @@
       "extra_input": [
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/s6e12-x63"
-      ]
+      ],
+      "result": "Family PASS +0.000419, OOF 0.837056, Spearman 0.9950, 66.2 min. Second-degree logistic model on the 39 token evidence columns of X-63 (X-53 0.836494)."
     },
     {
       "id": "B5-X-69",
@@ -2055,20 +2057,30 @@
         "mytivi268/x01-s6e12-cpu",
         "mytivi268/s6e12-x63"
       ],
-      "result": "Family PASS +0.000440, OOF 0.837305, Spearman 0.9958, 30.1 min. X-23 trees plus the 39 token evidence columns of X-63 (X-50 with the evidence of X-44 had 0.836601)."
+      "result": "Family PASS +0.000440, OOF 0.837305, Spearman 0.9958, 30.1 min. X-23 trees plus the 39 token evidence columns of X-63 (X-50 with the evidence of X-44 had 0.836601). Nearly the same as its logistic start: the network stops after 0 epochs in most splits, the trees after 8 to 52 rounds. X-67 and X-69 count as one model."
     },
     {
       "id": "X-74",
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 x2",
-      "status": "planned",
-      "requires": [
-        "X-64"
-      ],
-      "code": "",
-      "what": "X-63 trained on all 699689 rows (no fold held out) for the test file only. Test against X-63 alone on the public board",
-      "estimate": "3 h"
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/x63s5005full.py",
+      "what": "X-63 on all 699689 rows, 12 networks, test file and test evidence only (no out-of-fold score). Uploaded alone it is compared with X-63 alone (public 0.83864)",
+      "estimate": "4 to 5 h"
+    },
+    {
+      "id": "P-08",
+      "owner": "Claude",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle CPU",
+      "status": "running",
+      "requires": [],
+      "code": "EXEC/kernels/p08.py",
+      "what": "P-07 plus X-67, X-68, X-69",
+      "estimate": "40 min",
+      "extra_input": []
     }
   ],
   "x03_design": {
@@ -2101,7 +2113,8 @@
     "2026-12-24: more boosted trees or small networks on the same encodings no longer move the blend (V-14 +0.000001). Generative classifiers do (V-12, V-13). Work goes there and into the 90 percent training share.",
     "2026-12-24: for generative transformers, random column orders with averaged scoring and averaged weights matter more than dropout (X-34 0.835691, X-40 0.834777).",
     "2026-12-24: D5-120 asked to stop the 90 percent mode. Rejected: a row is never scored by a model that saw its label, as in any 10-fold OOF, halves of 70000 rows need no stratification, and offsets between halves can only hurt the 90 percent side. The DeLong limits it names are already stated in the harness.",
-    "Second level: read the FIELDS_CHECK line (spread of test against OOF evidence) before trusting an X-50 type score."
+    "Second level: read the FIELDS_CHECK line (spread of test against OOF evidence) before trusting an X-50 type score.",
+    "Second level on the evidence of X-63 (X-67, X-69): a ridge logistic model on encodings plus 39 evidence columns already gives 0.8373, trees and networks on top add nothing. New gains need better evidence, not better second levels."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

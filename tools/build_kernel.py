@@ -2,6 +2,7 @@
 python tools/build_kernel.py x05:5   ->  EXEC/kernels/x05b5.py, the same model bagged over 5 inner splits, NAME gets the suffix _b5.
 python tools/build_kernel.py x05:5:2 ->  EXEC/kernels/x05b5f10.py, bagged and 90 percent of the rows for training, suffix _b5f10.
 python tools/build_kernel.py x63@2002 ->  EXEC/kernels/x63s2002.py, the same model with another seed, suffix _s2002.
+python tools/build_kernel.py x63@5005!full ->  EXEC/kernels/x63s5005full.py, trained on all labelled rows, test file only, suffix _s5005_full.
 """
 import hashlib, pathlib, sys
 
@@ -10,6 +11,7 @@ MARK = 'if __name__ == "__main__":'
 
 
 def build(spec):
+    spec, _, full = spec.partition("!")
     spec, _, seed = spec.partition("@")
     name, bags, halves = (spec.split(":") + ["", ""])[:3]
     h, m = (ROOT / "harness.py").read_text(encoding="utf8"), (ROOT / "models" / f"{name}.py").read_text(encoding="utf8")
@@ -25,11 +27,16 @@ def build(spec):
     if halves:
         body = body.replace("HALVES = 1 ", f"HALVES = {int(halves)} ", 1)
         m = m.rstrip() + f'\nNAME += "f{5 * int(halves)}"'
+    if full:
+        assert full == "full" and seed and "no holdout" in m, "only for models that join both training parts"
+        a = body.index("def main():")
+        m = m.replace("\nSEEDS = 4\n", "\nSEEDS = 12\n", 1)  # one training set instead of five, so more networks
+        body = body[:a] + (ROOT / "full_main.py").read_text(encoding="utf8").split('"""', 2)[2].lstrip()
     if seed:
         assert body.count("default=1001") == 1
         body = body.replace("default=1001", f"default={int(seed)}", 1)
-        m = m.rstrip() + f'\nNAME += "_s{int(seed)}"'
-    out = ROOT / "kernels" / f"{name}{'b' + bags if bags else ''}{'f' + str(5 * int(halves)) if halves else ''}{'s' + seed if seed else ''}.py"
+        m = m.rstrip() + f'\nNAME += "_s{int(seed)}{"_full" if full else ""}"'
+    out = ROOT / "kernels" / f"{name}{'b' + bags if bags else ''}{'f' + str(5 * int(halves)) if halves else ''}{'s' + seed if seed else ''}{full}.py"
     out.parent.mkdir(exist_ok=True)
     out.write_text(f"{body}# ---- model {name} ----\n{m.rstrip()}\n\n\n{MARK}\n    main()\n", encoding="utf8")
     return out

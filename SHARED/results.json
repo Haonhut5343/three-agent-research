@@ -2412,6 +2412,48 @@
         "X-23 trees plus the 39 token evidence columns of X-63 (X-50 with the evidence of X-44 had 0.836601)."
       ],
       "source": "ANTIGRAVITY/experiments/B5-X-69/x69_trees_evidence_split_b5_result.json"
+    },
+    {
+      "id": "B5-X-67",
+      "what": "B5-X-67",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.837305,
+        "ref_plus_model": 0.836971,
+        "spearman_with_ref": 0.9958,
+        "against_ref": {
+          "delta": 0.00044,
+          "lower95": 0.000406,
+          "upper95": 0.000474,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "X-56 network with the 39 token evidence columns of X-63 (X-56 0.836782, X-60 0.836884)."
+      ],
+      "source": "ANTIGRAVITY/experiments/B5-X-67/x67_mlp_evidence_split_b5_result.json"
+    },
+    {
+      "id": "X-68",
+      "what": "X-68",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.837056,
+        "ref_plus_model": 0.836951,
+        "spearman_with_ref": 0.995,
+        "against_ref": {
+          "delta": 0.000419,
+          "lower95": 0.000383,
+          "upper95": 0.000456,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Second-degree logistic model on the 39 token evidence columns of X-63 (X-53 0.836494)."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-68/x68_evidence_poly2_split_result.json"
     }
   ],
   "submissions": [

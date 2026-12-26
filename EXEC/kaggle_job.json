@@ -1,13 +1,10 @@
 {
-  "note": "Record X-60 and X-61, start X-64 on the Kaggle GPU",
+  "note": "status 2026-12-26T02:22",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x63s2-s6e12",
-      "code": "EXEC/kernels/x63s2002.py",
-      "gpu": true,
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "x63s2-s6e12"
       ]
     }
   ]

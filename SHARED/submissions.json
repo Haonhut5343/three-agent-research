@@ -170,6 +170,17 @@
       "question": "Best file of the independent track",
       "public_score": 0.83882,
       "uploaded_utc": "2026-12-26T07:22Z"
+    },
+    {
+      "id": "S-13",
+      "status": "READY",
+      "file": "x63_gentf_split_s5005_full_test.csv",
+      "kernel": "x63full-s6e12",
+      "sha256": "fee4bc5d689ef8a856b1db2a89090a081c3890146c59a55ef72e8782f6590156",
+      "message": "X-74, design of X-63 trained on all rows, 12 networks, no OOF (X-63 OOF 0.837280)",
+      "oof_auc": null,
+      "not_before_utc": "2026-12-26T00:00Z",
+      "question": "Does training on 100 instead of 80 percent of the rows help on the test rows? Compare with S-10, public 0.83864."
     }
   ],
   "next_candidates": [

@@ -1,14 +1,13 @@
 {
-  "note": "Submit S-10: X-63 alone",
+  "note": "status 2026-12-26T04:48",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-10",
-      "dataset": "mytivi268/s6e12-x63",
-      "file": "x63_gentf_split_test.csv",
-      "sha256": "253ca3af1eb91d1c2f6f7041147dde27ae095b974b6cc8d55839fe886dcf295b",
-      "message": "X-63 alone, generative transformer on split tokens, 4 networks, OOF 0.837280",
-      "not_before_utc": "2026-12-26T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "p07-s6e12",
+        "x67b5-s6e12",
+        "x63s2-s6e12"
+      ]
     }
   ]
 }

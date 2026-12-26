@@ -161,7 +161,7 @@ def submit(j):
     assert len(today) < CAP, f"{len(today)} uploads today"
     with tempfile.TemporaryDirectory() as t:
         if "dataset" in j:
-            rc, o = kaggle("datasets", "download", j["dataset"], "-f", j["file"], "-p", t, "-q", "--unzip")
+            rc, o = kaggle("datasets", "download", j["dataset"], "-f", j["file"], "-p", t)
         else:
             rc, o = kaggle("kernels", "output", f"{OWNER}/{j['slug']}", "-p", t, "-o")
         hits = [f for f in pathlib.Path(t).rglob("*") if f.name == pathlib.Path(j["file"]).name]

@@ -129,6 +129,17 @@
       "public_score": 0.83887,
       "uploaded_utc": "2026-12-26T04:27Z",
       "answer": "Public 0.83887 against 0.83888 of S-07. Cleaning did not cost anything on the test rows, the removed OOF gain was not real."
+    },
+    {
+      "id": "S-10",
+      "status": "READY",
+      "file": "x63_gentf_split_test.csv",
+      "data_set": "mytivi268/s6e12-x63",
+      "sha256": "253ca3af1eb91d1c2f6f7041147dde27ae095b974b6cc8d55839fe886dcf295b",
+      "message": "X-63 alone, generative transformer on split tokens, 4 networks, OOF 0.837280",
+      "oof_auc": 0.83728,
+      "not_before_utc": "2026-12-26T00:00Z",
+      "question": "How well does the best single generative model carry over to the test rows without any stack?"
     }
   ],
   "next_candidates": [

@@ -1,12 +1,12 @@
 {
-  "note": "status 2026-12-26T06:35",
+  "note": "status 2026-12-26T06:47",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "x63full-s6e12",
         "p08-s6e12",
-        "x63s2-s6e12"
+        "x63s2-s6e12",
+        "x63full-s6e12"
       ]
     }
   ]

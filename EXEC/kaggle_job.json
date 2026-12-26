@@ -1,14 +1,16 @@
 {
-  "note": "Submit S-13: X-74 alone",
+  "note": "X-71 folds 2 and 3 on Kaggle too, X-72 next on Colab",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-13",
-      "slug": "x63full-s6e12",
-      "file": "x63_gentf_split_s5005_full_test.csv",
-      "sha256": "fee4bc5d689ef8a856b1db2a89090a081c3890146c59a55ef72e8782f6590156",
-      "message": "X-74, design of X-63 trained on all rows, 12 networks, no OOF (X-63 OOF 0.837280)",
-      "not_before_utc": "2026-12-26T00:00Z"
+      "mode": "push",
+      "slug": "x71b-s6e12",
+      "code": "EXEC/kernels/x71_2-3.py",
+      "gpu": true,
+      "dataset_sources": [
+        "steubk/gpt2-openai",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ],
+      "kernel_sources": []
     }
   ]
 }

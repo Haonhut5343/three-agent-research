@@ -1795,7 +1795,7 @@
       "id": "X-71",
       "owner": "Claude",
       "runner": "Antigravity",
-      "platform": "shared: Kaggle T4 x2 (Claude) folds 0 and 1, Colab (Antigravity) folds 4, 3, 2",
+      "platform": "shared: Kaggle T4 x2 (Claude) folds 0, 1, 2, 3, Colab (Antigravity) fold 4 only",
       "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x71.py",
@@ -1811,8 +1811,8 @@
         "Session 1: python x71.py --data D --ref R --out x71_out --folds 4. If Colab allows a second session at the same time: the same command there with --folds 3.",
         "In the first 45 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md.",
         "After every finished fold: copy the file x71_gpt2_fixed_order_s1001_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x71-folds (new version when it exists), push.",
-        "Then take the next fold that is not finished and not named in STATUS.md, in the order 4, 3, 2. Use A100 or L4 when one is free at that moment. Claude runs folds 0 and 1 on Kaggle.",
-        "When folds 4, 3 and 2 are done: set this item to waiting_merge, push. Claude joins the folds. Then: python tools/next_colab_job.py."
+        "Fold 4 is the only Colab fold. Claude runs folds 0 to 3 on Kaggle. After fold 4 set this item to waiting_merge, push, then: python tools/next_colab_job.py.",
+        "Claude joins the folds."
       ],
       "note": "Fold 4 running on Colab T4 (PID 1553, started 2026-12-26T08:35:20Z, start balance 164.87 CU, cap 45 CU; 2nd session refused). Order: 4, 3, 2"
     },
@@ -1820,27 +1820,21 @@
       "id": "X-72",
       "owner": "Claude",
       "runner": "Antigravity",
-      "platform": "Colab A100. L4 only when no A100 can be had",
-      "status": "planned",
-      "requires": [
-        "X-71"
-      ],
+      "platform": "Colab, the best GPU that is free now, T4 is fine",
+      "status": "ready",
+      "requires": [],
       "code": "EXEC/kernels/x71.py",
       "what": "X-71 with a second column order",
-      "estimate": "2 to 4 h on A100, not measured. Cap 45 CU, stop there",
+      "estimate": "about 5 h a fold on T4 (6.6 CU), 1 to 2 h on L4 or A100. Cap 45 CU",
       "extra_input": [
         "output of the Kaggle kernel mytivi268/x01-s6e12-cpu (x01_oof_*.csv)",
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "git pull. Do only this item. Do not read other files.",
-        "One Colab session with A100. Same folders D (competition data) and R (x01_oof_*.csv) as for X-63. Once: kaggle datasets download uditjain13/employee-attrition-and-hr-analytics-2026 --unzip -p D/orig, the file employee_attrition_hr_2026.csv must be there. Internet stays on, the script loads the public GPT-2 weights. pip install -q transformers if it is missing.",
-        "Run: python x71.py --data D --ref R --out x72_out --seed 2002",
-        "In the first 10 minutes read once the line 'step 200 ... rows a second' of the second training part and write the speed into ANTIGRAVITY/STATUS.md. Expected time of a fold = 2800000 / speed seconds.",
-        "Every finished fold is saved in the out folder. After a disconnect start the same command again with the same folder, it resumes. Copy the folder out of the session after every fold.",
-        "After every fold add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left) and push it.",
-        "At the end upload the out folder (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x72.",
-        "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-72/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once."
+        "Start this after fold 4 of X-71, or beside it when Colab allows a second session. git pull. Do only this item.",
+        "Same script and folders as for X-71 (EXEC/kernels/x71.py, D with D/orig, R), other seed: python x71.py --data D --ref R --out x72_out --seed 2002 --folds 0. Then folds 1, 2, 3, 4, one after another or in parallel sessions. Use A100 or L4 when one is free at that moment.",
+        "After every finished fold: copy x71_gpt2_fixed_order_s2002_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x72-folds (new version when it exists), push.",
+        "When all five folds are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py."
       ]
     },
     {
@@ -2132,7 +2126,8 @@
     "2026-12-24: for generative transformers, random column orders with averaged scoring and averaged weights matter more than dropout (X-34 0.835691, X-40 0.834777).",
     "2026-12-24: D5-120 asked to stop the 90 percent mode. Rejected: a row is never scored by a model that saw its label, as in any 10-fold OOF, halves of 70000 rows need no stratification, and offsets between halves can only hurt the 90 percent side. The DeLong limits it names are already stated in the harness.",
     "Second level: read the FIELDS_CHECK line (spread of test against OOF evidence) before trusting an X-50 type score.",
-    "Second level on the evidence of X-63 (X-67, X-69): a ridge logistic model on encodings plus 39 evidence columns already gives 0.8373, trees and networks on top add nothing. New gains need better evidence, not better second levels."
+    "Second level on the evidence of X-63 (X-67, X-69): a ridge logistic model on encodings plus 39 evidence columns already gives 0.8373, trees and networks on top add nothing. New gains need better evidence, not better second levels.",
+    "Training the X-63 design on all rows (12 networks, X-74) gives the same public score as the mean of the five fold models (20 networks on 80 percent): 0.83864 both. No visible gain from the last 20 percent of the rows."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

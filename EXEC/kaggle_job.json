@@ -1,13 +1,9 @@
 {
-  "note": "status 2026-12-26T06:47",
+  "note": "collect x63s2-s6e12 26 13:48",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "p08-s6e12",
-        "x63s2-s6e12",
-        "x63full-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x63s2-s6e12"
     }
   ]
 }

@@ -1,9 +1,12 @@
 {
-  "note": "File hash of X-63",
+  "note": "status 2026-12-26T04:46",
   "jobs": [
     {
-      "mode": "filehash",
-      "dataset": "mytivi268/s6e12-x63"
+      "mode": "status",
+      "slugs": [
+        "p07-s6e12",
+        "x67b5-s6e12"
+      ]
     }
   ]
 }

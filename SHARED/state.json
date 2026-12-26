@@ -2065,11 +2065,12 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle GPU T4 x2",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/x63s5005full.py",
       "what": "X-63 on all 699689 rows, 12 networks, test file and test evidence only (no out-of-fold score). Uploaded alone it is compared with X-63 alone (public 0.83864)",
-      "estimate": "4 to 5 h"
+      "estimate": "4 to 5 h",
+      "result": "12 networks on all rows, 147 min on T4 x2. Alone public 0.83864, X-63 (20 networks on 80 percent) 0.83864"
     },
     {
       "id": "P-08",

@@ -2475,6 +2475,122 @@
         "Second bag of X-63 with other starts and column orders (X-63 0.837280)."
       ],
       "source": "ANTIGRAVITY/experiments/X-64/x63_gentf_split_s2002_result.json"
+    },
+    {
+      "id": "P-08",
+      "kind": "stack",
+      "track": "I and P",
+      "kernel": "p08-s6e12",
+      "own": [
+        {
+          "lam": 0.01,
+          "auc": 0.83729,
+          "folds": [
+            0.83732,
+            0.83762,
+            0.83636,
+            0.83802,
+            0.83714
+          ],
+          "sum_abs": 1.6,
+          "ratio_total": 1.001,
+          "ratio_correction": 0.8825,
+          "sd_correction": 0.0121
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837433,
+          "folds": [
+            0.83744,
+            0.83779,
+            0.83652,
+            0.83814,
+            0.83729
+          ],
+          "sum_abs": 1.89,
+          "ratio_total": 1.0009,
+          "ratio_correction": 0.8731,
+          "sd_correction": 0.0436
+        },
+        {
+          "lam": 0.0001,
+          "auc": 0.83749,
+          "folds": [
+            0.83749,
+            0.83789,
+            0.83655,
+            0.83817,
+            0.83735
+          ],
+          "sum_abs": 3.4,
+          "ratio_total": 1.0008,
+          "ratio_correction": 0.8683,
+          "sd_correction": 0.0674
+        },
+        {
+          "lam": 1e-05,
+          "auc": 0.837494,
+          "folds": [
+            0.83748,
+            0.83792,
+            0.83655,
+            0.83816,
+            0.83736
+          ],
+          "sum_abs": 4.47,
+          "ratio_total": 1.0007,
+          "ratio_correction": 0.8665,
+          "sd_correction": 0.0755
+        }
+      ],
+      "all": [
+        {
+          "lam": 0.01,
+          "auc": 0.837635,
+          "folds": [
+            0.83767,
+            0.83797,
+            0.83672,
+            0.83835,
+            0.83747
+          ],
+          "sum_abs": 2.39,
+          "ratio_total": 1.0043,
+          "ratio_correction": 0.8969,
+          "sd_correction": 0.065
+        },
+        {
+          "lam": 0.003,
+          "auc": 0.837753,
+          "folds": [
+            0.83778,
+            0.8381,
+            0.83683,
+            0.83846,
+            0.83761
+          ],
+          "sum_abs": 4.04,
+          "ratio_total": 1.0046,
+          "ratio_correction": 0.9036,
+          "sd_correction": 0.0809
+        },
+        {
+          "lam": 0.001,
+          "auc": 0.837833,
+          "folds": [
+            0.83783,
+            0.83821,
+            0.83689,
+            0.83854,
+            0.8377
+          ],
+          "sum_abs": 7.07,
+          "ratio_total": 1.0047,
+          "ratio_correction": 0.8903,
+          "sd_correction": 0.0948
+        }
+      ],
+      "reading": "Second-level models on X-63 in the stack: own 0.837494 (P-07 0.837496), track P 0.837833 (P-07 0.837833)."
     }
   ],
   "submissions": [

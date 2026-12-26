@@ -2076,12 +2076,13 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "Kaggle CPU",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/kernels/p08.py",
       "what": "P-07 plus X-67, X-68, X-69",
       "estimate": "40 min",
-      "extra_input": []
+      "extra_input": [],
+      "result": "Second-level models on X-63 in the stack: own 0.837494 (P-07 0.837496), track P 0.837833 (P-07 0.837833)."
     },
     {
       "id": "P-09",

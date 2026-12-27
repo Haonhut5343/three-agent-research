@@ -1,10 +1,22 @@
 {
-  "note": "status 2026-12-27T01:25",
+  "note": "Early blend check of X-72 on folds 0, 3, 4",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x72a-s6e12"
+      "mode": "push",
+      "slug": "x71p-s6e12",
+      "code": "EXEC/partial.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x72-folds",
+        "mytivi268/s6e12-x71-folds",
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x71a-s6e12",
+        "mytivi268/x71b-s6e12",
+        "mytivi268/x72a-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/p09-s6e12"
       ]
     }
   ]

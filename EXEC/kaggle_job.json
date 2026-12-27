@@ -1,21 +1,11 @@
 {
-  "note": "A-006: driver repaired, torch trainer on Colab GPUs",
+  "note": "status 2026-12-27T09:10",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "gpt2-torch",
-      "code": "EXEC/kernels/x71.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

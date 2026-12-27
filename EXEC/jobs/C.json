@@ -1,19 +1,9 @@
 {
-  "note": "X-303 CPU speed test 27 19:24:02 UTC",
+  "note": "collect x303-s6e12 27 19:34:09 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x303-s6e12",
-      "code": "EXEC/kernels/x303.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "status",
-      "slugs": [
-        "p10-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x303-s6e12"
     }
   ]
 }

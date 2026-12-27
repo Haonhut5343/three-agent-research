@@ -1,10 +1,6 @@
 {
-  "note": "collect x200-s6e12 x221-s6e12 27 19:18:55 UTC",
+  "note": "collect x221-s6e12 27 19:22:19 UTC",
   "jobs": [
-    {
-      "mode": "collect",
-      "slug": "x200-s6e12"
-    },
     {
       "mode": "collect",
       "slug": "x221-s6e12"

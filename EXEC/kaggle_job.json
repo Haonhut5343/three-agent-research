@@ -1,20 +1,11 @@
 {
-  "note": "Replace the queued TPU probe by the real job",
+  "note": "status 2026-12-27T05:44",
   "jobs": [
     {
-      "mode": "drop_probe",
-      "slug": "tpu-probe"
-    },
-    {
-      "mode": "push",
-      "slug": "x73t-s6e12",
-      "code": "EXEC/kernels/x71_tpu_2002f1_2002f2_3003f0_3003f1_3003f2_3003f3_3003f4_1001f0.py",
-      "tpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

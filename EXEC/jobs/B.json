@@ -1,13 +1,14 @@
 {
-  "note": "X-230 start 27 19:30:38 UTC",
+  "note": "X-210 start 27 19:32:46 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x230-s6e12",
-      "code": "EXEC/kernels/x230.py",
+      "slug": "x210-s6e12",
+      "code": "EXEC/kernels/x210.py",
       "gpu": false,
       "dataset_sources": [
-        "mytivi268/s6e12-x63"
+        "mytivi268/s6e12-x63",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
       ],
       "kernel_sources": [
         "mytivi268/p10-s6e12",

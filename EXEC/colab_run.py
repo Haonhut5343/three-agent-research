@@ -2,7 +2,7 @@
 Only ONE machine at a time may run it, two would train the same fold. (The cloud browser of Claude cannot reach a Colab machine: no WebSocket.)
 
 It takes the jobs from QUEUE one after another. Before every job it pulls this kernel again, so a new version of it on Kaggle changes the queue of a machine
-that is already running, and it pulls the trainer again (kernel x73t-s6e12, made from EXEC/tpu_main.py), so a repaired trainer is used at once.
+that is already running, and it pulls the trainer again (kernel TRAINER, made from EXEC/tpu_main.py), so a repaired trainer is used at once.
 Every finished fold is uploaded as private data set mytivi268/s6e12-gpt2-s<seed>-fold<f>; folds that are there already are skipped.
 With no work left, or a trainer that fails twice, it waits WAIT minutes for a new version and then gives the machine back, so that no compute units are lost.
 The token stays in the environment of this process, the trainer does not get it. On Kaggle this file does nothing, it is pushed there only to be pulled.
@@ -10,10 +10,11 @@ The token stays in the environment of this process, the trainer does not get it.
 import glob, hashlib, json, os, re, shutil, subprocess, sys, time, traceback
 
 QUEUE = "2002.1,2002.2,4004.0,4004.1,4004.2,4004.3,4004.4,5005.0,5005.1,5005.2,5005.3,5005.4"  # the TPU kernel x73t-s6e12 has seed 3003
+TRAINER = "mytivi268/x73t-s6e12"
 WAIT = 40
 if not os.path.isdir("/content") or os.path.isdir("/kaggle/input"):
     print("only for Colab"); sys.exit(0)
-ME, TRAINER, LOG, OUT = "mytivi268", "mytivi268/x73t-s6e12", "/content/train.log", "/content/out"
+ME, LOG, OUT = "mytivi268", "/content/train.log", "/content/out"
 
 
 def sh(*c, tries=3, quiet=False):
@@ -31,9 +32,11 @@ def say(*x):
 
 
 def queue():
+    global TRAINER
     shutil.rmtree("queue", ignore_errors=True)
     if sh("kaggle", "kernels", "pull", f"{ME}/colab-run", "-p", "queue", quiet=True):
-        m = re.search(r'^QUEUE = "([0-9.,]*)"', open(glob.glob("queue/*.py")[0]).read(), re.M)
+        src = open(glob.glob("queue/*.py")[0]).read(); m = re.search(r'^QUEUE = "([0-9.,]*)"', src, re.M); t = re.search(r'^TRAINER = "([a-z0-9/-]+)"', src, re.M)
+        TRAINER = t.group(1) if t and t.group(1).startswith(ME + "/") else TRAINER  # a repaired trainer can be another kernel, the TPU run keeps its own
         if m:
             return [j for j in m.group(1).split(",") if j]
     return [j for j in QUEUE.split(",") if j]

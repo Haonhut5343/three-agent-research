@@ -1,9 +1,9 @@
-"""python tools/next_colab_job.py [hours]  - for Antigravity: pulls the repo every 10 minutes until a queue item is ready for it, then prints
-the item and ends. Prints NONE after the given hours (default 8). Waiting needs no model calls. Close Colab sessions before waiting."""
+"""python tools/next_colab_job.py  - for Antigravity: pulls the repo once, prints the first queue item that is ready for it, or NONE, and ends.
+NONE means: end the turn. Do not wait in the shell, the waiting machine uses up the daily environment time (27 Dec). [hours] waits, for local use only."""
 import json, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-end = time.time() + 3600 * float(sys.argv[1] if len(sys.argv) > 1 else 8)
+end = time.time() + 3600 * float(sys.argv[1] if len(sys.argv) > 1 else 0)
 while True:
     subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "--autostash"], check=False)
     queue = json.loads((ROOT / "SHARED" / "state.json").read_text(encoding="utf8"))["queue"]

@@ -1,16 +1,14 @@
 {
-  "note": "X-251 start 27 20:07:37 UTC",
+  "note": "X-260 start 27 20:25:30 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x251-s6e12",
-      "code": "EXEC/kernels/x251.py",
+      "slug": "x260-s6e12",
+      "code": "EXEC/kernels/x260.py",
       "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63"
-      ],
+      "dataset_sources": [],
       "kernel_sources": [
-        "mytivi268/p10-s6e12"
+        "mytivi268/x01-s6e12-cpu"
       ]
     }
   ]

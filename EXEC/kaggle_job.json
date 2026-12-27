@@ -1,9 +1,14 @@
 {
-  "note": "collect mix27-s6e12 27 17:17",
+  "note": "Submit S-16",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "mix27-s6e12"
+      "mode": "submit",
+      "id": "S-16",
+      "slug": "mix27-s6e12",
+      "file": "m3_generative_test.csv",
+      "sha256": "a9a2e06c5d05ba5a4ca73421ee2d2f9ccdca4c8e894b77159cdaf39f67b3298b",
+      "message": "Generative models only, fixed weights: 0.3 X-63, 0.3 X-64, 0.2 X-71, 0.2 X-72 (folds 0, 3, 4)",
+      "not_before_utc": "2026-12-27T00:00Z"
     }
   ]
 }

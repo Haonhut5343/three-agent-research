@@ -1,13 +1,11 @@
 {
-  "note": "Colab driver with a queue that can change while the machine runs",
+  "note": "status 2026-12-27T07:37",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

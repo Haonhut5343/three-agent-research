@@ -1,21 +1,6 @@
 {
-  "note": "X-240 start, collect X-210 27 19:44:25 UTC",
+  "note": "collect x210-s6e12 27 19:51:56 UTC",
   "jobs": [
-    {
-      "mode": "push",
-      "slug": "x240-s6e12",
-      "code": "EXEC/kernels/x240.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": [
-        "mytivi268/p10-s6e12",
-        "mytivi268/x63s2-s6e12",
-        "mytivi268/x71-s6e12"
-      ]
-    },
     {
       "mode": "collect",
       "slug": "x210-s6e12"

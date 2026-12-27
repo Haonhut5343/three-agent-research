@@ -1,16 +1,18 @@
 {
-  "note": "C-two quota and status 27 18:52:11 UTC",
+  "note": "X-303 CPU speed test 27 19:24:02 UTC",
   "jobs": [
     {
-      "mode": "quota"
+      "mode": "push",
+      "slug": "x303-s6e12",
+      "code": "EXEC/kernels/x303.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     },
     {
       "mode": "status",
       "slugs": [
-        "x71-s6e12",
-        "x72-s6e12",
-        "x73t-s6e12",
-        "colab-run"
+        "p10-s6e12"
       ]
     }
   ]

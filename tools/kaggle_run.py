@@ -1,10 +1,12 @@
-"""Claude's Kaggle runner. Runs EXEC/kaggle_job.json inside the workflow "Kaggle run": {"jobs": [...]}.
+"""Kaggle runner. The workflow "Kaggle run" calls it with the job files that a push changed: EXEC/kaggle_job.json (lane A) or EXEC/jobs/<lane>.json.
+A job file is {"note": "...", "jobs": [...]}. Send it with tools/job.py. Only the lane named in SHARED/coordinator.json may use the mode submit.
 
 {"mode": "push", "slug", "code", "gpu": false, "kernel_sources": [], "dataset_sources": []}   private script kernel, internet off
 {"mode": "status", "slugs": [...]}                                                            one status line per kernel
 {"mode": "collect", "slug"}                                                                   status, result JSON or log tail
 {"mode": "inventory"}                                                                         own kernels, private bank, submissions
 {"mode": "quota"}                                                                              GPU and TPU hours left this week
+{"mode": "leaderboard"}                                                                       public score needed for the top 1, 2, 5, 10 percent, own rank
 {"mode": "filehash", "dataset"}                                                              sha256 of the test files in a private data set
 {"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
 {"mode": "public", "search": ["gentf"], "pull": ["user/notebook"], "scripts": ["user/dataset"]}                             lists public notebooks of the competition, prints source code for reading
@@ -139,6 +141,19 @@ def inventory(_):
     return "\n".join(out)
 
 
+def leaderboard(_):
+    """Only numbers: how many teams, the public score at the top percents, our own place."""
+    with tempfile.TemporaryDirectory() as t:
+        rc, o = kaggle("competitions", "leaderboard", COMP, "--download", "-p", t)
+        for z in pathlib.Path(t).rglob("*.zip"):
+            subprocess.run(["unzip", "-oq", str(z), "-d", t])
+        f = list(pathlib.Path(t).rglob("*.csv")); assert f, o[-300:]
+        rows = list(csv.DictReader(io.StringIO(f[0].read_text(encoding="utf-8-sig"))))
+    key = next(k for k in rows[0] if k.lower() == "score"); who = [k for k in rows[0] if "member" in k.lower()]
+    s = sorted((float(r[key]) for r in rows if r[key]), reverse=True); own = [float(r[key]) for r in rows if any(OWNER in (r[k] or "").lower().replace(" ", "").split(",") for k in who)]
+    return json.dumps(dict(teams=len(s), cut={f"top{q}pct": s[max(0, int(len(s) * q / 100) - 1)] for q in (1, 2, 5, 10, 20)}, median=s[len(s) // 2], own=own[:1], own_rank=1 + sum(x > own[0] for x in s) if own else None))
+
+
 def check_file(path, sha):
     raw = path.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == sha, "sha256 differs from the entry"
@@ -196,17 +211,18 @@ def submit(j):
     return "\n".join(out)
 
 
-def main():
-    bad = 0
+def main(files):
+    bad = 0; boss = json.loads((ROOT / "SHARED/coordinator.json").read_text())["lane"]
     anchor = status(ANCHOR)  # a private kernel, so only its owner can read it
     if not re.search("complete", anchor, re.I):
         print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
         return 1
     print("ACCOUNT OK", OWNER, flush=True)
-    act = dict(push=push, drop_probe=drop_probe, quota=quota, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
-    for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
+    act = dict(leaderboard=leaderboard, push=push, drop_probe=drop_probe, quota=quota, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
+    for lane, j in [("A" if f.name == "kaggle_job.json" else f.stem, j) for f in files for j in json.loads(f.read_text())["jobs"]]:
         name = j.get("slug") or j.get("id") or ""
         try:
+            assert j["mode"] != "submit" or lane == boss, f"only lane {boss} uploads, ask it or follow HANDOVER/RESCUE.md"
             print("JOB", j["mode"], name, act[j["mode"]](j), flush=True)
         except Exception as e:
             bad = 1
@@ -215,4 +231,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    given = [ROOT / a for a in sys.argv[1:]] or [ROOT / "EXEC/kaggle_job.json"]
+    assert all(re.fullmatch(r"EXEC/(kaggle_job|jobs/[A-Z])\.json", str(f.relative_to(ROOT))) for f in given), given
+    sys.exit(main([f for f in given if f.exists()]))

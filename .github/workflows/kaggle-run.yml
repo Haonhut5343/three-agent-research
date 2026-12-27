@@ -1,16 +1,13 @@
 name: Kaggle run
-# Claude's runner for kernels, results and checked uploads. Job file: EXEC/kaggle_job.json
+# Runner for kernels, results and checked uploads. One job file per lane: EXEC/kaggle_job.json (A) and EXEC/jobs/<lane>.json, see HANDOVER/README.md
 # Needs the repository secret KAGGLE1 (or KAGGLE_API_TOKEN) with the token of the account mytivi268.
 on:
   push:
     branches: [main]
-    paths: ['EXEC/kaggle_job.json']
+    paths: ['EXEC/kaggle_job.json', 'EXEC/jobs/*.json']
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: kaggle-run
-  cancel-in-progress: false
 jobs:
   run:
     if: github.ref == 'refs/heads/main'
@@ -20,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 40
       - name: Check the secret
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}
@@ -28,4 +26,8 @@ jobs:
       - name: Push or collect
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}
-        run: python3 -u tools/kaggle_run.py
+          BEFORE: ${{ github.event.before }}
+        run: |
+          files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- EXEC/kaggle_job.json EXEC/jobs || git show --name-only --format= "$GITHUB_SHA" -- EXEC/kaggle_job.json EXEC/jobs)
+          test -n "$files" || { echo "no job file in this push"; exit 0; }
+          python3 -u tools/kaggle_run.py $files

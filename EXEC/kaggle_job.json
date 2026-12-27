@@ -1,18 +1,11 @@
 {
-  "note": "TPU probe and quota",
+  "note": "status 2026-12-27T05:28",
   "jobs": [
     {
-      "mode": "quota"
-    },
-    {
-      "mode": "push",
-      "slug": "tpu-probe",
-      "code": "EXEC/probe/tpu.py",
-      "tpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "tpu-probe"
+      ]
     }
   ]
 }

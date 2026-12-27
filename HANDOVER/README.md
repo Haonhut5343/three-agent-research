@@ -13,7 +13,7 @@ You join a running Kaggle research. The owner gave you one letter, your **lane**
 
 Competition playground-series-s6e12, predict attrition, ROC AUC, ends 2026-12-31 23:59 UTC (06:59 ICT, 1 January). The owner passes his course if ANY upload made before the end is in the Top 5 percent of the PRIVATE board (80 percent of the test rows). So: many good and different files, chosen by honest out-of-fold AUC (OOF). The public score never decides anything.
 
-Best now (28 Dec 01:00 ICT): own stack OOF 0.837654, with public models 0.837861, public score 0.83892. Files above 0.8395 on the public board are fitted to public scores, do not follow them.
+Best now (28 Dec 06:45 ICT): P-11 (kernel p11-s6e12, P-10 plus X-72) own stack OOF 0.837714, with public models 0.837879, public score 0.83896 (S-19, own). `partial.py` still measures the gain on P-10 own. Files above 0.8395 on the public board are fitted to public scores, do not follow them.
 
 ## Lanes
 

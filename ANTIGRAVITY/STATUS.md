@@ -138,3 +138,6 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - X-72, X-73 | new way of working | no watching loop, start EXEC/colab_folds.py on the Colab machine and end the turn, steps in SHARED/state.json
 - ALL | Claude took over the Colab and training work, 27 Dec 12:24 ICT, decision of the owner | Antigravity: no jobs, do not start X-72 or X-73
 - A-006 | ready for Antigravity, 27 Dec 15:19 ICT, decision of the owner | start EXEC/colab_run.py on one Colab machine, steps in SHARED/state.json. This replaces the line above
+- A-006 | failed (driver bug) | Tesla T4 (v6e1 timeout 240s, A100 HTTP 503, L4 interrupted at 10m) | 0 rows/s (driver exited on line 15) | 143.56 CU left (session stopped, 0 active)
+  driver.log: only for Colab
+  diag: /content=True, /kaggle=True, /kaggle/input=True (contents=[]). colab-run.py line 15 checks `os.path.isdir("/kaggle/input")`, which is True (empty dir) on Colab, so the driver exits immediately before entering its loop. Also note: VM uses KAGGLE_API_TOKEN env var (no ~/.kaggle/kaggle.json); passed safely via /root/.kaggle/access_token (chmod 600) and driver env.

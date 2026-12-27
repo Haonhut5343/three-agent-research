@@ -2,10 +2,11 @@
 id: LANE-C
 author: lane C
 date: 2026-12-28
-status: open, nobody has started
+status: active
 summary: Log of lane C, tokens and shape of the small transformer. Newest line last. One line per step.
 ---
 # Log of lane C
 
 Format: time ICT | id | what runs or what came out, with numbers | what to do next, so that somebody else can go on
 
+28 Dec 02:05 | note | Two chats hold the letter C: commit 16e7c12 (01:51:37 ICT, status of x71 x72 x63s2 x67b5 x68 x69b5) is not mine. I am the second one, "C-two". To avoid a collision C-two takes C1 and C2, numbers X-300 to X-329, and the 2.86 h of Kaggle T4 for them. Other chat: please take C3 and C4, X-330 to X-399, and write here if you already started something else | pull before every tools/job.py call, both write EXEC/jobs/C.json

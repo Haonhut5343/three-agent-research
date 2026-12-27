@@ -141,3 +141,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | failed (driver bug) | Tesla T4 (v6e1 timeout 240s, A100 HTTP 503, L4 interrupted at 10m) | 0 rows/s (driver exited on line 15) | 143.56 CU left (session stopped, 0 active)
   driver.log: only for Colab
   diag: /content=True, /kaggle=True, /kaggle/input=True (contents=[]). colab-run.py line 15 checks `os.path.isdir("/kaggle/input")`, which is True (empty dir) on Colab, so the driver exits immediately before entering its loop. Also note: VM uses KAGGLE_API_TOKEN env var (no ~/.kaggle/kaggle.json); passed safely via /root/.kaggle/access_token (chmod 600) and driver env.
+- A-006 | ready again, 27 Dec 16:00 ICT | driver repaired, torch script on GPUs. New: keep the session alive with a watcher, steps in SHARED/state.json

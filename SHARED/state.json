@@ -97,24 +97,25 @@
       "id": "A-006",
       "owner": "Claude",
       "runner": "Antigravity",
-      "platform": "Colab, one session, best machine that is free now: v6e-1 TPU, then A100, then L4, then T4",
-      "status": "failed",
+      "platform": "Colab, one session: L4 if it comes within 5 minutes, else T4. A100 only if it is free at once. No TPU",
+      "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "Start the driver that trains the GPT-2 folds on Colab: seed 2002 folds 1 and 2 first (they complete X-72), then seeds 4004 and 5005",
-      "estimate": "not measured with this trainer. T4 took about 5.5 h a fold with the old trainer",
+      "what": "Run the driver that trains the GPT-2 folds on Colab: seed 2002 folds 1 and 2 first (they complete X-72), then seeds 4004 and 5005",
+      "estimate": "T4 about 5.5 h and 7.9 CU a fold (measured), L4 about 2 h (not measured)",
       "cu_cap": 135,
       "steps": [
-        "git pull. Do only this item. Check first that Colab has 0 active sessions.",
-        "Start ONE session. Try v6e-1 TPU, then A100, then L4, then T4, each once, do not wait for a machine. No high-memory option.",
-        "The machine needs the Kaggle login: put the login file of your VM into /root/.kaggle on the Colab machine (chmod 600). Never print it, never write it into a file of the repo or into a log.",
-        "On the Colab machine: pip install -q -U kaggle; kaggle kernels pull mytivi268/colab-run -p /content/run; cd /content; nohup python -u /content/run/colab-run.py > /content/driver.log 2>&1 &",
-        "The driver fetches data and trainer by itself, trains one fold after another and uploads each as private data set mytivi268/s6e12-gpt2-s<seed>-fold<f>. Do not copy fold files by hand, do not change the code.",
-        "Look into /content/driver.log after about 5, 15 and 30 minutes. Good: START 2002.1 and lines with 'min]' that show rows a second. FAILED or a Traceback: copy the last 40 lines into ANTIGRAVITY/STATUS.md (without any key) and push. Claude repairs the trainer, the driver takes the repaired one within 40 minutes by itself, leave the machine on.",
-        "Add one line to ANTIGRAVITY/STATUS.md: A-006, machine type, rows a second, CU left, set this item to running, push, end the turn. No waiting loop in the shell, the waiting VM uses up its daily environment time.",
-        "When the owner asks you to look again: read the end of driver.log. Session gone: start again from step 2, finished folds are skipped. 'the machine goes back' but the session is still active: stop it. Less than 12 CU left: stop the session. Add one line to STATUS.md and push."
+        "git pull. Do only this item. colab sessions must show 0 active sessions.",
+        "Start ONE session named a006: L4, at most 5 minutes of waiting, then T4.",
+        "Kaggle login on the Colab machine as you did before: /root/.kaggle/access_token, chmod 600. Never print it, never write it into the repo or a log.",
+        "On the Colab machine: pip install -q -U kaggle; kaggle kernels pull mytivi268/colab-run -p /content/run; cd /content; start python -u /content/run/colab-run.py detached (start_new_session) with output in /content/driver.log.",
+        "Good after 5 minutes: the line 'Tesla T4 ... trainer mytivi268/gpt2-torch' and START 2002.1. Later 'step ... rows a second'. The trainer is the same x71.py as before. The driver uploads every fold itself, do not copy files.",
+        "KEEP THE SESSION ALIVE: the session of 26 Dec ended within 40 minutes after your watcher stopped. So watch it as you did with X-71 and X-72, with few turns: one command with several rounds of sleep 480 and a short colab exec that prints tail -n 3 /content/driver.log, as many rounds as one command allows. Stop the loop only for FAILED, UPLOADED, TRAINER or 'the machine goes back'.",
+        "Write into ANTIGRAVITY/STATUS.md and push: one line at the start (machine, rows a second, CU left) and one line for each UPLOADED fold (AUC, minutes, CU left).",
+        "FAILED or a Traceback: the last 40 lines of /content/driver.log into STATUS.md, push, keep the session alive. Claude repairs it, the driver takes the repaired version within 40 minutes.",
+        "Session gone: start again from step 2, finished folds are skipped. Less than 12 CU left, or 'the machine goes back': stop the session."
       ],
-      "note": "Driver mytivi268/colab-run exited immediately with \"only for Colab\" because /kaggle/input exists as an empty dir ([]) on Colab (line 15: os.path.isdir(\"/kaggle/input\")). Stopped T4 session a006 so 0 CU wasted (143.56 CU left). Fix line 15 (e.g. check KAGGLE_KERNEL_RUN_TYPE or non-empty /kaggle/input), push colab-run, set A-006 back to ready."
+      "note": "First try, 27 Dec 15:50 ICT: the driver ended at once, because Colab has an empty /kaggle/input. Repaired (version 5 of colab-run). On a GPU it now runs the proven torch script. Never two sessions with this driver at the same time. All other work stays with Claude."
     },
     {
       "id": "U-65",

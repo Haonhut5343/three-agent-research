@@ -1,17 +1,22 @@
 {
-  "note": "collect x301-s6e12 x303-s6e12 x320-s6e12 27 20:01:46 UTC",
+  "note": "X-321 start 27 20:06:37 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x301-s6e12"
+      "mode": "push",
+      "slug": "x321-s6e12",
+      "code": "EXEC/kernels/x321.py",
+      "gpu": false,
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ],
+      "dataset_sources": []
     },
     {
-      "mode": "collect",
-      "slug": "x303-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x320-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x301-s6e12",
+        "x303-s6e12"
+      ]
     }
   ]
 }

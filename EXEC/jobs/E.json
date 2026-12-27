@@ -1,8 +1,21 @@
 {
-  "note": "Leaderboard, first run of the lanes 27 18:15:39 UTC",
+  "note": "P-500 leaderboard and public search 27 18:52:41 UTC",
   "jobs": [
     {
       "mode": "leaderboard"
+    },
+    {
+      "mode": "public",
+      "search": [
+        "gpt2",
+        "generative",
+        "gentf",
+        "oof",
+        "transformer",
+        "llm",
+        "stacking",
+        "tabpfn"
+      ]
     }
   ]
 }

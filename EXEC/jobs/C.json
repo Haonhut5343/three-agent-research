@@ -1,21 +1,23 @@
 {
-  "note": "X-321 start 27 20:06:37 UTC",
+  "note": "X-302 start 27 20:07:22 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x321-s6e12",
-      "code": "EXEC/kernels/x321.py",
-      "gpu": false,
+      "slug": "x302-s6e12",
+      "code": "EXEC/kernels/x302.py",
+      "gpu": true,
       "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+        "mytivi268/p10-s6e12"
       ],
-      "dataset_sources": []
+      "dataset_sources": [
+        "mytivi268/s6e12-x63",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ]
     },
     {
       "mode": "status",
       "slugs": [
-        "x301-s6e12",
-        "x303-s6e12"
+        "x301-s6e12"
       ]
     }
   ]

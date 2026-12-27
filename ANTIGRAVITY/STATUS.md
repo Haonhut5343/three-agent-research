@@ -143,3 +143,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
   diag: /content=True, /kaggle=True, /kaggle/input=True (contents=[]). colab-run.py line 15 checks `os.path.isdir("/kaggle/input")`, which is True (empty dir) on Colab, so the driver exits immediately before entering its loop. Also note: VM uses KAGGLE_API_TOKEN env var (no ~/.kaggle/kaggle.json); passed safely via /root/.kaggle/access_token (chmod 600) and driver env.
 - A-006 | ready again, 27 Dec 16:00 ICT | driver repaired, torch script on GPUs. New: keep the session alive with a watcher, steps in SHARED/state.json
 - A-006 | start (2002.1) | Tesla T4, 15360 MiB (mytivi268/gpt2-torch; L4 HTTP 503) | 143 rows/s (step 200 of 18720 loss 2.2920) | 143.54 CU left
+- A-006 | UPLOADED s6e12-gpt2-s2002-fold1 | AUC 0.837255 | 358 min | Tesla T4 | 135.62 CU left

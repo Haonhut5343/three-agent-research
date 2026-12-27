@@ -4,6 +4,8 @@ Only ONE machine at a time may run it, two would train the same fold. (The cloud
 It takes the jobs from QUEUE one after another. Before every job it pulls this kernel again, so a new version of it on Kaggle changes the queue of a machine
 that is already running, and it pulls the trainer again, so a repaired trainer is used at once. On a GPU that is the torch script EXEC/kernels/x71.py
 (kernel TRAINER_GPU), known to work there, on a TPU the JAX port EXEC/tpu_main.py (kernel TRAINER_TPU). Both write the same fold files.
+A job is seed.fold for GPT-2, or kernel:seed.fold for any other model built with tools/build_kernel.py, for example x301-code:1001.0 (GPU only). Its folds go to
+mytivi268/s6e12-x301-code-s1001-fold0. New jobs go in FRONT of the GPT-2 seeds, those only fill the time.
 Every finished fold is uploaded as private data set mytivi268/s6e12-gpt2-s<seed>-fold<f>; folds that are there already are skipped.
 With no work left, or a trainer that fails twice, it waits WAIT minutes for a new version and then gives the machine back, so that no compute units are lost.
 The token stays in the environment of this process, the trainer does not get it. On Kaggle this file does nothing, it is pushed there only to be pulled.
@@ -39,36 +41,43 @@ def queue():
     global TRAINER
     shutil.rmtree("queue", ignore_errors=True)
     if sh("kaggle", "kernels", "pull", f"{ME}/colab-run", "-p", "queue", quiet=True):
-        src = open(glob.glob("queue/*.py")[0]).read(); m = re.search(r'^QUEUE = "([0-9.,]*)"', src, re.M); t = re.search(rf'^TRAINER_{"GPU" if GPU else "TPU"} = "([a-z0-9/-]+)"', src, re.M)
+        src = open(glob.glob("queue/*.py")[0]).read(); m = re.search(r'^QUEUE = "([a-z0-9.,:-]*)"', src, re.M); t = re.search(rf'^TRAINER_{"GPU" if GPU else "TPU"} = "([a-z0-9/-]+)"', src, re.M)
         TRAINER = t.group(1) if t and t.group(1).startswith(ME + "/") else TRAINER  # a repaired trainer can be another kernel, the TPU run keeps its own
         if m:
             return [j for j in m.group(1).split(",") if j]
     return [j for j in QUEUE.split(",") if j]
 
 
+def parts(job):
+    """x301-code:1001.0 -> (kernel, seed, fold), the plain 2002.1 -> (None, 2002, 1)"""
+    k, _, r = job.rpartition(":"); return (k or None, *r.split("."))
+
+
 def name(job):
-    return "s6e12-gpt2-s{}-fold{}".format(*job.split("."))
+    k, s, f = parts(job); return f"s6e12-{k or 'gpt2'}-s{s}-fold{f}"
 
 
 def there():
     """Folds that are on Kaggle already, read again every time, so a second machine or a new start does not repeat them."""
-    return set(re.findall(r"s6e12-gpt2-s\d+-fold\d", " ".join(sh("kaggle", "datasets", "list", "--mine", "--search", "s6e12-gpt2", "--page", str(k), quiet=True) for k in (1, 2))))
+    return set(re.findall(r"s6e12-[a-z0-9-]+-s\d+-fold\d", " ".join(sh("kaggle", "datasets", "list", "--mine", "--search", "s6e12", "--page", str(k), quiet=True) for k in range(1, 5))))
 
 
 def train(job):
-    shutil.rmtree("code", ignore_errors=True); assert sh("kaggle", "kernels", "pull", TRAINER, "-p", "code", quiet=True), "no trainer"
+    kernel, seed, fold = parts(job); source = f"{ME}/{kernel}" if kernel else TRAINER
+    shutil.rmtree("code", ignore_errors=True); assert sh("kaggle", "kernels", "pull", source, "-p", "code", quiet=True), "no trainer"
     code = glob.glob("code/*.py")[0]; env = {**os.environ, "TORCH_DEVICE_BACKEND_AUTOLOAD": "0", "USE_TORCH_XLA": "0"}; env.pop("KAGGLE_API_TOKEN", None)
-    seed, fold = job.split("."); what = ["--seed", seed, "--folds", fold] if GPU else ["--jobs", job]
+    what = ["--seed", seed, "--folds", fold] if GPU else ["--jobs", job]
+    out = f"{OUT}/{kernel or 'gpt2'}"; os.makedirs(out, exist_ok=True)
     say("START", job); t = time.time(); text = ""
     with open(LOG, "w") as log:
-        p = subprocess.Popen([sys.executable, "-u", code, "--data", "/content/D", "--out", OUT, *what], stdout=log, stderr=subprocess.STDOUT, env=env)
+        p = subprocess.Popen([sys.executable, "-u", code, "--data", "/content/D", "--out", out, *what], stdout=log, stderr=subprocess.STDOUT, env=env)
         while p.poll() is None:
             time.sleep(15); new = open(LOG).read()
             for l in new[len(text):].splitlines():
                 if re.search(r"min\]|rows a second|\"auc\"", l):
                     print(l[:260], flush=True)
             text = new
-    text = open(LOG).read(); hit = glob.glob("{}/*_s{}_fold{}_bag0.npz".format(OUT, *job.split("."))); m = re.findall(r'"auc": ([0-9.]+)', text)
+    text = open(LOG).read(); hit = glob.glob(f"{out}/*_s{seed}_fold{fold}_bag0.npz"); m = re.findall(r'"auc": ([0-9.]+)', text)
     if p.returncode or not hit or not m:
         say("FAILED", job, "code", p.returncode); print(text[-3000:], flush=True)
         return hashlib.sha1(open(code, "rb").read()).hexdigest()
@@ -94,16 +103,22 @@ def main():
         assert sh("kaggle", "competitions", "download", "-c", "playground-series-s6e12", "-p", "D") and sh("unzip", "-oq", "D/playground-series-s6e12.zip", "-d", "D")
         assert sh("kaggle", "datasets", "download", "uditjain13/employee-attrition-and-hr-analytics-2026", "--unzip", "-p", "D/orig")
     say(GPU or "no GPU, TPU expected", "trainer", TRAINER)
-    mine, fails, bad, since = set(), 0, "", None
+    mine, fails, bad, since, broken = set(), 0, "", None, set()
     while True:
-        done = there() | mine; todo = [j for j in queue() if name(j) not in done]
+        done = there() | mine; todo = [j for j in queue() if name(j) not in done and j not in broken and (GPU or not parts(j)[0])]
         if todo and fails >= 2:  # the same trainer failed twice: wait for a repaired one
             shutil.rmtree("probe", ignore_errors=True); sh("kaggle", "kernels", "pull", TRAINER, "-p", "probe", quiet=True); f = glob.glob("probe/*.py")
             if f and hashlib.sha1(open(f[0], "rb").read()).hexdigest() != bad:
                 fails = 0
         if todo and fails < 2:
-            since = None; r = train(todo[0]); fails, bad = (fails + 1, r) if r else (0, "")
-            r or mine.add(name(todo[0])); continue
+            since = None; r = train(todo[0])
+            if not r:
+                mine.add(name(todo[0])); fails, bad = 0, ""
+            elif parts(todo[0])[0]:
+                broken.add(todo[0])  # a side model that fails is skipped until the driver starts again, GPT-2 goes on
+            else:
+                fails, bad = fails + 1, r
+            continue
         since = since or time.time()
         if time.time() - since > WAIT * 60:
             return give_back()

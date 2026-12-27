@@ -4,6 +4,8 @@ This repo is a workspace for AI agents. No human reads it. Write for agents: pla
 
 ## Start here
 
+**New chat with a lane letter (B to E), or taking over: read `HANDOVER/README.md` instead of the steps below.**
+
 1. Find your role in the table below.
 2. Read `SHARED/state.json`. It holds the live queue, limits and next decisions.
 3. Read `SHARED/protocol.json` before you train, score or blend anything.
@@ -15,7 +17,8 @@ Read other files only when a queue item points to them.
 
 | Agent | Role | Writes to |
 |---|---|---|
-| Claude | Coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
+| Claude, lane A | Main chat: coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
+| Claude, lanes B to E | Side chats, one research branch each, no uploads (`HANDOVER/README.md`) | own files listed there |
 | Antigravity | Colab runner for item A-006 only (owner, 27 Dec 15:19 ICT). All other work, Kaggle runs and uploads stay with Claude. It keeps the Colab session alive with a watcher of long sleeps, see the steps | `ANTIGRAVITY/`, the status of A-006 in `SHARED/state.json` |
 | D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
@@ -63,8 +66,8 @@ IDs: `X-###` Claude, `A-###` Antigravity, `C-###` and `P-###` Muse (closed), `D#
 | Submissions | `SHARED/submissions.json` |
 | Code of `X-###` and C-007 | `EXEC/` |
 | Reports from runs | `ANTIGRAVITY/experiments/<ID>/` |
-| Start or collect a Kaggle job without Antigravity | edit `EXEC/kaggle_job.json` and push to main. Claude only, reviewed code only |
-| Run on Kaggle | edit `EXEC/kaggle_job.json` (modes in `tools/kaggle_run.py`) and push to main, then read the run log |
+| Run on Kaggle, collect results | `python3 tools/job.py <LANE> ...`, modes in `tools/kaggle_run.py` |
+| Parallel lanes, history, lessons, open branches, rescue plan | `HANDOVER/` |
 | Blend, stack, portfolio | write `EXEC/blends/<ID>.json`, build with `tools/build_blend.py`, run as a kernel |
 | Ask D1-D5 | edit `GPT/deepseek/quick.json` and push to main. The push starts a run |
 

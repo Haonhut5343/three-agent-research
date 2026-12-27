@@ -32,7 +32,7 @@
     "note": "REF for the family test stays the X-01 blend 0.836531."
   },
   "agents": {
-    "Claude": "active",
+    "Claude": "lane A, coordinator. Side chats of the owner are lanes B to E, see HANDOVER/README.md",
     "Antigravity": "active again since 27 Dec 15:19 ICT, for the Colab item A-006 only",
     "D1": "stopped, free period over (25 Dec)",
     "D2": "stopped, free period over (25 Dec)",
@@ -2180,7 +2180,8 @@
     "D-034: GPT-2 reader X-71 runs fold by fold on every free card (Kaggle T4 x2: folds 0 and 1, Colab: folds 4, 3, 2), then x71_merge.py joins them. X-74 = X-63 on all rows for the test file.",
     "P-08 = P-07 plus X-64, X-67, X-68, X-69, then with X-71.",
     "27 Dec: GPT-2 folds run at two places. Kaggle TPU kernel x73t-s6e12: seed 2002 folds 1, 2, seed 3003 folds 0 to 4, seed 1001 fold 0 as check. Colab: EXEC/colab_run.py (kernel colab-run) works through its QUEUE line: seed 2002 folds 1, 2, then seeds 4004 and 5005. Push a new version of the kernel to change the queue of a running machine. Antigravity starts it (item A-006, owner 27 Dec 15:19 ICT): the cloud browser of Claude has no WebSocket, so it can edit a notebook but not reach a Colab machine. On 27 Dec 14:23 ICT there was no v6e-1 TPU and no A100 free, Colab gave an L4 (2.73 CU per hour).",
-    "27 Dec: S-16 = 0.3 X-63 + 0.3 X-64 + 0.2 X-71 + 0.2 X-72 (3 folds), fixed weights, no trees: same OOF as P-10 own on folds 0, 3, 4, public 0.83891. EXEC/fixed_mix.py makes such files (kernel mix27-s6e12, also m1 = 0.8 P-10 own + 0.2 X-72, m2 = 0.9 P-10 all + 0.1 X-72). Repeat with every new GPT-2 seed."
+    "27 Dec: S-16 = 0.3 X-63 + 0.3 X-64 + 0.2 X-71 + 0.2 X-72 (3 folds), fixed weights, no trees: same OOF as P-10 own on folds 0, 3, 4, public 0.83891. EXEC/fixed_mix.py makes such files (kernel mix27-s6e12, also m1 = 0.8 P-10 own + 0.2 X-72, m2 = 0.9 P-10 all + 0.1 X-72). Repeat with every new GPT-2 seed.",
+    "28 Dec 01:12 ICT, owner: parallel Claude chats work as lanes B to E (HANDOVER/). They do not upload, their finished models go to the private data set s6e12-model-store and the owner uploads them by hand. Lane A leaves two slots a day free until 06:00 ICT, then fills all."
   ],
   "standing_limits": [
     "No run changes a threshold after seeing outer scores.",

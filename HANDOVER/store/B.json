@@ -1,12 +1,1 @@
-[
-  {
-    "id": "TEST-2",
-    "what": "second test entry",
-    "kernel": "mix27-s6e12",
-    "test": "m3_generative_test.csv",
-    "result": "fixed_mix_result.json",
-    "oof_auc": 0.83788,
-    "gain": "0",
-    "note": "test"
-  }
-]
+[]

@@ -1,9 +1,19 @@
 {
-  "note": "collect x221-s6e12 27 19:28:25 UTC",
+  "note": "X-230 start 27 19:30:38 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x221-s6e12"
+      "mode": "push",
+      "slug": "x230-s6e12",
+      "code": "EXEC/kernels/x230.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12"
+      ]
     }
   ]
 }

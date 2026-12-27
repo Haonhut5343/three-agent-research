@@ -1,0 +1,3 @@
+[
+  {"id": "TEST-1", "what": "test entry, is removed again", "kernel": "mix27-s6e12", "test": "m1_own08_gpt02_test.csv", "result": "fixed_mix_result.json", "oof_auc": 0.837939, "gain": "+0.00006", "note": "test"}
+]

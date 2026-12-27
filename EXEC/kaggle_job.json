@@ -1,13 +1,11 @@
 {
-  "note": "Colab driver: a repaired trainer can be another kernel",
+  "note": "status 2026-12-27T08:38",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

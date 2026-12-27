@@ -24,12 +24,14 @@ Best now (28 Dec 01:00 ICT): own stack OOF 0.837654, with public models 0.837861
 | C | Better tokens for the small transformers, little GPU | own files only |
 | D | Other pretrained readers, GPU or TPU | own files only |
 | E | New public models (track P), portfolio, leaderboard, CPU | own files only |
+| F | First half of the lane C ideas (C1, C2, numbers 300 to 329), taken by the chat that called itself C-two | own files only |
 
 Own files of lane X: `HANDOVER/lanes/X.md` (log), `HANDOVER/store/X.json` (finished models), `EXEC/jobs/X.json` (written by the tool), `EXEC/models/x<number>.py`, `EXEC/kernels/x<number>*.py`, `EXEC/blends/<ID>.json`.
-Numbers: B 200 to 299, C 300 to 399, D 400 to 499, E 500 to 599. Kernel slugs `x301-s6e12`. Never reuse a number.
+Numbers: B 200 to 299, C 330 to 399, F 300 to 329, D 400 to 499, E 500 to 599. Kernel slugs `x301-s6e12`. Never reuse a number.
 
 ## First ten minutes
 
+0. Is your letter taken? Look at `git log --author=Claude-<LANE> -5` and `HANDOVER/lanes/<LANE>.md`. If another chat works there today, take the next free letter from G on and an idea of the free pool, numbers G 600 to 699, H 700 to 799, and add your lane to the table above.
 1. Clone the repo `Haonhut5343/three-agent-research` with push access (a Claude chat: tool add_repo, access push). Work on `main`.
 2. `python3 tools/job.py <LANE> status x71-s6e12` must print COMPLETE. This tests git, gh and the Kaggle token. The token lives in GitHub secrets, you never see or need it.
 3. Read the last lines of `HANDOVER/lanes/*.md`, so you do not repeat a running idea.

@@ -2169,7 +2169,8 @@
     "Second level: read the FIELDS_CHECK line (spread of test against OOF evidence) before trusting an X-50 type score.",
     "Second level on the evidence of X-63 (X-67, X-69): a ridge logistic model on encodings plus 39 evidence columns already gives 0.8373, trees and networks on top add nothing. New gains need better evidence, not better second levels.",
     "Training the X-63 design on all rows (12 networks, X-74) gives the same public score as the mean of the five fold models (20 networks on 80 percent): 0.83864 both. No visible gain from the last 20 percent of the rows.",
-    "X-71, one GPT-2 order, alone 0.0005 below X-63 but correlation only 0.993: weight 0.3 adds 0.00025 to X-63 and 0.00011 to our own stack P-09 on folds 0, 1, 4, the same sign in every fold."
+    "X-71, one GPT-2 order, alone 0.0005 below X-63 but correlation only 0.993: weight 0.3 adds 0.00025 to X-63 and 0.00011 to our own stack P-09 on folds 0, 1, 4, the same sign in every fold.",
+    "P-10 confirms GPT-2 on the public board: own stack 0.83882 -> 0.83891, stack with public bank 0.83892. OOF gain 0.000126 became 0.00009 public."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

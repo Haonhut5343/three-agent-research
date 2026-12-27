@@ -187,25 +187,31 @@
     },
     {
       "id": "S-14",
-      "status": "READY",
+      "status": "DONE",
       "file": "p10_0.001_test.csv",
       "kernel": "p10-s6e12",
       "sha256": "40f1191add38d6ad29f62b11c982cbaa1a830f1fd811b3a3382f1e0cfe68c4eb",
       "message": "P-10: own models plus X-71 (GPT-2) and the cleaned public bank, ridge 0.001, OOF 0.837861",
       "oof_auc": 0.837861,
       "not_before_utc": "2026-12-27T00:00Z",
-      "question": "Track P. Best OOF so far. Compare with S-09 (P-06) 0.83887."
+      "question": "Track P. Best OOF so far. Compare with S-09 (P-06) 0.83887.",
+      "public_score": 0.83892,
+      "uploaded_utc": "2026-12-27T00:06Z",
+      "answer": "New best of the account. P-06 all (S-09) 0.83887."
     },
     {
       "id": "S-15",
-      "status": "READY",
+      "status": "DONE",
       "file": "p10_own_0.0001_test.csv",
       "kernel": "p10-s6e12",
       "sha256": "bb29b26a83e34366df8ebfed2dac723185dda590de3d5b841100be225b73b42b",
       "message": "P-10 own track: own models only, with X-71 (GPT-2), ridge 0.0001, OOF 0.837654",
       "oof_auc": 0.837654,
       "not_before_utc": "2026-12-27T00:00Z",
-      "question": "Own track. Compare with S-12 (P-09 own, OOF 0.837528) 0.83882."
+      "question": "Own track. Compare with S-12 (P-09 own, OOF 0.837528) 0.83882.",
+      "public_score": 0.83891,
+      "uploaded_utc": "2026-12-27T00:06Z",
+      "answer": "Best file of the own track, +0.00009 on S-12, and level with the public-bank stack: our own models no longer need the public files."
     }
   ],
   "next_candidates": [

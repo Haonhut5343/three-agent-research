@@ -1,21 +1,22 @@
 {
-  "note": "P-500 read newest public notebooks 27 18:59:28 UTC",
+  "note": "P-501 start 27 19:10:51 UTC",
   "jobs": [
     {
-      "mode": "public",
-      "pull": [
-        "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-84576",
-        "megayak/s6e12-per-value-te-glm-boosted-shallow-trees",
-        "mzishran/s6e12-attrition-pruned-meta-stack-residual",
-        "dennis6886/s6e12-attrition-oof-ensemble-lab",
-        "leoprovorov/s6e12-the-0-00001-race-measured",
-        "proamari/s6e12-who-carries-the-stack-lb-0-84577",
-        "foodwood/s6e12-verified-reproduction-ledger-0-83926",
-        "satokin13m/s6e12-simulation-of-storyteller",
-        "sameershaikh27/employee-attrition-where-blending-helps",
-        "zhurunda/s6e12-non-tree-diversity-oof-bank-0-83897",
-        "omralinovtllama/s6e12-narwhal-public-super-blend",
-        "mathsonchain/s6e12-attrition-what-worked-what-didn-t"
+      "mode": "push",
+      "slug": "x501-s6e12",
+      "code": "EXEC/kernels/x501_public_readers.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63",
+        "next2060/s6e12-oof-judge",
+        "vedant26s/s6e12-gpt2-fixed-order-oof",
+        "goodpjw2008/s6e12-attrition-series-artifacts"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12",
+        "omralinovtllama/narwhal-beat-gbms-at-their-game-eda-my-halnet"
       ]
     }
   ]

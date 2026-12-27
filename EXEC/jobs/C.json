@@ -1,0 +1,16 @@
+{
+  "note": "status 27 18:51:37 UTC",
+  "jobs": [
+    {
+      "mode": "status",
+      "slugs": [
+        "x71-s6e12",
+        "x72-s6e12",
+        "x63s2-s6e12",
+        "x67b5-s6e12",
+        "x68-s6e12",
+        "x69b5-s6e12"
+      ]
+    }
+  ]
+}

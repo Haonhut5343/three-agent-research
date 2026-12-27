@@ -13,9 +13,9 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "a67eb91115c8"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "4078362d35f0"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
-FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
+FOLDS = "0"  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
 REFS = ["blend", "lgb_raw", "lgb_te", "lgb_res"]
 
@@ -229,8 +229,8 @@ def main():
     print("MODEL_RESULT=" + json.dumps(res), flush=True)
 
 
-# ---- model x334 ----
-"""X-334: X-330 with six networks a fold, six different column orders. Seed 1001 starts with the four orders of X-63 (natural, reversed, strongest
+# ---- model x335 ----
+"""X-335: X-331 with six networks a fold, six different column orders. Seed 1001 starts with the four orders of X-63 (natural, reversed, strongest
 column first, strongest last), all others are random and depend on the seed, so another --seed is a real second bag. About 90 min a fold on a T4.
 Needs the original csv as data set or in the data folder.
 """
@@ -239,7 +239,7 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 
-NAME = "x334_original_first6"
+NAME = "x335_original_ordinal6"
 PIP = []
 SEEDS = 6
 FAST = os.environ.get("GENTF_FAST") == "1"
@@ -309,6 +309,17 @@ class Tokens:
         return out
 
 
+def _bumps(C, sizes, ordered, n=8):
+    """All levels x (n + 1) features of every ordered column: rank coordinate and bumps, zero for the levels of other columns. No labels."""
+    cols = [q for q in range(len(sizes)) if ordered[q] and sizes[q] > n]
+    B, off = np.zeros((2 + sum(sizes), max(1, len(cols) * (n + 1))), np.float32), 2 + np.r_[0, np.cumsum(sizes)]
+    for k, q in enumerate(cols):
+        c = np.bincount(C[:, q], minlength=sizes[q]) + 1e-3; u = (np.cumsum(c) - 0.5 * c) / c.sum()
+        g = np.exp(-0.5 * ((u[:, None] - (np.arange(n) + 0.5) / n) * n) ** 2)
+        B[off[q]:off[q + 1], k * (n + 1):(k + 1) * (n + 1)] = np.c_[2 * u - 1, g / np.sqrt((g ** 2).sum(1, keepdims=True))]
+    return B
+
+
 def _orders(field, strength, q, seed=0):
     """Four column orders for network q. Tokens of one column stay together, integer part first."""
     k = max(field) + 1
@@ -346,7 +357,7 @@ class Block(nn.Module):
 
 
 class Net(nn.Module):
-    def __init__(self, sizes, orders):
+    def __init__(self, sizes, orders, bumps):
         super().__init__()
         k, off = len(sizes), np.concatenate([[2], 2 + np.cumsum(sizes)])  # ids 0 and 1 are the class
         V = int(off[-1])
@@ -357,6 +368,10 @@ class Net(nn.Module):
         for c in range(k):
             mask[c, off[c]:off[c + 1]] = 0
         self.register_buffer("mask", mask, persistent=False)
+        self.register_buffer("bumps", torch.tensor(bumps), persistent=False)
+        self.sin, self.sout = nn.Parameter(0.7 * torch.randn(bumps.shape[1], DIM)), nn.Parameter(torch.zeros(bumps.shape[1], DIM))
+        with torch.no_grad():
+            self.tok.weight[self.bumps.abs().sum(1) > 0] *= 0.3
         self.register_buffer("off", torch.tensor(off[:-1], dtype=torch.long), persistent=False)
         self.register_buffer("orders", torch.tensor(orders, dtype=torch.long), persistent=False)
 
@@ -364,10 +379,10 @@ class Net(nn.Module):
         """x: codes, y: class, m: order of every row. Log-likelihood of every token, in the order of the columns."""
         own = o is None; o = self.orders[m] if own else o
         t = torch.gather(x + self.off, 1, o)
-        h = self.tok(torch.cat([y[:, None], t[:, :-1]], 1)) + self.slot(o) + self.pos.weight + (self.ord(m)[:, None] if own else 0)
+        h = F.embedding(torch.cat([y[:, None], t[:, :-1]], 1), self.tok.weight + self.bumps @ self.sin) + self.slot(o) + self.pos.weight + (self.ord(m)[:, None] if own else 0)
         for blk in self.blocks:
             h = blk(h)
-        z = self.head(self.norm(h)).float() + self.mask[o]
+        z = F.linear(self.norm(h), self.head.weight + self.bumps @ self.sout, self.head.bias).float() + self.mask[o]
         ll = -F.cross_entropy(z.flatten(0, 1), t.flatten(), reduction="none").view(t.shape)
         return torch.zeros_like(ll).scatter(1, o, ll)
 
@@ -394,10 +409,10 @@ def _first(net, X, Y, field, seed, dev):
     print(f"  seed {seed} original rows done, loss {loss.item():.5f}", flush=True)
 
 
-def _train(X, Y, sizes, orders, seed, dev, orig=None, field=None):
+def _train(X, Y, sizes, orders, bumps, seed, dev, orig=None, field=None):
     with _LOCK:  # networks of one card start one after another, so every seed gives the same start
         torch.manual_seed(seed)
-        net = Net(sizes, orders).to(dev)
+        net = Net(sizes, orders, bumps).to(dev)
     if orig is not None:
         _first(net, *orig, field, seed, dev)
     g = torch.Generator(device=dev).manual_seed(seed + 1)
@@ -457,6 +472,7 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
         r, w = np.log(n1 / n1.sum()) - np.log(n0 / n0.sum()), (n1 + n0) / (n1 + n0).sum()
         strength[j] += (w * (r - (w * r).sum()) ** 2).sum()
     orig = _original(X.shape[1], set(num), set(cat))
+    bumps = _bumps(C, tok.sizes, [j in num and (q == 0 or tok.field[q - 1] != j) for q, j in enumerate(tok.field)])
     prior = float(np.log(y.mean() / (1 - y.mean())))
     devs = [torch.device(f"cuda:{i}") for i in range(torch.cuda.device_count())] or [torch.device("cpu")]
     if len(devs) == 1 and devs[0].type == "cuda" and torch.cuda.get_device_properties(0).total_memory > 30e9:
@@ -467,7 +483,7 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
         O = None if orig is None else (torch.from_numpy(tok.transform(orig[0])).to(dev), torch.from_numpy(orig[1]).to(dev))
         T, Y = [torch.from_numpy(tok.transform(z)).to(dev) for z in [X] + others], torch.from_numpy(y).to(dev)
         for q in range(g, SEEDS, len(devs)):
-            net = _train(T[0], Y, tok.sizes, _one_order(tok.field, strength, q, seed), int(seed) * 100 + q, dev, O, tok.field)
+            net = _train(T[0], Y, tok.sizes, _one_order(tok.field, strength, q, seed), bumps, int(seed) * 100 + q, dev, O, tok.field)
             f = [_evidence(net, z, dev) for z in T[1:]]
             acc = f if acc is None else [a + b for a, b in zip(acc, f)]
         return acc

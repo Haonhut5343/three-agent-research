@@ -1,13 +1,18 @@
 {
-  "note": "collect x304-s6e12 x321-s6e12 27 22:59:06 UTC",
+  "note": "X-335 fold 0 start 27 22:59:50 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x304-s6e12"
+      "mode": "push",
+      "slug": "x335-s6e12",
+      "code": "EXEC/kernels/x335_0.py",
+      "gpu": true,
+      "kernel_sources": [],
+      "dataset_sources": [
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ]
     },
     {
-      "mode": "collect",
-      "slug": "x321-s6e12"
+      "mode": "quota"
     }
   ]
 }

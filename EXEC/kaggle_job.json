@@ -1,23 +1,11 @@
 {
-  "note": "Submit S-14 and S-15: P-10",
+  "note": "status 2026-12-27T00:07",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-14",
-      "slug": "p10-s6e12",
-      "file": "p10_0.001_test.csv",
-      "sha256": "40f1191add38d6ad29f62b11c982cbaa1a830f1fd811b3a3382f1e0cfe68c4eb",
-      "message": "P-10: own models plus X-71 (GPT-2) and the cleaned public bank, ridge 0.001, OOF 0.837861",
-      "not_before_utc": "2026-12-27T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-15",
-      "slug": "p10-s6e12",
-      "file": "p10_own_0.0001_test.csv",
-      "sha256": "bb29b26a83e34366df8ebfed2dac723185dda590de3d5b841100be225b73b42b",
-      "message": "P-10 own track: own models only, with X-71 (GPT-2), ridge 0.0001, OOF 0.837654",
-      "not_before_utc": "2026-12-27T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x72a-s6e12"
+      ]
     }
   ]
 }

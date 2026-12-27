@@ -2865,6 +2865,20 @@
         "Second GPT-2 column order (seed 2002), five folds joined, same level as X-71 (0.836872). Kernel x72-s6e12."
       ],
       "source": "ANTIGRAVITY/experiments/X-72/x71_gpt2_fixed_order_s2002_result.json"
+    },
+    {
+      "id": "P-11",
+      "what": "Stack P-10 plus X-72",
+      "status": "completed",
+      "metrics": {
+        "oof_auc_own": 0.837714,
+        "oof_auc_all": 0.837879,
+        "public_own": 0.83896
+      },
+      "reading": [
+        "+0.000060 on P-10 own, +0.000018 on P-10 with the public bank. Another good GPT-2 order is worth about +0.00006 for own models."
+      ],
+      "source": "ANTIGRAVITY/experiments/P-11/p11_result.json"
     }
   ],
   "submissions": [

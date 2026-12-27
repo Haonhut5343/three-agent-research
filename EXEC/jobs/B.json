@@ -1,9 +1,12 @@
 {
-  "note": "collect x299-s6e12 27 23:33:59 UTC",
+  "note": "status 27 23:35:04 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x299-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x72-s6e12",
+        "x251-s6e12"
+      ]
     }
   ]
 }

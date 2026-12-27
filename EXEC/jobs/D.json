@@ -1,13 +1,29 @@
 {
-  "note": "status 27 18:59:39 UTC",
+  "note": "Queue x400 x402 27 19:47:03 UTC",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x71-s6e12",
-        "x72-s6e12",
-        "x73t-s6e12"
-      ]
+      "mode": "push",
+      "slug": "x400-code",
+      "code": "EXEC/kernels/x400.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x402-code",
+      "code": "EXEC/kernels/x402.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

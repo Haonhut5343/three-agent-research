@@ -1,36 +1,20 @@
 {
-  "note": "P-511 start 27 19:22:35 UTC",
+  "note": "X-510 fold 0 start 27 19:34:46 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x502-s6e12",
-      "code": "EXEC/kernels/x502_stack_penalties.py",
+      "slug": "x510-s6e12",
+      "code": "EXEC/kernels/x510_0.py",
       "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-private-bank",
-        "mytivi268/s6e12-x61",
-        "mytivi268/s6e12-x63",
-        "next2060/s6e12-oof-judge",
-        "goodpjw2008/s6e12-attrition-series-artifacts"
-      ],
+      "dataset_sources": [],
       "kernel_sources": [
-        "mytivi268/x46-s6e12",
-        "mytivi268/x55-s6e12",
-        "mytivi268/x50-s6e12",
-        "mytivi268/x51-s6e12",
-        "mytivi268/x53-s6e12",
-        "mytivi268/x56b5-s6e12",
-        "mytivi268/x26b5f10-s6e12",
-        "mytivi268/x27b5f10-s6e12",
-        "mytivi268/x36b5-s6e12",
-        "mytivi268/x57-s6e12",
-        "mytivi268/x60b5-s6e12",
-        "mytivi268/x67b5-s6e12",
-        "mytivi268/x68-s6e12",
-        "mytivi268/x69b5-s6e12",
-        "mytivi268/x63s2-s6e12",
-        "mytivi268/x71-s6e12",
-        "omralinovtllama/narwhal-beat-gbms-at-their-game-eda-my-halnet"
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x502-s6e12"
       ]
     }
   ]

@@ -12,7 +12,7 @@ The token stays in the environment of this process, the trainer does not get it.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, time, traceback
 
-QUEUE = "2002.1,2002.2,x400-code:6006.0,x402-code:6006.0,4004.0,4004.1,4004.2,4004.3,4004.4,5005.0,5005.1,5005.2,5005.3,5005.4"  # the TPU kernel x73t-s6e12 has seed 3003
+QUEUE = "2002.1,2002.2,x400-code:6006.0,x402-code:6006.0,x420-code:6006.0,4004.0,4004.1,4004.2,4004.3,4004.4,5005.0,5005.1,5005.2,5005.3,5005.4"  # the TPU kernel x73t-s6e12 has seed 3003
 TRAINER_GPU = "mytivi268/gpt2-torch"
 TRAINER_TPU = "mytivi268/x73t-s6e12"
 WAIT = 40

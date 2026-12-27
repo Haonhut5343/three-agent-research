@@ -1,5 +1,5 @@
 {
-  "note": "Queue x400 x402, again 27 19:58:56 UTC",
+  "note": "Queue x420, gain check ready 27 20:23:52 UTC",
   "jobs": [
     {
       "mode": "push",
@@ -11,15 +11,11 @@
     },
     {
       "mode": "push",
-      "slug": "x402-code",
-      "code": "EXEC/kernels/x402.py",
+      "slug": "x420-code",
+      "code": "EXEC/kernels/x420.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []
-    },
-    {
-      "mode": "collect",
-      "slug": "x400-code"
     }
   ]
 }

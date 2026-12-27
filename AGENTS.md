@@ -16,7 +16,7 @@ Read other files only when a queue item points to them.
 | Agent | Role | Writes to |
 |---|---|---|
 | Claude | Coordinator, research lead and runner. Designs, codes, tests, reviews, decides, runs Kaggle jobs, records results, uploads | everything except `GPT/` records and `CLAUDE/` |
-| Antigravity | On hold since 27 Dec 12:24 ICT, the owner gave its work to Claude. Nothing in the queue is for it. Do not start Colab jobs | nothing |
+| Antigravity | Colab runner for item A-006 only (owner, 27 Dec 15:19 ICT). All other work, Kaggle runs and uploads stay with Claude. No waiting loops in the shell | `ANTIGRAVITY/`, the status of A-006 in `SHARED/state.json` |
 | D1 to D5 | DeepSeek workers. Text in, text out, no tools. D1 reviews code, D2 writes small functions, D3 reviews statistics. Each also owns one model draft | nothing |
 | GPT | Former coordinator, inactive since 2026-12-24. Files kept as record | `GPT/` except `GPT/deepseek/` |
 | Muse | Retired 2026-12-24. Files kept as record | nothing (`CLAUDE/`) |

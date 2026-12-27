@@ -1,5 +1,5 @@
-"""Driver for Colab. The owner opens the notebook in his own browser and runs its one cell, which pulls this private kernel and runs it.
-(The cloud browser of Claude cannot reach a Colab machine: no WebSocket.)
+"""Driver for Colab. Started detached by Antigravity (queue item A-006) or from a notebook cell of the owner, in both cases pulled from this private kernel.
+Only ONE machine at a time may run it, two would train the same fold. (The cloud browser of Claude cannot reach a Colab machine: no WebSocket.)
 
 It takes the jobs from QUEUE one after another. Before every job it pulls this kernel again, so a new version of it on Kaggle changes the queue of a machine
 that is already running, and it pulls the trainer again (kernel x73t-s6e12, made from EXEC/tpu_main.py), so a repaired trainer is used at once.
@@ -76,8 +76,8 @@ def give_back():
     try:
         from google.colab import runtime
         runtime.unassign()
-    except ImportError:
-        pass
+    except Exception as e:
+        say("could not give the machine back, stop the session by hand:", e)
 
 
 def main():

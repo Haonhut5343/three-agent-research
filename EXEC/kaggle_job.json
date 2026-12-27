@@ -1,16 +1,12 @@
 {
-  "note": "GPT-2 on the Kaggle TPU: X-72 folds 1, 2, X-73 all folds, check on X-71 fold 0",
+  "note": "status 2026-12-27T05:42",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x73t-s6e12",
-      "code": "EXEC/kernels/x71_tpu_2002f1_2002f2_3003f0_3003f1_3003f2_3003f3_3003f4_1001f0.py",
-      "tpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "tpu-probe",
+        "x73t-s6e12"
+      ]
     }
   ]
 }

@@ -107,6 +107,7 @@ def _programs(heads, rate, devs):
 
 
 def main():
+    os.environ["USE_TORCH_XLA"] = "0"  # transformers must leave the chips to JAX
     import jax
     ap = argparse.ArgumentParser()
     ap.add_argument("--data"); ap.add_argument("--out", default="."); ap.add_argument("--jobs", default=JOBS); ap.add_argument("--any-data", action="store_true"); ap.add_argument("--chunk", type=int, default=250)

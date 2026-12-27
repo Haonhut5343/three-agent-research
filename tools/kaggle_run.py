@@ -77,6 +77,13 @@ def quota(j):
     return "ok"
 
 
+def drop_probe(j):
+    """Deletes an own probe kernel, also a queued one. Only slugs that end with -probe, nothing else can be deleted here."""
+    assert re.fullmatch(r"[a-z0-9-]+-probe", j["slug"]), "only probe kernels"
+    rc, out = kaggle("kernels", "delete", f"{OWNER}/{j['slug']}", "--yes")
+    return f"rc={rc} {out}"
+
+
 def push(j):
     code, meta = metadata(j)
     s = status(meta["id"])
@@ -196,7 +203,7 @@ def main():
         print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
         return 1
     print("ACCOUNT OK", OWNER, flush=True)
-    act = dict(push=push, quota=quota, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
+    act = dict(push=push, drop_probe=drop_probe, quota=quota, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
         name = j.get("slug") or j.get("id") or ""
         try:

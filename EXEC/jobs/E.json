@@ -1,20 +1,16 @@
 {
-  "note": "P-500 leaderboard and public search 27 18:52:41 UTC",
+  "note": "P-500 read public code 1 27 18:53:34 UTC",
   "jobs": [
     {
-      "mode": "leaderboard"
-    },
-    {
       "mode": "public",
-      "search": [
-        "gpt2",
-        "generative",
-        "gentf",
-        "oof",
-        "transformer",
-        "llm",
-        "stacking",
-        "tabpfn"
+      "pull": [
+        "next2060/s6e12-own-only-gentf-gpt2-glmboost-lb-83874",
+        "neibyr/can-target-encoding-improve-a-gpt-2-blend",
+        "georgymamarin/s6e12-lowest-solo-auc-largest-loss-when-dropped",
+        "masayakawamata/s6e12-gpt2-small-target-first",
+        "evgendvorkin/s6e12-eda-synthetic-data-5m-oof-0-837310",
+        "fatihcihantaskin/s6e12-any-order-generative-transformer",
+        "jinusun/s6e12-generative-tf-oof-stack-lb-0-83888"
       ]
     }
   ]

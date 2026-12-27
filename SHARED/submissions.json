@@ -215,14 +215,17 @@
     },
     {
       "id": "S-16",
-      "status": "READY",
+      "status": "DONE",
       "file": "m3_generative_test.csv",
       "kernel": "mix27-s6e12",
       "sha256": "a9a2e06c5d05ba5a4ca73421ee2d2f9ccdca4c8e894b77159cdaf39f67b3298b",
       "message": "Generative models only, fixed weights: 0.3 X-63, 0.3 X-64, 0.2 X-71, 0.2 X-72 (folds 0, 3, 4)",
       "oof_auc": 0.837811,
       "not_before_utc": "2026-12-27T00:00Z",
-      "question": "oof_auc is the mean of folds 0, 3, 4 only, there P-10 own has 0.837818. Is a file without trees and without stacking as good as the stack? Correlation with P-10 all 0.99917, the most different good file so far."
+      "question": "oof_auc is the mean of folds 0, 3, 4 only, there P-10 own has 0.837818. Is a file without trees and without stacking as good as the stack? Correlation with P-10 all 0.99917, the most different good file so far.",
+      "public_score": 0.83891,
+      "uploaded_utc": "2026-12-27T10:21Z",
+      "answer": "Yes: level with S-15 (0.83891) and 0.00001 below S-14. Four generative models with fixed weights equal the stack of 36 models. Better and more generative models (GPT-2 seeds) are the way, the rest of the stack adds almost nothing."
     }
   ],
   "next_candidates": [

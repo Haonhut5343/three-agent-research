@@ -24,10 +24,9 @@ Best now (28 Dec 01:00 ICT): own stack OOF 0.837654, with public models 0.837861
 | C | Better tokens for the small transformers, little GPU | own files only |
 | D | Other pretrained readers, GPU or TPU | own files only |
 | E | New public models (track P), portfolio, leaderboard, CPU | own files only |
-| F | Free pool: other bodies on the tokens of X-63 that train on CPU, ways to average the generative files | own files only |
 
 Own files of lane X: `HANDOVER/lanes/X.md` (log), `HANDOVER/store/X.json` (finished models), `EXEC/jobs/X.json` (written by the tool), `EXEC/models/x<number>.py`, `EXEC/kernels/x<number>*.py`, `EXEC/blends/<ID>.json`.
-Numbers: B 200 to 299, C 300 to 399, D 400 to 499, E 500 to 599, F 600 to 699. Kernel slugs `x301-s6e12`. Never reuse a number.
+Numbers: B 200 to 299, C 300 to 399, D 400 to 499, E 500 to 599. Kernel slugs `x301-s6e12`. Never reuse a number.
 
 ## First ten minutes
 

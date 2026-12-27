@@ -1850,12 +1850,12 @@
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "Start this after fold 4 of X-71, or beside it when Colab allows a second session. git pull. Do only this item.",
-        "Same script and folders as for X-71 (EXEC/kernels/x71.py, D with D/orig, R), other seed: python x71.py --data D --ref R --out x72_out --seed 2002 --folds 0. Then folds 1 and 2 only. Folds 3 and 4 run on Kaggle (kernel x72a-s6e12), do NOT train them on Colab. Use A100 or L4 when one is free at that moment.",
-        "After every finished fold: copy x71_gpt2_fixed_order_s2002_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x72-folds (new version when it exists), push.",
-        "When folds 0, 1, 2 are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py. git pull before every fold, the split of the folds can change."
+        "git pull. First look at the Colab session of fold 1. File x71_gpt2_fixed_order_s2002_fold1_bag0.npz there: upload it as private data set mytivi268/s6e12-x72-fold1 at once. Still training: leave it alone. Session gone: train fold 1 again.",
+        "Copy EXEC/kernels/x71.py and EXEC/colab_folds.py to the Colab machine and start there: nohup python colab_folds.py --item x72 --seed 2002 --folds 1 2 --data D --ref R > folds.log 2>&1 &   It trains the folds one after another and uploads each finished fold itself as private data set mytivi268/s6e12-x72-fold<f>. It needs the Kaggle token on that machine, given as before, never written into the repo or a log. Without a token there: run it anyway and fetch the files when a fold is due. Leave out fold 1 when it is already saved.",
+        "NO WATCHING LOOP. Checking every 8 minutes used up the daily environment time of Antigravity on 27 Dec (06:53 ICT, reset 15:00 ICT) and nobody saved fold 1. Start the job, look once after 15 minutes that the speed line is there, push the status, end the turn. Look again only when a fold is due (about 6 h on T4).",
+        "Folds 3 and 4 are done on Kaggle. When folds 1 and 2 are uploaded: one line in ANTIGRAVITY/STATUS.md, set this item to waiting_merge, push. Then X-73."
       ],
-      "note": "Fold 0 done (AUC 0.836938, 357.6 min T4, 7.91 CU, uploaded to mytivi268/s6e12-x72-folds). Starting fold 1 (Colab folds 0, 1, 2; Kaggle folds 3, 4)",
+      "note": "Fold 0 done and uploaded. Fold 1 started 03:11 ICT 27 Dec, last seen running at 06:53 ICT, then the environment of Antigravity stopped. Fate of the Colab session unknown.",
       "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.2 adds 0.000059 to P-10 own (which already holds X-71) and 0.000012 to P-10 with the public bank."
     },
     {
@@ -1873,10 +1873,10 @@
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "Start this NOW in a second Colab session beside X-72 when Colab allows it (T4 is fine). When a second session is refused, start it after fold 2 of X-72. git pull. ",
-        "Same script and folders as for X-71 and X-72, other seed: python x71.py --data D --ref R --out x73_out --seed 3003 --folds 0. Then folds 1, 2, 3, 4, one after another or in parallel sessions. Use A100 or L4 when one is free at that moment.",
-        "After every finished fold: git pull, copy x71_gpt2_fixed_order_s3003_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x73-folds (new version when it exists), push.",
-        "When all five folds are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py."
+        "git pull. Start this beside X-72 in a second Colab session when Colab allows it, else after X-72.",
+        "Copy EXEC/kernels/x71.py and EXEC/colab_folds.py to the Colab machine and start there: nohup python colab_folds.py --item x73 --seed 3003 --folds 0 1 2 3 4 --data D --ref R > folds.log 2>&1 &   It trains the folds one after another and uploads each finished fold itself as private data set mytivi268/s6e12-x73-fold<f>. It needs the Kaggle token on that machine, given as before, never written into the repo or a log. Without a token there: run it anyway and fetch the files when a fold is due.",
+        "NO WATCHING LOOP. Checking every 8 minutes used up the daily environment time of Antigravity on 27 Dec (06:53 ICT, reset 15:00 ICT) and nobody saved fold 1. Start the job, look once after 15 minutes that the speed line is there, push the status, end the turn. Look again only when a fold is due (about 6 h on T4).",
+        "When all five folds are uploaded: one line in ANTIGRAVITY/STATUS.md, set this item to waiting_merge, push."
       ]
     },
     {

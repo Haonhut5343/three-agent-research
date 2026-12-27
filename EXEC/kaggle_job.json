@@ -1,14 +1,11 @@
 {
-  "note": "Submit S-19",
+  "note": "status 2026-12-27T23:50",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-19",
-      "slug": "p11-s6e12",
-      "file": "p11_own_0.0001_test.csv",
-      "sha256": "96da159d2a8d0fe84c1bc4cab1fa4b72af9dd95133a129f0b8af572d29c48945",
-      "message": "P-11 own: P-10 own plus X-72 (second GPT-2 order, five folds), ridge 0.0001",
-      "not_before_utc": "2026-12-27T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

@@ -1,40 +1,21 @@
 {
-  "note": "P-500 list public data sets, read code 2 27 18:54:48 UTC",
+  "note": "P-500 read newest public notebooks 27 18:59:28 UTC",
   "jobs": [
     {
       "mode": "public",
-      "scripts": [
-        "next2060/s6e12-oof-judge",
-        "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
-        "jinusun/s6e12-generative-field-token-oof",
-        "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
-        "sametsssx/s6e12-oof-bank-glmboost-token-te",
-        "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
-        "vedant26s/s6e12-gpt2-fixed-order-oof",
-        "goodpjw2008/s6e12-attrition-series-artifacts",
-        "lucifer19/golden-signal-s6e12-members",
-        "megayak/s6e12-own-member-predictions",
-        "next2060/s6e12-next2060-oof",
-        "dariushafshar/s6e12-oof-super-bank",
-        "asteriospanoras/s6e12-starter-assets",
-        "sadamtorres/s6e12-attrition-v2-artifacts"
-      ]
-    },
-    {
-      "mode": "public",
       "pull": [
-        "omralinovtllama/narwhal-beat-gbms-at-their-game-eda-my-halnet",
-        "mathsonchain/s6e12-attrition-what-worked-what-didn-t",
-        "vedant26s/s6e12-gpt-2-reads-a-row-cv-0-83703-oof",
-        "superduperspacezebra/s6e12-giraffe-v3-0-83726-field-llr-halnet",
-        "liamob96/s6e12-tabpfn-4"
-      ],
-      "search": [
-        "fold",
-        "tabm",
-        "realmlp",
-        "ensemble",
-        "dataset"
+        "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-84576",
+        "megayak/s6e12-per-value-te-glm-boosted-shallow-trees",
+        "mzishran/s6e12-attrition-pruned-meta-stack-residual",
+        "dennis6886/s6e12-attrition-oof-ensemble-lab",
+        "leoprovorov/s6e12-the-0-00001-race-measured",
+        "proamari/s6e12-who-carries-the-stack-lb-0-84577",
+        "foodwood/s6e12-verified-reproduction-ledger-0-83926",
+        "satokin13m/s6e12-simulation-of-storyteller",
+        "sameershaikh27/employee-attrition-where-blending-helps",
+        "zhurunda/s6e12-non-tree-diversity-oof-bank-0-83897",
+        "omralinovtllama/s6e12-narwhal-public-super-blend",
+        "mathsonchain/s6e12-attrition-what-worked-what-didn-t"
       ]
     }
   ]

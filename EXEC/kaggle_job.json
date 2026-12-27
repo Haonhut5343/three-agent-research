@@ -1,10 +1,19 @@
 {
-  "note": "status 2026-12-27T05:09",
+  "note": "Early blend check of X-65 and X-72 against P-10",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x65b-s6e12"
+      "mode": "push",
+      "slug": "x71p-s6e12",
+      "code": "EXEC/partial.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x72-folds",
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x72a-s6e12",
+        "mytivi268/x65b-s6e12",
+        "mytivi268/p10-s6e12"
       ]
     }
   ]

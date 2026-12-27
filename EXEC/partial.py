@@ -11,7 +11,7 @@ from sklearn.metrics import roc_auc_score as auc
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/input"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/kaggle/working"
-NEW, BASES, WEIGHTS = "x71_gpt2_fixed_order", ["x63_gentf_split", "x63_gentf_split_s2002", "p09_own_0.0001", "p09_0.001"], [0.05, 0.1, 0.2, 0.3, 0.5]
+NEW, BASES, WEIGHTS = ["x71_gpt2_fixed_order", "x65_"], ["x63_gentf_split", "p10_own_0.0001", "p10_0.001"], [0.05, 0.1, 0.2, 0.3, 0.5]
 
 
 def z(p):
@@ -29,10 +29,10 @@ first = base[BASES[0]]
 for b in BASES:
     assert (base[b].id == first.id).all() and (base[b].fold == first.fold).all() and (base[b].y == first.y).all(), b
 new = {}
-for h in sorted(glob.glob(f"{ROOT}/**/{NEW}_s*_fold*_bag0.npz", recursive=True)):
-    seed, f = h.split("_s")[-1].split("_")[0], int(h.split("_fold")[-1].split("_")[0])
+for h in sorted(q for n in NEW for q in glob.glob(f"{ROOT}/**/{n}*_s*_fold*_bag0.npz", recursive=True)):
+    seed, f = os.path.basename(h).split("_fold")[0], int(h.split("_fold")[-1].split("_")[0])
     new.setdefault(seed, {})[f] = np.load(h)["pva"]
-res = dict(experiment="partial " + NEW, submitted=False, seeds={})
+res = dict(experiment="partial " + " ".join(NEW), submitted=False, seeds={})
 for seed, folds in new.items():
     rows = []
     for f, p in sorted(folds.items()):

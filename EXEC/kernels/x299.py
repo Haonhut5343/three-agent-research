@@ -9,8 +9,8 @@ from sklearn.preprocessing import SplineTransformer
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/input"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/kaggle/working"
-NEW = ["x260_bayes_additive"]
-SCAN = ["x260_bayes_additive"]
+NEW = ["x270_bayes_pairs", "x260_bayes_additive"]
+SCAN = ["x270_bayes_pairs"]
 LAMS = [1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 3e-4, 1e-4, 1e-5]
 T0 = time.time(); RES = dict(experiment="X-299", submitted=False, new=NEW, gain={}, scan={})
 

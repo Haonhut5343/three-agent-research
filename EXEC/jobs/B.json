@@ -1,9 +1,21 @@
 {
-  "note": "collect x299-s6e12 27 21:29:44 UTC",
+  "note": "X-270 start 27 21:36:16 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x299-s6e12"
+      "mode": "push",
+      "slug": "x270-s6e12",
+      "code": "EXEC/kernels/x270.py",
+      "gpu": false,
+      "dataset_sources": [],
+      "kernel_sources": [
+        "mytivi268/x01-s6e12-cpu"
+      ]
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x251-s6e12"
+      ]
     }
   ]
 }

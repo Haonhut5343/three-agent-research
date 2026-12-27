@@ -94,6 +94,20 @@
   "kaggle_defaults": "Private script kernel, internet off, competition data attached, no arguments. Commit only the result JSON and the log to ANTIGRAVITY/experiments/<ID>/. Keep OOF and test files private beside the A-004 files.",
   "queue": [
     {
+      "id": "U-65",
+      "owner": "Claude",
+      "runner": "Antigravity",
+      "platform": "local, no GPU, 5 minutes",
+      "status": "ready",
+      "requires": [],
+      "what": "Upload the two saved fold files of X-65",
+      "steps": [
+        "Do this first, beside the running Colab job. git pull.",
+        "Upload the saved files x65_*_fold0_bag0.npz and x65_*_fold1_bag0.npz (X-65, folds 0 and 1, from the paused run) as the PRIVATE Kaggle data set mytivi268/s6e12-x65-folds. Nothing else in it.",
+        "Set this item to completed, add one line to ANTIGRAVITY/STATUS.md (file names and sizes), push. When a file is missing: write that in the line and set the item to failed."
+      ]
+    },
+    {
       "id": "A-002",
       "runner": "Antigravity",
       "platform": "Colab T4",
@@ -1840,7 +1854,8 @@
         "After every finished fold: copy x71_gpt2_fixed_order_s2002_fold*_bag0.npz out of the session, add one line to ANTIGRAVITY/STATUS.md (item, fold, AUC, minutes, GPU type, CU left), upload all finished fold files as the PRIVATE Kaggle data set mytivi268/s6e12-x72-folds (new version when it exists), push.",
         "When folds 0, 1, 2 are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py. git pull before every fold, the split of the folds can change."
       ],
-      "note": "Fold 0 done (AUC 0.836938, 357.6 min T4, 7.91 CU, uploaded to mytivi268/s6e12-x72-folds). Starting fold 1 (Colab folds 0, 1, 2; Kaggle folds 3, 4)"
+      "note": "Fold 0 done (AUC 0.836938, 357.6 min T4, 7.91 CU, uploaded to mytivi268/s6e12-x72-folds). Starting fold 1 (Colab folds 0, 1, 2; Kaggle folds 3, 4)",
+      "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.3 adds 0.000132 to P-09 own (X-71 on the same folds about 0.000103)."
     },
     {
       "id": "X-73",
@@ -1866,9 +1881,9 @@
     {
       "id": "X-65",
       "owner": "Claude",
-      "runner": "Antigravity",
-      "platform": "Colab L4 or A100. Not T4",
-      "status": "paused",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "folds 0, 1 done on Colab L4 (saved by Antigravity), folds 2, 3, 4 on Kaggle T4 x2 (x65b-s6e12), joined by EXEC/kernels/x65_merge.py",
+      "status": "running",
       "requires": [],
       "code": "EXEC/kernels/x65.py",
       "what": "Joint transformer on the tokens of X-63, class at a random place, mean of three chain-rule estimates",
@@ -1885,7 +1900,7 @@
         "At the end upload x65_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x65.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-65/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 22 CU."
       ],
-      "note": "Fold 0 0.836912 against 0.837257 of X-63. Stop it, keep the finished folds, X-71 is worth more"
+      "note": "Fold 0 0.836912, fold 1 0.837533. Alone above GPT-2 on both folds, so it goes on with the Kaggle GPU hours left this week."
     },
     {
       "id": "X-66",

@@ -1,9 +1,13 @@
 {
-  "note": "collect x71p-s6e12 27 08:28",
+  "note": "X-65 folds 2, 3, 4 on Kaggle; U-65 upload job for Antigravity",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x71p-s6e12"
+      "mode": "push",
+      "slug": "x65b-s6e12",
+      "code": "EXEC/kernels/x65_234.py",
+      "gpu": true,
+      "dataset_sources": [],
+      "kernel_sources": []
     }
   ]
 }

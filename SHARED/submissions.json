@@ -229,14 +229,17 @@
     },
     {
       "id": "S-17",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "mix27-s6e12",
       "not_before_utc": "2026-12-27T00:00Z",
       "file": "m2_all09_gpt01_test.csv",
       "sha256": "060b9cd888d6e776b2accb8f9c0714c3597e38ce5824d59ebf320533a7b7bf2c",
       "message": "0.9 P-10 with public bank plus 0.1 X-72 (GPT-2 order 2, folds 0, 1, 3, 4)",
       "oof_auc": 0.838114,
-      "question": "oof_auc on folds 0, 1, 3, 4 only, +0.000021 on P-10 there."
+      "question": "oof_auc on folds 0, 1, 3, 4 only, +0.000021 on P-10 there.",
+      "public_score": 0.83895,
+      "uploaded_utc": "2026-12-27T22:52Z",
+      "answer": "0.00003 above S-14: the second GPT-2 order helps on the public board as its OOF gain promised."
     },
     {
       "id": "S-18",

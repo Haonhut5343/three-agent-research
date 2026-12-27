@@ -1,9 +1,18 @@
 {
-  "note": "collect x260-s6e12 27 21:16:36 UTC",
+  "note": "X-299 gain of X-260 27 21:17:33 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x260-s6e12"
+      "mode": "push",
+      "slug": "x299-s6e12",
+      "code": "EXEC/kernels/x299.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x260-s6e12"
+      ]
     }
   ]
 }

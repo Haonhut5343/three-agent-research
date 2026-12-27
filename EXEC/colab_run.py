@@ -1,58 +1,108 @@
-"""Driver for Colab. The notebook pulls this private kernel and runs it with the jobs, for example: %run colab-run.py 2002.1,2002.2
+"""Driver for Colab. The owner opens the notebook in his own browser and runs its one cell, which pulls this private kernel and runs it.
+(The cloud browser of Claude cannot reach a Colab machine: no WebSocket.)
 
-It fetches the data and the trainer (kernel x73t-s6e12, made from EXEC/tpu_main.py) with the Kaggle token of the Colab secret, trains one job after another
-and uploads every finished fold at once as private data set mytivi268/s6e12-gpt2-s<seed>-fold<f>. Started again while a run is active it only watches.
-On Kaggle this file does nothing, it is pushed there only to be pulled.
+It takes the jobs from QUEUE one after another. Before every job it pulls this kernel again, so a new version of it on Kaggle changes the queue of a machine
+that is already running, and it pulls the trainer again (kernel x73t-s6e12, made from EXEC/tpu_main.py), so a repaired trainer is used at once.
+Every finished fold is uploaded as private data set mytivi268/s6e12-gpt2-s<seed>-fold<f>; folds that are there already are skipped.
+With no work left, or a trainer that fails twice, it waits WAIT minutes for a new version and then gives the machine back, so that no compute units are lost.
+The token stays in the environment of this process, the trainer does not get it. On Kaggle this file does nothing, it is pushed there only to be pulled.
 """
-import glob, json, os, re, shutil, subprocess, sys, time
+import glob, hashlib, json, os, re, shutil, subprocess, sys, time, traceback
 
+QUEUE = "2002.1,2002.2,4004.0,4004.1,4004.2,4004.3,4004.4,5005.0,5005.1,5005.2,5005.3,5005.4"  # the TPU kernel x73t-s6e12 has seed 3003
+WAIT = 40
 if not os.path.isdir("/content") or os.path.isdir("/kaggle/input"):
     print("only for Colab"); sys.exit(0)
-JOBS = sys.argv[1]; TRAINER = "mytivi268/x73t-s6e12"; LOG, OUT = "/content/train.log", "/content/out"
+ME, TRAINER, LOG, OUT = "mytivi268", "mytivi268/x73t-s6e12", "/content/train.log", "/content/out"
 
 
-def sh(*c, tries=3):
+def sh(*c, tries=3, quiet=False):
     for k in range(tries):
-        r = subprocess.run(c, capture_output=True, text=True); print("$", " ".join(c)[:110], "->", r.returncode, (r.stdout + r.stderr).strip()[-250:], flush=True)
+        r = subprocess.run(c, capture_output=True, text=True)
         if r.returncode == 0:
-            return True
-        time.sleep(10)
-    return False
+            quiet or print("$", " ".join(c)[:110], "ok", flush=True)
+            return r.stdout or " "
+        print("$", " ".join(c)[:110], "->", r.returncode, (r.stdout + r.stderr).strip()[-300:], flush=True); time.sleep(10)
+    return ""
 
 
-def alive():
+def say(*x):
+    print(time.strftime("[%H:%M UTC]", time.gmtime()), *x, flush=True)
+
+
+def queue():
+    shutil.rmtree("queue", ignore_errors=True)
+    if sh("kaggle", "kernels", "pull", f"{ME}/colab-run", "-p", "queue", quiet=True):
+        m = re.search(r'^QUEUE = "([0-9.,]*)"', open(glob.glob("queue/*.py")[0]).read(), re.M)
+        if m:
+            return [j for j in m.group(1).split(",") if j]
+    return [j for j in QUEUE.split(",") if j]
+
+
+def name(job):
+    return "s6e12-gpt2-s{}-fold{}".format(*job.split("."))
+
+
+def there():
+    """Folds that are on Kaggle already, read again every time, so a second machine or a new start does not repeat them."""
+    return set(re.findall(r"s6e12-gpt2-s\d+-fold\d", " ".join(sh("kaggle", "datasets", "list", "--mine", "--search", "s6e12-gpt2", "--page", str(k), quiet=True) for k in (1, 2))))
+
+
+def train(job):
+    shutil.rmtree("code", ignore_errors=True); assert sh("kaggle", "kernels", "pull", TRAINER, "-p", "code", quiet=True), "no trainer"
+    code = glob.glob("code/*.py")[0]; env = {**os.environ, "TORCH_DEVICE_BACKEND_AUTOLOAD": "0", "USE_TORCH_XLA": "0"}; env.pop("KAGGLE_API_TOKEN", None)
+    say("START", job); t = time.time(); text = ""
+    with open(LOG, "w") as log:
+        p = subprocess.Popen([sys.executable, "-u", code, "--data", "/content/D", "--out", OUT, "--jobs", job], stdout=log, stderr=subprocess.STDOUT, env=env)
+        while p.poll() is None:
+            time.sleep(15); new = open(LOG).read()
+            for l in new[len(text):].splitlines():
+                if re.search(r"min\]|FOLD_RESULT", l):
+                    print(l[:260], flush=True)
+            text = new
+    text = open(LOG).read(); hit = glob.glob("{}/*_s{}_fold{}_bag0.npz".format(OUT, *job.split("."))); m = re.search(r"FOLD_RESULT (\{.*\})", text)
+    if p.returncode or not hit or not m:
+        say("FAILED", job, "code", p.returncode); print(text[-3000:], flush=True)
+        return hashlib.sha1(open(code, "rb").read()).hexdigest()
+    box = f"/content/box/{name(job)}"; shutil.rmtree(box, ignore_errors=True); os.makedirs(box); shutil.copy(hit[0], box)
+    json.dump(dict(title=name(job), id=f"{ME}/{name(job)}", licenses=[dict(name="other")]), open(f"{box}/dataset-metadata.json", "w"))
+    ok = sh("kaggle", "datasets", "create", "-p", box)  # private is the default
+    say("UPLOADED" if ok else "UPLOAD FAILED, the file stays in /content/box", name(job), "AUC", json.loads(m.group(1))["auc"], f"{(time.time() - t) / 60:.0f} min")
+    return ""
+
+
+def give_back():
+    say("no work left, the machine goes back")
     try:
-        os.kill(int(open("/content/pid").read()), 0)
-        return "Z" not in open(f"/proc/{open('/content/pid').read()}/stat").read().split(")")[1][:3]
-    except (OSError, ValueError):
-        return False
+        from google.colab import runtime
+        runtime.unassign()
+    except ImportError:
+        pass
 
 
-os.chdir("/content"); os.makedirs(OUT, exist_ok=True)
-if not alive():
+def main():
+    os.chdir("/content"); os.makedirs(OUT, exist_ok=True)
     if not os.path.exists("D/train.csv"):
         assert sh("kaggle", "competitions", "download", "-c", "playground-series-s6e12", "-p", "D") and sh("unzip", "-oq", "D/playground-series-s6e12.zip", "-d", "D")
         assert sh("kaggle", "datasets", "download", "uditjain13/employee-attrition-and-hr-analytics-2026", "--unzip", "-p", "D/orig")
-    shutil.rmtree("code", ignore_errors=True); assert sh("kaggle", "kernels", "pull", TRAINER, "-p", "code")
-    log = open(LOG, "a"); env = {**os.environ, "TORCH_DEVICE_BACKEND_AUTOLOAD": "0", "USE_TORCH_XLA": "0"}; env.pop("KAGGLE_API_TOKEN", None)
-    p = subprocess.Popen([sys.executable, "-u", glob.glob("code/*.py")[0], "--data", "/content/D", "--out", OUT, "--jobs", JOBS], stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
-    open("/content/pid", "w").write(str(p.pid)); print("STARTED", JOBS, p.pid, flush=True)
-seen, done = 0, set(open("/content/uploaded").read().split()) if os.path.exists("/content/uploaded") else set()
-while True:
-    live = alive(); text = open(LOG).read() if os.path.exists(LOG) else ""
-    for l in text[seen:].splitlines():
-        if re.search(r"min\]|Error|error|assert|Traceback", l):
-            print(l[:260], flush=True)
-    seen = len(text)
-    for m in re.findall(r"FOLD_RESULT (\{.*\})", text):
-        j = json.loads(m); s, f = j["seed"], j["fold"]; name = f"s6e12-gpt2-s{s}-fold{f}"; hit = glob.glob(f"{OUT}/*_s{s}_fold{f}_bag0.npz")
-        if name in done or not hit:
-            continue
-        box = f"/content/box/{name}"; shutil.rmtree(box, ignore_errors=True); os.makedirs(box); shutil.copy(hit[0], box)
-        json.dump(dict(title=name, id=f"mytivi268/{name}", licenses=[dict(name="other")]), open(f"{box}/dataset-metadata.json", "w"))
-        if sh("kaggle", "datasets", "create", "-p", box):  # private is the default
-            done.add(name); open("/content/uploaded", "w").write(" ".join(sorted(done))); print("UPLOADED", name, f"AUC {j['auc']}", flush=True)
-    if not live:
-        print("TRAINER ENDED", "uploaded so far:", sorted(done), flush=True); print(text[-600:] if "ALL DONE" not in text[-300:] else "ALL DONE", flush=True)
-        break
-    time.sleep(20)
+    print(subprocess.run("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", shell=True, capture_output=True, text=True).stdout.strip() or "no GPU, TPU expected", flush=True)
+    mine, fails, bad, since = set(), 0, "", None
+    while True:
+        done = there() | mine; todo = [j for j in queue() if name(j) not in done]
+        if todo and fails >= 2:  # the same trainer failed twice: wait for a repaired one
+            shutil.rmtree("probe", ignore_errors=True); sh("kaggle", "kernels", "pull", TRAINER, "-p", "probe", quiet=True); f = glob.glob("probe/*.py")
+            if f and hashlib.sha1(open(f[0], "rb").read()).hexdigest() != bad:
+                fails = 0
+        if todo and fails < 2:
+            since = None; r = train(todo[0]); fails, bad = (fails + 1, r) if r else (0, "")
+            r or mine.add(name(todo[0])); continue
+        since = since or time.time()
+        if time.time() - since > WAIT * 60:
+            return give_back()
+        say("waiting", "for a repaired trainer" if todo else "for new jobs", f"{WAIT - (time.time() - since) / 60:.0f} min left"); time.sleep(300)
+
+
+try:
+    main()
+except Exception:
+    traceback.print_exc(); give_back()

@@ -1,21 +1,9 @@
 {
-  "note": "X-510 fold 0 start 27 19:34:46 UTC",
+  "note": "collect x502-s6e12 27 19:54:35 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x510-s6e12",
-      "code": "EXEC/kernels/x510_0.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "status",
-      "slugs": [
-        "x502-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x502-s6e12"
     }
   ]
 }

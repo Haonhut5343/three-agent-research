@@ -1,9 +1,18 @@
 {
-  "note": "collect x71p-s6e12 27 12:12",
+  "note": "TPU probe and quota",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x71p-s6e12"
+      "mode": "quota"
+    },
+    {
+      "mode": "push",
+      "slug": "tpu-probe",
+      "code": "EXEC/probe/tpu.py",
+      "tpu": true,
+      "dataset_sources": [
+        "steubk/gpt2-openai"
+      ],
+      "kernel_sources": []
     }
   ]
 }

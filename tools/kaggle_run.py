@@ -4,6 +4,7 @@
 {"mode": "status", "slugs": [...]}                                                            one status line per kernel
 {"mode": "collect", "slug"}                                                                   status, result JSON or log tail
 {"mode": "inventory"}                                                                         own kernels, private bank, submissions
+{"mode": "quota"}                                                                              GPU and TPU hours left this week
 {"mode": "filehash", "dataset"}                                                              sha256 of the test files in a private data set
 {"mode": "submit", "id", "slug" or "dataset", "file", "sha256", "message", "not_before_utc"}  checked upload, at most 5 per UTC day
 {"mode": "public", "search": ["gentf"], "pull": ["user/notebook"], "scripts": ["user/dataset"]}                             lists public notebooks of the competition, prints source code for reading
@@ -69,6 +70,13 @@ def metadata(j):
                       competition_sources=[COMP], kernel_sources=j.get("kernel_sources", []), model_sources=[])
 
 
+def quota(j):
+    """Weekly GPU and TPU hours of the account."""
+    rc, out = kaggle("quota")
+    print("QUOTA", rc, out, flush=True)
+    return "ok"
+
+
 def push(j):
     code, meta = metadata(j)
     s = status(meta["id"])
@@ -77,7 +85,7 @@ def push(j):
     with tempfile.TemporaryDirectory() as t:
         (pathlib.Path(t) / "script.py").write_text(code.read_text(encoding="utf8"), encoding="utf8")
         (pathlib.Path(t) / "kernel-metadata.json").write_text(json.dumps(meta))
-        rc, out = kaggle("kernels", "push", "-p", t, *(["--accelerator", "NvidiaTeslaT4"] if j.get("gpu") else []))
+        rc, out = kaggle("kernels", "push", "-p", t, *(["--accelerator", "TpuV5E8"] if j.get("tpu") else ["--accelerator", "NvidiaTeslaT4"] if j.get("gpu") else []))
     return f"rc={rc} {out}"
 
 
@@ -188,7 +196,7 @@ def main():
         print("STOPPED, the token cannot read", ANCHOR, "-> wrong account or bad token:", anchor)
         return 1
     print("ACCOUNT OK", OWNER, flush=True)
-    act = dict(push=push, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
+    act = dict(push=push, quota=quota, filehash=filehash, public=public, collect=collect, inventory=inventory, submit=submit, status=lambda j: "\n".join(f"{s}: {status(f'{OWNER}/{s}')}" for s in j["slugs"]))
     for j in json.loads((ROOT / "EXEC/kaggle_job.json").read_text())["jobs"]:
         name = j.get("slug") or j.get("id") or ""
         try:

@@ -1,15 +1,9 @@
 {
-  "note": "X-260 start 27 20:25:30 UTC",
+  "note": "collect x260-s6e12 27 20:56:02 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x260-s6e12",
-      "code": "EXEC/kernels/x260.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
+      "mode": "collect",
+      "slug": "x260-s6e12"
     }
   ]
 }

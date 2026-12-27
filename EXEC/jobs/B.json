@@ -1,9 +1,24 @@
 {
-  "note": "collect x200-s6e12 27 19:09:44 UTC",
+  "note": "X-221 start 27 19:11:24 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x200-s6e12"
+      "mode": "push",
+      "slug": "x221-s6e12",
+      "code": "EXEC/kernels/x221.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x71-s6e12"
+      ]
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x200-s6e12"
+      ]
     }
   ]
 }

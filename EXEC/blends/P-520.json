@@ -1,0 +1,8 @@
+{
+  "id": "P-520",
+  "script": "portfolio.py",
+  "args": ["--family", "all=@p511_v4_0.001", "--family", "own=@p10_own_0.0001", "--family", "gen=@p501_gen6", "--family", "x63=@x63_gentf_split", "--family", "gpt=@x71_gpt2_fixed_order",
+           "--file", "P-10-all=@p10_0.001", "--file", "P-511-v2=@p511_v2", "--file", "P-510-own50=@p501_own50_gen6", "--file", "P-510-gen12=@p501_gen12", "--file", "P-510-all80gpt=@p501_all80_gpt",
+           "--n", "12", "--step", "0.25", "--targets", "0.00002", "0.00005", "0.0001", "0.0002", "--main-target", "0.00005"],
+  "note": "E3: which files give the best chance that one of them is high on the private part, now with the files of P-510 and P-511"
+}

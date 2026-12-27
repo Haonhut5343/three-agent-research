@@ -1,11 +1,10 @@
 {
-  "note": "status 2026-12-27T05:42",
+  "note": "status 2026-12-27T05:43",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "tpu-probe",
-        "x73t-s6e12"
+        "tpu-probe"
       ]
     }
   ]

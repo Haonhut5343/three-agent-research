@@ -5,6 +5,7 @@ python tools/build_kernel.py x63@2002 ->  EXEC/kernels/x63s2002.py, the same mod
 python tools/build_kernel.py x63@5005!full ->  EXEC/kernels/x63s5005full.py, trained on all labelled rows, test file only, suffix _s5005_full.
 python tools/build_kernel.py x71#0+1 -> EXEC/kernels/x71_0-1.py, trains folds 0 and 1 on one card each; x71#merge joins finished folds. NAME and saved folds stay the same.
 python tools/build_kernel.py x71@2002#3+4 -> EXEC/kernels/x71s2002_3-4.py, folds of another seed; x71@2002#merge joins them, suffix _s2002.
+python tools/build_kernel.py x71%2002.1,2002.2 -> EXEC/kernels/x71_tpu_2002f1_2002f2.py, these seed.fold jobs on the Kaggle TPU, one per chip.
 """
 import hashlib, pathlib, sys
 
@@ -12,7 +13,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "EXEC"
 MARK = 'if __name__ == "__main__":'
 
 
+def build_tpu(name, jobs):
+    """name%jobs: EXEC/tpu_main.py instead of the main of the harness. The code hash stays that of the torch kernel, the saved folds belong together."""
+    h, m = (ROOT / "harness.py").read_text(encoding="utf8"), (ROOT / "models" / f"{name}.py").read_text(encoding="utf8")
+    body = h[: h.index("def load_ref(")].replace('CODE = "dev"', f'CODE = "{hashlib.sha256((h + m).encode()).hexdigest()[:12]}"', 1)
+    out = ROOT / "kernels" / f"{name}_tpu_{jobs.replace('.', 'f').replace(',', '_')}.py"
+    main = (ROOT / "tpu_main.py").read_text(encoding="utf8").split('"""', 2)[2].lstrip()
+    out.write_text(f'{body}# ---- model {name} ----\n{m.rstrip()}\n\n\n# ---- TPU ----\nJOBS = "{jobs}"  # seed.fold\n{main.rstrip()}\n\n\n{MARK}\n    main()\n', encoding="utf8")
+    return out
+
+
 def build(spec):
+    if "%" in spec:
+        return build_tpu(*spec.split("%"))
     spec, _, folds = spec.partition("#")
     spec, _, full = spec.partition("!")
     spec, _, seed = spec.partition("@")

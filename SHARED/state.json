@@ -1838,11 +1838,11 @@
     {
       "id": "X-72",
       "owner": "Claude",
-      "runner": "Antigravity",
-      "platform": "shared: Colab (Antigravity) folds 0, 1, 2, Kaggle T4 x2 (Claude) folds 3, 4",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "folds 0 (Colab), 3, 4 (Kaggle GPU) done; folds 1, 2 on the Kaggle TPU, kernel x73t-s6e12",
       "status": "running",
       "requires": [],
-      "code": "EXEC/kernels/x71.py",
+      "code": "EXEC/tpu_main.py",
       "what": "X-71 with a second column order",
       "estimate": "about 5 h a fold on T4 (6.6 CU), 1 to 2 h on L4 or A100. Cap 45 CU",
       "extra_input": [
@@ -1850,22 +1850,19 @@
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "git pull. First look at the Colab session of fold 1. File x71_gpt2_fixed_order_s2002_fold1_bag0.npz there: upload it as private data set mytivi268/s6e12-x72-fold1 at once. Still training: leave it alone. Session gone: train fold 1 again.",
-        "Copy EXEC/kernels/x71.py and EXEC/colab_folds.py to the Colab machine and start there: nohup python colab_folds.py --item x72 --seed 2002 --folds 1 2 --data D --ref R > folds.log 2>&1 &   It trains the folds one after another and uploads each finished fold itself as private data set mytivi268/s6e12-x72-fold<f>. It needs the Kaggle token on that machine, given as before, never written into the repo or a log. Without a token there: run it anyway and fetch the files when a fold is due. Leave out fold 1 when it is already saved.",
-        "NO WATCHING LOOP. Checking every 8 minutes used up the daily environment time of Antigravity on 27 Dec (06:53 ICT, reset 15:00 ICT) and nobody saved fold 1. Start the job, look once after 15 minutes that the speed line is there, push the status, end the turn. Look again only when a fold is due (about 6 h on T4).",
-        "Folds 3 and 4 are done on Kaggle. When folds 1 and 2 are uploaded: one line in ANTIGRAVITY/STATUS.md, set this item to waiting_merge, push. Then X-73."
+        "Claude does it."
       ],
-      "note": "Fold 0 done and uploaded. Fold 1 started 03:11 ICT 27 Dec, last seen running at 06:53 ICT, then the environment of Antigravity stopped. Fate of the Colab session unknown.",
+      "note": "The Colab session of fold 1 was gone when Claude looked at 12:35 ICT 27 Dec (no active sessions). Folds 1 and 2 are trained again on the TPU.",
       "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.2 adds 0.000059 to P-10 own (which already holds X-71) and 0.000012 to P-10 with the public bank."
     },
     {
       "id": "X-73",
       "owner": "Claude",
-      "runner": "Antigravity",
-      "platform": "Colab, the best GPU that is free now, T4 is fine",
-      "status": "ready",
+      "runner": "Claude (tools/kaggle_run.py)",
+      "platform": "Kaggle TPU v5e-8, kernel x73t-s6e12, all five folds side by side with X-72 folds 1, 2 and a repeat of X-71 fold 0 as a check of the port",
+      "status": "running",
       "requires": [],
-      "code": "EXEC/kernels/x71.py",
+      "code": "EXEC/tpu_main.py",
       "what": "X-71 with a third column order",
       "estimate": "about 5 h a fold on T4 (6.6 CU), 1 to 2 h on L4 or A100. Cap 45 CU",
       "extra_input": [
@@ -1873,10 +1870,7 @@
         "public Kaggle data set uditjain13/employee-attrition-and-hr-analytics-2026 (CC0)"
       ],
       "steps": [
-        "git pull. Start this beside X-72 in a second Colab session when Colab allows it, else after X-72.",
-        "Copy EXEC/kernels/x71.py and EXEC/colab_folds.py to the Colab machine and start there: nohup python colab_folds.py --item x73 --seed 3003 --folds 0 1 2 3 4 --data D --ref R > folds.log 2>&1 &   It trains the folds one after another and uploads each finished fold itself as private data set mytivi268/s6e12-x73-fold<f>. It needs the Kaggle token on that machine, given as before, never written into the repo or a log. Without a token there: run it anyway and fetch the files when a fold is due.",
-        "NO WATCHING LOOP. Checking every 8 minutes used up the daily environment time of Antigravity on 27 Dec (06:53 ICT, reset 15:00 ICT) and nobody saved fold 1. Start the job, look once after 15 minutes that the speed line is there, push the status, end the turn. Look again only when a fold is due (about 6 h on T4).",
-        "When all five folds are uploaded: one line in ANTIGRAVITY/STATUS.md, set this item to waiting_merge, push."
+        "Claude does it."
       ]
     },
     {
@@ -2187,7 +2181,8 @@
     "Training the X-63 design on all rows (12 networks, X-74) gives the same public score as the mean of the five fold models (20 networks on 80 percent): 0.83864 both. No visible gain from the last 20 percent of the rows.",
     "X-71, one GPT-2 order, alone 0.0005 below X-63 but correlation only 0.993: weight 0.3 adds 0.00025 to X-63 and 0.00011 to our own stack P-09 on folds 0, 1, 4, the same sign in every fold.",
     "P-10 confirms GPT-2 on the public board: own stack 0.83882 -> 0.83891, stack with public bank 0.83892. OOF gain 0.000126 became 0.00009 public.",
-    "The place of the class token (X-65) gives no new information next to X-63 (correlation 0.997). What helps the stack is a different reader (GPT-2) and more orders of it: the second order still adds 0.00006 on top of the first."
+    "The place of the class token (X-65) gives no new information next to X-63 (correlation 0.997). What helps the stack is a different reader (GPT-2) and more orders of it: the second order still adds 0.00006 on top of the first.",
+    "Kaggle gives 20 TPU hours a week beside the 30 GPU hours. EXEC/tpu_main.py is a JAX port of the GPT-2 trainer: one job per chip, eight at once; losses equal torch to 4 digits over the first 50 steps from the same start without dropout."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

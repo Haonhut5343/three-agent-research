@@ -136,3 +136,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - U-65 | small job for Antigravity, no GPU | upload folds 0 and 1 of X-65 as private data set mytivi268/s6e12-x65-folds, steps in SHARED/state.json
 - U-65 | dropped, not needed any more | X-72 folds 1, 2 on Colab are the most important job, then X-73
 - X-72, X-73 | new way of working | no watching loop, start EXEC/colab_folds.py on the Colab machine and end the turn, steps in SHARED/state.json
+- ALL | Claude took over the Colab and training work, 27 Dec 12:24 ICT, decision of the owner | Antigravity: no jobs, do not start X-72 or X-73

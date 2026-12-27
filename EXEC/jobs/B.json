@@ -1,14 +1,30 @@
 {
-  "note": "status 27 18:55:15 UTC",
+  "note": "X-200 X-220 start 27 18:58:41 UTC",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x71-s6e12",
-        "x72-s6e12",
-        "x63s2-s6e12",
-        "x68-s6e12",
-        "x01-s6e12-cpu"
+      "mode": "push",
+      "slug": "x200-s6e12",
+      "code": "EXEC/kernels/x200.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12"
+      ]
+    },
+    {
+      "mode": "push",
+      "slug": "x220-s6e12",
+      "code": "EXEC/kernels/x220.py",
+      "gpu": false,
+      "dataset_sources": [
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12"
       ]
     }
   ]

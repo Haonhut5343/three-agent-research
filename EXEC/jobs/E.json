@@ -1,16 +1,40 @@
 {
-  "note": "P-500 read public code 1 27 18:53:34 UTC",
+  "note": "P-500 list public data sets, read code 2 27 18:54:48 UTC",
   "jobs": [
     {
       "mode": "public",
+      "scripts": [
+        "next2060/s6e12-oof-judge",
+        "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
+        "jinusun/s6e12-generative-field-token-oof",
+        "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+        "sametsssx/s6e12-oof-bank-glmboost-token-te",
+        "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+        "vedant26s/s6e12-gpt2-fixed-order-oof",
+        "goodpjw2008/s6e12-attrition-series-artifacts",
+        "lucifer19/golden-signal-s6e12-members",
+        "megayak/s6e12-own-member-predictions",
+        "next2060/s6e12-next2060-oof",
+        "dariushafshar/s6e12-oof-super-bank",
+        "asteriospanoras/s6e12-starter-assets",
+        "sadamtorres/s6e12-attrition-v2-artifacts"
+      ]
+    },
+    {
+      "mode": "public",
       "pull": [
-        "next2060/s6e12-own-only-gentf-gpt2-glmboost-lb-83874",
-        "neibyr/can-target-encoding-improve-a-gpt-2-blend",
-        "georgymamarin/s6e12-lowest-solo-auc-largest-loss-when-dropped",
-        "masayakawamata/s6e12-gpt2-small-target-first",
-        "evgendvorkin/s6e12-eda-synthetic-data-5m-oof-0-837310",
-        "fatihcihantaskin/s6e12-any-order-generative-transformer",
-        "jinusun/s6e12-generative-tf-oof-stack-lb-0-83888"
+        "omralinovtllama/narwhal-beat-gbms-at-their-game-eda-my-halnet",
+        "mathsonchain/s6e12-attrition-what-worked-what-didn-t",
+        "vedant26s/s6e12-gpt-2-reads-a-row-cv-0-83703-oof",
+        "superduperspacezebra/s6e12-giraffe-v3-0-83726-field-llr-halnet",
+        "liamob96/s6e12-tabpfn-4"
+      ],
+      "search": [
+        "fold",
+        "tabm",
+        "realmlp",
+        "ensemble",
+        "dataset"
       ]
     }
   ]

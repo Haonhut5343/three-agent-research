@@ -1,13 +1,17 @@
 {
-  "note": "X-320 start 27 19:36:51 UTC",
+  "note": "collect x301-s6e12 x303-s6e12 x320-s6e12 27 20:01:46 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x320-s6e12",
-      "code": "EXEC/kernels/x320.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x301-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x303-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x320-s6e12"
     }
   ]
 }

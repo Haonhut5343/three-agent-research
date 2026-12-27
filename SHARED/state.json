@@ -98,14 +98,15 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "local, no GPU, 5 minutes",
-      "status": "ready",
+      "status": "dropped",
       "requires": [],
       "what": "Upload the two saved fold files of X-65",
       "steps": [
         "Do this first, beside the running Colab job. git pull.",
         "Upload the saved files x65_*_fold0_bag0.npz and x65_*_fold1_bag0.npz (X-65, folds 0 and 1, from the paused run) as the PRIVATE Kaggle data set mytivi268/s6e12-x65-folds. Nothing else in it.",
         "Set this item to completed, add one line to ANTIGRAVITY/STATUS.md (file names and sizes), push. When a file is missing: write that in the line and set the item to failed."
-      ]
+      ],
+      "note": "Not needed any more: X-65 adds nothing to P-10."
     },
     {
       "id": "A-002",
@@ -1855,7 +1856,7 @@
         "When folds 0, 1, 2 are done: set this item to waiting_merge, push. Then: python tools/next_colab_job.py. git pull before every fold, the split of the folds can change."
       ],
       "note": "Fold 0 done (AUC 0.836938, 357.6 min T4, 7.91 CU, uploaded to mytivi268/s6e12-x72-folds). Starting fold 1 (Colab folds 0, 1, 2; Kaggle folds 3, 4)",
-      "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.3 adds 0.000132 to P-09 own (X-71 on the same folds about 0.000103)."
+      "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.2 adds 0.000059 to P-10 own (which already holds X-71) and 0.000012 to P-10 with the public bank."
     },
     {
       "id": "X-73",
@@ -1883,7 +1884,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "folds 0, 1 done on Colab L4 (saved by Antigravity), folds 2, 3, 4 on Kaggle T4 x2 (x65b-s6e12), joined by EXEC/kernels/x65_merge.py",
-      "status": "running",
+      "status": "dropped",
       "requires": [],
       "code": "EXEC/kernels/x65.py",
       "what": "Joint transformer on the tokens of X-63, class at a random place, mean of three chain-rule estimates",
@@ -1900,7 +1901,7 @@
         "At the end upload x65_out (oof csv, test csv, fields npz, result json, log) as a new PRIVATE Kaggle data set mytivi268/s6e12-x65.",
         "Commit only the result json and a clean log to ANTIGRAVITY/experiments/X-65/, set this item to completed with AUC, minutes and CU used, push. Then: python tools/next_colab_job.py. End the Colab session when it does not print an item at once. Cap 22 CU."
       ],
-      "note": "Fold 0 0.836912, fold 1 0.837533. Alone above GPT-2 on both folds, so it goes on with the Kaggle GPU hours left this week."
+      "result": "Folds 0.836912, 0.837533, 0.836253, 0.837726, 0.836966. Too close to X-63 (correlation 0.997): weight 0.05 adds 0.000003 to P-10 own, more weight loses. Not joined, not in the stack."
     },
     {
       "id": "X-66",
@@ -2185,7 +2186,8 @@
     "Second level on the evidence of X-63 (X-67, X-69): a ridge logistic model on encodings plus 39 evidence columns already gives 0.8373, trees and networks on top add nothing. New gains need better evidence, not better second levels.",
     "Training the X-63 design on all rows (12 networks, X-74) gives the same public score as the mean of the five fold models (20 networks on 80 percent): 0.83864 both. No visible gain from the last 20 percent of the rows.",
     "X-71, one GPT-2 order, alone 0.0005 below X-63 but correlation only 0.993: weight 0.3 adds 0.00025 to X-63 and 0.00011 to our own stack P-09 on folds 0, 1, 4, the same sign in every fold.",
-    "P-10 confirms GPT-2 on the public board: own stack 0.83882 -> 0.83891, stack with public bank 0.83892. OOF gain 0.000126 became 0.00009 public."
+    "P-10 confirms GPT-2 on the public board: own stack 0.83882 -> 0.83891, stack with public bank 0.83892. OOF gain 0.000126 became 0.00009 public.",
+    "The place of the class token (X-65) gives no new information next to X-63 (correlation 0.997). What helps the stack is a different reader (GPT-2) and more orders of it: the second order still adds 0.00006 on top of the first."
   ],
   "public_evidence": {
     "checked": "2026-12-24",

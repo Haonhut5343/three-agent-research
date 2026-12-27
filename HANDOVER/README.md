@@ -24,14 +24,13 @@ Best now (28 Dec 01:00 ICT): own stack OOF 0.837654, with public models 0.837861
 | C | Better tokens for the small transformers, little GPU | own files only |
 | D | Other pretrained readers, GPU or TPU | own files only |
 | E | New public models (track P), portfolio, leaderboard, CPU | own files only |
-| F | First half of the lane C ideas (C1, C2, numbers 300 to 329), taken by the chat that called itself C-two | own files only |
 
 Own files of lane X: `HANDOVER/lanes/X.md` (log), `HANDOVER/store/X.json` (finished models), `EXEC/jobs/X.json` (written by the tool), `EXEC/models/x<number>.py`, `EXEC/kernels/x<number>*.py`, `EXEC/blends/<ID>.json`.
-Numbers: B 200 to 299, C 330 to 399, F 300 to 329, D 400 to 499, E 500 to 599. Kernel slugs `x301-s6e12`. Never reuse a number.
+Numbers: B 200 to 299, C 300 to 399, D 400 to 499, E 500 to 599. Kernel slugs `x301-s6e12`. Never reuse a number.
 
 ## First ten minutes
 
-0. Is your letter taken? Look at `git log --author=Claude-<LANE> -5` and `HANDOVER/lanes/<LANE>.md`. If another chat works there today, take the next free letter from G on and an idea of the free pool, numbers G 600 to 699, H 700 to 799, and add your lane to the table above.
+0. Is your letter taken? Look at `git log --author=Claude-<LANE> -5` and `HANDOVER/lanes/<LANE>.md`. If another chat works there today, take the next free letter from F on and an idea of the free pool, numbers F 600 to 699, G 700 to 799, and add your lane to the table above.
 1. Clone the repo `Haonhut5343/three-agent-research` with push access (a Claude chat: tool add_repo, access push). Work on `main`.
 2. `python3 tools/job.py <LANE> status x71-s6e12` must print COMPLETE. This tests git, gh and the Kaggle token. The token lives in GitHub secrets, you never see or need it.
 3. Read the last lines of `HANDOVER/lanes/*.md`, so you do not repeat a running idea.
@@ -91,6 +90,7 @@ Colab queue: no chat can open a Colab machine itself (no WebSocket in the cloud 
 
 All chats of the owner share one Claude allowance. When it is empty, every chat stops, so your log is what survives.
 
+- Times in the log: `TZ=Asia/Ho_Chi_Minh date +%H:%M`, do not guess them.
 - Write to your log BEFORE a long wait: what runs, slug, how to read it, what to do for each outcome. Another agent must be able to go on from that line.
 - Do not poll. Estimate the end of a run and come back then. A status check costs a full turn.
 - Do not open `SHARED/state.json` (94 kB) or `SHARED/results.json` (79 kB) whole. Search them.

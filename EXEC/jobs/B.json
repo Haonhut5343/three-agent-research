@@ -1,22 +1,9 @@
 {
-  "note": "X-290 again with P-11 27 23:45:00 UTC",
+  "note": "collect x290-s6e12 27 23:49:31 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x290-s6e12",
-      "code": "EXEC/kernels/x290.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63"
-      ],
-      "kernel_sources": [
-        "mytivi268/p10-s6e12",
-        "mytivi268/p11-s6e12",
-        "mytivi268/x63s2-s6e12",
-        "mytivi268/x71-s6e12",
-        "mytivi268/x72-s6e12",
-        "mytivi268/x270-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x290-s6e12"
     }
   ]
 }

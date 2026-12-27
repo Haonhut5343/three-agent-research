@@ -2844,6 +2844,27 @@
         }
       ],
       "reading": "One GPT-2 order lifts the own stack by 0.000126 (0.837654) and track P by 0.000026 (0.837861)."
+    },
+    {
+      "id": "X-72",
+      "what": "GPT-2 small, one fixed column order, seed 2002",
+      "status": "completed",
+      "metrics": {
+        "oof_auc": 0.836872,
+        "ref_plus_model": 0.837083,
+        "spearman_with_ref": 0.992,
+        "against_ref": {
+          "delta": 0.000552,
+          "lower95": 0.000505,
+          "upper95": 0.000598,
+          "folds_up": 5,
+          "verdict": "PASS"
+        }
+      },
+      "reading": [
+        "Second GPT-2 column order (seed 2002), five folds joined, same level as X-71 (0.836872). Kernel x72-s6e12."
+      ],
+      "source": "ANTIGRAVITY/experiments/X-72/x71_gpt2_fixed_order_s2002_result.json"
     }
   ],
   "submissions": [

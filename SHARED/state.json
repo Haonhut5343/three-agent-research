@@ -1864,7 +1864,7 @@
       "owner": "Claude",
       "runner": "Claude (tools/kaggle_run.py)",
       "platform": "folds 0 (Colab), 3, 4 (Kaggle GPU) done; folds 1, 2 on the Kaggle TPU, kernel x73t-s6e12",
-      "status": "running",
+      "status": "completed",
       "requires": [],
       "code": "EXEC/tpu_main.py",
       "what": "X-71 with a second column order",
@@ -1876,8 +1876,8 @@
       "steps": [
         "Claude does it."
       ],
-      "note": "The Colab session of fold 1 was gone when Claude looked at 12:35 ICT 27 Dec (no active sessions). Folds 1 and 2 are trained again on the TPU.",
-      "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.2 adds 0.000059 to P-10 own (which already holds X-71) and 0.000012 to P-10 with the public bank."
+      "partial_result": "Folds 0, 3, 4: 0.836938, 0.837430, 0.836677. Weight 0.2 adds 0.000059 to P-10 own (which already holds X-71) and 0.000012 to P-10 with the public bank.",
+      "result": "Family PASS +0.000552, OOF 0.836872, Spearman 0.9920. Second GPT-2 column order (seed 2002), five folds joined, same level as X-71 (0.836872). Kernel x72-s6e12."
     },
     {
       "id": "X-73",

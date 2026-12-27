@@ -1,0 +1,110 @@
+{
+  "experiment": "x71_gpt2_fixed_order_s2002",
+  "seed": 2002,
+  "split_digest": "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67",
+  "oof_auc": {
+    "x71_gpt2_fixed_order_s2002": 0.836871665302077,
+    "x01_blend": 0.836531205010841,
+    "x01_lgb_raw": 0.8358233444537415,
+    "x01_lgb_te": 0.8360823649496653,
+    "x01_lgb_res": 0.8358412084009322,
+    "ref_plus_model": 0.8370827529541275
+  },
+  "comparisons": {
+    "ref_plus_model-ref": {
+      "delta": 0.00055154794328649,
+      "mean_fold_delta": 0.0005526748372616686,
+      "lower95": 0.0005048691060235279,
+      "upper95": 0.0005982267805494522,
+      "fold_deltas": [
+        0.0005620983575546079,
+        0.0005313952838447156,
+        0.0005959046916984567,
+        0.0005269030677153008,
+        0.0005470727854952617
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    },
+    "x71_gpt2_fixed_order_s2002-lgb_te": {
+      "delta": 0.0007893003524117592,
+      "mean_fold_delta": 0.0007960275901436997,
+      "lower95": 0.0005833021645592799,
+      "upper95": 0.0009952985402642387,
+      "fold_deltas": [
+        0.0008771109720897563,
+        0.0007484292749115884,
+        0.000882325548879237,
+        0.0007076853394952787,
+        0.0007645868153426383
+      ],
+      "folds_up": 5,
+      "verdict": "PASS"
+    }
+  },
+  "spearman_with_ref": 0.9920127801829867,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.836938,
+      "sec": 21446.1,
+      "info": {
+        "vocabulary": 1473,
+        "pieces": 7891,
+        "original_rows": 5000,
+        "order_seed": 2,
+        "rows": 559751
+      }
+    },
+    {
+      "fold": 1,
+      "auc": 0.837255,
+      "sec": 21479.3,
+      "info": {
+        "vocabulary": 1474,
+        "pieces": 7891,
+        "original_rows": 5000,
+        "order_seed": 2,
+        "rows": 559751
+      }
+    },
+    {
+      "fold": 2,
+      "auc": 0.836114,
+      "sec": 21498.3,
+      "info": {
+        "vocabulary": 1474,
+        "pieces": 7891,
+        "original_rows": 5000,
+        "order_seed": 2,
+        "rows": 559751
+      }
+    },
+    {
+      "fold": 3,
+      "auc": 0.83743,
+      "sec": 20361.8,
+      "info": {
+        "vocabulary": 1474,
+        "pieces": 7891,
+        "original_rows": 5000,
+        "order_seed": 2,
+        "rows": 559751
+      }
+    },
+    {
+      "fold": 4,
+      "auc": 0.836677,
+      "sec": 19859.8,
+      "info": {
+        "vocabulary": 1474,
+        "pieces": 7891,
+        "original_rows": 5000,
+        "order_seed": 2,
+        "rows": 559752
+      }
+    }
+  ],
+  "submitted": false,
+  "minutes": 0.3
+}

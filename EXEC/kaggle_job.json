@@ -1,10 +1,21 @@
 {
-  "note": "status 2026-12-27T17:26",
+  "note": "Fixed mixes with fold 1 of X-72",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x73t-s6e12"
+      "mode": "push",
+      "slug": "mix27-s6e12",
+      "code": "EXEC/fixed_mix.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x72-folds",
+        "mytivi268/s6e12-x63",
+        "mytivi268/s6e12-gpt2-s2002-fold1"
+      ],
+      "kernel_sources": [
+        "mytivi268/x72a-s6e12",
+        "mytivi268/p10-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12"
       ]
     }
   ]

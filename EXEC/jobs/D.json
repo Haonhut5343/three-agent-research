@@ -1,10 +1,10 @@
 {
-  "note": "Queue x400 x402 27 19:47:03 UTC",
+  "note": "Queue x400 x402, again 27 19:58:56 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x400-code",
-      "code": "EXEC/kernels/x400.py",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []
@@ -18,12 +18,8 @@
       "dataset_sources": []
     },
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x400-code"
     }
   ]
 }

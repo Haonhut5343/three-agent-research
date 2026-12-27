@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "id": "P-511-v4",
+  "what": "Track P stack: P-10 all recipe, 394 members (ten new public ones), plus one unpenalised column GEN6 so that the ridge 0.001 shrinks to the mix of six generative models",
+  "kernel": "x502-s6e12",
+  "test": "p511_v4_0.001_test.csv",
+  "oof": "p511_v4_0.001_oof.csv",
+  "result": "p511_result.json",
+  "oof_auc": 0.837887,
+  "gain": "+0.000025 on P-10 all (95% 0.000006 to 0.000045, 4 of 5 folds)",
+  "note": "best of 8 variants on the same rows, so the true gain is probably smaller. Test correlation with P-10 all 0.99992. Spread ratio 0.90, sum of weights 7.7"
+ },
+ {
+  "id": "P-510-gen6",
+  "what": "Fixed mix, no fitting: 0.2 each X-63, X-64, gentf_fixed_bag4 (next2060), 0.133 each GPT-2 X-71, gpt2_own (next2060), GPT-2 of vedant26s",
+  "kernel": "x501-s6e12",
+  "test": "p501_gen6_test.csv",
+  "oof": "p501_gen6_oof.csv",
+  "result": "p501_result.json",
+  "oof_auc": 0.837691,
+  "gain": "+0.000036 on P-10 own, -0.000171 on P-10 all",
+  "note": "hedge: six generative models only, no trees, no bank, no stack weights. Test correlation with P-10 all 0.99936"
+ },
+ {
+  "id": "P-510-own50",
+  "what": "Fixed mix: 0.5 P-10 own + 0.5 P-510-gen6",
+  "kernel": "x501-s6e12",
+  "test": "p501_own50_gen6_test.csv",
+  "oof": "p501_own50_gen6_oof.csv",
+  "result": "p501_result.json",
+  "oof_auc": 0.837707,
+  "gain": "+0.000052 on P-10 own (5 of 5 folds), -0.000155 on P-10 all",
+  "note": "hedge without the public bank of 348 models. Test correlation with P-10 all 0.99952"
+ }
+]

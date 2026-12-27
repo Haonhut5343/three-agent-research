@@ -1,21 +1,9 @@
 {
-  "note": "Fixed mixes for the open upload slots",
+  "note": "collect mix27-s6e12 27 17:17",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "mix27-s6e12",
-      "code": "EXEC/fixed_mix.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x72-folds",
-        "mytivi268/s6e12-x63"
-      ],
-      "kernel_sources": [
-        "mytivi268/x72a-s6e12",
-        "mytivi268/p10-s6e12",
-        "mytivi268/x63s2-s6e12",
-        "mytivi268/x71-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "mix27-s6e12"
     }
   ]
 }

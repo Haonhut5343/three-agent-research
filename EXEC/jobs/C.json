@@ -1,13 +1,11 @@
 {
-  "note": "Push x362-code 28 07:54:45 UTC",
+  "note": "s 28 07:56:25 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x362-code",
-      "code": "EXEC/kernels/x362.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x360-code"
+      ]
     }
   ]
 }

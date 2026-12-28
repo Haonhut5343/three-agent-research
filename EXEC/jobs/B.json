@@ -1,17 +1,9 @@
 {
-  "note": "collect x280-s6e12 x292-s6e12 x293-s6e12 28 08:40:47 UTC",
+  "note": "collect x280-s6e12 28 08:41:33 UTC",
   "jobs": [
     {
       "mode": "collect",
       "slug": "x280-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x292-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x293-s6e12"
     }
   ]
 }

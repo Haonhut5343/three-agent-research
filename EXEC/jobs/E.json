@@ -1,9 +1,12 @@
 {
-  "note": "collect x547-s6e12 28 14:20:23 UTC",
+  "note": "is x431 fold 0 there 28 17:21:03 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x547-s6e12"
+      "mode": "public",
+      "scripts": [
+        "mytivi268/s6e12-x431-code-s5005-fold0",
+        "mytivi268/s6e12-x431-code-s5005-fold1"
+      ]
     }
   ]
 }

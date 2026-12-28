@@ -1,13 +1,11 @@
 {
-  "note": "Colab session died, short folds first",
+  "note": "status 2026-12-28T22:33",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

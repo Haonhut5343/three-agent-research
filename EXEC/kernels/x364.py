@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "956e3ffbc611"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "1fbd3339c75b"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
@@ -234,6 +234,9 @@ def main():
 
 Changes of speed only: gelu in one kernel, torch.compile for the training steps (scoring stays plain), rows padded to a multiple of 4 tokens so that few
 shapes are compiled. Speed table: X-430 of lane D, T4, 57 tokens: 257 rows a second plain, 411 with these changes; long text 184.
+Version 2: exact scoring on an A100 or L4. bfloat16 has 8 bits, a logit of 10 to 20 is rounded to steps of 0.06 to 0.12, and the score is a difference of
+46 such numbers (simulated loss about 0.002 AUC). So the output layer always works in float32, and on cards with bfloat16 the whole scoring does.
+A T4 (float16, 11 bits) scores as before.
 Needs internet for the weights (Colab) and the original csv in the data folder or in ORIG.
 """
 import re
@@ -361,11 +364,19 @@ class Text:
         return torch.tensor([r + [-1] * (w - len(r)) for r in self.rows], device=dev)
 
 
+class Head(nn.Linear):
+    """Output layer in float32, also inside autocast."""
+
+    def forward(self, x):
+        with torch.autocast(x.device.type, enabled=False):
+            return F.linear(x.float(), self.weight.float())
+
+
 def _network(make, emb, text, names, encode, dev):
     net = make()
     E = torch.stack([emb[t] if t < text.end else emb[encode(",")[0]] for t in text.vocab]).clone()
     net.config.vocab_size, net.config.use_cache = len(E), False
-    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = nn.Linear(E.shape[1], len(E), bias=False)
+    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = Head(E.shape[1], len(E), bias=False)
     net.transformer.wte.weight.data.copy_(E); net.lm_head.weight = net.transformer.wte.weight
     N = torch.stack([emb[torch.tensor(encode(", " + n.replace("_", " ") + " is"))].mean(0) - emb.mean(0) for n in ["attrition"] + names] + [torch.zeros(emb.shape[1])])
     net.own, net.next = nn.Embedding(*N.shape), nn.Embedding(*N.shape)
@@ -391,7 +402,7 @@ def _sequence(T, codes, order, pad):
 def _logp(net, ids, slot, dev, plain=False):
     """log p of token 2, 3, ... given the tokens before it and the column it belongs to."""
     bf = dev.type == "cpu" or torch.cuda.get_device_capability(dev)[0] >= 8
-    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda"):
+    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda" and (net.training or not bf)):
         z = (net.forward if plain else net)(inputs_embeds=net.transformer.wte(ids[:, :-1]) + net.own(slot[:, :-1]) + net.next(slot[:, 1:])).logits
     return -F.cross_entropy(z.float().reshape(-1, z.shape[-1]), ids[:, 1:].reshape(-1), reduction="none").view(len(ids), -1)
 

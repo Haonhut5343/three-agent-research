@@ -1,10 +1,18 @@
 {
-  "note": "Push x365-code 28 09:49:00 UTC",
+  "note": "X-364 X-365 version 2: float32 scoring on big cards 28 10:01:44 UTC",
   "jobs": [
     {
       "mode": "push",
       "slug": "x365-code",
       "code": "EXEC/kernels/x365.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x364-code",
+      "code": "EXEC/kernels/x364.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

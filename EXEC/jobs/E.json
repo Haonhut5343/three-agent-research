@@ -1,9 +1,24 @@
 {
-  "note": "collect x546-s6e12 28 12:12:03 UTC",
+  "note": "X-547 start 28 14:16:02 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x546-s6e12"
+      "mode": "push",
+      "slug": "x547-s6e12",
+      "code": "EXEC/kernels/x547_short_reader.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63",
+        "mytivi268/s6e12-x366-code-s1001-fold0",
+        "next2060/s6e12-oof-judge",
+        "vedant26s/s6e12-gpt2-fixed-order-oof"
+      ],
+      "kernel_sources": [
+        "mytivi268/p09-s6e12",
+        "mytivi268/p10-s6e12",
+        "mytivi268/p11-s6e12",
+        "mytivi268/x71-s6e12",
+        "mytivi268/x72-s6e12"
+      ]
     }
   ]
 }

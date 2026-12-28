@@ -13,7 +13,7 @@ The token stays in the environment of this process, the trainer does not get it.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, threading, time, traceback
 
-QUEUE = "x365-code:1001.0,x364-code:1001.0,x365-code:5005.0,x365-code:5005.1,x365-code:5005.2,x365-code:5005.3,x365-code:5005.4,x441-code:6006.0,x443-code:6006.0,x420-code:6006.0"  # T4. The TPU kernel x73t-s6e12 has seed 3003
+QUEUE = "x365-code:1001.0,x365-code:5005.0,x365-code:5005.1,x365-code:5005.2,x365-code:5005.3,x365-code:5005.4,x441-code:6006.0,x443-code:6006.0,x420-code:6006.0"  # T4. The TPU kernel x73t-s6e12 has seed 3003
 QUEUE_BIG = "x365-code:1001.0,x364-code:1001.0,x450-code:6006.0,x451-code:6006.0,x452-code:6006.0,x440-code:6006.0,x441-code:6006.0,x365-code:4004.0,x365-code:4004.1,x365-code:4004.2,x365-code:4004.3,x365-code:4004.4,x442-code:6006.0,x365-code:7007.0,x365-code:7007.1,x365-code:7007.2,x365-code:7007.3,x365-code:7007.4"  # A100 and L4 take these, a T4 at the same time takes QUEUE
 GB = "x440-code:11,x441-code:4,x442-code:19,x443-code:4,x452-code:10"  # memory of a job in training, everything else counts as 7. Jobs share a card as long as the sum fits
 TRAINER_GPU = "mytivi268/gpt2-torch"

@@ -1,5 +1,16 @@
 [
  {
+  "id": "P-513-u6",
+  "what": "Track P stack of 395 members: P-10 all recipe, ten new public ones and X-72 (second own GPT-2 order). Mean of two penalties (generative columns times 2; free column GEN7)",
+  "kernel": "x504-s6e12",
+  "test": "p513_u6_test.csv",
+  "oof": "p513_u6_oof.csv",
+  "result": "p513_result.json",
+  "oof_auc": 0.8379,
+  "gain": "+0.000013 on P-511-v4 (95% 0.000001 to 0.000025, 5 of 5 folds), +0.000039 on P-10 all (5 of 5)",
+  "note": "best track P file, chosen by a rule fixed before the run. Test correlation with P-10 all 0.99991, spread ratio 0.89, sum of weights below 7.8"
+ },
+ {
   "id": "P-511-v4",
   "what": "Track P stack: P-10 all recipe, 394 members (ten new public ones), plus one unpenalised column GEN6 so that the ridge 0.001 shrinks to the mix of six generative models",
   "kernel": "x502-s6e12",
@@ -8,7 +19,7 @@
   "result": "p511_result.json",
   "oof_auc": 0.837887,
   "gain": "+0.000025 on P-10 all (95% 0.000006 to 0.000045, 4 of 5 folds)",
-  "note": "best of 8 variants on the same rows, so the true gain is probably smaller. Test correlation with P-10 all 0.99992. Spread ratio 0.90, sum of weights 7.7"
+  "note": "superseded by P-513-u6. best of 8 variants on the same rows, so the true gain is probably smaller. Test correlation with P-10 all 0.99992. Spread ratio 0.90, sum of weights 7.7"
  },
  {
   "id": "P-510-gen6",

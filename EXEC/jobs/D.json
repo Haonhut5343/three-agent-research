@@ -1,18 +1,10 @@
 {
-  "note": "Push x440 to x443 and x420 version 2 28 10:17:32 UTC",
+  "note": "Queue x440 x441 x442 x443 28 10:22:51 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x440-code",
-      "code": "EXEC/kernels/x440.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "x441-code",
-      "code": "EXEC/kernels/x441.py",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

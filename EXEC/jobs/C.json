@@ -1,9 +1,13 @@
 {
-  "note": "collect x360-code 28 07:57:01 UTC",
+  "note": "Push x362-code 28 07:57:32 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x360-code"
+      "mode": "push",
+      "slug": "x362-code",
+      "code": "EXEC/kernels/x362.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

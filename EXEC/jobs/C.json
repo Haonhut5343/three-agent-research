@@ -1,10 +1,10 @@
 {
-  "note": "Push x362-code 28 07:39:12 UTC",
+  "note": "Push colab-run 28 07:40:58 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x362-code",
-      "code": "EXEC/kernels/x362.py",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

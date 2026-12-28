@@ -1,15 +1,14 @@
 {
-  "note": "quota 28 01:40:51 UTC",
+  "note": "X-350 start 28 01:49:16 UTC",
   "jobs": [
     {
-      "mode": "quota"
-    },
-    {
-      "mode": "status",
-      "slugs": [
-        "x321-s6e12",
-        "x251-s6e12",
-        "x280-s6e12"
+      "mode": "push",
+      "slug": "x350-s6e12",
+      "code": "EXEC/kernels/x350_0.py",
+      "gpu": true,
+      "kernel_sources": [],
+      "dataset_sources": [
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
       ]
     }
   ]

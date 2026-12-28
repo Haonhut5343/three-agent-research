@@ -98,7 +98,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab, one session at a time: A100 first, then L4, a T4 only when neither comes",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/colab_run.py",
       "what": "D-038, owner 28 Dec 16:54 ICT: use up all Colab units (about 125) by the end of 29 December ICT. A T4 burns 1.32 an hour, that is too slow, so change to an A100 or L4. The new driver (colab-run version 13) trains up to 5 folds side by side on an A100, 2 on an L4",

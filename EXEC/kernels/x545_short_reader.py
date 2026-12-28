@@ -40,10 +40,11 @@ for n in ("x72", "public_next2060", "public_vedant", "x365"):
 q = {n: res["gain"][f"{n} on p09"]["0.2"] for n in ("x71", "x365")}; w = {n: res["gain"][f"{n} on p11"]["0.1"] for n in ("x365", "public_next2060", "public_vedant")}
 res["keeps_its_place"] = bool(q["x365"] >= 0.7 * q["x71"] or w["x365"] >= min(w["public_next2060"], w["public_vedant"])); print(json.dumps(res), flush=True)
 E = np.load(one("x71_gpt2_fixed_order_fields.npz"))["oof"][i]; res["shape"] = [list(E.shape), list(N["fva"].shape) if "fva" in N else None]
-if "fva" in N and N["fva"].shape[1] == E.shape[1]:
-    names = [c for c in pd.read_csv(one("train.csv"), nrows=5).columns if c not in ("id", "attrition")]; V = N["fva"]; res["columns"] = {}
-    for j in range(E.shape[1]):
-        nm = names[j] if j < len(names) else f"extra{j}"; T = E.copy(); T[:, j] = V[:, j]
+if "fva" in N:  # X-71 has one more column, the end of the row
+    names = [c for c in pd.read_csv(one("train.csv"), nrows=5).columns if c not in ("id", "attrition")]; V = N["fva"]; res["columns"] = {}; out = [j for j in range(V.shape[1]) if V[:, j].std() == 0]; a71, a365 = auc(y, E.sum(1)), auc(y, V.sum(1)); C = E.copy(); C[:, out] = 0; H = V.copy(); H[:, out] = E[:, out]
+    res["sums"] = dict(x71=round(a71, 6), x365=round(a365, 6), x71_without_the_left_out=round(auc(y, C.sum(1)), 6), x71_without_end=round(auc(y, E[:, :27].sum(1)), 6), x365_plus_left_out_of_x71=round(auc(y, H.sum(1)), 6), left_out=[names[j] for j in out])
+    for j in range(V.shape[1]):
+        nm = names[j]; T = E.copy(); T[:, j] = V[:, j]
         res["columns"][nm] = dict(sd=[round(float(E[:, j].std()), 4), round(float(V[:, j].std()), 4)], corr=round(float(np.corrcoef(E[:, j], V[:, j])[0, 1]), 4) if V[:, j].std() > 0 else None,
                                   auc_column=[round(auc(y, E[:, j]), 5), round(auc(y, V[:, j]), 5)], x71_with_this_column_of_x365=round(auc(y, T.sum(1)) - auc(y, E.sum(1)), 6))
 json.dump(res, open(f"{OUT}/x545_result.json", "w"), indent=1); print("MODEL_RESULT=" + json.dumps(res), flush=True)

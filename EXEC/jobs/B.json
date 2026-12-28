@@ -1,11 +1,9 @@
 {
-  "note": "status 28 03:52:15 UTC",
+  "note": "collect x280-s6e12 28 07:15:45 UTC",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x280-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x280-s6e12"
     }
   ]
 }

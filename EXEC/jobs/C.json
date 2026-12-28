@@ -1,22 +1,9 @@
 {
-  "note": "X-352 partial of X-350 28 02:51:05 UTC",
+  "note": "collect x352-s6e12 28 02:54:55 UTC",
   "jobs": [
     {
-      "mode": "quota"
-    },
-    {
-      "mode": "push",
-      "slug": "x352-s6e12",
-      "code": "EXEC/kernels/x352.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x350-s6e12",
-        "mytivi268/p10-s6e12",
-        "mytivi268/p11-s6e12"
-      ],
-      "dataset_sources": [
-        "mytivi268/s6e12-x63"
-      ]
+      "mode": "collect",
+      "slug": "x352-s6e12"
     }
   ]
 }

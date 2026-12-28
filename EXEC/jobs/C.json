@@ -1,9 +1,13 @@
 {
-  "note": "collect x430-s6e12 28 09:45:41 UTC",
+  "note": "Push x364-code 28 09:48:29 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x430-s6e12"
+      "mode": "push",
+      "slug": "x364-code",
+      "code": "EXEC/kernels/x364.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

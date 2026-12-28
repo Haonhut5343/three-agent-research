@@ -1,26 +1,10 @@
 {
-  "note": "Push x444 to x446, long text 28 14:33:36 UTC",
+  "note": "Queue x444 x445 x446, long text 28 15:01:16 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x444-code",
-      "code": "EXEC/kernels/x444.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "x445-code",
-      "code": "EXEC/kernels/x445.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "x446-code",
-      "code": "EXEC/kernels/x446.py",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

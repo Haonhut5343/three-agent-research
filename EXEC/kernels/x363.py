@@ -11,7 +11,7 @@ from sklearn.metrics import roc_auc_score as auc
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/input"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/kaggle/working"
-NEW, BASES, WEIGHTS = ["x360_", "x361_", "x362_"], ["x71_gpt2_fixed_order", "x63_gentf_split", "p10_own_0.0001", "p11_own_0.0001"], [0.05, 0.1, 0.2, 0.3, 0.5]
+NEW, BASES, WEIGHTS = ["x361_", "x364_", "x365_", "x450_", "x451_", "x452_"], ["x71_gpt2_fixed_order", "x63_gentf_split", "p10_own_0.0001", "p11_own_0.0001"], [0.05, 0.1, 0.2, 0.3, 0.5]
 
 
 def z(p):

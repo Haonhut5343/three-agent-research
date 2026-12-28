@@ -1,9 +1,23 @@
 {
-  "note": "collect x531-s6e12 28 08:48:46 UTC",
+  "note": "P-540 harvest kernel ready, which folds exist 28 10:01:37 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x531-s6e12"
+      "mode": "filehash",
+      "dataset": "mytivi268/s6e12-x365-code-s1001-fold0"
+    },
+    {
+      "mode": "filehash",
+      "dataset": "mytivi268/s6e12-x361-code-s1001-fold0"
+    },
+    {
+      "mode": "filehash",
+      "dataset": "mytivi268/s6e12-x365-code-s4004-fold0"
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x540-s6e12"
+      ]
     }
   ]
 }

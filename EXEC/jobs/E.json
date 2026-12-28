@@ -1,22 +1,27 @@
 {
-  "note": "P-540 harvest kernel ready, which folds exist 28 10:01:37 UTC",
+  "note": "which folds exist 28 12:00:33 UTC",
   "jobs": [
     {
-      "mode": "filehash",
-      "dataset": "mytivi268/s6e12-x365-code-s1001-fold0"
-    },
-    {
-      "mode": "filehash",
-      "dataset": "mytivi268/s6e12-x361-code-s1001-fold0"
-    },
-    {
-      "mode": "filehash",
-      "dataset": "mytivi268/s6e12-x365-code-s4004-fold0"
-    },
-    {
-      "mode": "status",
-      "slugs": [
-        "x540-s6e12"
+      "mode": "public",
+      "scripts": [
+        "mytivi268/s6e12-x361-code-s1001-fold0",
+        "mytivi268/s6e12-x364-code-s1001-fold0",
+        "mytivi268/s6e12-x365-code-s1001-fold0",
+        "mytivi268/s6e12-x365-code-s4004-fold0",
+        "mytivi268/s6e12-x365-code-s4004-fold1",
+        "mytivi268/s6e12-x365-code-s4004-fold2",
+        "mytivi268/s6e12-x365-code-s4004-fold3",
+        "mytivi268/s6e12-x365-code-s4004-fold4",
+        "mytivi268/s6e12-x365-code-s7007-fold0",
+        "mytivi268/s6e12-x365-code-s7007-fold1",
+        "mytivi268/s6e12-x365-code-s7007-fold2",
+        "mytivi268/s6e12-x365-code-s7007-fold3",
+        "mytivi268/s6e12-x365-code-s7007-fold4",
+        "mytivi268/s6e12-x365-code-s5005-fold0",
+        "mytivi268/s6e12-x365-code-s5005-fold1",
+        "mytivi268/s6e12-x365-code-s5005-fold2",
+        "mytivi268/s6e12-x365-code-s5005-fold3",
+        "mytivi268/s6e12-x365-code-s5005-fold4"
       ]
     }
   ]

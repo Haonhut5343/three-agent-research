@@ -98,15 +98,14 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab, one session at a time: A100 first, then L4, a T4 only when neither comes",
-      "status": "running",
+      "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "D-038, owner 28 Dec 16:54 ICT: use up all Colab units (about 125) by the end of 29 December ICT. A T4 burns 1.32 an hour, that is too slow, so change to an A100 or L4. The new driver (colab-run version 13) trains up to 5 folds side by side on an A100, 2 on an L4",
+      "what": "D-038: use up the Colab units. 29 Dec: T4 queue x366-code 7007.0 to .4 (87 min each), then x431-code 5005.1 to .4 (221 min each), then x366-code 9010. A big card takes QUEUE_BIG",
       "estimate": "A100: several folds at once, 5 to 8 CU an hour (not measured). L4: 2.73 CU an hour. T4: about 2 h a fold in the new short form, 1.32 CU an hour",
       "cu_cap": 125,
       "steps": [
         "git pull. Do only this item. Run it with as few turns as you can.",
-        "End the running T4 session a006 (it trains x361-code, that job is no longer needed). Colab allows only one session, so this must come first.",
         "Start ONE session with an A100: try for at most 5 minutes. No A100: L4 for at most 5 minutes. No L4: T4, so that the machine is not idle.",
         "Kaggle login on the Colab machine as you did before: /root/.kaggle/access_token, chmod 600. Never print it, never write it into the repo or a log.",
         "On the Colab machine: pip install -q -U kaggle; kaggle kernels pull mytivi268/colab-run -p /content/run; cd /content; start python -u /content/run/colab-run.py detached (start_new_session) with output in /content/driver.log. The driver needs the name of the card from nvidia-smi and the folder /content.",
@@ -116,11 +115,9 @@
         "Out of memory on the card: write it down at once, the driver tries the job again when there is room.",
         "On a T4 only: each time a fold is UPLOADED, and not in the middle of one, end the session, try A100 and L4 again for 3 minutes each, then go on with a T4 if nothing comes.",
         "Session gone: start again from step 3. Finished folds are skipped. Less than 2 CU left: end. Your machine time ends soon: write the line 'machine time ends' into STATUS.md and push, leave the session running.",
-        "Files called READY TO SUBMIT: never upload them to the competition.",
-        "NEW, 28 Dec 17:58 ICT, once, without touching the running T4 session: try a SECOND session named b006 with a TPU, v5e-1 for at most 4 minutes, then v6e-1 for at most 4 minutes. If Colab refuses a second session, write the exact answer into STATUS.md and go on with the T4 only. If it comes: login as in step 4 (this machine too), pip install -q -U kaggle transformers; kaggle kernels pull mytivi268/colab-run -p /content/run; start the driver as in step 5. It sees that there is no GPU and takes QUEUE_TPU through the kernel x460t-code. Good after 10 to 15 minutes (compiling): START x365-code:11011.0 and a line with rows a second. First run on a real Colab TPU: on a Traceback put the last 40 lines of /content/logs/*.log into STATUS.md, push, end b006. One watcher command can print the logs of both machines.",
-        "NOW, 28 Dec 19:12 ICT: the short text X-365 failed (0.835519 against 0.836770), the fold x365-code:5005.0 that runs is useless. On the Colab T4 kill ONLY the trainer process (the python process with /content/code/x365-code-s5005-fold0 in its command line), NOT the driver colab-run.py. The driver then writes FAILED x365-code:5005.0, that is wanted, pulls the new queue (colab-run version 18) and starts x431-code:5005.0 within a minute. Good: START x431-code:5005.0, later about 250 rows a second. The TPU trial of 17:58 is cancelled for now."
+        "Files called READY TO SUBMIT: never upload them to the competition."
       ],
-      "note": "28 Dec 17:06 ICT: Antigravity runs Colab (owner 17:02). The pause of 17:03 is cancelled."
+      "note": "29 Dec 05:25 ICT: the session died between 01:06 and 05:17 ICT, x431-code:5005.1 is lost, 0 active sessions. When your machine time is back (about 15:00 ICT) or the owner writes: look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x366-code:7007.0."
     },
     {
       "id": "U-65",

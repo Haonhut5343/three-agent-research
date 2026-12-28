@@ -1,13 +1,20 @@
 {
-  "note": "collect x292-s6e12 x293-s6e12 28 09:25:40 UTC",
+  "note": "X-294 start 28 09:26:27 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x292-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x293-s6e12"
+      "mode": "push",
+      "slug": "x294-s6e12",
+      "code": "EXEC/kernels/x294.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x270-s6e12",
+        "mytivi268/x292-s6e12",
+        "mytivi268/x293-s6e12",
+        "mytivi268/p10-s6e12"
+      ]
     }
   ]
 }

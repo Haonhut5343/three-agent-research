@@ -1,13 +1,28 @@
 {
-  "note": "collect x335-s6e12 x321-s6e12 28 00:16:46 UTC",
+  "note": "X-336 partial of X-335 28 00:17:38 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x335-s6e12"
+      "mode": "quota"
     },
     {
-      "mode": "collect",
-      "slug": "x321-s6e12"
+      "mode": "status",
+      "slugs": [
+        "p11-s6e12"
+      ]
+    },
+    {
+      "mode": "push",
+      "slug": "x336-s6e12",
+      "code": "EXEC/kernels/x336.py",
+      "gpu": false,
+      "kernel_sources": [
+        "mytivi268/x335-s6e12",
+        "mytivi268/p10-s6e12",
+        "mytivi268/p11-s6e12"
+      ],
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ]
     }
   ]
 }

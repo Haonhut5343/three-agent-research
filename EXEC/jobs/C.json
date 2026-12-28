@@ -1,10 +1,10 @@
 {
-  "note": "Push colab-run 28 10:15:25 UTC",
+  "note": "Push x460t-code 28 10:40:49 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
+      "slug": "x460t-code",
+      "code": "EXEC/kernels/x460t.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

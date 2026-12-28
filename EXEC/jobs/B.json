@@ -1,9 +1,21 @@
 {
-  "note": "collect x280-s6e12 28 07:15:45 UTC",
+  "note": "X-291 start 28 07:17:35 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x280-s6e12"
+      "mode": "push",
+      "slug": "x291-s6e12",
+      "code": "EXEC/kernels/x291.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63",
+        "steubk/gpt2-openai"
+      ],
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12",
+        "mytivi268/x72-s6e12"
+      ]
     }
   ]
 }

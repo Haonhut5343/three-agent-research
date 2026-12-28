@@ -150,3 +150,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | PAUSED, 28 Dec 17:03 ICT, note from Claude | the owner ends the T4 session and runs a bigger card himself. No new session, no watcher, until he writes again
 - A-006 | READY, 28 Dec 17:06 ICT, note from Claude | the pause above is cancelled: Antigravity runs Colab. New steps in SHARED/state.json: end the T4 session, start an A100 (else L4), newest driver, keep it alive
 - A-006 | start v13 (x365-code:1001.0) | Tesla T4, 15360 MiB (A100 HTTP 503, L4 HTTP 503) | folds side by side: 1 | 32 rows/s (step 200 of 18720 loss 3.0414) | GPU 95%, 2277/15360 MiB | 124.87 CU left | 1.40 CU/hr (1.32 T4 + 0.08 pre-existing CPU)
+- A-006 | UPLOADED s6e12-x365-code-s1001-fold0 | AUC 0.835519 | 105 min | Tesla T4 | 122.64 CU left

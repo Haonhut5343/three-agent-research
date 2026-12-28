@@ -1,13 +1,19 @@
 {
-  "note": "Push colab-run 28 07:40:58 UTC",
+  "note": "who holds the CPU slots 28 07:41:26 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x360-code",
+        "x321-s6e12",
+        "x280-s6e12",
+        "x292-s6e12",
+        "x293-s6e12",
+        "x291-s6e12",
+        "x251-s6e12",
+        "colab-run",
+        "x430-s6e12"
+      ]
     }
   ]
 }

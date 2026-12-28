@@ -115,7 +115,7 @@
         "FAILED or a Traceback: the last 40 lines of /content/driver.log into STATUS.md, push, keep the session alive. Claude repairs it, the driver takes the repaired version within 40 minutes.",
         "Session gone: start again from step 2, finished folds are skipped. Less than 12 CU left, or 'the machine goes back': stop the session."
       ],
-      "note": "28 Dec 08:30 ICT: fold 2 of seed 2002 was uploaded, X-72 is complete. The Colab session ended between 07:09 and 08:26 ICT, 0 active sessions now. When your machine time is back (about 15:00 ICT): look first at 'colab sessions'. If a session is active, the owner started the notebook himself: change nothing. If there is none: steps 2 to 9, the newest kernel version of colab-run reads the jobs of the side lanes. Good after 5 minutes: START x361-code:1001.0. After every fold the driver also writes files READY TO SUBMIT, do not upload them to the competition."
+      "note": "28 Dec 17:05 ICT, D-038: the owner may run a second, bigger machine (A100 or L4) from his own notebook. Your T4 session goes on as it is. If your session is gone, look at 'colab sessions' first: if one is active, change nothing, it belongs to the owner. If none is active: start ONE session, A100 first (5 minutes), then L4 (5 minutes), then T4, and the newest driver (step 4). Good after 5 minutes: a START line. Never upload files to the competition."
     },
     {
       "id": "U-65",

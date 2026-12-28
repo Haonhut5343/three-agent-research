@@ -1,16 +1,9 @@
 {
-  "note": "X-430 speed test 28 07:22:32 UTC",
+  "note": "collect x430-s6e12 28 07:38:39 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x430-s6e12",
-      "code": "EXEC/kernels/x430.py",
-      "gpu": true,
-      "kernel_sources": [],
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ]
+      "mode": "collect",
+      "slug": "x430-s6e12"
     }
   ]
 }

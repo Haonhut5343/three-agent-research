@@ -1,24 +1,9 @@
 {
-  "note": "X-548 first look at X-431 order 5005 28 18:46:30 UTC",
+  "note": "collect x548-s6e12 28 18:51:04 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x548-s6e12",
-      "code": "EXEC/kernels/x548_first_look.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x63",
-        "next2060/s6e12-oof-judge",
-        "vedant26s/s6e12-gpt2-fixed-order-oof",
-        "mytivi268/s6e12-x431-code-s5005-fold0",
-        "mytivi268/s6e12-x366-code-s1001-fold0"
-      ],
-      "kernel_sources": [
-        "mytivi268/p09-s6e12",
-        "mytivi268/p11-s6e12",
-        "mytivi268/x71-s6e12",
-        "mytivi268/x72-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x548-s6e12"
     }
   ]
 }

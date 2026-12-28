@@ -1,8 +1,23 @@
 {
-  "note": "Inventory before the 06:00 uploads",
+  "note": "Submit S-23 and S-27",
   "jobs": [
     {
-      "mode": "inventory"
+      "mode": "submit",
+      "id": "S-23",
+      "slug": "x531-s6e12",
+      "file": "p531_p_to_nets_test.csv",
+      "sha256": "2be0406832be4461cdf7469d2fc2f13eae342e032e71f892859303a0bae49f94",
+      "message": "P-531-p-to-nets: 0.88 P-513-u6 + 0.12 three small networks, normal scores",
+      "not_before_utc": "2026-12-28T00:00Z"
+    },
+    {
+      "mode": "submit",
+      "id": "S-27",
+      "slug": "x530-s6e12",
+      "file": "p530_o_sub_1_test.csv",
+      "sha256": "144dd1293e4d8cc34ae4afd8aaa0faa79489d7d818ad126ba43833d3d3c4d557",
+      "message": "P-530-o-sub-1: Own stack on X-63, X-64, X-71, X-72, X-270 and a random half of the other own models",
+      "not_before_utc": "2026-12-28T00:00Z"
     }
   ]
 }

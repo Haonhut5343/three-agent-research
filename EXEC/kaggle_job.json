@@ -1,21 +1,11 @@
 {
-  "note": "Short text failed: Colab goes back to the long text with the fast trainer (X-431)",
+  "note": "status 2026-12-28T12:24",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x431-code",
-      "code": "EXEC/kernels/x431.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x460t-s6e12"
+      ]
     }
   ]
 }

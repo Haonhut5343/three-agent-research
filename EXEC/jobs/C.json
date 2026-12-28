@@ -1,13 +1,9 @@
 {
-  "note": "Push x362-code 28 08:01:42 UTC",
+  "note": "collect x321-s6e12 28 08:10:25 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x362-code",
-      "code": "EXEC/kernels/x362.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x321-s6e12"
     }
   ]
 }

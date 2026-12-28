@@ -1,13 +1,11 @@
 {
-  "note": "Colab queue: after seed 5005 short text orders",
+  "note": "status 2026-12-28T17:12",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

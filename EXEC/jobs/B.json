@@ -1,9 +1,19 @@
 {
-  "note": "collect x280-s6e12 28 08:41:33 UTC",
+  "note": "X-295: X-280 folds against X-270 28 08:42:22 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x280-s6e12"
+      "mode": "push",
+      "slug": "x295-s6e12",
+      "code": "EXEC/kernels/x295.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-x63"
+      ],
+      "kernel_sources": [
+        "mytivi268/x280-s6e12",
+        "mytivi268/x270-s6e12",
+        "mytivi268/p10-s6e12"
+      ]
     }
   ]
 }

@@ -1,11 +1,14 @@
 {
-  "note": "status 2026-12-28T00:06",
+  "note": "Submit S-20",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x73t-s6e12"
-      ]
+      "mode": "submit",
+      "id": "S-20",
+      "slug": "p11-s6e12",
+      "file": "p11_0.001_test.csv",
+      "sha256": "fa2b71cd02074b49f9e08cb041b4c30e8ba9c3c2fae6d48aa4f8932179adabef",
+      "message": "P-11 with public bank: P-10 plus X-72 (second GPT-2 order, five folds), ridge 0.001",
+      "not_before_utc": "2026-12-28T00:00Z"
     }
   ]
 }

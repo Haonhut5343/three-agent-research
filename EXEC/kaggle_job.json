@@ -1,13 +1,11 @@
 {
-  "note": "A-006 paused, the owner runs the big card",
+  "note": "status 2026-12-28T10:16",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

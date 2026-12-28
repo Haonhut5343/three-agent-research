@@ -36,7 +36,7 @@ GEN6 = dict(x63=0.2, x64=0.2, nb=0.2, g1=0.4 / 3, g3=0.4 / 3, g4=0.4 / 3)
 GEN7 = dict(x63=0.2, x64=0.2, nb=0.2, g1=0.1, g2=0.1, g3=0.1, g4=0.1)
 X72, X270 = "x71_gpt2_fixed_order_s2002", "x270_bayes_pairs"
 RUN = "p540"  # EXEC/kernels/x540_make.py writes p541, p542 ... here
-READERS = r"^x(36|4[0-9]|45)\d*_"  # families trained on Colab, saved fold by fold
+READERS = r"^x(36|4\d)\d_"  # families trained on Colab, saved fold by fold: x360 to x369, x400 to x499, not the old x40 and x46
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"
 SHORT = dict(x63="x63_gentf_split", x64="x63_gentf_split_s2002", g1="x71_gpt2_fixed_order")
 STRONG = set(SHORT.values()) | {"nb", "g3", "g2", "vedant26s_gpt2_fixed_order_llr"}

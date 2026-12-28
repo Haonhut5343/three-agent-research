@@ -1,13 +1,14 @@
 {
-  "note": "TPU status 28 12:52:46 UTC",
+  "note": "TPU status 28 16:50:38 UTC",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "x461t-s6e12",
-        "x460t-s6e12",
-        "x73t-s6e12"
+        "x461t-s6e12"
       ]
+    },
+    {
+      "mode": "quota"
     }
   ]
 }

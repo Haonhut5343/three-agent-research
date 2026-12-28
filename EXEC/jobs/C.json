@@ -1,11 +1,9 @@
 {
-  "note": "s 28 07:56:25 UTC",
+  "note": "collect x360-code 28 07:57:01 UTC",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x360-code"
-      ]
+      "mode": "collect",
+      "slug": "x360-code"
     }
   ]
 }

@@ -1,10 +1,6 @@
 {
-  "note": "collect x353-s6e12 x321-s6e12 28 03:10:28 UTC",
+  "note": "collect x321-s6e12 28 07:15:45 UTC",
   "jobs": [
-    {
-      "mode": "collect",
-      "slug": "x353-s6e12"
-    },
     {
       "mode": "collect",
       "slug": "x321-s6e12"

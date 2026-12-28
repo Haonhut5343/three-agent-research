@@ -1,11 +1,8 @@
 {
-  "note": "status 2026-12-28T23:00",
+  "note": "Inventory before the 06:00 uploads",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x461t-s6e12"
-      ]
+      "mode": "inventory"
     }
   ]
 }

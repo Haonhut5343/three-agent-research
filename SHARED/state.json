@@ -98,10 +98,10 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab, one session: L4 if it comes within 5 minutes, else T4. A100 only if it is free at once. No TPU",
-      "status": "running",
+      "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "Run the driver that trains the GPT-2 folds on Colab: seed 2002 folds 1 and 2 first (they complete X-72), then seeds 4004 and 5005",
+      "what": "Run the Colab driver. X-72 is complete. Next: side lane jobs x400-code:6006.0, x402-code:6006.0, x420-code:6006.0, then GPT-2 seeds 4004 and 5005",
       "estimate": "T4 about 5.5 h and 7.9 CU a fold (measured), L4 about 2 h (not measured)",
       "cu_cap": 135,
       "steps": [
@@ -115,7 +115,7 @@
         "FAILED or a Traceback: the last 40 lines of /content/driver.log into STATUS.md, push, keep the session alive. Claude repairs it, the driver takes the repaired version within 40 minutes.",
         "Session gone: start again from step 2, finished folds are skipped. Less than 12 CU left, or 'the machine goes back': stop the session."
       ],
-      "note": "28 Dec 02:58 ICT: when s6e12-gpt2-s2002-fold2 is UPLOADED (about 06:10 ICT), kill the driver and its trainer on the Colab machine and start the new version once (step 4: kernels pull, then start). The running driver is an old version that cannot read the jobs of the side lanes (x400-code:6006.0, x402-code:6006.0), it would take 4004.0 instead. Then go on as before. If your machine time ends soon, stop the session after fold 2 instead, the owner starts the notebook himself. Started 2026-12-27T11:09:22Z on Colab T4 a006 (PID 1060, L4 HTTP 503). Running mytivi268/gpt2-torch, START 2002.1, step 200 of 18720 loss 2.2920 143 rows/s. 143.54 CU left (1.32 CU/hr). Watcher active."
+      "note": "28 Dec 08:30 ICT: fold 2 of seed 2002 was uploaded, X-72 is complete. The Colab session ended between 07:09 and 08:26 ICT, 0 active sessions now. When your machine time is back (about 15:00 ICT): look first at 'colab sessions'. If a session is active, the owner started the notebook himself: change nothing. If there is none: steps 2 to 9, the newest kernel version of colab-run reads the jobs of the side lanes. Good after 5 minutes: START x400-code:6006.0."
     },
     {
       "id": "U-65",

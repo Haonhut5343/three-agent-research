@@ -1,5 +1,5 @@
 {
-  "note": "Colab driver: several folds side by side on a big card (D-038)",
+  "note": "Orders for the big card, driver shares the card by memory",
   "jobs": [
     {
       "mode": "push",

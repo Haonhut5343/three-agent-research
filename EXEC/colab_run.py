@@ -15,6 +15,7 @@ import glob, hashlib, json, os, re, shutil, subprocess, sys, threading, time, tr
 
 QUEUE = "x361-code:1001.0,x365-code:5005.0,x365-code:5005.1,x365-code:5005.2,x365-code:5005.3,x365-code:5005.4,x400-code:6006.0,x402-code:6006.0,x420-code:6006.0"  # T4. The TPU kernel x73t-s6e12 has seed 3003
 QUEUE_BIG = "x365-code:1001.0,x364-code:1001.0,x365-code:4004.0,x365-code:4004.1,x365-code:4004.2,x365-code:4004.3,x365-code:4004.4,x365-code:7007.0,x365-code:7007.1,x365-code:7007.2,x365-code:7007.3,x365-code:7007.4"  # A100 and L4 take these, a T4 at the same time takes QUEUE
+GB = "x440-code:11,x442-code:19"  # memory of a job in training, everything else counts as 7. Jobs share a card as long as the sum fits
 TRAINER_GPU = "mytivi268/gpt2-torch"
 TRAINER_TPU = "mytivi268/x73t-s6e12"
 WAIT = 40
@@ -26,8 +27,10 @@ ME, OUT = "mytivi268", "/content/out"
 GPU = subprocess.run("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", shell=True, capture_output=True, text=True).stdout.strip()
 TRAINER = TRAINER_GPU if GPU else TRAINER_TPU
 BIG = "A100" in GPU or "L4" in GPU or "H100" in GPU
-WORKERS = 4 if "A100" in GPU or "H100" in GPU else 2 if "L4" in GPU else 1  # small steps leave a big card half idle, so several folds share it
+WORKERS = 5 if "A100" in GPU or "H100" in GPU else 2 if "L4" in GPU else 1  # small steps leave a big card half idle, so several folds share it
+CARD = int((re.findall(r"(\d+) MiB", GPU) or ["0"])[0]) / 1024 * 0.95
 LOCK, READY_LOCK = threading.RLock(), threading.Lock()
+NEED = {}
 
 
 def sh(*c, tries=3, quiet=False):
@@ -45,7 +48,7 @@ def say(*x):
 
 
 def queue():
-    global TRAINER
+    global TRAINER, NEED
     with LOCK:
         shutil.rmtree("queue", ignore_errors=True)
         if not sh("kaggle", "kernels", "pull", f"{ME}/colab-run", "-p", "queue", quiet=True):
@@ -54,6 +57,7 @@ def queue():
             src = open(glob.glob("queue/*.py")[0]).read()
     t = re.search(rf'^TRAINER_{"GPU" if GPU else "TPU"} = "([a-z0-9/-]+)"', src, re.M)
     TRAINER = t.group(1) if t and t.group(1).startswith(ME + "/") else TRAINER  # a repaired trainer can be another kernel, the TPU run keeps its own
+    NEED = {a: float(b) for a, b in re.findall(r'([a-z0-9-]+):([0-9.]+)', (re.findall(r'^GB = "([^"]*)"', src, re.M) or [GB])[0])}
     get = lambda k: [j for j in (re.findall(rf'^{k} = "([a-z0-9.,:-]*)"', src, re.M) or [""])[0].split(",") if j]
     small, big = get("QUEUE"), get("QUEUE_BIG")
     return big + [j for j in small[::-1] if j not in big] if BIG else small  # a big card goes on with the small queue from its end
@@ -66,6 +70,12 @@ def parts(job):
 
 def name(job):
     k, s, f = parts(job); return f"s6e12-{k or 'gpt2'}-s{s}-fold{f}"
+
+
+def fits(job, busy):
+    """The first job always fits, the next ones only next to the running ones."""
+    gb = lambda j: NEED.get(parts(j)[0] or "", 7)
+    return not busy or gb(job) + sum(map(gb, busy)) <= CARD
 
 
 def there():
@@ -147,7 +157,7 @@ def worker(state):
     while not state["end"]:
         with LOCK:
             try:
-                done = there() | state["mine"]; job = next((j for j in queue() if name(j) not in done and j not in state["busy"] and state["fails"].get(j, 0) < 2 and (GPU or not parts(j)[0])), None)
+                done = there() | state["mine"]; job = next((j for j in queue() if name(j) not in done and j not in state["busy"] and state["fails"].get(j, 0) < 2 and (GPU or not parts(j)[0]) and fits(j, state["busy"])), None)
             except Exception:
                 traceback.print_exc(); job = None
             if job:
@@ -166,7 +176,7 @@ def worker(state):
             continue
         if not state["busy"] and time.time() - state["since"] > WAIT * 60:
             state["end"] = True; return
-        say("a free place on the card, nothing in the queue" if state["busy"] else f"waiting for new jobs, {WAIT - (time.time() - state['since']) / 60:.0f} min left"); time.sleep(300)
+        say("a free place on the card, no job that fits" if state["busy"] else f"waiting for new jobs, {WAIT - (time.time() - state['since']) / 60:.0f} min left"); time.sleep(300)
 
 
 def main():

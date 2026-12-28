@@ -9,6 +9,15 @@ summary: Open research branches, one block per lane, with first step, cost, succ
 
 Measure of success for all lanes: gain on top of P-10 at a small fixed weight, honest OOF, same sign in all folds. X-72 (second GPT-2 order) gives +0.000059 on P-10 own at weight 0.2. That is the bar. A model that is weaker alone but gives more than this is a success.
 
+## Orders of lane A, 28 December 17:05 ICT: the big card (first priority of all lanes, D-038)
+
+Owner, 16:54 and 16:57 ICT: use up all Colab units (125) by the end of 29 December ICT and train as many different models side by side as possible. The Colab driver now runs up to 5 folds at once on an A100, 2 on an L4, and shares the card by memory (line `GB` in `EXEC/colab_run.py`, default 7 GB a job, add your model there if it needs more). `QUEUE_BIG` is for the A100 or L4, `QUEUE` for the T4. A new version of the kernel colab-run changes the queue of a running machine before its next job. Always: git pull first, change only your entries, CPU test before a job goes in, push `<name>-code` before the queue. No fold of a new kind beyond fold 0 before its gain is read (+0.00003 on P-11 own at 0.1).
+
+- **Lane C, X-450 to X-452: other families in the short fast form.** Same text idea as X-365, same recipe, other pretrained readers and tokenizers with a free licence: x450 SmolLM2-360M (or 135M), x451 Pythia-160m, x452 Qwen2.5-0.5B. Their tokenizers cut numbers digit by digit, that is another way of reading, which is what the stack needs. Start with the one that is quickest to write, put its fold 0 (seed 6006) into QUEUE_BIG right behind x364-code, then the next.
+- **Lane D, X-440 GPT-2 medium (order of 16:58), then X-442 GPT-2 large** (A100 only, 774M). You may now put fold 0 (seed 6006) into QUEUE_BIG yourself, behind x364-code. X-400 as x441-code in the short fast form after that.
+- **Lane B, X-297**, then the best column orders for the next GPT-2 seeds: write them down before 20:00.
+- **Lane E: joining and stacking.** From now on you own the harvest: as soon as five folds of a model exist as data sets (`s6e12-<kernel>-s<seed>-fold<f>`), join them (pattern `EXEC/kernels/x71s2002_merge.py`), build the new stacks (own and track P, pattern x504), health check, store, rank. After every new full reader. Expected first: x365-code seed 4004, then 7007, 5005. Lane A uploads from your ranking.
+
 ## Orders of lane A, 28 December 14:20 ICT (these come before the older plans)
 
 The owner wants all lanes at work. What five days and the lanes showed: small transformers, trees, additive logits and refitted weights are all at the same ceiling. Only another GPT-2 order lifts the stack (X-72: +0.000060 on own, OOF 0.837714). GPU hours are the limit: a fold costs 358 min on a T4 (143 rows a second). So the aim of B, C and D now is MORE GPT-2 PER GPU HOUR at the same quality. Until 31 December about 45 to 55 hours of Colab T4 remain if the machine runs.

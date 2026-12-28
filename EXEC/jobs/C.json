@@ -1,15 +1,13 @@
 {
-  "note": "X-350 start 28 01:49:16 UTC",
+  "note": "collect x350-s6e12 x321-s6e12 28 02:50:30 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x350-s6e12",
-      "code": "EXEC/kernels/x350_0.py",
-      "gpu": true,
-      "kernel_sources": [],
-      "dataset_sources": [
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ]
+      "mode": "collect",
+      "slug": "x350-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x321-s6e12"
     }
   ]
 }

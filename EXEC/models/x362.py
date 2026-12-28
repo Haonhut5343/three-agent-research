@@ -10,7 +10,7 @@ from torch import nn
 import torch.nn.functional as F
 
 NAME = "x362_gpt2_fewer_columns"
-LEAVE_OUT = ["business_travel", "education_level", "marital_status", "uses_ai_tools", "gender"]
+LEAVE_OUT = ["business_travel_days_per_year", "education_level", "marital_status", "uses_ai_tools_at_work", "gender"]
 PIP = []
 FAST = os.environ.get("GENTF_FAST") == "1"
 EP_ORIG, LR_ORIG, BS_ORIG, EPOCHS, LR, BATCH, WARMUP, INFER = (1, 1e-3, 16, 3, 3e-3, 64, 20, 512) if FAST else (60, 5e-5, 16, 5, 7e-5, 64, 300, 512)

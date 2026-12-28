@@ -1,13 +1,13 @@
 {
-  "note": "Push x460t-code 28 10:40:49 UTC",
+  "note": "TPU status 28 12:52:46 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x460t-code",
-      "code": "EXEC/kernels/x460t.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12",
+        "x460t-s6e12",
+        "x73t-s6e12"
+      ]
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
-  "note": "Queue x420, gain check ready 27 20:23:52 UTC",
+  "note": "X-400 finished? 28 02:43:33 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "filehash",
+      "dataset": "mytivi268/s6e12-x400-code-s6006-fold0"
     },
     {
-      "mode": "push",
-      "slug": "x420-code",
-      "code": "EXEC/kernels/x420.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12",
+        "x402-code",
+        "x420-code",
+        "colab-run"
+      ]
+    },
+    {
+      "mode": "quota"
     }
   ]
 }

@@ -1,11 +1,8 @@
 {
-  "note": "status 2026-12-28T10:49",
+  "note": "TPU quota",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x460t-s6e12"
-      ]
+      "mode": "quota"
     }
   ]
 }

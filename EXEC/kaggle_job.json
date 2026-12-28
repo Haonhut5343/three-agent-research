@@ -1,23 +1,11 @@
 {
-  "note": "Submit S-21 S-22",
+  "note": "status 2026-12-28T09:12",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-21",
-      "slug": "x530-s6e12",
-      "file": "p530_P513u4_test.csv",
-      "sha256": "45c444d6d19dac40477f82aa2a0af2485add6f0da212bfd0d521bd66323c340c",
-      "message": "P-530-P-513-u4: Track P stack, 395 members with X-72, free column GEN7, ridge 0.001 (twin of P-513-u6, correlation 0.999997)",
-      "not_before_utc": "2026-12-28T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-22",
-      "slug": "x530-s6e12",
-      "file": "p530_t_mix_gpt_test.csv",
-      "sha256": "ec13bd5b9484bd5aa0de566f702de5011c5e1bafe37f8ca064b613d195b759f1",
-      "message": "P-530-t-mix-gpt: 0.8 P-513-u6 + 0.1 X-71 + 0.1 X-72",
-      "not_before_utc": "2026-12-28T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

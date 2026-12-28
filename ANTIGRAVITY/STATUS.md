@@ -152,3 +152,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | start v13 (x365-code:1001.0) | Tesla T4, 15360 MiB (A100 HTTP 503, L4 HTTP 503) | folds side by side: 1 | 32 rows/s (step 200 of 18720 loss 3.0414) | GPU 95%, 2277/15360 MiB | 124.87 CU left | 1.40 CU/hr (1.32 T4 + 0.08 pre-existing CPU)
 - A-006 | UPLOADED s6e12-x365-code-s1001-fold0 | AUC 0.835519 | 105 min | Tesla T4 | 122.64 CU left
 - A-006 | NOW, 28 Dec 19:12 ICT, note from Claude | kill only the trainer of x365-code:5005.0 on the T4, the driver takes x431-code:5005.0 by itself. Details: last step of A-006 in SHARED/state.json
+- A-006 | UPLOADED s6e12-x366-code-s1001-fold0 | AUC 0.836247 | 87 min | Tesla T4 | 119.74 CU left

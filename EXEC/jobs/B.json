@@ -1,14 +1,10 @@
 {
-  "note": "X-280 folds 0 and 1, float64 28 03:44:43 UTC",
+  "note": "status 28 03:52:15 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x280-s6e12",
-      "code": "EXEC/kernels/x280_01.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "x280-s6e12"
       ]
     }
   ]

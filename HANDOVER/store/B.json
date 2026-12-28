@@ -9,5 +9,16 @@
   "oof_auc": 0.837617,
   "gain": "+0.000013 on P-10 own at weight 0.3, 5 of 5 folds up, lower95 +0.000001",
   "note": "Three generative readers only, no trees, no public files. +0.000025 on the fixed mix of the same readers (0.837591). Correlation with P-10 own 0.99955, so nearly the same file. Best of 5 fitted variants, that choice saw the OOF"
+ },
+ {
+  "id": "X-290",
+  "what": "Fixed mix, chosen before the run: 0.85 x (0.3 X-63 + 0.3 X-64 + 0.2 X-71 + 0.2 X-72) + 0.15 X-270 (Bayesian additive logit with found pairs)",
+  "kernel": "x290-s6e12",
+  "test": "x290_g85_l15_test.csv",
+  "oof": "x290_g85_l15_oof.csv",
+  "result": "x290_result.json",
+  "oof_auc": 0.837678,
+  "gain": "+0.000006 on P-11 own at weight 0.2, 5 of 5 folds up, lower95 0.000000",
+  "note": "Only five models, no fitted weights, no trees, no public files. +0.000023 on P-10 own (lower95 -0.000018), -0.000037 against P-11 own (0.837715). Correlation with P-11 own 0.99965"
  }
 ]

@@ -1,9 +1,19 @@
 {
-  "note": "collect x336-s6e12 28 00:21:35 UTC",
+  "note": "X-307 start 28 00:23:22 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x336-s6e12"
+      "mode": "push",
+      "slug": "x307-s6e12",
+      "code": "EXEC/kernels/x307.py",
+      "gpu": true,
+      "kernel_sources": [
+        "mytivi268/p10-s6e12",
+        "mytivi268/p11-s6e12"
+      ],
+      "dataset_sources": [
+        "mytivi268/s6e12-x63",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ]
     }
   ]
 }

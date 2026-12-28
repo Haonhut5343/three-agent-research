@@ -1,18 +1,9 @@
 {
-  "note": "X-353 start 28 02:55:50 UTC",
+  "note": "collect x353-s6e12 28 03:03:21 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x353-s6e12",
-      "code": "EXEC/kernels/x353.py",
-      "gpu": false,
-      "kernel_sources": [
-        "mytivi268/x350-s6e12",
-        "mytivi268/x335-s6e12",
-        "mytivi268/x307-s6e12",
-        "mytivi268/p11-s6e12"
-      ],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x353-s6e12"
     }
   ]
 }

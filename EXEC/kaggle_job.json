@@ -1,8 +1,13 @@
 {
-  "note": "TPU quota",
+  "note": "Colab driver can use a TPU next to the T4 (X-460)",
   "jobs": [
     {
-      "mode": "quota"
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

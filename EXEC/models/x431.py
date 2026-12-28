@@ -182,6 +182,7 @@ def _step(net, opt, scaler, T, c, o, eos, dev):
 def _fast(net):
     if COMPILE:
         torch._dynamo.config.cache_size_limit = 64
+        torch._dynamo.config.suppress_errors = True  # a part that cannot be compiled runs as before
         net.compile(dynamic=False)
 
 

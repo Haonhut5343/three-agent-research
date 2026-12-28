@@ -101,7 +101,7 @@
       "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "Run the Colab driver. X-72 is complete. Next: side lane jobs x400-code:6006.0, x402-code:6006.0, x420-code:6006.0, then GPT-2 seeds 4004 and 5005",
+      "what": "Run the Colab driver. First x361-code:1001.0 (short GPT-2 text), then x400-code, x402-code, x420-code (seed 6006, fold 0), then GPT-2 seeds 4004 and 5005",
       "estimate": "T4 about 5.5 h and 7.9 CU a fold (measured), L4 about 2 h (not measured)",
       "cu_cap": 135,
       "steps": [
@@ -115,7 +115,7 @@
         "FAILED or a Traceback: the last 40 lines of /content/driver.log into STATUS.md, push, keep the session alive. Claude repairs it, the driver takes the repaired version within 40 minutes.",
         "Session gone: start again from step 2, finished folds are skipped. Less than 12 CU left, or 'the machine goes back': stop the session."
       ],
-      "note": "28 Dec 08:30 ICT: fold 2 of seed 2002 was uploaded, X-72 is complete. The Colab session ended between 07:09 and 08:26 ICT, 0 active sessions now. When your machine time is back (about 15:00 ICT): look first at 'colab sessions'. If a session is active, the owner started the notebook himself: change nothing. If there is none: steps 2 to 9, the newest kernel version of colab-run reads the jobs of the side lanes. Good after 5 minutes: START x400-code:6006.0."
+      "note": "28 Dec 08:30 ICT: fold 2 of seed 2002 was uploaded, X-72 is complete. The Colab session ended between 07:09 and 08:26 ICT, 0 active sessions now. When your machine time is back (about 15:00 ICT): look first at 'colab sessions'. If a session is active, the owner started the notebook himself: change nothing. If there is none: steps 2 to 9, the newest kernel version of colab-run reads the jobs of the side lanes. Good after 5 minutes: START x361-code:1001.0. After every fold the driver also writes files READY TO SUBMIT, do not upload them to the competition."
     },
     {
       "id": "U-65",

@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "f6ff297d33ee"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "e7deb6658bb3"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
@@ -335,7 +335,7 @@ def _amp(dev):
 
 def _score(net, T, C, dev):
     out = []; net.eval()
-    with torch.no_grad(), _amp(dev)[0]:
+    with torch.no_grad(), torch.autocast(dev.type, torch.float16, enabled=_amp(dev)[1]):  # float32 on cards with bfloat16, 8 bits are too few for a score
         for a in range(0, len(C), INFER):
             out.append(net(T, C[a:a + INFER]).double().cpu().numpy())
     return np.concatenate(out)

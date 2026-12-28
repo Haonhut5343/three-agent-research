@@ -1,9 +1,45 @@
 {
-  "note": "collect x430-s6e12 28 09:54:49 UTC",
+  "note": "Push x440 to x443 and x420 version 2 28 10:17:32 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x430-s6e12"
+      "mode": "push",
+      "slug": "x440-code",
+      "code": "EXEC/kernels/x440.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x441-code",
+      "code": "EXEC/kernels/x441.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x442-code",
+      "code": "EXEC/kernels/x442.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x443-code",
+      "code": "EXEC/kernels/x443.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x420-code",
+      "code": "EXEC/kernels/x420.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

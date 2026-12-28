@@ -103,7 +103,7 @@ def _amp(dev):
 
 def _score(net, T, C, dev):
     out = []; net.eval()
-    with torch.no_grad(), _amp(dev)[0]:
+    with torch.no_grad(), torch.autocast(dev.type, torch.float16, enabled=_amp(dev)[1]):  # float32 on cards with bfloat16, 8 bits are too few for a score
         for a in range(0, len(C), INFER):
             out.append(net(T, C[a:a + INFER]).double().cpu().numpy())
     return np.concatenate(out)

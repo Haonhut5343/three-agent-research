@@ -16,6 +16,8 @@ QUEUE = "2002.1,2002.2,x400-code:6006.0,x402-code:6006.0,x420-code:6006.0,4004.0
 TRAINER_GPU = "mytivi268/gpt2-torch"
 TRAINER_TPU = "mytivi268/x73t-s6e12"
 WAIT = 40
+BASE = ("p11-s6e12", dict(own="p11_own_0.0001", public="p11_0.001"))  # kernel with the best stacks (OOF and test files), one from own models only, one with public models
+SHARE = 0.1  # share of the new model, fixed before any score
 if not os.path.isdir("/content") or os.environ.get("KAGGLE_KERNEL_RUN_TYPE"):  # Colab has an empty /kaggle/input too
     print("only for Colab"); sys.exit(0)
 ME, LOG, OUT = "mytivi268", "/content/train.log", "/content/out"
@@ -83,9 +85,41 @@ def train(job):
         return hashlib.sha1(open(code, "rb").read()).hexdigest()
     box = f"/content/box/{name(job)}"; shutil.rmtree(box, ignore_errors=True); os.makedirs(box); shutil.copy(hit[0], box)
     json.dump(dict(title=name(job), id=f"{ME}/{name(job)}", licenses=[dict(name="other")]), open(f"{box}/dataset-metadata.json", "w"))
+    try:
+        ready_files(job, box)
+    except Exception:
+        traceback.print_exc(); say("no ready file, the fold itself is fine")
     ok = sh("kaggle", "datasets", "create", "-p", box)  # private is the default
     say("UPLOADED" if ok else "UPLOAD FAILED, the file stays in /content/box", name(job), "AUC", m[-1], f"{(time.time() - t) / 60:.0f} min")
     return ""
+
+
+def ready_files(job, box):
+    """After every fold: files that can go to Kaggle at once. The best stack plus a small fixed share of the new model (mean of all its finished folds).
+    Written into the fold's data set and into /content/READY. The gain is measured on the finished folds only, a negative gain is said plainly."""
+    import numpy as np, pandas as pd
+    from scipy.stats import norm, rankdata
+    from sklearn.metrics import roc_auc_score as auc
+    z = lambda p: norm.ppf((rankdata(p) - 0.5) / len(p))
+    kernel, seed, _ = parts(job); stem = name(job).rsplit("-fold", 1)[0]
+    if not glob.glob("base/*_test.csv"):
+        assert sh("kaggle", "kernels", "output", f"{ME}/{BASE[0]}", "-p", "base", quiet=True), "no base files"
+    for s in there():
+        if s.startswith(stem + "-fold") and s != name(job) and not glob.glob(f"/content/box/{s}/*.npz"):
+            sh("kaggle", "datasets", "download", f"{ME}/{s}", "--unzip", "-p", f"/content/box/{s}", quiet=True)
+    folds = {int(re.search(r"_fold(\d)_", h).group(1)): np.load(h) for h in glob.glob(f"/content/box/{stem}-fold*/*_bag0.npz")}
+    os.makedirs("READY", exist_ok=True); new = z(np.mean([z(d["pte"]) for d in folds.values()], 0)); lines = []
+    for kind, base in BASE[1].items():
+        o = pd.read_csv(f"base/{base}_oof.csv").sort_values("id"); b = pd.read_csv(f"base/{base}_test.csv").sort_values("id")
+        assert len(b) == len(new); gain = {}
+        for f, d in sorted(folds.items()):
+            q = o[o.fold == f]; assert len(q) == len(d["pva"]); y, a, n = q.y.to_numpy(), z(q.p_yes.to_numpy()), z(d["pva"])
+            gain[f] = round(auc(y, (1 - SHARE) * a + SHARE * n) - auc(y, a), 6)
+        s = (1 - SHARE) * z(b.attrition.to_numpy()) + SHARE * new; g = float(np.mean(list(gain.values())))
+        f = f"{stem}_{len(folds)}folds_{kind}.csv"; pd.DataFrame(dict(id=b.id.to_numpy(), attrition=norm.cdf(s / s.std()))).to_csv(f"READY/{f}", index=False)
+        shutil.copy(f"READY/{f}", box); lines.append(dict(file=f, base=base, share=SHARE, gain=round(g, 6), gain_by_fold=gain, use=g > 0))
+        say("READY TO SUBMIT" if g > 0 else "WEAKER THAN THE STACK, do not submit", f, f"gain {g:+.6f} on fold(s) {sorted(folds)}")
+    json.dump(lines, open(f"{box}/ready.json", "w"), indent=1)
 
 
 def give_back():

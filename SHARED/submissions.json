@@ -268,14 +268,17 @@
     },
     {
       "id": "S-20",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "p11-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p11_0.001_test.csv",
       "sha256": "fa2b71cd02074b49f9e08cb041b4c30e8ba9c3c2fae6d48aa4f8932179adabef",
       "message": "P-11 with public bank: P-10 plus X-72 (second GPT-2 order, five folds), ridge 0.001",
       "oof_auc": 0.837879,
-      "question": "Track P, +0.000018 on P-10 (S-14)."
+      "question": "Track P, +0.000018 on P-10 (S-14).",
+      "public_score": 0.83894,
+      "uploaded_utc": "2026-12-28T00:08Z",
+      "answer": "+0.00002 on S-14 (P-10 all), as its OOF gain."
     }
   ],
   "next_candidates": [

@@ -1,10 +1,26 @@
 {
-  "note": "Push x420 version 2 28 10:30:16 UTC",
+  "note": "Push x444 to x446, long text 28 14:33:36 UTC",
   "jobs": [
     {
       "mode": "push",
-      "slug": "x420-code",
-      "code": "EXEC/kernels/x420.py",
+      "slug": "x444-code",
+      "code": "EXEC/kernels/x444.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x445-code",
+      "code": "EXEC/kernels/x445.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x446-code",
+      "code": "EXEC/kernels/x446.py",
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []

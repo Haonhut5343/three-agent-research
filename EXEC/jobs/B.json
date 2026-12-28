@@ -1,9 +1,9 @@
 {
-  "note": "collect x296-s6e12 28 09:37:55 UTC",
+  "note": "collect x430-s6e12 28 09:51:52 UTC",
   "jobs": [
     {
       "mode": "collect",
-      "slug": "x296-s6e12"
+      "slug": "x430-s6e12"
     }
   ]
 }

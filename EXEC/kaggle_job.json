@@ -1,11 +1,23 @@
 {
-  "note": "status 2026-12-28T12:40",
+  "note": "X-461: long text on the Kaggle TPU, float32 scoring",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
+        "x73t-s6e12",
         "x460t-s6e12"
       ]
+    },
+    {
+      "mode": "push",
+      "slug": "x461t-s6e12",
+      "code": "EXEC/kernels/x431_tpu_9009f0_9009f1_9009f2_9009f3_9009f4_1001f0_10010f0_10010f1.py",
+      "tpu": true,
+      "dataset_sources": [
+        "steubk/gpt2-openai",
+        "uditjain13/employee-attrition-and-hr-analytics-2026"
+      ],
+      "kernel_sources": []
     }
   ]
 }

@@ -146,3 +146,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-gpt2-s2002-fold1 | AUC 0.837255 | 358 min | Tesla T4 | 135.62 CU left
 - A-006 | note from Claude, 28 Dec 02:58 ICT | after fold 2 of seed 2002 is UPLOADED: stop driver and trainer, start the new driver version once (step 4), see the note of A-006 in SHARED/state.json
 - A-006 | ready again, 28 Dec 08:30 ICT, note from Claude | X-72 complete, no active Colab session. Look at 'colab sessions' first, an active one belongs to the owner's notebook: then change nothing. Else start the newest driver, see the note in SHARED/state.json
+- A-006 | start (x361-code:1001.0) | Tesla T4, 15360 MiB (mytivi268/gpt2-torch; L4 HTTP 503) | 213 rows/s (step 200 of 18720 loss 3.1565) | 126.24 CU left

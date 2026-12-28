@@ -1,13 +1,16 @@
 {
-  "note": "collect x307-s6e12 x321-s6e12 28 01:39:34 UTC",
+  "note": "quota 28 01:40:51 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x307-s6e12"
+      "mode": "quota"
     },
     {
-      "mode": "collect",
-      "slug": "x321-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x321-s6e12",
+        "x251-s6e12",
+        "x280-s6e12"
+      ]
     }
   ]
 }

@@ -1,24 +1,12 @@
 {
-  "note": "X-291 result, X-292 and X-293 start 28 07:28:15 UTC",
+  "note": "status 28 07:29:16 UTC",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x292-s6e12",
-      "code": "EXEC/kernels/x292.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
-      ]
-    },
-    {
-      "mode": "push",
-      "slug": "x293-s6e12",
-      "code": "EXEC/kernels/x293.py",
-      "gpu": false,
-      "dataset_sources": [],
-      "kernel_sources": [
-        "mytivi268/x01-s6e12-cpu"
+      "mode": "status",
+      "slugs": [
+        "x292-s6e12",
+        "x293-s6e12",
+        "x280-s6e12"
       ]
     }
   ]

@@ -1,16 +1,11 @@
 {
-  "note": "X-460: repaired TPU job of X-365 to Kaggle",
+  "note": "status 2026-12-28T10:49",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x460t-s6e12",
-      "code": "EXEC/kernels/x460t.py",
-      "tpu": true,
-      "dataset_sources": [
-        "steubk/gpt2-openai",
-        "uditjain13/employee-attrition-and-hr-analytics-2026"
-      ],
-      "kernel_sources": []
+      "mode": "status",
+      "slugs": [
+        "x460t-s6e12"
+      ]
     }
   ]
 }

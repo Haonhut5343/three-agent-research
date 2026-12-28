@@ -1,13 +1,11 @@
 {
-  "note": "TPU port scores in bfloat16: order X-460, T4 queue without x364",
+  "note": "status 2026-12-28T10:48",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

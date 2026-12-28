@@ -1,30 +1,6 @@
 {
-  "note": "Queue x440 x441 x442 x443 28 10:22:51 UTC",
+  "note": "Push x420 version 2 28 10:30:16 UTC",
   "jobs": [
-    {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "x442-code",
-      "code": "EXEC/kernels/x442.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
-    {
-      "mode": "push",
-      "slug": "x443-code",
-      "code": "EXEC/kernels/x443.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
-    },
     {
       "mode": "push",
       "slug": "x420-code",

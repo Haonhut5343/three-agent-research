@@ -1,13 +1,11 @@
 {
-  "note": "Colab queue: X-361 first, try 3",
+  "note": "status 2026-12-28T07:52",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x73t-s6e12"
+      ]
     }
   ]
 }

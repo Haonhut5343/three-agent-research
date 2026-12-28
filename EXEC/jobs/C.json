@@ -1,9 +1,43 @@
 {
-  "note": "collect x321-s6e12 28 07:15:45 UTC",
+  "note": "Queue x361 28 07:35:39 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x321-s6e12"
+      "mode": "push",
+      "slug": "x360-code",
+      "code": "EXEC/kernels/x360.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x361-code",
+      "code": "EXEC/kernels/x361.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "x362-code",
+      "code": "EXEC/kernels/x362.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x321-s6e12"
+      ]
     }
   ]
 }

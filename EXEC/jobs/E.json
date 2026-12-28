@@ -1,9 +1,17 @@
 {
-  "note": "collect x504-s6e12 28 00:03:50 UTC",
+  "note": "E4 leaderboard, public search 28 06:00:37 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x504-s6e12"
+      "mode": "leaderboard"
+    },
+    {
+      "mode": "public",
+      "search": [
+        "gpt2",
+        "gpt",
+        "oof",
+        "llm"
+      ]
     }
   ]
 }

@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "9dd3f0790fdd"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "3ab95952d1f5"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
@@ -355,12 +355,20 @@ class Text:
         return torch.tensor([r + [-1] * (w - len(r)) for r in self.rows], device=dev)
 
 
+class Head(nn.Linear):
+    """Output layer in float32, also inside autocast. bfloat16 rounds a logit of 10 to 20 to steps of 0.06 to 0.12, too coarse for the score."""
+
+    def forward(self, x):
+        with torch.autocast(x.device.type, enabled=False):
+            return F.linear(x.float(), self.weight.float())
+
+
 def _network(make, emb, text, names, encode, dev):
     net = make()
     rows = [emb[t] if t < text.head else emb[torch.tensor(encode(", " + (["attrition"] + names)[t - text.head].replace("_", " ") + " is"))].mean(0) for t in text.vocab]
     E = torch.stack(rows).clone()
     net.config.vocab_size, net.config.use_cache = len(E), False
-    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = nn.Linear(E.shape[1], len(E), bias=False)
+    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = Head(E.shape[1], len(E), bias=False)
     net.transformer.wte.weight.data.copy_(E); net.lm_head.weight = net.transformer.wte.weight
     if GELU:
         for b in net.transformer.h:
@@ -383,7 +391,7 @@ def _sequence(T, codes, order, eos):
 
 def _logp(net, ids, dev, plain=False):
     bf = dev.type == "cpu" or torch.cuda.get_device_capability(dev)[0] >= 8
-    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda"):
+    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda" and (net.training or not bf)):  # cards with bfloat16 score in float32
         z = (net.forward if plain else net)(input_ids=ids).logits[:, :-1]  # forward goes round torch.compile
     return -F.cross_entropy(z.float().reshape(-1, z.shape[-1]), ids[:, 1:].reshape(-1), reduction="none").view(len(ids), -1)
 

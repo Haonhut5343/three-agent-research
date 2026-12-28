@@ -123,12 +123,20 @@ class Text:
         return torch.tensor([r + [-1] * (w - len(r)) for r in self.rows], device=dev)
 
 
+class Head(nn.Linear):
+    """Output layer in float32, also inside autocast. bfloat16 rounds a logit of 10 to 20 to steps of 0.06 to 0.12, too coarse for the score."""
+
+    def forward(self, x):
+        with torch.autocast(x.device.type, enabled=False):
+            return F.linear(x.float(), self.weight.float())
+
+
 def _network(make, emb, text, names, encode, dev):
     net = make()
     rows = [emb[t] if t < text.head else emb[torch.tensor(encode(", " + (["attrition"] + names)[t - text.head].replace("_", " ") + " is"))].mean(0) for t in text.vocab]
     E = torch.stack(rows).clone()
     net.config.vocab_size, net.config.use_cache = len(E), False
-    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = nn.Linear(E.shape[1], len(E), bias=False)
+    net.transformer.wte = nn.Embedding(*E.shape); net.lm_head = Head(E.shape[1], len(E), bias=False)
     net.transformer.wte.weight.data.copy_(E); net.lm_head.weight = net.transformer.wte.weight
     if GELU:
         for b in net.transformer.h:
@@ -151,7 +159,7 @@ def _sequence(T, codes, order, eos):
 
 def _logp(net, ids, dev, plain=False):
     bf = dev.type == "cpu" or torch.cuda.get_device_capability(dev)[0] >= 8
-    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda"):
+    with torch.autocast(dev.type, torch.bfloat16 if bf else torch.float16, enabled=dev.type == "cuda" and (net.training or not bf)):  # cards with bfloat16 score in float32
         z = (net.forward if plain else net)(input_ids=ids).logits[:, :-1]  # forward goes round torch.compile
     return -F.cross_entropy(z.float().reshape(-1, z.shape[-1]), ids[:, 1:].reshape(-1), reduction="none").view(len(ids), -1)
 

@@ -13,7 +13,7 @@ The token stays in the environment of this process, the trainer does not get it.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, threading, time, traceback
 
-QUEUE = "x431-code:5005.0,x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x431-code:7007.0,x431-code:7007.1,x431-code:7007.2,x431-code:7007.3,x431-code:7007.4"  # T4. X-431 = X-71 (long text) with the fast trainer. The short text of X-365 lost 0.00125 on fold 0 (X-545)
+QUEUE = "x366-code:1001.0,x431-code:5005.0,x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x431-code:7007.0,x431-code:7007.1,x431-code:7007.2,x431-code:7007.3,x431-code:7007.4"  # T4. X-431 = X-71 (long text) with the fast trainer. The short text of X-365 lost 0.00125 on fold 0 (X-545)
 QUEUE_BIG = "x431-code:4004.0,x431-code:4004.1,x431-code:4004.2,x431-code:4004.3,x431-code:4004.4,x431-code:7007.0,x431-code:7007.1,x431-code:7007.2,x431-code:7007.3,x431-code:7007.4"  # A100 and L4 take these, a T4 at the same time takes QUEUE
 QUEUE_TPU = ""  # empty: the JAX form of the long text is not on Kaggle yet
 GB = "x440-code:11,x441-code:4,x442-code:19,x443-code:4,x452-code:10"  # memory of a job in training, everything else counts as 7. Jobs share a card as long as the sum fits

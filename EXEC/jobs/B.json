@@ -1,9 +1,39 @@
 {
-  "note": "collect x297-s6e12 28 10:02:27 UTC",
+  "note": "X-297 places corrected 28 10:04:33 UTC",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x297-s6e12"
+      "mode": "push",
+      "slug": "x297-s6e12",
+      "code": "EXEC/kernels/x297.py",
+      "gpu": false,
+      "dataset_sources": [
+        "mytivi268/s6e12-private-bank",
+        "mytivi268/s6e12-x61",
+        "mytivi268/s6e12-x63",
+        "next2060/s6e12-oof-judge",
+        "vedant26s/s6e12-gpt2-fixed-order-oof",
+        "goodpjw2008/s6e12-attrition-series-artifacts"
+      ],
+      "kernel_sources": [
+        "mytivi268/x46-s6e12",
+        "mytivi268/x55-s6e12",
+        "mytivi268/x50-s6e12",
+        "mytivi268/x51-s6e12",
+        "mytivi268/x53-s6e12",
+        "mytivi268/x56b5-s6e12",
+        "mytivi268/x26b5f10-s6e12",
+        "mytivi268/x27b5f10-s6e12",
+        "mytivi268/x36b5-s6e12",
+        "mytivi268/x57-s6e12",
+        "mytivi268/x60b5-s6e12",
+        "mytivi268/x67b5-s6e12",
+        "mytivi268/x68-s6e12",
+        "mytivi268/x69b5-s6e12",
+        "mytivi268/x63s2-s6e12",
+        "mytivi268/x71-s6e12",
+        "mytivi268/x72-s6e12",
+        "mytivi268/p11-s6e12"
+      ]
     }
   ]
 }

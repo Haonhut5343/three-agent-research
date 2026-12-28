@@ -148,8 +148,12 @@ res["fold0"] = tab; print("fold0", json.dumps(tab), round(time.time() - T0), flu
 
 # order of the columns
 comp = os.path.dirname(one("playground-series-s6e12/train.csv")); tr = pd.read_csv(comp + "/train.csv").set_index("id").loc[ids]; feats = [c for c in tr.columns if c != "attrition"]; k = len(feats); place = {}
-for r_, sd_ in (("g1", 1001), ("g2", 2002)):
-    place[r_] = np.argsort(np.random.RandomState(100 + sd_).permutation(k))
+res["place_check"] = {}
+for r_, sd_, f_ in (("g1", 1, "x71_gpt2_fixed_order"), ("g2", 2, "x71_gpt2_fixed_order_s2002")):  # the trainer uses seed // 1000, version 1 of this kernel used the whole seed and had wrong places
+    place[r_] = np.argsort(np.random.RandomState(100 + sd_).permutation(k)); E_ = np.load(one(f_ + "_fields.npz"))["oof"]; o_ = pd.read_csv(one(f_ + "_oof.csv")).id.to_numpy(); E_ = E_[np.argsort(o_)][fold == 0]; ins = []
+    for j, c in enumerate(feats):  # the first column of the text is read without context: its evidence is a function of its value alone
+        v_ = pd.Series(E_[:, j].astype(float)).groupby(tr[c].to_numpy()[fold == 0]); ins.append(float((E_[:, j] - v_.transform("mean").to_numpy()).std() / max(E_[:, j].std(), 1e-9)))
+    first_ = int(np.argmin(ins)); res["place_check"][r_] = dict(first_by_seed=feats[int(np.argmin(place[r_]))], first_by_evidence=feats[first_], spread_inside_value=round(ins[first_], 5), second_smallest=round(sorted(ins)[1], 5)); print("place", json.dumps(res["place_check"][r_]), flush=True); assert place[r_][first_] == 0, "places do not fit the evidence"
 hits = glob.glob(f"{ROOT}/**/gpt2_oof_by_field.parquet", recursive=True); res["vedant_files"] = [os.path.basename(p) for p in glob.glob(os.path.dirname(hits[0]) + "/*")] if hits else []
 if hits:
     F = pd.read_parquet(hits[0]); res["vedant_field_columns"] = [str(c) for c in F.columns]; c = [str(q) for q in F.columns if str(q) in feats]

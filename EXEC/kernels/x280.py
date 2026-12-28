@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 
 warnings.filterwarnings("ignore", message=".*iprint.*")
 DIGEST = "6902f8a82c9da24ebd4280823384630cc2c9f31e99bdf0014affd8b3fc1c7e67"  # reported by A-003
-CODE = "7126e4c2bc0a"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
+CODE = "08de67197d18"  # build_kernel.py writes the hash of harness + model here, so edited code never reuses saved folds
 BAGS = 1  # build_kernel.py sets 5 for bagged kernels: 5 inner splits per outer fold, probabilities averaged
 FOLDS = ""  # build_kernel.py x71#0+1 sets this: folds to train in this run, see --folds
 HALVES = 1  # build_kernel.py sets 2 for "f10" kernels: each outer fold is scored in two halves, each by models that also train on the other half
@@ -233,6 +233,7 @@ def main():
 """X-280: X-270 with priors that cost fewer parameters. (1) Main effects also as steps of several widths with two shifts, so a smooth curve needs few free values.
 (2) Every pair of columns gets a 4 by 4 table, all 351 tables share ONE variance: many weak interactions, shrunk together. (3) Found pairs also as 5 by 5 table.
 Everything else as in X-270: found pairs from the residuals of the training rows, all variances from the evidence fixed point, no holdout, no tuning on scored rows.
+The Gram matrices are summed in float64: with float32 the first run stopped with a matrix that was not positive.
 """
 import numba as nb
 from scipy.linalg import cho_factor, cho_solve, lapack
@@ -246,7 +247,7 @@ ROUNDS = 5 if os.environ.get("GENTF_FAST") == "1" else 20
 @nb.njit(parallel=True, fastmath=True)
 def _gram(C, Z, w, p, q, threads):
     """X'WX for one-hot codes C (columns already shifted) and a few dense columns Z behind them. Upper part of the one-hot block only."""
-    n, k = C.shape; acc = np.zeros((threads, p + q, p + q), np.float32); step = (n + threads - 1) // threads
+    n, k = C.shape; acc = np.zeros((threads, p + q, p + q), np.float64); step = (n + threads - 1) // threads
     for t in nb.prange(threads):
         A = acc[t]
         for i in range(t * step, min(n, (t + 1) * step)):
@@ -285,7 +286,7 @@ def _eta(C, Z, beta, p):
 @nb.njit(parallel=True, fastmath=True)
 def _gramv(C, V, w, p, threads):
     """X'WX when every row has one entry V[i, a] in column C[i, a] for every block a. Upper part."""
-    n, k = C.shape; acc = np.zeros((threads, p, p), np.float32); step = (n + threads - 1) // threads
+    n, k = C.shape; acc = np.zeros((threads, p, p), np.float64); step = (n + threads - 1) // threads
     for t in nb.prange(threads):
         A = acc[t]
         for i in range(t * step, min(n, (t + 1) * step)):
@@ -356,7 +357,13 @@ class Readings:
 
 
 def _solve(H, g):
-    c = cho_factor(H, lower=False, overwrite_a=True, check_finite=False); d = cho_solve(c, g, check_finite=False); inv, _ = lapack.dpotri(c[0], lower=0, overwrite_c=True); return d, np.diag(inv).copy()
+    d0 = np.diag(H).copy()
+    for jitter in (0.0, 1.0, 10.0, 100.0):  # printed when used, so a rescue is never silent
+        try:
+            A = H.copy(); A[np.arange(len(A)), np.arange(len(A))] = d0 + jitter; c = cho_factor(A, lower=False, overwrite_a=True, check_finite=False); break
+        except np.linalg.LinAlgError:
+            print("  not positive with jitter", jitter, flush=True)
+    d = cho_solve(c, g, check_finite=False); inv, _ = lapack.dpotri(c[0], lower=0, overwrite_c=True); return d, np.diag(inv).copy()
 
 
 def _fit(C, Z, y, group, lam, free, rounds, offset=None, learn=True):
@@ -375,7 +382,7 @@ def _fit(C, Z, y, group, lam, free, rounds, offset=None, learn=True):
 def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
     X, y = np.vstack([Xi, Xv]), np.concatenate([np.asarray(yi).ravel(), np.asarray(yv).ravel()]).astype(np.float64); R = Readings().fit(X, num, cat); C, Z = R.codes(X), R.dense(X)
     p, nb_ = int(R.off[-1]), len(R.names); group = np.concatenate([np.repeat(np.arange(nb_), R.size), np.full(len(num), nb_), [-1]]).astype(np.int64)
-    beta, lam, edf, last = _fit(C, Z, y, group, np.full(nb_ + 1, 100.0), 1e-6, ROUNDS)
+    beta, lam, edf, last = _fit(C, Z, y, group, np.full(nb_ + 1, 100.0), 10.0, ROUNDS)
 
     def scores(C, Z):  # one score per column
         S = np.zeros((len(C), R.k), np.float64)
@@ -431,7 +438,7 @@ def fit_predict(Xi, yi, Xv, yv, others, num, cat, seed):
         m = 1 / (1 + np.exp(-np.clip(e1 + _etav(C2, V2, b2), -30, 30))); w = (m * (1 - m)).astype(np.float32); r = y - m; gr = np.zeros(p2)
         for a in range(C2.shape[1]):
             gr += np.bincount(C2[:, a], r * V2[:, a], p2)
-        H = _gramv(C2, V2, w, p2, threads); H = np.triu(H) + np.triu(H, 1).T; pen = np.where(t, lam2[np.maximum(group2, 0)], 1e-6); H[np.arange(p2), np.arange(p2)] += pen + 1e-6; d, dv = _solve(H, gr - pen * b2); d *= min(1.0, 3.0 / max(np.abs(d).max(), 1e-12)); b2 = b2 + d
+        H = _gramv(C2, V2, w, p2, threads); H = np.triu(H) + np.triu(H, 1).T; pen = np.where(t, lam2[np.maximum(group2, 0)], 10.0); H[np.arange(p2), np.arange(p2)] += pen + 1e-6; d, dv = _solve(H, gr - pen * b2); d *= min(1.0, 3.0 / max(np.abs(d).max(), 1e-12)); b2 = b2 + d
         ed2 = K2 - lam2 * np.bincount(group2[t], dv[t], len(uniq))
         if 1 <= it < ROUNDS2 - 2:
             lam2 = np.clip(np.maximum(ed2, 1e-3) / np.maximum(np.bincount(group2[t], b2[t] ** 2, len(uniq)), 1e-12), 1.0, 1e7)

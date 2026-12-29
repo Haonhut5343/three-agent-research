@@ -159,3 +159,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold0 | AUC 0.835962 | 83 min | Tesla T4 | 108.84 CU left
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold1 | AUC 0.836281 | 81 min | Tesla T4 | 106.99 CU left
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold2 | AUC 0.835120 | 83 min | Tesla T4 | 105.06 CU left
+- A-006 | UPLOADED s6e12-x366-code-s7007-fold3 | AUC 0.836391 | 89 min | Tesla T4 | 103.03 CU left

@@ -161,3 +161,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold2 | AUC 0.835120 | 83 min | Tesla T4 | 105.06 CU left
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold3 | AUC 0.836391 | 89 min | Tesla T4 | 103.03 CU left
 - A-006 | UPLOADED s6e12-x366-code-s7007-fold4 | AUC 0.835565 | 90 min | Tesla T4 | 101.09 CU left
+- A-006 | READY, 30 Dec 06:10 ICT, note from Claude | x431-code:5005.1 was UPLOADED at 03:18 (AUC 0.837219, 245 min), then the session died (0 active sessions at 06:08). Start again when you have machine time and no session is active, see the note in SHARED/state.json

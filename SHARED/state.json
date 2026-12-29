@@ -98,7 +98,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab: A100 first, then L4, else a T4. Next to a T4 one try for a TPU v6e-1",
-      "status": "running",
+      "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
       "what": "D-038: use up the Colab units. T4 queue since 29 Dec 22:15: x431-code 5005.1 to .4, 4004.0 to .4, 11011.0 to .4 (221 min each). The short text x366 is out. A big card takes QUEUE_BIG",
@@ -117,7 +117,7 @@
         "Session gone: start again from step 3. Finished folds are skipped. Less than 2 CU left: end. Your machine time ends soon: write the line 'machine time ends' into STATUS.md and push, leave the session running.",
         "Files called READY TO SUBMIT: never upload them to the competition."
       ],
-      "note": "29 Dec 22:15 ICT: the running session goes on, change nothing. The driver takes the new queue by itself after x366-code:7007.4 (about 23:00): START x431-code:5005.1. When your machine time ends: write 'machine time ends' into STATUS.md, push, leave the session running. New start only with no active session: look at 'colab sessions' first, then step 1 to the end."
+      "note": "30 Dec 06:10 ICT: 0 active sessions at 06:08, the session died after x431-code:5005.1 (03:18), the started part of 5005.2 is lost. When your machine time is back (about 15:00 ICT) or the owner writes: look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x431-code:5005.2 (about 4 hours a fold)."
     },
     {
       "id": "U-65",

@@ -1,50 +1,11 @@
 {
-  "note": "Submit S-38, S-24, S-28, S-25, S-26",
+  "note": "status 2026-12-29T23:06",
   "jobs": [
     {
-      "mode": "submit",
-      "id": "S-38",
-      "slug": "x550-s6e12",
-      "file": "p550_own_a_2f_test.csv",
-      "sha256": "70d482b5cbb5a366af65565447c8d9aa5f40834fe35627d03125da47f7d6a649",
-      "message": "X-550 own_a: 0.9 P-11 own + 0.1 GPT-2 order 5005 (mean of its first two folds), normal scores",
-      "not_before_utc": "2026-12-29T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-24",
-      "slug": "x531-s6e12",
-      "file": "p531_p_to_halnet_test.csv",
-      "sha256": "a954b9cf7a1916642219b6e684c20f59e6d517300bc73eb75c52069a8133904d",
-      "message": "P-531-p-to-halnet: 0.84 P-513-u6 + 0.16 HALNet and HALNet-G, normal scores",
-      "not_before_utc": "2026-12-29T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-28",
-      "slug": "x530-s6e12",
-      "file": "p530_o_mix_half_test.csv",
-      "sha256": "b851ac912d2ec4366d6c0cf35c8e3a7da1f8920db843bb074f819e432cf12767",
-      "message": "P-530-o-mix-half: 0.5 own stack with X-270 + 0.5 X-290",
-      "not_before_utc": "2026-12-29T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-25",
-      "slug": "x531-s6e12",
-      "file": "p531_p_to_gtfbig_test.csv",
-      "sha256": "88cabbbd19ec8e1b2357c42342129a9bc01993259c1bfd9c3ab3c53b4a5cd827",
-      "message": "P-531-p-to-gtfbig: 0.84 P-513-u6 + 0.16 six gtf files of goodpjw2008, normal scores",
-      "not_before_utc": "2026-12-29T00:00Z"
-    },
-    {
-      "mode": "submit",
-      "id": "S-26",
-      "slug": "x530-s6e12",
-      "file": "p530_t_authorsB_test.csv",
-      "sha256": "f3c8d8d54b0ee9e66cca76bf4e2444181a81f382718601b24ba6dc1f19812c72",
-      "message": "P-530-t-authorsB: Track P stack with all own models, the new members and half of the public bank (split by author)",
-      "not_before_utc": "2026-12-29T00:00Z"
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

@@ -1,13 +1,11 @@
 {
-  "note": "Colab TPU queue, bar 65 percent for the short text",
+  "note": "status 2026-12-29T02:01",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

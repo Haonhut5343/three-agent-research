@@ -1,13 +1,11 @@
 {
-  "note": "Short text closed, long orders 5005, 4004, 11011 in the queue",
+  "note": "status 2026-12-29T15:21",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

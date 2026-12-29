@@ -1,21 +1,9 @@
 {
-  "note": "X-550 mixes with two folds of order 5005",
+  "note": "collect x550-s6e12 30 03:30",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x550-s6e12",
-      "code": "EXEC/kernels/x550_part_order.py",
-      "gpu": false,
-      "dataset_sources": [
-        "mytivi268/s6e12-x431-code-s5005-fold0",
-        "mytivi268/s6e12-x431-code-s5005-fold1"
-      ],
-      "kernel_sources": [
-        "mytivi268/p11-s6e12",
-        "mytivi268/x504-s6e12",
-        "mytivi268/x71-s6e12",
-        "mytivi268/x72-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x550-s6e12"
     }
   ]
 }

@@ -324,6 +324,17 @@
       "answer": "Public as S-21 (P-513-u4), 0.00001 under S-22: moving to the small networks changes nothing on the public part."
     },
     {
+      "id": "S-38",
+      "status": "READY",
+      "kernel": "x550-s6e12",
+      "not_before_utc": "2026-12-29T00:00Z",
+      "file": "p550_own_a_2f_test.csv",
+      "sha256": "70d482b5cbb5a366af65565447c8d9aa5f40834fe35627d03125da47f7d6a649",
+      "message": "X-550 own_a: 0.9 P-11 own + 0.1 GPT-2 order 5005 (mean of its first two folds), normal scores",
+      "oof_auc": null,
+      "question": "Own models. +0.000015 on P-11 own (S-19) on folds 0 and 1 (0.000021, 0.000009)"
+    },
+    {
       "id": "S-24",
       "status": "READY",
       "kernel": "x531-s6e12",

@@ -1,11 +1,10 @@
 {
-  "note": "Which folds exist",
+  "note": "status 2026-12-29T03:21",
   "jobs": [
     {
-      "mode": "public",
-      "scripts": [
-        "mytivi268/s6e12-x431-code-s5005-fold1",
-        "mytivi268/s6e12-x366-code-s7007-fold0"
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
       ]
     }
   ]

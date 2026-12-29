@@ -1,9 +1,13 @@
 {
-  "note": "collect x548-s6e12 29 22:10",
+  "note": "Short text closed, long orders 5005, 4004, 11011 in the queue",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x548-s6e12"
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

@@ -101,7 +101,7 @@
       "status": "running",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "D-038: use up the Colab units. 29 Dec: T4 queue x366-code 7007.0 to .4 (87 min each), then x431-code 5005.1 to .4 (221 min each), then x366-code 9010. A big card takes QUEUE_BIG",
+      "what": "D-038: use up the Colab units. T4 queue since 29 Dec 22:15: x431-code 5005.1 to .4, 4004.0 to .4, 11011.0 to .4 (221 min each). The short text x366 is out. A big card takes QUEUE_BIG",
       "estimate": "A100: several folds at once, 5 to 8 CU an hour (not measured). L4: 2.73 CU an hour. T4: about 2 h a fold in the new short form, 1.32 CU an hour",
       "cu_cap": 125,
       "steps": [
@@ -117,7 +117,7 @@
         "Session gone: start again from step 3. Finished folds are skipped. Less than 2 CU left: end. Your machine time ends soon: write the line 'machine time ends' into STATUS.md and push, leave the session running.",
         "Files called READY TO SUBMIT: never upload them to the competition."
       ],
-      "note": "29 Dec 05:25 ICT: the session died between 01:06 and 05:17 ICT, x431-code:5005.1 is lost, 0 active sessions. When your machine time is back (about 15:00 ICT) or the owner writes: look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x366-code:7007.0, on a TPU: START x431-code:4004.0."
+      "note": "29 Dec 22:15 ICT: the running session goes on, change nothing. The driver takes the new queue by itself after x366-code:7007.4 (about 23:00): START x431-code:5005.1. When your machine time ends: write 'machine time ends' into STATUS.md, push, leave the session running. New start only with no active session: look at 'colab sessions' first, then step 1 to the end."
     },
     {
       "id": "U-65",

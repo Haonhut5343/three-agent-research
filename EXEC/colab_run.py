@@ -13,9 +13,9 @@ The token stays in the environment of this process, the trainer does not get it.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, threading, time, traceback
 
-QUEUE = "x366-code:7007.0,x366-code:7007.1,x366-code:7007.2,x366-code:7007.3,x366-code:7007.4,x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x366-code:9010.0,x366-code:9010.1,x366-code:9010.2,x366-code:9010.3,x366-code:9010.4"  # T4. X-366 = short text, 3 epochs, 87 min a fold. X-431 = X-71 (long text) with the fast trainer, 221 min. Short folds first, because a Colab session often dies
-QUEUE_BIG = "x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x431-code:4004.0,x431-code:4004.1,x431-code:4004.2,x431-code:4004.3,x431-code:4004.4,x445-code:13013.0,x444-code:8008.0,x446-code:16016.0,x366-code:7007.0,x366-code:7007.1,x366-code:7007.2,x366-code:7007.3,x366-code:7007.4"  # A100 and L4 take these, a T4 at the same time takes QUEUE
-QUEUE_TPU = "x431-code:4004.0,x431-code:4004.1,x431-code:4004.2,x431-code:4004.3,x431-code:4004.4,x431-code:12012.0,x431-code:12012.1,x431-code:12012.2,x431-code:12012.3,x431-code:12012.4"  # Colab TPU, JAX form of X-431, one fold after another. First fold = speed test
+QUEUE = "x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x431-code:4004.0,x431-code:4004.1,x431-code:4004.2,x431-code:4004.3,x431-code:4004.4,x431-code:11011.0,x431-code:11011.1,x431-code:11011.2,x431-code:11011.3,x431-code:11011.4"  # T4. X-431 = X-71 (long text) with the fast trainer, 221 min a fold. The short text X-366 is out since 29 Dec 22:15: 12 percent of the gain of a long order on four folds
+QUEUE_BIG = "x431-code:5005.1,x431-code:5005.2,x431-code:5005.3,x431-code:5005.4,x431-code:4004.0,x431-code:4004.1,x431-code:4004.2,x431-code:4004.3,x431-code:4004.4,x445-code:13013.0,x431-code:11011.0,x431-code:11011.1,x431-code:11011.2,x431-code:11011.3,x431-code:11011.4,x444-code:8008.0,x446-code:16016.0"  # A100 and L4 take these, a T4 at the same time takes QUEUE
+QUEUE_TPU = "x431-code:12012.0,x431-code:12012.1,x431-code:12012.2,x431-code:12012.3,x431-code:12012.4,x431-code:7007.0,x431-code:7007.1,x431-code:7007.2,x431-code:7007.3,x431-code:7007.4"  # Colab TPU, JAX form of X-431, one fold after another. First fold = speed test
 GB = "x444-code:5,x445-code:13,x446-code:5,x452-code:10"  # memory of a job in training, everything else counts as 7. Jobs share a card as long as the sum fits
 TRAINER_GPU = "mytivi268/gpt2-torch"
 TRAINER_TPU = "mytivi268/x461t-s6e12"

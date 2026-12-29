@@ -155,3 +155,4 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-x366-code-s1001-fold0 | AUC 0.836247 | 87 min | Tesla T4 | 119.74 CU left
 - A-006 | UPLOADED s6e12-x431-code-s5005-fold0 | AUC 0.836918 | 221 min | Tesla T4 | 114.71 CU left
 - A-006 | READY, 29 Dec 05:25 ICT, note from Claude | the Colab session died after fold 0 of seed 5005 (0 active sessions at 05:17). Start again when you have machine time and no session is active, see the note in SHARED/state.json
+- A-006 | start 29 Dec (x366-code:7007.0) | Tesla T4, 15360 MiB (A100 HTTP 503, L4 HTTP 503; TPU b006 V6E1/V5E1 both timeout 240s, skipped) | folds side by side: 1 | 24 rows/s (step 200 of 18720 loss 3.1040) | GPU 97%, 2303/15360 MiB | 110.49 CU left | 1.32 CU/hr

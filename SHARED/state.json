@@ -98,7 +98,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab: A100 first, then L4, else a T4. Next to a T4 one try for a TPU v6e-1",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/colab_run.py",
       "what": "D-038: use up the Colab units. 29 Dec: T4 queue x366-code 7007.0 to .4 (87 min each), then x431-code 5005.1 to .4 (221 min each), then x366-code 9010. A big card takes QUEUE_BIG",

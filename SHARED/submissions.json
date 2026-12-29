@@ -325,47 +325,59 @@
     },
     {
       "id": "S-38",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x550-s6e12",
       "not_before_utc": "2026-12-29T00:00Z",
       "file": "p550_own_a_2f_test.csv",
       "sha256": "70d482b5cbb5a366af65565447c8d9aa5f40834fe35627d03125da47f7d6a649",
       "message": "X-550 own_a: 0.9 P-11 own + 0.1 GPT-2 order 5005 (mean of its first two folds), normal scores",
       "oof_auc": null,
-      "question": "Own models. +0.000015 on P-11 own (S-19) on folds 0 and 1 (0.000021, 0.000009)"
+      "question": "Own models. +0.000015 on P-11 own (S-19) on folds 0 and 1 (0.000021, 0.000009)",
+      "public_score": 0.83894,
+      "uploaded_utc": "2026-12-29T23:01Z",
+      "answer": "0.00002 under S-19 (P-11 own) although +0.000015 on two folds: public noise."
     },
     {
       "id": "S-24",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x531-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p531_p_to_halnet_test.csv",
       "sha256": "a954b9cf7a1916642219b6e684c20f59e6d517300bc73eb75c52069a8133904d",
       "message": "P-531-p-to-halnet: 0.84 P-513-u6 + 0.16 HALNet and HALNet-G, normal scores",
       "oof_auc": 0.837873,
-      "question": "Rank 4 of lane E (track P). -0.000026 on its base, on purpose (limit 0.00003)"
+      "question": "Rank 4 of lane E (track P). -0.000026 on its base, on purpose (limit 0.00003)",
+      "public_score": 0.83895,
+      "uploaded_utc": "2026-12-29T23:02Z",
+      "answer": "As S-21."
     },
     {
       "id": "S-25",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x531-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p531_p_to_gtfbig_test.csv",
       "sha256": "88cabbbd19ec8e1b2357c42342129a9bc01993259c1bfd9c3ab3c53b4a5cd827",
       "message": "P-531-p-to-gtfbig: 0.84 P-513-u6 + 0.16 six gtf files of goodpjw2008, normal scores",
       "oof_auc": 0.83787,
-      "question": "Rank 5 of lane E (track P). -0.000029 on its base, on purpose (limit 0.00003)"
+      "question": "Rank 5 of lane E (track P). -0.000029 on its base, on purpose (limit 0.00003)",
+      "public_score": 0.83894,
+      "uploaded_utc": "2026-12-29T23:04Z",
+      "answer": "0.00002 under S-21."
     },
     {
       "id": "S-26",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x530-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p530_t_authorsB_test.csv",
       "sha256": "f3c8d8d54b0ee9e66cca76bf4e2444181a81f382718601b24ba6dc1f19812c72",
       "message": "P-530-t-authorsB: Track P stack with all own models, the new members and half of the public bank (split by author)",
       "oof_auc": 0.837863,
-      "question": "Rank 6 of lane E (track P). -0.000037 on the best track P file"
+      "question": "Rank 6 of lane E (track P). -0.000037 on the best track P file",
+      "public_score": 0.83894,
+      "uploaded_utc": "2026-12-29T23:04Z",
+      "answer": "Half of the public bank is enough for the same public score."
     },
     {
       "id": "S-27",
@@ -383,14 +395,17 @@
     },
     {
       "id": "S-28",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x530-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p530_o_mix_half_test.csv",
       "sha256": "b851ac912d2ec4366d6c0cf35c8e3a7da1f8920db843bb074f819e432cf12767",
       "message": "P-530-o-mix-half: 0.5 own stack with X-270 + 0.5 X-290",
       "oof_auc": 0.837716,
-      "question": "Rank 8 of lane E (own models). +0.000002 on the P-11 own (S-19)"
+      "question": "Rank 8 of lane E (own models). +0.000002 on the P-11 own (S-19)",
+      "public_score": 0.83894,
+      "uploaded_utc": "2026-12-29T23:03Z",
+      "answer": "Own models only, 0.00002 under S-19."
     },
     {
       "id": "S-29",

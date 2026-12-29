@@ -1,10 +1,11 @@
 {
-  "note": "TPU status 28 16:50:38 UTC",
+  "note": "TPU status 29 01:30:40 UTC",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "x461t-s6e12"
+        "x461t-s6e12",
+        "colab-run"
       ]
     },
     {

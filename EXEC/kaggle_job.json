@@ -1,21 +1,11 @@
 {
-  "note": "collect x603-s6e12 x604-s6e12 x602-s6e12 x601-s6e12 30 16:38",
+  "note": "status 2026-12-30T09:39",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x603-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x604-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x602-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x601-s6e12"
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
+      ]
     }
   ]
 }

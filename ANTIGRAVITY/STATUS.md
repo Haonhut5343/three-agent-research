@@ -173,3 +173,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | hunt 18:18 UTC | A100 std (90s timeout), A100 --high-mem (90s timeout), L4 (180s timeout) -> T4 Standard (1.32 CU/hr) | 88.43 CU left
 
 - A-006 | takeover 19:15 UTC (31 Dec 02:15 ICT) | HANDOVER/LIVE.md stayed at 00:56 ICT (>60 min in two looks: 01:59 & 02:15 ICT); set SHARED/coordinator.json to G per NIGHT.md; a006 T4 running x470-code:14014.9 | 87.18 CU left
+
+- A-006 | heartbeat 21:16 UTC (31 Dec 04:16 ICT) | coordinator G active (LIVE.md still 00:56 ICT); a006 Tesla T4 running x470-code:14014.9 (99% GPU, 5215/15360 MiB, last ckpt 21:07 UTC) | 84.54 CU left

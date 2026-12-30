@@ -1,21 +1,21 @@
 {
-  "note": "X-470: GPT-2 trainer with saved state, all rows, fine-tuning, saved networks; Colab driver 26",
+  "note": "collect x603-s6e12 x604-s6e12 x602-s6e12 x601-s6e12 30 16:38",
   "jobs": [
     {
-      "mode": "push",
-      "slug": "x470-code",
-      "code": "EXEC/kernels/x470.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x603-s6e12"
     },
     {
-      "mode": "push",
-      "slug": "colab-run",
-      "code": "EXEC/colab_run.py",
-      "gpu": false,
-      "kernel_sources": [],
-      "dataset_sources": []
+      "mode": "collect",
+      "slug": "x604-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x602-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x601-s6e12"
     }
   ]
 }

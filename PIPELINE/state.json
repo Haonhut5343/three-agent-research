@@ -125,7 +125,11 @@
    "luc": "30/12 22:40"
   },
   "X-610-f1": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [],
+   "diem": "fold đơn, AUC [0.836081]",
+   "noi": "kernel mytivi268/x610f1-s6e12",
+   "luc": "31/12 00:07"
   },
   "X-611": {
    "trang_thai": "cho"

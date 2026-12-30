@@ -11,7 +11,7 @@
 - Số giờ: 11
 - Kỳ vọng: thấp, 0 đến +0.00001, nhưng CPU miễn phí
 - File ra: dự đoán của fold, X-611 ghép lại
-- Trạng thái: đang train
+- Trạng thái: **đang train**
 
 ## X-610-f1: Túi transformer rất nhỏ trên CPU, fold 1
 
@@ -20,7 +20,7 @@
 - Số giờ: 11
 - Kỳ vọng: thấp, 0 đến +0.00001, nhưng CPU miễn phí
 - File ra: dự đoán của fold, X-611 ghép lại
-- Trạng thái: đang train
+- Trạng thái: **đang train**
 
 ## X-610-f2: Túi transformer rất nhỏ trên CPU, fold 2
 
@@ -29,7 +29,7 @@
 - Số giờ: 11
 - Kỳ vọng: thấp, 0 đến +0.00001, nhưng CPU miễn phí
 - File ra: dự đoán của fold, X-611 ghép lại
-- Trạng thái: đang train
+- Trạng thái: **đang train**
 
 ## X-610-f3: Túi transformer rất nhỏ trên CPU, fold 3
 
@@ -38,7 +38,7 @@
 - Số giờ: 11
 - Kỳ vọng: thấp, 0 đến +0.00001, nhưng CPU miễn phí
 - File ra: dự đoán của fold, X-611 ghép lại
-- Trạng thái: đang train
+- Trạng thái: **đang train**
 
 ## X-610-f4: Túi transformer rất nhỏ trên CPU, fold 4
 
@@ -47,4 +47,4 @@
 - Số giờ: 11
 - Kỳ vọng: thấp, 0 đến +0.00001, nhưng CPU miễn phí
 - File ra: dự đoán của fold, X-611 ghép lại
-- Trạng thái: đang train
+- Trạng thái: **đang train**

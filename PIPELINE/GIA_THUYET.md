@@ -1,6 +1,6 @@
 # Bảng giả thuyết
 
-Đi rộng, thử hết hướng khả thi, giữ cái nào tăng OOF. Mức tăng tính trên blend, không phải điểm đứng một mình. Trạng thái từng model xem ở [hàng đợi](1_CHO_TRAIN/HANG_DOI.md).
+Đi rộng, thử hết hướng khả thi, giữ cái nào tăng OOF. Mức tăng tính trên blend, không phải điểm đứng một mình. Trạng thái từng model xem ở [hàng đợi](1_CHO_TRAIN/README.md).
 
 ## Điều đã biết về dữ liệu
 

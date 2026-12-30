@@ -410,7 +410,8 @@
    "gio": "0.1",
    "ky_vong": "chỉ để đo",
    "file_ra": "x611_*_test.csv",
-   "model": "P-11 riêng hoặc P-513-u6 cùng X-610"
+   "model": "P-11 riêng hoặc P-513-u6 cùng X-610",
+   "buoc": "test"
   },
   {
    "id": "X-470-s5005-f2",

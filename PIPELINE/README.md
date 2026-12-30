@@ -2,17 +2,24 @@
 
 Thư mục này để bạn tự train và tự nộp khi không có Claude. Cuộc thi đóng lúc **06:59 sáng 1/1/2027** (giờ Việt Nam).
 
-## Ba thư mục
+## Bốn thư mục, theo trạng thái
 
-| Thư mục | Có gì |
-|---|---|
-| [1_CHO_TRAIN](1_CHO_TRAIN/HANG_DOI.md) | Model chờ train, xếp theo thứ tự. Mỗi model có `MO_TA.md` (giả thuyết, cách làm, lệnh, số giờ) và `model.py` |
-| [2_DA_TRAIN](2_DA_TRAIN/MUC_LUC.md) | Model đã train: giả thuyết, điểm, mã nguồn, nơi để mạng đã train |
-| [3_DONG_GOI](3_DONG_GOI/MUC_LUC.md) | Gói nộp: file csv, model đã dùng, giả thuyết, điểm |
+Mỗi model chỉ nằm ở **một** thư mục và tự chuyển sang thư mục kế tiếp khi xong bước đó.
 
-Ý tưởng đã thử và chưa thử nằm ở [GIA_THUYET.md](GIA_THUYET.md).
+| Thư mục | Trạng thái | Chuyển đi khi |
+|---|---|---|
+| [1_CHO_TRAIN](1_CHO_TRAIN/README.md) | Chờ train (hoặc đang train) | Train xong |
+| [2_CHO_CHAY_TEST](2_CHO_CHAY_TEST/README.md) | Đã train, chưa ra csv | Có file csv |
+| [3_CHO_CHAM](3_CHO_CHAM/README.md) | Có csv, chưa nộp hoặc chưa có điểm | Nộp xong và có điểm |
+| [4_DA_CHAM](4_DA_CHAM/README.md) | Đã nộp, có điểm | Ở lại |
 
-File csv và mạng đã train nặng và lấy từ dữ liệu cuộc thi, nên để trong data set riêng trên Kaggle, không để trên GitHub: **https://www.kaggle.com/datasets/mytivi268/s6e12-packages**. Mỗi gói là một thư mục gồm `submission.csv`, `MO_TA.md`, `model.py`.
+Mỗi gói ở thư mục 3 và 4 có `MO_TA.md` (giả thuyết, cách làm, model đã dùng, điểm) và `model.py` (mã đã tạo ra file). Bấm vào thư mục nào thì bảng tổng hợp của thư mục đó hiện ra ngay.
+
+Ngoài bốn thư mục còn có:
+- [THU_VIEN_MODEL](THU_VIEN_MODEL/README.md): các model đơn đã train và đã chạy test từ trước, là thành phần bên trong các gói. Dùng để tra cứu, không phải hàng đợi.
+- [GIA_THUYET.md](GIA_THUYET.md): ý tưởng đã thử, đang thử, chưa thử.
+
+File csv và mạng đã train nặng và lấy từ dữ liệu cuộc thi, nên để trên Kaggle trong data set riêng: **https://www.kaggle.com/datasets/mytivi268/s6e12-packages**. Trong đó cũng có hai thư mục `3_CHO_CHAM` và `4_DA_CHAM`, mỗi gói gồm `submission.csv`, `MO_TA.md`, `model.py`.
 
 ## Train
 
@@ -26,16 +33,16 @@ File csv và mạng đã train nặng và lấy từ dữ liệu cuộc thi, nê
 
 **Model CPU (Kaggle, miễn phí)**
 
-Không phải làm gì. Nút [Pipeline](https://github.com/Haonhut5343/three-agent-research/actions/workflows/pipeline.yml) tự chạy 2 giờ một lần trong ngày 30 và 31/12: xem model nào xong, đẩy model kế tiếp lên Kaggle, đóng gói csv, cập nhật ba thư mục. Muốn chạy ngay: mở link, bấm **Run workflow**.
+Không phải làm gì. Nút [Pipeline](https://github.com/Haonhut5343/three-agent-research/actions/workflows/pipeline.yml) tự chạy 2 giờ một lần trong ngày 30 và 31/12: xem model nào xong, đẩy model kế tiếp lên Kaggle, đóng gói csv, chuyển model sang thư mục kế tiếp. Muốn chạy ngay: mở link, bấm **Run workflow**.
 
 ## Nộp bài
 
 Mỗi ngày 5 lượt, đếm lại lúc 07:00 sáng. Có hai cách:
 
 1. **Bằng nút.** Mở [Upload ready files](https://github.com/Haonhut5343/three-agent-research/actions/workflows/upload-ready.yml), bấm **Run workflow**.
-   - Để trống ô `packages`: nộp lần lượt theo cột "Thứ tự nộp" của [3_DONG_GOI](3_DONG_GOI/MUC_LUC.md) cho đến khi hết 5 lượt.
+   - Để trống ô `packages`: nộp lần lượt theo bảng "Nên nộp" của [3_CHO_CHAM](3_CHO_CHAM/README.md) cho đến khi hết 5 lượt.
    - Hoặc gõ tên gói, ví dụ `P-511-v4 X-200`: chỉ nộp đúng những gói đó.
-2. **Bằng tay.** Vào data set `s6e12-packages`, mở thư mục gói, tải `submission.csv`, nộp trên trang cuộc thi. Ghi tên gói vào ô mô tả để dây chuyền nhận ra gói đã nộp.
+2. **Bằng tay.** Vào data set `s6e12-packages`, mở `3_CHO_CHAM`, chọn gói, tải `submission.csv`, nộp trên trang cuộc thi. Ghi tên gói vào ô mô tả ở đầu ô, để dây chuyền nhận ra và chuyển gói sang thư mục 4.
 
 **Trước 06:59 sáng 1/1:** vào trang Submissions của cuộc thi, tích chọn 2 file cuối cùng. Nên chọn một file có model công khai (đang tốt nhất: `P-530-t-mix-gpt`, public 0.83897) và một file chỉ gồm model tự train (`S-19-P-11-own`, public 0.83896), để hai file khác nhau.
 

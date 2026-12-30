@@ -375,5 +375,79 @@
    "noi": "data set mytivi268/s6e12-private-bank",
    "nhan_xet": "Giống X-63 (tương quan 0.997), không thêm gì"
   }
- ]
+ ],
+ "goi_cu": {
+  "S-02-X-01": {
+   "gia_thuyet": "Logit cộng tính trên giá trị chính xác và mã hóa mục tiêu lồng trong fold cho ba kiểu cây khác nhau, trung bình lại tốt hơn từng cây.",
+   "cach_lam": "Trung bình hạng của ba LightGBM.",
+   "model": "lgb_raw, lgb_te, lgb_res (X-01)",
+   "ma_nguon": "EXEC/X-01/x01.py",
+   "oof_auc": 0.836531,
+   "nguon": {
+    "slug": "x01-s6e12-cpu",
+    "file": "x01_test_blend.csv",
+    "sha256": "e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676"
+   }
+  },
+  "S-03-V-02": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model.",
+   "cach_lam": "Trung bình hạng đều của 7 model.",
+   "model": "X-01 (3 cây), X-05, X-10, X-12, X-18",
+   "ma_nguon": "EXEC/combine.py",
+   "oof_auc": 0.836802,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "combined_test.csv",
+    "sha256": "175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063"
+   }
+  },
+  "S-04-V-10": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model. Bagging từng model trước khi ghép.",
+   "cach_lam": "Trung bình hạng đều của 13 model đã bagging.",
+   "model": "13 model cây và mạng nhỏ đời đầu (X-01 đến X-28)",
+   "ma_nguon": "EXEC/combine.py",
+   "oof_auc": 0.836966,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "v10_test.csv",
+    "sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f"
+   }
+  },
+  "S-05-V-13": {
+   "gia_thuyet": "Model sinh có kiểu lỗi khác cây nên đáng được học trọng số riêng.",
+   "cach_lam": "Stack ridge.",
+   "model": "13 model của V-10 cùng X-30, X-31 (transformer sinh)",
+   "ma_nguon": "EXEC/stack.py",
+   "oof_auc": 0.837055,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "v13ridge_test.csv",
+    "sha256": "db2c1f173b982f6fc110d545095511794e27e4358e50a2411f9f98a24f120ce7"
+   }
+  },
+  "S-06-P-02-own": {
+   "gia_thuyet": "Stack ridge lồng trong fold tốt hơn trung bình đều khi có nhiều model.",
+   "cach_lam": "Ridge logistic, chỉ model tự train.",
+   "model": "19 model tự train",
+   "ma_nguon": "EXEC/stack.py",
+   "oof_auc": 0.837095,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "p02own_test.csv",
+    "sha256": "1e1e028c351596766a2ddc1ff3085ebd8336a2bbf735ef87f5aefb9e5251d477"
+   }
+  },
+  "S-10-X-63": {
+   "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Một model đứng một mình đã hơn stack của 30 model.",
+   "cach_lam": "Transformer sinh nhỏ, 4 mạng mỗi fold, 4 thứ tự cột mỗi mạng.",
+   "model": "X-63",
+   "ma_nguon": "EXEC/models/x63.py",
+   "oof_auc": 0.83728,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x63",
+    "file": "x63_gentf_split_test.csv",
+    "sha256": "253ca3af1eb91d1c2f6f7041147dde27ae095b974b6cc8d55839fe886dcf295b"
+   }
+  }
+ }
 }

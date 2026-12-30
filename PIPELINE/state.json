@@ -370,7 +370,7 @@
    "model": "P-11 riêng, X-71, X-72, X-431 thứ tự 5005",
    "ma_nguon": "EXEC/kernels/x550_part_order.py",
    "oof_auc": null,
-   "so_sanh": "+0.000008 on its base, folds 0 and 1",
+   "so_sanh": "+0.000008 so với file gốc, đo trên fold 0 và 1",
    "da_nop": "no",
    "nguon": {
     "slug": "x550-s6e12",
@@ -386,7 +386,7 @@
    "model": "P-513-u6 và X-431 thứ tự 5005",
    "ma_nguon": "EXEC/kernels/x550_part_order.py",
    "oof_auc": null,
-   "so_sanh": "-0.000006 on its base, folds 0 and 1",
+   "so_sanh": "-0.000006 so với file gốc, đo trên fold 0 và 1",
    "da_nop": "no",
    "nguon": {
     "slug": "x550-s6e12",
@@ -402,7 +402,7 @@
    "model": "P-513-u6, X-71, X-72, X-431 thứ tự 5005",
    "ma_nguon": "EXEC/kernels/x550_part_order.py",
    "oof_auc": null,
-   "so_sanh": "-0.000019 on its base, folds 0 and 1",
+   "so_sanh": "-0.000019 so với file gốc, đo trên fold 0 và 1",
    "da_nop": "no",
    "nguon": {
     "slug": "x550-s6e12",
@@ -418,7 +418,7 @@
    "model": "S-22 và X-431 thứ tự 5005",
    "ma_nguon": "EXEC/kernels/x550_part_order.py",
    "oof_auc": null,
-   "so_sanh": "-0.000027 on its base, folds 0 and 1",
+   "so_sanh": "-0.000027 so với file gốc, đo trên fold 0 và 1",
    "da_nop": "no",
    "nguon": {
     "slug": "x550-s6e12",
@@ -434,7 +434,7 @@
    "model": "X-63, X-64, X-71",
    "ma_nguon": "EXEC/kernels/x200.py",
    "oof_auc": 0.837617,
-   "so_sanh": "+0.000013 on P-10 own at weight 0.3, 5 of 5 folds up, lower95 +0.000001",
+   "so_sanh": "+0.000013 so với P-10 riêng, trọng số 0.3, 5/5 fold tăng, cận dưới +0.000001",
    "da_nop": "no",
    "nguon": {
     "slug": "x200-s6e12",
@@ -450,7 +450,7 @@
    "model": "X-63, X-64, X-71, X-72, X-270",
    "ma_nguon": "EXEC/kernels/x290.py",
    "oof_auc": 0.837678,
-   "so_sanh": "+0.000006 on P-11 own at weight 0.2, 5 of 5 folds up, lower95 0.000000",
+   "so_sanh": "+0.000006 so với P-11 riêng, trọng số 0.2, 5/5 fold tăng, cận dưới 0.000000",
    "da_nop": "no",
    "nguon": {
     "slug": "x290-s6e12",
@@ -466,7 +466,7 @@
    "model": "395 model",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.8379,
-   "so_sanh": "+0.000000 on the best track P file",
+   "so_sanh": "+0.000000 so với P-513-u6",
    "da_nop": "S-21, public 0.83896",
    "nguon": {
     "slug": "x530-s6e12",
@@ -482,7 +482,7 @@
    "model": "P-513-u6, X-71, X-72",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837883,
-   "so_sanh": "-0.000017 on the best track P file",
+   "so_sanh": "-0.000017 so với P-513-u6",
    "da_nop": "S-22, public 0.83897",
    "nguon": {
     "slug": "x530-s6e12",
@@ -498,7 +498,7 @@
    "model": "P-513-u6 và ba mạng nơ-ron nhỏ",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837876,
-   "so_sanh": "-0.000024 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000024 so với file gốc, cố ý lệch",
    "da_nop": "S-23, public 0.83896",
    "nguon": {
     "slug": "x531-s6e12",
@@ -514,7 +514,7 @@
    "model": "P-513-u6 và HALNet",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837873,
-   "so_sanh": "-0.000026 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000026 so với file gốc, cố ý lệch",
    "da_nop": "S-24, public 0.83895",
    "nguon": {
     "slug": "x531-s6e12",
@@ -530,7 +530,7 @@
    "model": "P-513-u6 và transformer sinh cỡ lớn công khai",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.83787,
-   "so_sanh": "-0.000029 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000029 so với file gốc, cố ý lệch",
    "da_nop": "S-25, public 0.83894",
    "nguon": {
     "slug": "x531-s6e12",
@@ -546,7 +546,7 @@
    "model": "model tự train và một nửa kho công khai",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837863,
-   "so_sanh": "-0.000037 on the best track P file",
+   "so_sanh": "-0.000037 so với P-513-u6",
    "da_nop": "S-26, public 0.83894",
    "nguon": {
     "slug": "x530-s6e12",
@@ -562,7 +562,7 @@
    "model": "X-63, X-64, X-71, X-72, X-270 và một nửa model tự train",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837716,
-   "so_sanh": "+0.000002 on the P-11 own (S-19)",
+   "so_sanh": "+0.000002 so với P-11 riêng (S-19)",
    "da_nop": "S-27, public 0.83892",
    "nguon": {
     "slug": "x530-s6e12",
@@ -578,7 +578,7 @@
    "model": "model tự train, X-270",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837716,
-   "so_sanh": "+0.000002 on the P-11 own (S-19)",
+   "so_sanh": "+0.000002 so với P-11 riêng (S-19)",
    "da_nop": "S-28, public 0.83894",
    "nguon": {
     "slug": "x530-s6e12",
@@ -594,7 +594,7 @@
    "model": "X-63, X-64, X-71, X-72, X-270, X-23, X-26, X-28",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837707,
-   "so_sanh": "-0.000007 on the P-11 own (S-19)",
+   "so_sanh": "-0.000007 so với P-11 riêng (S-19)",
    "da_nop": "no",
    "nguon": {
     "slug": "x530-s6e12",
@@ -610,7 +610,7 @@
    "model": "P-11 riêng và X-71 (GPT-2 thứ tự 1)",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.83769,
-   "so_sanh": "-0.000025 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000025 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -626,7 +626,7 @@
    "model": "P-11 riêng và ba mạng nhỏ",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.83769,
-   "so_sanh": "-0.000025 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000025 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -642,7 +642,7 @@
    "model": "P-11 riêng và hai GPT-2",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837688,
-   "so_sanh": "-0.000027 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000027 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -658,7 +658,7 @@
    "model": "P-11 riêng và hai transformer sinh",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837687,
-   "so_sanh": "-0.000028 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000028 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -674,7 +674,7 @@
    "model": "P-11 riêng và 8 transformer nhỏ",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837686,
-   "so_sanh": "-0.000029 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000029 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -690,7 +690,7 @@
    "model": "P-11 riêng và X-72 (GPT-2 thứ tự 2)",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837685,
-   "so_sanh": "-0.000030 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000030 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -706,7 +706,7 @@
    "model": "P-11 riêng và X-270 (logit cộng tính Bayes)",
    "ma_nguon": "EXEC/kernels/x531_directions.py",
    "oof_auc": 0.837685,
-   "so_sanh": "-0.000029 on its base, on purpose (limit 0.00003)",
+   "so_sanh": "-0.000029 so với file gốc, cố ý lệch",
    "da_nop": "no",
    "nguon": {
     "slug": "x531-s6e12",
@@ -722,7 +722,7 @@
    "model": "X-63, X-64, X-71, X-72, X-270",
    "ma_nguon": "EXEC/kernels/x530_candidates.py",
    "oof_auc": 0.837679,
-   "so_sanh": "-0.000035 on the P-11 own (S-19)",
+   "so_sanh": "-0.000035 so với P-11 riêng (S-19)",
    "da_nop": "no",
    "nguon": {
     "slug": "x530-s6e12",
@@ -738,7 +738,7 @@
    "model": "395 model: toàn bộ model tự train, X-72 và kho công khai",
    "ma_nguon": "EXEC/kernels/x504_stack_x72.py",
    "oof_auc": 0.8379,
-   "so_sanh": "+0.000013 on P-511-v4 (95% 0.000001 to 0.000025, 5 of 5 folds), +0.000039 on P-10 all (5 of 5)",
+   "so_sanh": "+0.000013 so với P-511-v4 (khoảng 95%: 0.000001 đến 0.000025, 5/5 folds), +0.000039 so với P-10 có model công khai (5 of 5)",
    "da_nop": "no",
    "nguon": {
     "slug": "x504-s6e12",
@@ -754,7 +754,7 @@
    "model": "394 model",
    "ma_nguon": "EXEC/kernels/x502_stack_penalties.py",
    "oof_auc": 0.837887,
-   "so_sanh": "+0.000025 on P-10 all (95% 0.000006 to 0.000045, 4 of 5 folds)",
+   "so_sanh": "+0.000025 so với P-10 có model công khai (khoảng 95%: 0.000006 đến 0.000045, 4/5 folds)",
    "da_nop": "no",
    "nguon": {
     "slug": "x502-s6e12",
@@ -770,7 +770,7 @@
    "model": "6 model sinh",
    "ma_nguon": "EXEC/kernels/x501_public_readers.py",
    "oof_auc": 0.837691,
-   "so_sanh": "+0.000036 on P-10 own, -0.000171 on P-10 all",
+   "so_sanh": "+0.000036 so với P-10 riêng, -0.000171 so với P-10 có model công khai",
    "da_nop": "no",
    "nguon": {
     "slug": "x501-s6e12",
@@ -786,7 +786,7 @@
    "model": "P-10 riêng và 6 model sinh",
    "ma_nguon": "EXEC/kernels/x501_public_readers.py",
    "oof_auc": 0.837707,
-   "so_sanh": "+0.000052 on P-10 own (5 of 5 folds), -0.000155 on P-10 all",
+   "so_sanh": "+0.000052 so với P-10 riêng (5/5 folds), -0.000155 so với P-10 có model công khai",
    "da_nop": "no",
    "nguon": {
     "slug": "x501-s6e12",
@@ -1169,7 +1169,7 @@
    "model": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
    "ma_nguon": "",
    "oof_auc": 0.835849,
-   "so_sanh": "P-11 own at 0.1, folds 0 to 3: -0.000010 (X-548)",
+   "so_sanh": "P-11 own at 0.1, folds 0 đến 3: -0.000010 (X-548)",
    "da_nop": "no",
    "nguon": {
     "slug": "x366-s7007-s6e12",
@@ -1385,6 +1385,96 @@
    },
    "result": "x605_result.json",
    "dong_goi": "30/12 18:23"
+  },
+  "S-02-X-01": {
+   "gia_thuyet": "Logit cộng tính trên giá trị chính xác và mã hóa mục tiêu lồng trong fold cho ba kiểu cây khác nhau, trung bình lại tốt hơn từng cây.",
+   "cach_lam": "Trung bình hạng của ba LightGBM.",
+   "model": "lgb_raw, lgb_te, lgb_res (X-01)",
+   "ma_nguon": "EXEC/X-01/x01.py",
+   "oof_auc": 0.836531,
+   "nguon": {
+    "slug": "x01-s6e12-cpu",
+    "file": "x01_test_blend.csv",
+    "sha256": "e863b511c504437102b4fb3247be799e5b1f2c0338913576cde878c6ea9f2676"
+   },
+   "so_sanh": "",
+   "da_nop": "S-02, public 0.83803",
+   "dong_goi": ""
+  },
+  "S-03-V-02": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model.",
+   "cach_lam": "Trung bình hạng đều của 7 model.",
+   "model": "X-01 (3 cây), X-05, X-10, X-12, X-18",
+   "ma_nguon": "EXEC/combine.py",
+   "oof_auc": 0.836802,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "combined_test.csv",
+    "sha256": "175c87c270628f2dc2c441eed6a5403fa43d2cd6f149af5b1f7e954789162063"
+   },
+   "so_sanh": "",
+   "da_nop": "S-03, public 0.83827",
+   "dong_goi": ""
+  },
+  "S-04-V-10": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model. Bagging từng model trước khi ghép.",
+   "cach_lam": "Trung bình hạng đều của 13 model đã bagging.",
+   "model": "13 model cây và mạng nhỏ đời đầu (X-01 đến X-28)",
+   "ma_nguon": "EXEC/combine.py",
+   "oof_auc": 0.836966,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "v10_test.csv",
+    "sha256": "ed24bd91548477b897167b469c9ee49fb18c8b99ed1691d16d210e24a3c0443f"
+   },
+   "so_sanh": "",
+   "da_nop": "S-04, public 0.83838",
+   "dong_goi": ""
+  },
+  "S-05-V-13": {
+   "gia_thuyet": "Model sinh có kiểu lỗi khác cây nên đáng được học trọng số riêng.",
+   "cach_lam": "Stack ridge.",
+   "model": "13 model của V-10 cùng X-30, X-31 (transformer sinh)",
+   "ma_nguon": "EXEC/stack.py",
+   "oof_auc": 0.837055,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "v13ridge_test.csv",
+    "sha256": "db2c1f173b982f6fc110d545095511794e27e4358e50a2411f9f98a24f120ce7"
+   },
+   "so_sanh": "",
+   "da_nop": "S-05, public 0.83859",
+   "dong_goi": ""
+  },
+  "S-06-P-02-own": {
+   "gia_thuyet": "Stack ridge lồng trong fold tốt hơn trung bình đều khi có nhiều model.",
+   "cach_lam": "Ridge logistic, chỉ model tự train.",
+   "model": "19 model tự train",
+   "ma_nguon": "EXEC/stack.py",
+   "oof_auc": 0.837095,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-private-bank",
+    "file": "p02own_test.csv",
+    "sha256": "1e1e028c351596766a2ddc1ff3085ebd8336a2bbf735ef87f5aefb9e5251d477"
+   },
+   "so_sanh": "",
+   "da_nop": "S-06, public 0.83865",
+   "dong_goi": ""
+  },
+  "S-10-X-63": {
+   "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Một model đứng một mình đã hơn stack của 30 model.",
+   "cach_lam": "Transformer sinh nhỏ, 4 mạng mỗi fold, 4 thứ tự cột mỗi mạng.",
+   "model": "X-63",
+   "ma_nguon": "EXEC/models/x63.py",
+   "oof_auc": 0.83728,
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x63",
+    "file": "x63_gentf_split_test.csv",
+    "sha256": "253ca3af1eb91d1c2f6f7041147dde27ae095b974b6cc8d55839fe886dcf295b"
+   },
+   "so_sanh": "",
+   "da_nop": "S-10, public 0.83864",
+   "dong_goi": ""
   }
  }
 }

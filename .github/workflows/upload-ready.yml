@@ -1,6 +1,6 @@
 name: Upload ready files
 # Button for the owner: Actions, "Upload ready files", Run workflow. Empty box: the READY entries of SHARED/submissions.json until the 5 slots of the UTC day are used.
-# With package names (folders of PIPELINE/3_DONG_GOI) it uploads exactly these.
+# With package names (folders of PIPELINE/3_CHO_CHAM) it uploads exactly these.
 on:
   workflow_dispatch:
     inputs:

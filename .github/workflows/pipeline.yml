@@ -1,5 +1,5 @@
 name: Pipeline
-# Conveyor belt of PIPELINE/: starts waiting CPU models on Kaggle, packs finished csv files with code and card, rewrites the three folders. See PIPELINE/README.md.
+# Conveyor belt of PIPELINE/: starts waiting CPU models on Kaggle, packs finished csv files with code and card, moves every model to the folder of its state. See PIPELINE/README.md.
 # It never uploads to the competition, that is the button "Upload ready files".
 on:
   workflow_dispatch:
@@ -8,6 +8,7 @@ on:
     paths: ['PIPELINE/queue.json', 'PIPELINE/mo_ta.json', 'PIPELINE/pipeline.py']
   schedule:
     - cron: '23 */2 30,31 12 *'
+    - cron: '43 0,2 1 1 *'  # private scores after the end
 permissions:
   contents: write
 concurrency:

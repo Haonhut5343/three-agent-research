@@ -14,7 +14,7 @@ names = [n for n in " ".join(sys.argv[1:]).replace(",", " ").split() if n]
 if names:
     P = json.loads((ROOT / "PIPELINE/state.json").read_text(encoding="utf8"))["goi"]; Q = json.loads((ROOT / "SHARED/submissions.json").read_text(encoding="utf8"))["queue"]; todo = []
     for n in names:
-        assert n in P, f"no package {n}, see PIPELINE/3_DONG_GOI/MUC_LUC.md"
+        assert n in P, f"no package {n}, see PIPELINE/3_CHO_CHAM/README.md"
         c = P[n]["nguon"]; e = next((e for e in Q if e["file"] == c["file"] and (e.get("kernel") or e.get("dataset")) == (c.get("slug") or c.get("dataset"))), None)
         e = e or dict(id=n, kernel=c.get("slug"), dataset=c.get("dataset"), file=c["file"], sha256=c["sha256"], message="package", not_before_utc="2026-12-30T00:00:00Z")
         print(n, "was uploaded before") if any(r["description"].startswith(e["id"] + " ") for r in old) else todo.append(e)

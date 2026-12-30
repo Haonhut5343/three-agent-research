@@ -1,9 +1,11 @@
 {
-  "note": "collect x605-s6e12 30 18:22",
+  "note": "Look at the package data set",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x605-s6e12"
+      "mode": "public",
+      "scripts": [
+        "mytivi268/s6e12-packages"
+      ]
     }
   ]
 }

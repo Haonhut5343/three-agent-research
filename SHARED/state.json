@@ -117,7 +117,7 @@
         "Session gone: start again from step 3. Finished folds are skipped. Less than 2 CU left: end. Your machine time ends soon: write the line 'machine time ends' into STATUS.md and push, leave the session running.",
         "Files called READY TO SUBMIT: never upload them to the competition."
       ],
-      "note": "30 Dec 16:45 ICT: 0 active sessions since the morning. Look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x470-code:5005.2, after about 25 minutes 'state of x470-code-s5005-fold2 saved on Kaggle'. When your machine time ends: write 'machine time ends' into STATUS.md, push, leave the session running. A dead session costs at most about 20 minutes now: start again at once."
+      "note": "30 Dec 20:06 ICT: ask of the owner, start NOW, Colab is empty since the morning and the competition ends 06:59 ICT on 1 January. Look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end (A100, else L4, else T4, do not wait for a better card longer than step 2 says). Good after 5 minutes on a T4: START x470-code:5005.2, after about 25 minutes 'state of x470-code-s5005-fold2 saved on Kaggle'. When your machine time ends: write 'machine time ends' into STATUS.md, push, leave the session running. A dead session costs at most about 20 minutes: start again at once. The first git pull is about 270 MB, because the packages in PIPELINE/ now hold csv files."
     },
     {
       "id": "U-65",

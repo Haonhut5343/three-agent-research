@@ -1,0 +1,379 @@
+{
+ "ghi_chu": "Mô tả tiếng Việt cho từng gói nộp và từng họ model. Lệnh tools/pipeline.py đọc file này.",
+ "goi": {
+  "S-07-P-04": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Thêm kho model công khai để có nhiều kiểu lỗi hơn.",
+   "cach_lam": "Ridge 0.003 trên điểm chuẩn hóa từng fold.",
+   "model": "21 model tự train và 419 model công khai",
+   "ma_nguon": "EXEC/kernels/p04.py"
+  },
+  "S-08-P-05": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Phạt nhẹ hơn thì OOF cao hơn, nhưng một phần là do vài model công khai có dính nhãn (đã kiểm tra), nên điểm OOF này hơi ảo.",
+   "cach_lam": "Ridge 0.001.",
+   "model": "27 model tự train và 419 model công khai (chưa lọc)",
+   "ma_nguon": "EXEC/kernels/p05.py",
+   "canh_bao": "OOF hơi ảo, có model công khai dính nhãn"
+  },
+  "S-09-P-06": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bỏ các model công khai có dấu hiệu dính nhãn hoặc chia fold khác.",
+   "cach_lam": "Ridge 0.001 trên kho đã lọc còn 348 model.",
+   "model": "30 model tự train và 348 model công khai",
+   "ma_nguon": "EXEC/kernels/p06.py"
+  },
+  "S-11-P-07-own": {
+   "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Thêm nó vào stack riêng.",
+   "cach_lam": "Ridge 0.0001, chỉ model tự train.",
+   "model": "31 model tự train, model mới là X-63",
+   "ma_nguon": "EXEC/kernels/p07.py"
+  },
+  "S-12-P-09-own": {
+   "gia_thuyet": "Thêm một túi thứ hai của X-63 với thứ tự cột khác để giảm nhiễu.",
+   "cach_lam": "Ridge 0.0001, chỉ model tự train.",
+   "model": "35 model tự train, có X-63 và X-64",
+   "ma_nguon": "EXEC/kernels/p09.py"
+  },
+  "S-13-X-63-full": {
+   "gia_thuyet": "Học trên 100% dòng có nhãn thay vì 80% có thể tốt hơn.",
+   "cach_lam": "Transformer sinh nhỏ trên token tách phần nguyên và phần lẻ, 12 mạng, không có OOF.",
+   "model": "X-74 (thiết kế của X-63)",
+   "ma_nguon": "EXEC/kernels/x63s5005full.py"
+  },
+  "S-14-P-10-all": {
+   "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
+   "cach_lam": "Ridge 0.001.",
+   "model": "P-09 cộng X-71 (GPT-2 thứ tự 1) và 348 model công khai",
+   "ma_nguon": "EXEC/kernels/p10.py"
+  },
+  "S-15-P-10-own": {
+   "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
+   "cach_lam": "Ridge 0.0001, chỉ model tự train.",
+   "model": "36 model tự train, có X-71 (GPT-2 thứ tự 1)",
+   "ma_nguon": "EXEC/kernels/p10.py"
+  },
+  "S-16-M3-generative": {
+   "gia_thuyet": "Chỉ cần 4 model sinh tốt nhất với trọng số cố định là bằng cả stack, ít nguy cơ học thuộc.",
+   "cach_lam": "Trọng số cố định 0.3 / 0.3 / 0.2 / 0.2, không học gì thêm.",
+   "model": "X-63, X-64, X-71, X-72",
+   "ma_nguon": "EXEC/fixed_mix.py"
+  },
+  "S-17-M2-P10-GPT2": {
+   "gia_thuyet": "Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.",
+   "cach_lam": "0.9 P-10 (có model công khai) + 0.1 X-72 (4 fold). OOF chỉ tính trên 4 fold.",
+   "model": "P-10 và X-72",
+   "ma_nguon": "EXEC/fixed_mix.py",
+   "canh_bao": "OOF chỉ tính trên 4 fold, không so được"
+  },
+  "S-18-M1-P10own-GPT2": {
+   "gia_thuyet": "Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.",
+   "cach_lam": "0.8 P-10 riêng + 0.2 X-72 (4 fold). OOF chỉ tính trên 4 fold.",
+   "model": "P-10 riêng và X-72",
+   "ma_nguon": "EXEC/fixed_mix.py",
+   "canh_bao": "OOF chỉ tính trên 4 fold, không so được"
+  },
+  "S-19-P-11-own": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.",
+   "cach_lam": "Ridge 0.0001, chỉ model tự train. Đây là file riêng gốc để so sánh.",
+   "model": "37 model tự train, có X-63, X-64, X-71, X-72",
+   "ma_nguon": "EXEC/kernels/p11.py"
+  },
+  "S-20-P-11-all": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.",
+   "cach_lam": "Ridge 0.001.",
+   "model": "37 model tự train và 348 model công khai",
+   "ma_nguon": "EXEC/kernels/p11.py"
+  },
+  "S-38-X-550-own-a-2f": {
+   "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu.",
+   "cach_lam": "0.9 P-11 riêng + 0.1 GPT-2 thứ tự 5005 (trung bình 2 fold đầu).",
+   "model": "P-11 riêng và X-431 thứ tự 5005",
+   "ma_nguon": "EXEC/kernels/x550_part_order.py"
+  },
+  "X-550-own-b-2f": {
+   "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu, chia đều cho cả ba thứ tự.",
+   "cach_lam": "0.76 P-11 riêng + 0.08 cho mỗi thứ tự GPT-2.",
+   "model": "P-11 riêng, X-71, X-72, X-431 thứ tự 5005",
+   "ma_nguon": "EXEC/kernels/x550_part_order.py"
+  },
+  "X-550-pub-a-2f": {
+   "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) cũng giúp stack có model công khai. Kết quả: không giúp.",
+   "cach_lam": "0.9 P-513-u6 + 0.1 thứ tự 5005.",
+   "model": "P-513-u6 và X-431 thứ tự 5005",
+   "ma_nguon": "EXEC/kernels/x550_part_order.py"
+  },
+  "X-550-pub-b-2f": {
+   "gia_thuyet": "Như pub-a, chia đều cho ba thứ tự. Kết quả: không giúp.",
+   "cach_lam": "0.76 P-513-u6 + 0.08 cho mỗi thứ tự GPT-2.",
+   "model": "P-513-u6, X-71, X-72, X-431 thứ tự 5005",
+   "ma_nguon": "EXEC/kernels/x550_part_order.py"
+  },
+  "X-550-pub-c-2f": {
+   "gia_thuyet": "Thêm thứ tự 5005 vào file có điểm public cao nhất (S-22). Kết quả: không giúp.",
+   "cach_lam": "0.9 S-22 + 0.1 thứ tự 5005.",
+   "model": "S-22 và X-431 thứ tự 5005",
+   "ma_nguon": "EXEC/kernels/x550_part_order.py"
+  },
+  "X-200": {
+   "gia_thuyet": "Trong mỗi model sinh, bằng chứng của từng cột có độ tin cậy khác nhau, nên cho mỗi cột một trọng số.",
+   "cach_lam": "Ridge trên bằng chứng từng cột, lồng trong fold.",
+   "model": "X-63, X-64, X-71",
+   "ma_nguon": "EXEC/kernels/x200.py"
+  },
+  "X-290": {
+   "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes (khác họ hoàn toàn) với trọng số chọn trước.",
+   "cach_lam": "0.85 x (0.3 X-63 + 0.3 X-64 + 0.2 X-71 + 0.2 X-72) + 0.15 X-270.",
+   "model": "X-63, X-64, X-71, X-72, X-270",
+   "ma_nguon": "EXEC/kernels/x290.py"
+  },
+  "P-513-u6": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Các cột sinh được phạt nhẹ hơn vì đáng tin hơn. Đây là file OOF gốc cao nhất của nhánh có model công khai.",
+   "cach_lam": "Trung bình hai cách phạt (cột sinh nhân 2; một cột GEN7 không phạt).",
+   "model": "395 model: toàn bộ model tự train, X-72 và kho công khai",
+   "ma_nguon": "EXEC/kernels/x504_stack_x72.py"
+  },
+  "P-511-v4": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Ridge co về trung bình 6 model sinh thay vì co về 0.",
+   "cach_lam": "Thêm một cột GEN6 không bị phạt, ridge 0.001.",
+   "model": "394 model",
+   "ma_nguon": "EXEC/kernels/x502_stack_penalties.py"
+  },
+  "P-510-gen6": {
+   "gia_thuyet": "Sáu model sinh tốt nhất (của mình và công khai) với trọng số cố định, không học gì.",
+   "cach_lam": "0.2 x X-63, X-64, gentf_fixed_bag4; 0.133 x X-71, gpt2_own, GPT-2 của vedant26s.",
+   "model": "6 model sinh",
+   "ma_nguon": "EXEC/kernels/x501_public_readers.py"
+  },
+  "P-510-own50": {
+   "gia_thuyet": "Trộn stack riêng với 6 model sinh để bớt phụ thuộc trọng số đã học.",
+   "cach_lam": "0.5 P-10 riêng + 0.5 P-510-gen6.",
+   "model": "P-10 riêng và 6 model sinh",
+   "ma_nguon": "EXEC/kernels/x501_public_readers.py"
+  },
+  "P-530-P-513-u4": {
+   "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bản sinh đôi của P-513-u6 với một cách phạt duy nhất.",
+   "cach_lam": "Cột GEN7 không phạt, ridge 0.001.",
+   "model": "395 model",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-530-t-mix-gpt": {
+   "gia_thuyet": "GPT-2 là nguồn thông tin khác nhất, nên cho nó thêm trọng lượng ngoài phần ridge đã học. Đây là file có điểm public cao nhất.",
+   "cach_lam": "0.8 P-513-u6 + 0.1 X-71 + 0.1 X-72.",
+   "model": "P-513-u6, X-71, X-72",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-531-p-to-nets": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.88 P-513-u6 + 0.12 ba mạng nhỏ.",
+   "model": "P-513-u6 và ba mạng nơ-ron nhỏ",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-p-to-halnet": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.84 P-513-u6 + 0.16 HALNet và HALNet-G (công khai).",
+   "model": "P-513-u6 và HALNet",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-p-to-gtfbig": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.84 P-513-u6 + 0.16 sáu file gtf của goodpjw2008 (công khai).",
+   "model": "P-513-u6 và transformer sinh cỡ lớn công khai",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-530-t-authorsB": {
+   "gia_thuyet": "Chỉ dùng một nửa kho công khai (chia theo tác giả) để có một stack gần như độc lập.",
+   "cach_lam": "Stack ridge như P-513-u6.",
+   "model": "model tự train và một nửa kho công khai",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-530-o-sub-1": {
+   "gia_thuyet": "Bốn model sinh, X-270 và một nửa ngẫu nhiên các model còn lại đủ thay cả stack.",
+   "cach_lam": "Ridge 0.0001.",
+   "model": "X-63, X-64, X-71, X-72, X-270 và một nửa model tự train",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-530-o-mix-half": {
+   "gia_thuyet": "Trung bình của một stack đã học và một bản trộn cố định ít phụ thuộc trọng số hơn.",
+   "cach_lam": "0.5 stack riêng có X-270 + 0.5 X-290.",
+   "model": "model tự train, X-270",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-530-o-core": {
+   "gia_thuyet": "Chỉ 8 model tốt nhất là đủ, ít nguy cơ học thuộc hơn 37 model.",
+   "cach_lam": "Ridge trên 8 cột.",
+   "model": "X-63, X-64, X-71, X-72, X-270, X-23, X-26, X-28",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  },
+  "P-531-o-to-order1": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.8 P-11 riêng + 0.2 X-71.",
+   "model": "P-11 riêng và X-71 (GPT-2 thứ tự 1)",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-nets": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.86 P-11 riêng + 0.14 ba mạng nhỏ.",
+   "model": "P-11 riêng và ba mạng nhỏ",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-gpt2": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.68 P-11 riêng + 0.32 trung bình X-71 và X-72.",
+   "model": "P-11 riêng và hai GPT-2",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-split": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.68 P-11 riêng + 0.32 trung bình X-63 và X-64.",
+   "model": "P-11 riêng và hai transformer sinh",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-early": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.88 P-11 riêng + 0.12 tám transformer nhỏ đời đầu.",
+   "model": "P-11 riêng và 8 transformer nhỏ",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-order2": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.76 P-11 riêng + 0.24 X-72.",
+   "model": "P-11 riêng và X-72 (GPT-2 thứ tự 2)",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-531-o-to-x270": {
+   "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
+   "cach_lam": "0.8 P-11 riêng + 0.2 X-270.",
+   "model": "P-11 riêng và X-270 (logit cộng tính Bayes)",
+   "ma_nguon": "EXEC/kernels/x531_directions.py"
+  },
+  "P-530-X-290": {
+   "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).",
+   "cach_lam": "Như X-290.",
+   "model": "X-63, X-64, X-71, X-72, X-270",
+   "ma_nguon": "EXEC/kernels/x530_candidates.py"
+  }
+ },
+ "ho_model": [
+  [
+   "X-7[12]|X-431",
+   "GPT-2 đã học sẵn đọc mỗi nhân viên như một câu văn, học cách viết của nhóm nghỉ và nhóm ở lại. Nó sai ở chỗ khác mọi model khác."
+  ],
+  [
+   "X-6[345]|X-55|X-57|X-4[0-6]|X-3[014]$",
+   "Model sinh: học xác suất của cả dòng dữ liệu theo từng lớp rồi so hai xác suất. Cách nhìn này khác hẳn cây quyết định nên ghép vào có lợi."
+  ],
+  [
+   "X-(5[0-46]|6[0789])",
+   "Tầng hai: đưa bằng chứng từng cột của model sinh vào cây hoặc mạng để sửa chỗ còn sai."
+  ],
+  [
+   "X-2[2-7]|X-33|X-39",
+   "Dữ liệu gần như cộng tính. Bắt đầu từ một logit cộng tính trên mã hóa mục tiêu rồi cho cây rất nông sửa phần còn lại."
+  ],
+  [
+   "X-(28|32|35|37|38|06)",
+   "Mạng nơ-ron nhỏ sửa phần mà logit cộng tính bỏ sót, có kiểu lỗi khác cây."
+  ],
+  [
+   "X-(19|20)",
+   "Học trò: học theo nhãn mềm của blend trên tập test."
+  ],
+  [
+   "X-(05|09|10|12|17|18|21)|te$",
+   "Mã hóa mục tiêu lồng trong fold giúp mọi loại cây."
+  ],
+  [
+   "X-(07|13|36)",
+   "Mô hình xác suất đơn giản (tỉ số khả năng, factorization, AODE) nhìn dữ liệu khác cây."
+  ],
+  [
+   "X-(01|02|03|04|08|11|14|16)|A-|P-001|raw|res$",
+   "Mốc xuất phát: cây quyết định trên cột gốc, thử độ sâu, cách khởi đầu và hàm mất mát."
+  ],
+  [
+   "P-|V-|Q-",
+   "Ghép nhiều model: mỗi model sai ở chỗ khác nhau."
+  ]
+ ],
+ "them_model": [
+  {
+   "id": "X-431-s5005",
+   "ten": "GPT-2 small, thứ tự cột 5005, fold 0 và 1",
+   "gia_thuyet": "GPT-2 đã học sẵn đọc mỗi nhân viên như một câu văn, học cách viết của nhóm nghỉ và nhóm ở lại. Nó sai ở chỗ khác mọi model khác.",
+   "diem": "fold 0 0.836918, fold 1 0.837219",
+   "ma_nguon": "EXEC/kernels/x431.py",
+   "noi": "data set mytivi268/s6e12-x431-code-s5005-fold0 và -fold1",
+   "nhan_xet": "Ghép 0.1 vào P-11 riêng: +0.000021 và +0.000009. Còn 3 fold nằm trong hàng đợi X-470"
+  },
+  {
+   "id": "X-366",
+   "ten": "GPT-2 đọc câu ngắn (46 token), thứ tự 7007, 4 fold",
+   "gia_thuyet": "Bỏ bớt chữ thừa thì học nhanh hơn 2.5 lần mà không mất điểm.",
+   "diem": "fold 0 0.835962",
+   "ma_nguon": "EXEC/kernels/x366.py",
+   "noi": "data set mytivi268/s6e12-x366-code-s7007-fold0 đến -fold3",
+   "nhan_xet": "Sai: chỉ được 12% mức tăng của câu dài. Đã đóng"
+  },
+  {
+   "id": "X-270",
+   "ten": "Logit cộng tính Bayes và các cặp cột tìm được",
+   "gia_thuyet": "Dữ liệu gần cộng tính, nên một logit với độ phạt tự học cho từng cách đọc của mỗi cột, thêm khoảng 50 cặp cột, là đủ mạnh mà không cần cây.",
+   "diem": "OOF 0.836818",
+   "ma_nguon": "EXEC/kernels/x270.py",
+   "noi": "kernel mytivi268/x270-s6e12",
+   "nhan_xet": "Model đơn tốt nhất không phải transformer, không bagging. Đã nằm trong X-290 và vài gói P-530"
+  },
+  {
+   "id": "X-260",
+   "ten": "Logit cộng tính Bayes, chưa có cặp cột tìm được",
+   "gia_thuyet": "Như X-270 nhưng chỉ có tích của điểm từng cột.",
+   "diem": "OOF 0.836469",
+   "ma_nguon": "EXEC/kernels/x260.py",
+   "noi": "kernel mytivi268/x260-s6e12",
+   "nhan_xet": "X-270 tốt hơn"
+  },
+  {
+   "id": "X-280",
+   "ten": "X-270 với bậc thang nhiều độ rộng và mọi cặp cột",
+   "gia_thuyet": "Nhiều cách đọc hơn thì tốt hơn.",
+   "diem": "fold 0 0.836873, fold 1 0.837229",
+   "ma_nguon": "EXEC/kernels/x280.py",
+   "noi": "kernel mytivi268/x280-s6e12",
+   "nhan_xet": "Hơn X-270 0.00005, chưa đủ chắc nên dừng ở 2 fold"
+  },
+  {
+   "id": "X-335",
+   "ten": "Transformer sinh nhỏ, học dòng gốc trước, 6 mạng (fold 0)",
+   "gia_thuyet": "Model sinh: học xác suất của cả dòng dữ liệu theo từng lớp rồi so hai xác suất. Cách nhìn này khác hẳn cây quyết định nên ghép vào có lợi. Học 5000 dòng gốc trước, mỗi mạng một thứ tự cột.",
+   "diem": "fold 0 0.837227",
+   "ma_nguon": "EXEC/kernels/x335.py",
+   "noi": "kernel mytivi268/x335-s6e12",
+   "nhan_xet": "Bằng X-63 với một phần ba thời gian, nhưng giống X-63 quá (tương quan 0.998)"
+  },
+  {
+   "id": "X-350",
+   "ten": "Đoán từng cột bị che (hai chiều, không có thứ tự)",
+   "gia_thuyet": "Che cột rồi đoán lại thì không phụ thuộc thứ tự cột.",
+   "diem": "fold 0 0.793820",
+   "ma_nguon": "EXEC/kernels/x350.py",
+   "noi": "kernel mytivi268/x350-s6e12",
+   "nhan_xet": "Quá yếu, đã đóng"
+  },
+  {
+   "id": "X-343",
+   "ten": "Transformer thay bằng GRU",
+   "gia_thuyet": "Thân mạng hồi quy đọc chuỗi khác transformer.",
+   "diem": "fold 0 0.836179",
+   "ma_nguon": "EXEC/kernels/x307.py",
+   "noi": "kernel mytivi268/x307-s6e12",
+   "nhan_xet": "Làm blend kém đi, đã đóng"
+  },
+  {
+   "id": "X-65",
+   "ten": "Transformer sinh, vị trí nhãn ngẫu nhiên trong câu",
+   "gia_thuyet": "Đặt nhãn ở chỗ khác nhau cho ba cách tính xác suất.",
+   "diem": "trung bình 5 fold khoảng 0.83696",
+   "ma_nguon": "EXEC/models/x65.py",
+   "noi": "data set mytivi268/s6e12-private-bank",
+   "nhan_xet": "Giống X-63 (tương quan 0.997), không thêm gì"
+  }
+ ]
+}

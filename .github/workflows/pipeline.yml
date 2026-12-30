@@ -1,0 +1,35 @@
+name: Pipeline
+# Conveyor belt of PIPELINE/: starts waiting CPU models on Kaggle, packs finished csv files with code and card, rewrites the three folders. See PIPELINE/README.md.
+# It never uploads to the competition, that is the button "Upload ready files".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['PIPELINE/queue.json', 'PIPELINE/mo_ta.json', 'PIPELINE/pipeline.py']
+  schedule:
+    - cron: '23 */2 30,31 12 *'
+permissions:
+  contents: write
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+jobs:
+  belt:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install -q kaggle==2.2.6
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}
+        run: python3 -u PIPELINE/pipeline.py run
+      - name: Save the folders
+        if: always()
+        run: |
+          git config user.name pipeline; git config user.email actions@users.noreply.github.com
+          git add PIPELINE SHARED/submissions.json; git diff --cached --quiet && exit 0
+          git commit -qm "Pipeline: folders after a run"
+          for k in 1 2 3 4 5; do git pull -q --rebase && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep $((3*k)); done; exit 1

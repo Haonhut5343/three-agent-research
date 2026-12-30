@@ -1,0 +1,19 @@
+# S-18-M1-P10own-GPT2
+
+**Giả thuyết:** Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.
+
+**Cách làm:** 0.8 P-10 riêng + 0.2 X-72 (4 fold). OOF chỉ tính trên 4 fold.
+
+**Model đã dùng:** P-10 riêng và X-72
+
+| | |
+|---|---|
+| Điểm OOF | 0.837939 |
+| So với file gốc | không đo |
+| Lưu ý | OOF chỉ tính trên 4 fold, không so được |
+| Đã nộp chưa | chưa nộp |
+| File gốc trên Kaggle | kernel mytivi268/mix27-s6e12, file m1_own08_gpt02_test.csv |
+| sha256 |  |
+| Mã nguồn | EXEC/fixed_mix.py |
+
+Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

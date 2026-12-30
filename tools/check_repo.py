@@ -24,7 +24,7 @@ def lint(files):
     bad = []
     for f in files:
         t = unicodedata.normalize("NFC", pathlib.Path(f).read_text(encoding="utf8"))
-        if VI.search(t):
+        if VI.search(t) and not f.startswith("PIPELINE/"):  # PIPELINE/ is written for the owner
             bad.append(f"vietnamese: {f}")
         try:
             if f.endswith(".json"):

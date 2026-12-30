@@ -1,7 +1,13 @@
 name: Upload ready files
-# Button for the owner: Actions, "Upload ready files", Run workflow. Uploads the READY entries of SHARED/submissions.json until the 5 slots of the UTC day are used.
+# Button for the owner: Actions, "Upload ready files", Run workflow. Empty box: the READY entries of SHARED/submissions.json until the 5 slots of the UTC day are used.
+# With package names (folders of PIPELINE/3_DONG_GOI) it uploads exactly these.
 on:
   workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Package names with spaces between them, empty = next ready files'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -18,4 +24,5 @@ jobs:
       - run: pip install -q kaggle==2.2.6
       - env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}
-        run: python3 -u tools/upload_ready.py
+          PACKAGES: ${{ inputs.packages }}
+        run: python3 -u tools/upload_ready.py "$PACKAGES"

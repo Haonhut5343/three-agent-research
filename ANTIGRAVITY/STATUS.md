@@ -165,3 +165,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | start 30 Dec (x470-code:5005.2) | Tesla T4, 15360 MiB (A100 HTTP 503, L4 HTTP 503) | folds side by side: 1 | 23 rows/s (step 200 of 18720 loss 2.3214) | GPU 97%, 2591/15360 MiB | 94.29 CU left | 1.32 CU/hr
 - A-006 | checkpoint 14:00 UTC | state of x470-code-s5005-fold2 saved on Kaggle (part 1 done 208 rows/s, part 2 running) | Tesla T4, 99%, 5215/15360 MiB | 93.41 CU left
 - A-006 | hunt 15:39 UTC | A100 (--high-mem 3m timeout), L4 (3m timeout) -> T4 Standard (1.32 CU/hr) | 91.73 CU left
+
+- A-006 | night shift ack 17:07 UTC (31 Dec 00:07 ICT) | read ANTIGRAVITY/NIGHT.md, watching a006 (Tesla T4 Standard, x470-code:5005.2 running, 1.32 CU/hr) and HANDOVER/LIVE.md until ~07:30 ICT | 89.86 CU left

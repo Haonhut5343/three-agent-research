@@ -1,6 +1,6 @@
 # Gói nộp: csv + model + giả thuyết
 
-File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/mytivi268/s6e12-packages. Mỗi gói một thư mục, tên thư mục là cột "Gói". 41 gói chưa nộp đứng trước, cột đầu là thứ tự nút nộp bài sẽ lấy.
+File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/mytivi268/s6e12-packages. Mỗi gói một thư mục, tên thư mục là cột "Gói". 48 gói chưa nộp đứng trước, cột đầu là thứ tự nút nộp bài sẽ lấy.
 
 | Thứ tự nộp | Gói | Điểm OOF | Đã nộp | Model đã dùng |
 |---|---|---|---|---|
@@ -18,7 +18,12 @@ File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/m
 |  | [X-602-auc-all-t04-l001](X-602-auc-all-t04-l001.md) | 0.837902 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [P-513-u6](P-513-u6.md) | 0.8379 | **chưa** | 395 model: toàn bộ model tự train, X-72 và kho công khai |
 |  | [P-511-v4](P-511-v4.md) | 0.837887 | **chưa** | 394 model |
+|  | [X-606-bag-all-half-u6](X-606-bag-all-half-u6.md) | 0.837885 | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-606-bag-all-rows](X-606-bag-all-rows.md) | 0.837879 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-602-auc-all-t10-l001](X-602-auc-all-t10-l001.md) | 0.837875 | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-606-bag-own-members](X-606-bag-own-members.md) | 0.837719 | **chưa** | các model tự train như P-11 riêng |
+|  | [X-606-bag-own-half-p11](X-606-bag-own-half-p11.md) | 0.837719 | **chưa** | các model tự train như P-11 riêng |
+|  | [X-606-bag-own-rows](X-606-bag-own-rows.md) | 0.837717 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-602-auc-own-half-p11](X-602-auc-own-half-p11.md) | 0.837716 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-602-auc-own-t10-l0001](X-602-auc-own-t10-l0001.md) | 0.837715 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-602-auc-own-mean](X-602-auc-own-mean.md) | 0.837715 | **chưa** | các model tự train như P-11 riêng |
@@ -29,12 +34,14 @@ File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/m
 |  | [X-602-auc-own-t10-l001](X-602-auc-own-t10-l001.md) | 0.837687 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-290](X-290.md) | 0.837678 | **chưa** | X-63, X-64, X-71, X-72, X-270 |
 |  | [X-200](X-200.md) | 0.837617 | **chưa** | X-63, X-64, X-71 |
+|  | [X-366-s7007](X-366-s7007.md) | 0.835849 | **chưa** | GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model |
 |  | [X-550-own-b-2f](X-550-own-b-2f.md) |  | **chưa** | P-11 riêng, X-71, X-72, X-431 thứ tự 5005 |
 |  | [X-550-pub-a-2f](X-550-pub-a-2f.md) |  | **chưa** | P-513-u6 và X-431 thứ tự 5005 |
 |  | [X-550-pub-b-2f](X-550-pub-b-2f.md) |  | **chưa** | P-513-u6, X-71, X-72, X-431 thứ tự 5005 |
 |  | [X-550-pub-c-2f](X-550-pub-c-2f.md) |  | **chưa** | S-22 và X-431 thứ tự 5005 |
 |  | [S-08-P-05](S-08-P-05.md) | 0.837943 (OOF hơi ảo, có model công khai dính nhãn) | **chưa** | 27 model tự train và 419 model công khai (chưa lọc) |
 |  | [S-18-M1-P10own-GPT2](S-18-M1-P10own-GPT2.md) | 0.837939 (OOF chỉ tính trên 4 fold, không so được) | **chưa** | P-10 riêng và X-72 |
+|  | [X-606-bag-all-members](X-606-bag-all-members.md) | 0.837858 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-602-auc-all-t04-l0001](X-602-auc-all-t04-l0001.md) | 0.837848 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-604-residual-d2](X-604-residual-d2.md) | 0.837845 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-604-residual-linear](X-604-residual-linear.md) | 0.837842 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |

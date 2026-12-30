@@ -53,7 +53,18 @@
    "trang_thai": "cho"
   },
   "X-606": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [
+    "X-606-bag-own-members",
+    "X-606-bag-own-rows",
+    "X-606-bag-all-members",
+    "X-606-bag-all-rows",
+    "X-606-bag-all-half-u6",
+    "X-606-bag-own-half-p11"
+   ],
+   "diem": "tốt nhất 0.837719 (+0.000005 so với file gốc)",
+   "noi": "kernel mytivi268/x606-s6e12",
+   "luc": "30/12 17:35"
   },
   "X-605": {
    "trang_thai": "cho"
@@ -1126,6 +1137,125 @@
    "result": "x604_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-366-s7007": {
+   "gia_thuyet": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
+   "cach_lam": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
+   "model": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
+   "ma_nguon": "",
+   "oof_auc": 0.835849,
+   "so_sanh": "P-11 own at 0.1, folds 0 to 3: -0.000010 (X-548)",
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x366-s7007-s6e12",
+    "file": "x366_gpt2_short3_s7007_test.csv",
+    "sha256": "5c8ef54628c07e07f7dedcbc7f44ba99da7299400b6f30f6f333c3fa22fbe239"
+   },
+   "result": "x366_gpt2_short3_s7007_result.json",
+   "dong_goi": "30/12 17:35"
+  },
+  "X-606-bag-own-members": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: own models, every bag sees the four generative readers and a random half of the others.",
+   "model": "các model tự train như P-11 riêng",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837719,
+   "so_sanh": "+0.000005 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000007",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_own_members_test.csv",
+    "sha256": "430165a3b822567218390c60a6342fcce11f86a30d0a722228e56b8b2eaa6908"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35"
+  },
+  "X-606-bag-own-rows": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: own models, every bag sees a random half of the rows.",
+   "model": "các model tự train như P-11 riêng",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837717,
+   "so_sanh": "+0.000003 so với P-11 riêng, 4/5 fold tăng, cận dưới 95% -0.000003",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_own_rows_test.csv",
+    "sha256": "cd38066ecae5e06462c8ce32baa4c75be381628cc87fde185bd8dea4252d1e33"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35"
+  },
+  "X-606-bag-all-members": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: all members, every bag sees the strong readers and a random half of the others.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837858,
+   "so_sanh": "-0.000042 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000060",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_all_members_test.csv",
+    "sha256": "4d3ce2b05901ac75fd529b334ac49a32faa08ff8fe15c30b7fff012794ed180b"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-606-bag-all-rows": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: all members, every bag sees a random half of the rows.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837879,
+   "so_sanh": "-0.000020 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000034",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_all_rows_test.csv",
+    "sha256": "8672ab01a0d06583174ebf7f984c03bb7357996c7fd79c03a0e213397aafb666"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35"
+  },
+  "X-606-bag-all-half-u6": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: half bagged stack, half P-513-u6.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837885,
+   "so_sanh": "-0.000015 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000024",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_all_half_u6_test.csv",
+    "sha256": "8be0a8e2f14c6b8fef263a701b4ed964d4e6c25d34c700d5b5626793bf805fb2"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35"
+  },
+  "X-606-bag-own-half-p11": {
+   "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
+   "cach_lam": "Ridge logistic như P-513-u6 và P-11, lặp 24 túi. Bốn model sinh mạnh nhất luôn có mặt. Chấm ở fold không dùng để học. Cấu hình: half bagged stack, half P-11 own.",
+   "model": "các model tự train như P-11 riêng",
+   "ma_nguon": "EXEC/kernels/x606_meta.py",
+   "oof_auc": 0.837719,
+   "so_sanh": "+0.000005 so với P-11 riêng, 4/5 fold tăng, cận dưới 95% -0.000001",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x606-s6e12",
+    "file": "x606_bag_own_half_p11_test.csv",
+    "sha256": "237482b609a75fc8c9f247d64ff60a8db8842a82382baa1adbf5c2bfd0e93188"
+   },
+   "result": "x606_result.json",
+   "dong_goi": "30/12 17:35"
   }
  }
 }

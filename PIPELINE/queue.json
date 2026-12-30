@@ -414,6 +414,52 @@
    "buoc": "test"
   },
   {
+   "id": "X-461",
+   "ten": "GPT-2 trên TPU Kaggle: thứ tự 9009 (5 fold), 10010 (2 fold)",
+   "gia_thuyet": "Mỗi thứ tự cột GPT-2 sai một kiểu, trung bình lại thì đúng hơn. TPU miễn phí của Kaggle train được 8 fold cùng lúc.",
+   "cach_lam": "Công thức GPT-2 của X-431, bản JAX cho TPU, chấm bằng float32. Thêm một fold của thứ tự 1001 để kiểm tra với X-71.",
+   "ma_nguon": "EXEC/kernels/x431_tpu_9009f0_9009f1_9009f2_9009f3_9009f4_1001f0_10010f0_10010f1.py",
+   "noi_chay": "kaggle-cpu",
+   "job": {
+    "slug": "x461t-s6e12",
+    "code": "EXEC/kernels/x431_tpu_9009f0_9009f1_9009f2_9009f3_9009f4_1001f0_10010f0_10010f1.py",
+    "gpu": false,
+    "tpu": true,
+    "kernel_sources": [],
+    "dataset_sources": []
+   },
+   "gio": "tối đa 9",
+   "ky_vong": "khoảng +0.00002 cho blend riêng mỗi thứ tự",
+   "file_ra": "dự đoán của từng fold, X-612 ghép lại"
+  },
+  {
+   "id": "X-612",
+   "ten": "Đo và ghép GPT-2 train trên TPU",
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong.",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "noi_chay": "kaggle-cpu",
+   "sau": [
+    "X-461"
+   ],
+   "job": {
+    "slug": "x612-s6e12",
+    "code": "EXEC/kernels/x612_harvest.py",
+    "gpu": false,
+    "kernel_sources": [
+     "mytivi268/x504-s6e12",
+     "mytivi268/p11-s6e12",
+     "mytivi268/x461t-s6e12"
+    ],
+    "dataset_sources": []
+   },
+   "gio": "0.1",
+   "ky_vong": "chỉ để đo",
+   "file_ra": "x611_*_test.csv",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "buoc": "test"
+  },
+  {
    "id": "X-470-s5005-f2",
    "ten": "GPT-2, thứ tự cột 5005, fold 2, kèm thử fine-tuning",
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Thêm một câu hỏi: học thêm 1 vòng trực tiếp trên nhãn (fine-tuning phân biệt) có làm GPT-2 tốt hơn không? Ở transformer nhỏ (X-31) bước này từng cho +0.000887.",

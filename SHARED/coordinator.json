@@ -1,6 +1,6 @@
 {
-  "lane": "A",
-  "since": "2026-12-28T01:40+07:00",
-  "who": "the main Claude chat",
-  "note": "Only this lane uploads to Kaggle and edits SHARED/*.json. Takeover: HANDOVER/RESCUE.md"
+  "lane": "G",
+  "since": "2026-12-30T19:15Z",
+  "who": "Antigravity",
+  "note": "Takeover per ANTIGRAVITY/NIGHT.md after HANDOVER/LIVE.md stayed at 00:56 ICT (>60 min in two looks 15 min apart: 01:59 ICT and 02:15 ICT). Will set back to A if Claude writes again."
 }

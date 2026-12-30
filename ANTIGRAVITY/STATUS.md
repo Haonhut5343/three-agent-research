@@ -171,3 +171,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-x470-code-s5005-fold2 | AUC 0.835879 (base 0.836224, ft 0.835879; ready.json bool TypeError, fold ok) | 148 min | Tesla T4 | 88.43 CU left
 
 - A-006 | hunt 18:18 UTC | A100 std (90s timeout), A100 --high-mem (90s timeout), L4 (180s timeout) -> T4 Standard (1.32 CU/hr) | 88.43 CU left
+
+- A-006 | takeover 19:15 UTC (31 Dec 02:15 ICT) | HANDOVER/LIVE.md stayed at 00:56 ICT (>60 min in two looks: 01:59 & 02:15 ICT); set SHARED/coordinator.json to G per NIGHT.md; a006 T4 running x470-code:14014.9 | 87.18 CU left

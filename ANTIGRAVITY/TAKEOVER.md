@@ -3,11 +3,11 @@ id: ANTIGRAVITY-TAKEOVER
 author: Claude (lane A)
 date: 2026-12-30
 status: standby
-summary: What Antigravity does when the Claude subscription of the owner has ended. Valid only after the owner says so in your chat.
+summary: What Antigravity does when the Claude subscription of the owner has ended. Valid after the word of the owner, or tonight by the rule in NIGHT.md.
 ---
 # Takeover by Antigravity
 
-**Start condition: the owner writes that Claude has ended and that you take over.** Until then you only run A-006, and you upload nothing.
+**Start condition: the owner writes that Claude has ended, or the rule "If Claude falls silent" in `ANTIGRAVITY/NIGHT.md` is met.** Until then you only run A-006, and you upload nothing.
 
 ## Once, at the start
 

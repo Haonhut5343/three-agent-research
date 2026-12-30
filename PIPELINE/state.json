@@ -51,6 +51,44 @@
   },
   "X-445": {
    "trang_thai": "cho"
+  },
+  "X-606": {
+   "trang_thai": "dang_train"
+  },
+  "X-605": {
+   "trang_thai": "cho"
+  },
+  "X-602": {
+   "trang_thai": "da_train",
+   "goi": [
+    "X-602-auc-own-t10-l001",
+    "X-602-auc-own-t10-l0001",
+    "X-602-auc-own-t04-l001",
+    "X-602-auc-own-t04-l0001",
+    "X-602-auc-own-mean",
+    "X-602-auc-all-t10-l001",
+    "X-602-auc-all-t10-l0001",
+    "X-602-auc-all-t04-l001",
+    "X-602-auc-all-t04-l0001",
+    "X-602-auc-all-mean",
+    "X-602-auc-all-half-u6",
+    "X-602-auc-own-half-p11"
+   ],
+   "diem": "tốt nhất 0.837914 (+0.000015 so với file gốc)",
+   "noi": "kernel mytivi268/x602-s6e12",
+   "luc": "30/12 16:54"
+  },
+  "X-604": {
+   "trang_thai": "da_train",
+   "goi": [
+    "X-604-residual-d2",
+    "X-604-residual-d4",
+    "X-604-residual-linear",
+    "X-604-residual-mean"
+   ],
+   "diem": "tốt nhất 0.837845 (-0.000054 so với file gốc)",
+   "noi": "kernel mytivi268/x604-s6e12",
+   "luc": "30/12 16:54"
   }
  },
  "goi": {
@@ -801,6 +839,283 @@
    },
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-602-auc-own-t10-l001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837716.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837687,
+   "so_sanh": "-0.000028 so với P-11 riêng, 0/5 fold tăng, cận dưới 95% -0.000045",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_t1.0_l0.01_test.csv",
+    "sha256": "785d116ba566ee637fd95a97452a0503ec8efdbaf1b78628c669e8a5d0a47cb5"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-own-t10-l0001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837716.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837715,
+   "so_sanh": "+0.000001 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000008",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_t1.0_l0.001_test.csv",
+    "sha256": "a226a6436166afa13f2e8adfe82d1dba15f506a8c9f8faadc1663567914506d5"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-own-t04-l001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837716.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837704,
+   "so_sanh": "-0.000011 so với P-11 riêng, 1/5 fold tăng, cận dưới 95% -0.000028",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_t0.4_l0.01_test.csv",
+    "sha256": "01ff9ab6ca4ca0d6b091bee290aff9ef6d331c4b4ac5821334bd1f873a4969d0"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-own-t04-l0001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837716.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837709,
+   "so_sanh": "-0.000006 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000020",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_t0.4_l0.001_test.csv",
+    "sha256": "3bb06e5d83702c5274c93bd0f0aa066576d4a3abb7789c5c94c21e4e74feec0b"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-own-mean": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: mean of the four settings.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837715,
+   "so_sanh": "+0.000000 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000008",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_mean_test.csv",
+    "sha256": "4daf3eb954f9d76b87c1b5d0b8c16ceca329a9850b35cd7fc85e5b41fab1e6b8"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-all-t10-l001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837884.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837875,
+   "so_sanh": "-0.000025 so với P-513-u6, 1/5 fold tăng, cận dưới 95% -0.000040",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_t1.0_l0.01_test.csv",
+    "sha256": "7174be939cf935e0fd1ff3da417cb83c63fa2538cd74cca3985ff4fb0b82b0a6"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-all-t10-l0001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837884.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837903,
+   "so_sanh": "+0.000004 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000022",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_t1.0_l0.001_test.csv",
+    "sha256": "245a7625a96d1ffce9497605effa761085b3e47ecccd2dedd180d61a8cc8b61e"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-all-t04-l001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837884.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837902,
+   "so_sanh": "+0.000002 so với P-513-u6, 3/5 fold tăng, cận dưới 95% -0.000027",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_t0.4_l0.01_test.csv",
+    "sha256": "c9e3c13f6dc7c3fd2d8f08668e82a2735ddbba40003fd88b6ecaa6ed3db41fd5"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-all-t04-l0001": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837884.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837848,
+   "so_sanh": "-0.000051 so với P-513-u6, 1/5 fold tăng, cận dưới 95% -0.000096",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_t0.4_l0.001_test.csv",
+    "sha256": "2cfd66ce8903854f0bcfed9d4d6668f1e293cbbec9d9ed39a175bd375614255b"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-602-auc-all-mean": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: mean of the four settings.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837909,
+   "so_sanh": "+0.000009 so với P-513-u6, 3/5 fold tăng, cận dưới 95% -0.000015",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_mean_test.csv",
+    "sha256": "789dfa8a63ce2f12ec86a2241a4055abc395d6ac361a5550baec87b96bfb8775"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-all-half-u6": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837914,
+   "so_sanh": "+0.000015 so với P-513-u6, 4/5 fold tăng, cận dưới 95% +0.000003",
+   "tot": true,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_all_half_u6_test.csv",
+    "sha256": "37f0f4b192a79e7c1eb430537c04c7add549dee971ff6b6df98854bd37670c0a"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-602-auc-own-half-p11": {
+   "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
+   "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x602_meta.py",
+   "oof_auc": 0.837716,
+   "so_sanh": "+0.000001 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000003",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x602-s6e12",
+    "file": "x602_auc_own_half_p11_test.csv",
+    "sha256": "ceac025dd099cafb06d93aed959de7c1616d5d999335fd8b9b70f1dff99379fa"
+   },
+   "result": "x602_result.json",
+   "dong_goi": "30/12 16:54"
+  },
+  "X-604-residual-d2": {
+   "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
+   "cach_lam": "LightGBM rất nông, bắt đầu từ điểm P-513-u6, đặc trưng là cột gốc và các model chính. Cấu hình: rounds [152, 154, 185, 185, 111].",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x604_meta.py",
+   "oof_auc": 0.837845,
+   "so_sanh": "-0.000054 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000068",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x604-s6e12",
+    "file": "x604_residual_d2_test.csv",
+    "sha256": "58fba6ef7506246e541aebf43ccc323f1d9ed1e46386396b70420ecff5f1c5c3"
+   },
+   "result": "x604_result.json",
+   "dong_goi": "30/12 16:54",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-604-residual-d4": {
+   "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
+   "cach_lam": "LightGBM rất nông, bắt đầu từ điểm P-513-u6, đặc trưng là cột gốc và các model chính. Cấu hình: rounds [133, 198, 226, 202, 129].",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x604_meta.py",
+   "oof_auc": 0.837821,
+   "so_sanh": "-0.000079 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000094",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x604-s6e12",
+    "file": "x604_residual_d4_test.csv",
+    "sha256": "db2227e969cf8c21f572f695907c4445835535d0bcbbc50af61c42d222f8a95b"
+   },
+   "result": "x604_result.json",
+   "dong_goi": "30/12 16:54",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-604-residual-linear": {
+   "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
+   "cach_lam": "LightGBM rất nông, bắt đầu từ điểm P-513-u6, đặc trưng là cột gốc và các model chính. Cấu hình: rounds [97, 132, 184, 140, 107].",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x604_meta.py",
+   "oof_auc": 0.837842,
+   "so_sanh": "-0.000057 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000071",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x604-s6e12",
+    "file": "x604_residual_linear_test.csv",
+    "sha256": "fd28511bae9e3a02d1e545d550fa753f6a6d247ca9c59cc3db89197939e467e0"
+   },
+   "result": "x604_result.json",
+   "dong_goi": "30/12 16:54",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-604-residual-mean": {
+   "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
+   "cach_lam": "LightGBM rất nông, bắt đầu từ điểm P-513-u6, đặc trưng là cột gốc và các model chính. Cấu hình: mean of the three.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x604_meta.py",
+   "oof_auc": 0.837838,
+   "so_sanh": "-0.000062 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000075",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x604-s6e12",
+    "file": "x604_residual_mean_test.csv",
+    "sha256": "63788cb3a6197fc9124100bb9be914393668a6d1df1b8ac903ffbfe97e84b895"
+   },
+   "result": "x604_result.json",
+   "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp"
   }
  }

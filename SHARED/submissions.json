@@ -408,6 +408,16 @@
       "answer": "Own models only, 0.00002 under S-19."
     },
     {
+      "id": "S-39",
+      "status": "READY",
+      "kernel": "x602-s6e12",
+      "file": "x602_auc_all_half_u6_test.csv",
+      "sha256": "37f0f4b192a79e7c1eb430537c04c7add549dee971ff6b6df98854bd37670c0a",
+      "message": "package X-602-auc-all-half-u6",
+      "not_before_utc": "2026-12-30T00:00:00Z",
+      "note": "added by PIPELINE/pipeline.py"
+    },
+    {
       "id": "S-29",
       "status": "READY",
       "kernel": "x530-s6e12",

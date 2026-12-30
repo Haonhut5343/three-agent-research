@@ -5,6 +5,8 @@ Trên cùng là model xong từ dây chuyền mới, dưới là các model trư
 | Model | Nội dung | Điểm OOF / kết quả | Xong lúc |
 |---|---|---|---|
 | [X-603](X-603.md) | Stack có cổng theo nhóm nhân viên | tốt nhất 0.837839 (-0.000061 so với file gốc) | 30/12 16:49 |
+| [X-602](X-602.md) | Stack tối ưu thẳng AUC | tốt nhất 0.837914 (+0.000015 so với file gốc) | 30/12 16:54 |
+| [X-604](X-604.md) | Cây sửa phần dư của stack | tốt nhất 0.837845 (-0.000054 so với file gốc) | 30/12 16:54 |
 | [X-431-s5005](X-431-s5005.md) | GPT-2 small, thứ tự cột 5005, fold 0 và 1 | fold 0 0.836918, fold 1 0.837219 | |
 | [X-366](X-366.md) | GPT-2 đọc câu ngắn (46 token), thứ tự 7007, 4 fold | fold 0 0.835962 | |
 | [X-270](X-270.md) | Logit cộng tính Bayes và các cặp cột tìm được | OOF 0.836818 | |

@@ -1,0 +1,19 @@
+# X-604-residual-linear
+
+**Giả thuyết:** Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.
+
+**Cách làm:** LightGBM rất nông, bắt đầu từ điểm P-513-u6, đặc trưng là cột gốc và các model chính. Cấu hình: rounds [97, 132, 184, 140, 107].
+
+**Model đã dùng:** kho model tự train và công khai như P-513-u6
+
+| | |
+|---|---|
+| Điểm OOF | 0.837842 |
+| So với file gốc | -0.000057 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000071 |
+| Lưu ý | kém file gốc, không nên nộp |
+| Đã nộp chưa | chưa nộp |
+| File gốc trên Kaggle | kernel mytivi268/x604-s6e12, file x604_residual_linear_test.csv |
+| sha256 | fd28511bae9e3a02d1e545d550fa753f6a6d247ca9c59cc3db89197939e467e0 |
+| Mã nguồn | EXEC/kernels/x604_meta.py |
+
+Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

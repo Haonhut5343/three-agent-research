@@ -138,10 +138,24 @@
    "trang_thai": "dang_train"
   },
   "X-610-f3": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [],
+   "diem": "fold đơn, AUC [0.836918]",
+   "noi": "kernel mytivi268/x610f3-s6e12",
+   "luc": "31/12 00:57"
   },
   "X-610-f4": {
+   "trang_thai": "da_train",
+   "goi": [],
+   "diem": "fold đơn, AUC [0.835538]",
+   "noi": "kernel mytivi268/x610f4-s6e12",
+   "luc": "31/12 00:57"
+  },
+  "X-461": {
    "trang_thai": "dang_train"
+  },
+  "X-612": {
+   "trang_thai": "cho"
   }
  },
  "goi": {

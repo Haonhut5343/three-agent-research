@@ -11,4 +11,4 @@
 - Số giờ: 1 đến 2
 - Kỳ vọng: nhỏ, khoảng 0 đến +0.00002
 - File ra: x601_*_test.csv
-- Trạng thái: chờ
+- Trạng thái: đang train

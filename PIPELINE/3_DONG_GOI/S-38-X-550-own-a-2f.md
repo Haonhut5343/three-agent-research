@@ -12,7 +12,7 @@
 | So với file gốc | không đo |
 | Đã nộp chưa | S-38, public 0.83894 |
 | File gốc trên Kaggle | kernel mytivi268/x550-s6e12, file p550_own_a_2f_test.csv |
-| sha256 |  |
+| sha256 | 70d482b5cbb5a366af65565447c8d9aa5f40834fe35627d03125da47f7d6a649 |
 | Mã nguồn | EXEC/kernels/x550_part_order.py |
 
 Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

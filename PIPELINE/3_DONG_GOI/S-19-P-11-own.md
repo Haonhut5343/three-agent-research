@@ -12,7 +12,7 @@
 | So với file gốc | không đo |
 | Đã nộp chưa | S-19, public 0.83896 |
 | File gốc trên Kaggle | kernel mytivi268/p11-s6e12, file p11_own_0.0001_test.csv |
-| sha256 |  |
+| sha256 | 96da159d2a8d0fe84c1bc4cab1fa4b72af9dd95133a129f0b8af572d29c48945 |
 | Mã nguồn | EXEC/kernels/p11.py |
 
 Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

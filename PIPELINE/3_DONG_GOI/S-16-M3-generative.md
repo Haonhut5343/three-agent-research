@@ -12,7 +12,7 @@
 | So với file gốc | không đo |
 | Đã nộp chưa | S-16, public 0.83891 |
 | File gốc trên Kaggle | kernel mytivi268/mix27-s6e12, file m3_generative_test.csv |
-| sha256 |  |
+| sha256 | 0d3bb065caec3eaace9fd61f497f92f553b761a1f501cf4171fcaac2148d9b46 |
 | Mã nguồn | EXEC/fixed_mix.py |
 
 Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

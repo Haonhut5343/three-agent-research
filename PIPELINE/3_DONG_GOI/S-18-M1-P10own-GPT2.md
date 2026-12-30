@@ -13,7 +13,7 @@
 | Lưu ý | OOF chỉ tính trên 4 fold, không so được |
 | Đã nộp chưa | chưa nộp |
 | File gốc trên Kaggle | kernel mytivi268/mix27-s6e12, file m1_own08_gpt02_test.csv |
-| sha256 |  |
+| sha256 | 577fdb98b5bc029137d290ccc7db4642c4a43955e36ac9dae66089747307ded9 |
 | Mã nguồn | EXEC/fixed_mix.py |
 
 Trong gói: `submission.csv` (nộp thẳng được), `model.py` (mã đã tạo ra file), `MO_TA.md`, và `result.json` nếu có (trọng số, điểm từng fold).

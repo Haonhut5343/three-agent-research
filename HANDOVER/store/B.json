@@ -8,7 +8,8 @@
   "result": "x200_result.json",
   "oof_auc": 0.837617,
   "gain": "+0.000013 on P-10 own at weight 0.3, 5 of 5 folds up, lower95 +0.000001",
-  "note": "Three generative readers only, no trees, no public files. +0.000025 on the fixed mix of the same readers (0.837591). Correlation with P-10 own 0.99955, so nearly the same file. Best of 5 fitted variants, that choice saw the OOF"
+  "note": "Three generative readers only, no trees, no public files. +0.000025 on the fixed mix of the same readers (0.837591). Correlation with P-10 own 0.99955, so nearly the same file. Best of 5 fitted variants, that choice saw the OOF",
+  "uploaded_to_competition": "no"
  },
  {
   "id": "X-290",
@@ -19,6 +20,7 @@
   "result": "x290_result.json",
   "oof_auc": 0.837678,
   "gain": "+0.000006 on P-11 own at weight 0.2, 5 of 5 folds up, lower95 0.000000",
-  "note": "Only five models, no fitted weights, no trees, no public files. +0.000023 on P-10 own (lower95 -0.000018), -0.000037 against P-11 own (0.837715). Correlation with P-11 own 0.99965"
+  "note": "Only five models, no fitted weights, no trees, no public files. +0.000023 on P-10 own (lower95 -0.000018), -0.000037 against P-11 own (0.837715). Correlation with P-11 own 0.99965",
+  "uploaded_to_competition": "no"
  }
 ]

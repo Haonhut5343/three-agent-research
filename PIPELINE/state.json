@@ -844,7 +844,7 @@
   "X-602-auc-own-t10-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837716.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837687,
    "so_sanh": "-0.000028 so với P-11 riêng, 0/5 fold tăng, cận dưới 95% -0.000045",
@@ -861,7 +861,7 @@
   "X-602-auc-own-t10-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 1.0, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837716.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837715,
    "so_sanh": "+0.000001 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000008",
@@ -878,7 +878,7 @@
   "X-602-auc-own-t04-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.01 towards the ridge weights. Log loss stack on the same columns 0.837716.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837704,
    "so_sanh": "-0.000011 so với P-11 riêng, 1/5 fold tăng, cận dưới 95% -0.000028",
@@ -895,7 +895,7 @@
   "X-602-auc-own-t04-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: smooth AUC stack, temperature 0.4, pull 0.001 towards the ridge weights. Log loss stack on the same columns 0.837716.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837709,
    "so_sanh": "-0.000006 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000020",
@@ -912,7 +912,7 @@
   "X-602-auc-own-mean": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: mean of the four settings.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837715,
    "so_sanh": "+0.000000 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000008",
@@ -1032,7 +1032,7 @@
   "X-602-auc-own-half-p11": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
    "cach_lam": "Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình.",
-   "model": "kho model tự train và công khai như P-513-u6",
+   "model": "các model tự train như P-11 riêng",
    "ma_nguon": "EXEC/kernels/x602_meta.py",
    "oof_auc": 0.837716,
    "so_sanh": "+0.000001 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000003",

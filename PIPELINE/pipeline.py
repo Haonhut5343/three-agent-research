@@ -113,7 +113,7 @@ def finish_kernel(q, tmp):
     r = r[0]; j = read(r); out = []
     for f in j["files"]:
         c = f["comparison"]; n = f"{q['id']}-{f['tag'].replace('_', '-').replace('.', '')}"; p = next(d.rglob(f["test"])); base = dict(u6="P-513-u6", own="P-11 riêng").get(f["base"], f["base"])
-        ST["goi"][n] = dict(gia_thuyet=q["gia_thuyet"], cach_lam=q["cach_lam"] + (f" Cấu hình: {f['note']}." if f.get("note") else ""), model=q.get("model") or "kho model tự train và công khai như P-513-u6", ma_nguon=q["ma_nguon"], oof_auc=f["oof_auc"],
+        ST["goi"][n] = dict(gia_thuyet=q["gia_thuyet"], cach_lam=q["cach_lam"] + (f" Cấu hình: {f['note']}." if f.get("note") else ""), model=q.get("model") or ("các model tự train như P-11 riêng" if f["base"] == "own" else "kho model tự train và công khai như P-513-u6"), ma_nguon=q["ma_nguon"], oof_auc=f["oof_auc"],
                             so_sanh=f"{c['delta']:+.6f} so với {base}, {c['folds_up']}/5 fold tăng, cận dưới 95% {c['lower95']:+.6f}", tot=bool(c["delta"] > 0 and c["lower95"] > 0 and c["folds_up"] >= 4), da_nop="no",
                             nguon=dict(slug=q["job"]["slug"], file=f["test"], sha256=sha(p)), result=r.name, dong_goi="")
         if c["delta"] < -0.00003:

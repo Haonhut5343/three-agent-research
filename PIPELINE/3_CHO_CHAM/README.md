@@ -1,23 +1,20 @@
-# 3. Chờ chấm (62)
+# 3. Chờ chấm (64)
 
 Đã có csv, chưa nộp hoặc chưa có điểm. Mỗi gói có `submission.csv`, `MO_TA.md` và `model.py`. Nộp xong và có điểm, gói tự chuyển sang thư mục 4. Số `OOF-...` trong tên thư mục là điểm OOF.
 
-## Nên nộp, theo thứ tự nút nộp bài sẽ lấy (10)
+## Nên nộp, theo thứ tự nút nộp bài sẽ lấy (7)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
-| [X-612-x431s9009-own-w10](1_NEN_NOP/01_OOF-chua-do_X-612-x431s9009-own-w10/MO_TA.md) |  | +0.000022 so với P-11 riêng, 5/5 fold tăng, cận dưới 95% +0.000009 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
-| [P-530-o-core](1_NEN_NOP/02_OOF-0.837707_P-530-o-core/MO_TA.md) | 0.837707 | -0.000007 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270, X-23, X-26, X-28 |
-| [P-531-o-to-order1](1_NEN_NOP/03_OOF-0.83769_P-531-o-to-order1/MO_TA.md) | 0.83769 | -0.000025 so với file gốc, cố ý lệch | P-11 riêng và X-71 (GPT-2 thứ tự 1) |
-| [P-531-o-to-nets](1_NEN_NOP/04_OOF-0.83769_P-531-o-to-nets/MO_TA.md) | 0.83769 | -0.000025 so với file gốc, cố ý lệch | P-11 riêng và ba mạng nhỏ |
-| [P-531-o-to-gpt2](1_NEN_NOP/05_OOF-0.837688_P-531-o-to-gpt2/MO_TA.md) | 0.837688 | -0.000027 so với file gốc, cố ý lệch | P-11 riêng và hai GPT-2 |
-| [P-531-o-to-split](1_NEN_NOP/06_OOF-0.837687_P-531-o-to-split/MO_TA.md) | 0.837687 | -0.000028 so với file gốc, cố ý lệch | P-11 riêng và hai transformer sinh |
-| [P-531-o-to-early](1_NEN_NOP/07_OOF-0.837686_P-531-o-to-early/MO_TA.md) | 0.837686 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và 8 transformer nhỏ |
-| [P-531-o-to-order2](1_NEN_NOP/08_OOF-0.837685_P-531-o-to-order2/MO_TA.md) | 0.837685 | -0.000030 so với file gốc, cố ý lệch | P-11 riêng và X-72 (GPT-2 thứ tự 2) |
-| [P-531-o-to-x270](1_NEN_NOP/09_OOF-0.837685_P-531-o-to-x270/MO_TA.md) | 0.837685 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và X-270 (logit cộng tính Bayes) |
-| [P-530-X-290](1_NEN_NOP/10_OOF-0.837679_P-530-X-290/MO_TA.md) | 0.837679 | -0.000035 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270 |
+| [X-470-2orders-own](1_NEN_NOP/01_OOF-chua-do_X-470-2orders-own/MO_TA.md) |  | +0.000024 trên các fold đã xong {'5005.1': 9e-06, '5005.0': 2.1e-05, '5005.2': 4.1e-05} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
+| [P-531-o-to-gpt2](1_NEN_NOP/02_OOF-0.837688_P-531-o-to-gpt2/MO_TA.md) | 0.837688 | -0.000027 so với file gốc, cố ý lệch | P-11 riêng và hai GPT-2 |
+| [P-531-o-to-split](1_NEN_NOP/03_OOF-0.837687_P-531-o-to-split/MO_TA.md) | 0.837687 | -0.000028 so với file gốc, cố ý lệch | P-11 riêng và hai transformer sinh |
+| [P-531-o-to-early](1_NEN_NOP/04_OOF-0.837686_P-531-o-to-early/MO_TA.md) | 0.837686 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và 8 transformer nhỏ |
+| [P-531-o-to-order2](1_NEN_NOP/05_OOF-0.837685_P-531-o-to-order2/MO_TA.md) | 0.837685 | -0.000030 so với file gốc, cố ý lệch | P-11 riêng và X-72 (GPT-2 thứ tự 2) |
+| [P-531-o-to-x270](1_NEN_NOP/06_OOF-0.837685_P-531-o-to-x270/MO_TA.md) | 0.837685 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và X-270 (logit cộng tính Bayes) |
+| [P-530-X-290](1_NEN_NOP/07_OOF-0.837679_P-530-X-290/MO_TA.md) | 0.837679 | -0.000035 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270 |
 
-## Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (36)
+## Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (39)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -57,8 +54,11 @@
 | [X-612-x431s10010-u6-w10](2_NOP_DUOC/34_OOF-chua-do_X-612-x431s10010-u6-w10/MO_TA.md) |  | -0.000010 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000030 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
 | [X-612-x431s9009-u6-w10](2_NOP_DUOC/35_OOF-chua-do_X-612-x431s9009-u6-w10/MO_TA.md) |  | +0.000001 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000011 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
 | [X-612-x431s9009-u6-w20](2_NOP_DUOC/36_OOF-chua-do_X-612-x431s9009-u6-w20/MO_TA.md) |  | -0.000018 so với P-513-u6, 1/5 fold tăng, cận dưới 95% -0.000042 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-611-x610-own-w10](2_NOP_DUOC/37_OOF-chua-do_X-611-x610-own-w10/MO_TA.md) |  | -0.000002 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000018 | P-11 riêng hoặc P-513-u6 cùng X-610 |
+| [X-611-x610-u6-w10](2_NOP_DUOC/38_OOF-chua-do_X-611-x610-u6-w10/MO_TA.md) |  | -0.000013 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000029 | P-11 riêng hoặc P-513-u6 cùng X-610 |
+| [X-470-2orders-public](2_NOP_DUOC/39_OOF-chua-do_X-470-2orders-public/MO_TA.md) |  | +0.000012 trên các fold đã xong {'5005.1': -3e-06, '5005.0': 6e-06, '5005.2': 3.4e-05} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
 
-## Không nên nộp (16)
+## Không nên nộp (18)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -78,3 +78,5 @@
 | [X-603-gated-l0003](3_KHONG_NEN_NOP/14_OOF-0.837502_X-603-gated-l0003/MO_TA.md) | 0.837502 | kém file gốc, không nên nộp | kho model tự train và công khai như P-513-u6 |
 | [X-603-gated-l0001](3_KHONG_NEN_NOP/15_OOF-0.837278_X-603-gated-l0001/MO_TA.md) | 0.837278 | kém file gốc, không nên nộp | kho model tự train và công khai như P-513-u6 |
 | [X-612-x431s10010-u6-w20](3_KHONG_NEN_NOP/16_OOF-chua-do_X-612-x431s10010-u6-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-611-x610-own-w20](3_KHONG_NEN_NOP/17_OOF-chua-do_X-611-x610-own-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng X-610 |
+| [X-611-x610-u6-w20](3_KHONG_NEN_NOP/18_OOF-chua-do_X-611-x610-u6-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng X-610 |

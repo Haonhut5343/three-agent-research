@@ -1,6 +1,6 @@
 # X-612-x431s9009-own-w10
 
-**Trạng thái:** chờ chấm (chưa nộp)
+**Trạng thái:** đã chấm, public **0.83898** (lượt S-40, 31/12 05:46)
 
 **Giả thuyết:** Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.
 
@@ -16,4 +16,4 @@
 | sha256 | 757a0db9a9baa346b36936a97aa31c97cff1b5a60a98ff5c5f5056cb35f01105 |
 | Mã nguồn | EXEC/kernels/x612_harvest.py |
 
-Trong thư mục này: `submission.csv` (nộp thẳng được) và `model.py` (mã đã tạo ra file). Bản sao trên Kaggle, có thêm `result.json`: https://www.kaggle.com/datasets/mytivi268/s6e12-packages, thư mục `3_CHO_CHAM/X-612-x431s9009-own-w10`.
+Trong thư mục này: `submission.csv` (nộp thẳng được) và `model.py` (mã đã tạo ra file). Bản sao trên Kaggle, có thêm `result.json`: https://www.kaggle.com/datasets/mytivi268/s6e12-packages, thư mục `4_DA_CHAM/X-612-x431s9009-own-w10`.

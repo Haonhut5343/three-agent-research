@@ -1,6 +1,6 @@
 # P-531-o-to-order1
 
-**Trạng thái:** chờ chấm (chưa nộp)
+**Trạng thái:** đã chấm, public **0.83894** (lượt S-30, 31/12 05:48)
 
 **Giả thuyết:** File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.
 
@@ -16,4 +16,4 @@
 | sha256 | c15ac47ed8d558e337e053e5c7bb5d0b30ffbc5a72af18569a830f3acb210b30 |
 | Mã nguồn | EXEC/kernels/x531_directions.py |
 
-Trong thư mục này: `submission.csv` (nộp thẳng được) và `model.py` (mã đã tạo ra file). Bản sao trên Kaggle, có thêm `result.json`: https://www.kaggle.com/datasets/mytivi268/s6e12-packages, thư mục `3_CHO_CHAM/P-531-o-to-order1`.
+Trong thư mục này: `submission.csv` (nộp thẳng được) và `model.py` (mã đã tạo ra file). Bản sao trên Kaggle, có thêm `result.json`: https://www.kaggle.com/datasets/mytivi268/s6e12-packages, thư mục `4_DA_CHAM/P-531-o-to-order1`.

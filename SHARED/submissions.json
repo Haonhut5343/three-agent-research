@@ -421,46 +421,64 @@
     },
     {
       "id": "S-40",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x612-s6e12",
       "file": "x612_x431s9009_own_w10_test.csv",
       "sha256": "757a0db9a9baa346b36936a97aa31c97cff1b5a60a98ff5c5f5056cb35f01105",
       "message": "package X-612-x431s9009-own-w10",
       "not_before_utc": "2026-12-30T00:00:00Z",
-      "note": "added by PIPELINE/pipeline.py"
+      "note": "added by PIPELINE/pipeline.py",
+      "uploaded_utc": "2026-12-30 22:46:49.707000",
+      "public_score": 0.83898
     },
     {
       "id": "S-29",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x530-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p530_o_core_test.csv",
       "sha256": "a7b3e5e2ccf43f742bcf262f0a1634334c9b0e6a51c0e43a29264af2c8eec69e",
       "message": "P-530-o-core: Own stack of only eight models: X-63, X-64, X-71, X-72, X-270, X-23, X-26, X-28",
       "oof_auc": 0.837707,
-      "question": "Rank 9 of lane E (own models). -0.000007 on the P-11 own (S-19)"
+      "question": "Rank 9 of lane E (own models). -0.000007 on the P-11 own (S-19)",
+      "uploaded_utc": "2026-12-30 22:47:34.910000",
+      "public_score": 0.83897
     },
     {
       "id": "S-30",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x531-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p531_o_to_order1_test.csv",
       "sha256": "c15ac47ed8d558e337e053e5c7bb5d0b30ffbc5a72af18569a830f3acb210b30",
       "message": "P-531-o-to-order1: 0.8 P-11 own (S-19) + 0.2 X-71 (first GPT-2 order), normal scores",
       "oof_auc": 0.83769,
-      "question": "Rank 10 of lane E (own models). -0.000025 on its base, on purpose (limit 0.00003)"
+      "question": "Rank 10 of lane E (own models). -0.000025 on its base, on purpose (limit 0.00003)",
+      "uploaded_utc": "2026-12-30 22:48:23.887000",
+      "public_score": 0.83894
     },
     {
       "id": "S-31",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x531-s6e12",
       "not_before_utc": "2026-12-28T00:00Z",
       "file": "p531_o_to_nets_test.csv",
       "sha256": "c998eac399cafd416c6c85ad55b88bef44f183bcbe9d88ed2f6c13218b0c16b6",
       "message": "P-531-o-to-nets: 0.86 P-11 own (S-19) + 0.14 three small networks, normal scores",
       "oof_auc": 0.83769,
-      "question": "Rank 11 of lane E (own models). -0.000025 on its base, on purpose (limit 0.00003)"
+      "question": "Rank 11 of lane E (own models). -0.000025 on its base, on purpose (limit 0.00003)",
+      "uploaded_utc": "2026-12-30 22:49:16.937000",
+      "public_score": 0.83894
+    },
+    {
+      "id": "S-41",
+      "status": "READY",
+      "dataset": "mytivi268/s6e12-x470-code-s14014-fold9",
+      "file": "x470_2orders_own_submission.csv",
+      "sha256": "8372a290004764b06d643bb292158a58c74826514fcb7402ef507d5c378fc3bd",
+      "message": "package X-470-2orders-own",
+      "not_before_utc": "2026-12-30T00:00:00Z",
+      "note": "added by PIPELINE/pipeline.py"
     },
     {
       "id": "S-32",

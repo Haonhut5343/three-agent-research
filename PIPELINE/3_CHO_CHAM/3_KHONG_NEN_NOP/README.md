@@ -1,4 +1,4 @@
-# Không nên nộp (16)
+# Không nên nộp (18)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -18,3 +18,5 @@
 | [X-603-gated-l0003](14_OOF-0.837502_X-603-gated-l0003/MO_TA.md) | 0.837502 | kém file gốc, không nên nộp | kho model tự train và công khai như P-513-u6 |
 | [X-603-gated-l0001](15_OOF-0.837278_X-603-gated-l0001/MO_TA.md) | 0.837278 | kém file gốc, không nên nộp | kho model tự train và công khai như P-513-u6 |
 | [X-612-x431s10010-u6-w20](16_OOF-chua-do_X-612-x431s10010-u6-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-611-x610-own-w20](17_OOF-chua-do_X-611-x610-own-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng X-610 |
+| [X-611-x610-u6-w20](18_OOF-chua-do_X-611-x610-u6-w20/MO_TA.md) |  | kém file gốc, không nên nộp | P-11 riêng hoặc P-513-u6 cùng X-610 |

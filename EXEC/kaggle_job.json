@@ -1,10 +1,12 @@
 {
-  "note": "Look at the package data set",
+  "note": "Status after the sparse checkout",
   "jobs": [
     {
-      "mode": "public",
-      "scripts": [
-        "mytivi268/s6e12-packages"
+      "mode": "status",
+      "slugs": [
+        "x610f0-s6e12",
+        "x610f4-s6e12",
+        "x461t-s6e12"
       ]
     }
   ]

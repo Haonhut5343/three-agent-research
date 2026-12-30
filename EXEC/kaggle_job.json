@@ -1,11 +1,9 @@
 {
-  "note": "Status after the sparse checkout",
+  "note": "status 2026-12-30T11:42",
   "jobs": [
     {
       "mode": "status",
       "slugs": [
-        "x610f0-s6e12",
-        "x610f4-s6e12",
         "x461t-s6e12"
       ]
     }

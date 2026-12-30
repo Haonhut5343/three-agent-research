@@ -1,13 +1,8 @@
 {
-  "note": "collect x601-s6e12 x603-s6e12 30 16:40",
+  "note": "inventory for the pipeline",
   "jobs": [
     {
-      "mode": "collect",
-      "slug": "x601-s6e12"
-    },
-    {
-      "mode": "collect",
-      "slug": "x603-s6e12"
+      "mode": "inventory"
     }
   ]
 }

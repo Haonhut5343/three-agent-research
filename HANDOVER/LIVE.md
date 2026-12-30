@@ -6,7 +6,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 ---
 # Live state
 
-**Written 2026-12-30 22:58 ICT.** Competition closes 06:59 ICT on 1 January 2027.
+**Written 2026-12-30 23:03 ICT.** Competition closes 06:59 ICT on 1 January 2027.
 
 ## In progress and next step
 

@@ -159,7 +159,20 @@
    "luc": "31/12 02:17"
   },
   "X-612": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [
+    "X-612-x431s10010-own-w10",
+    "X-612-x431s10010-own-w20",
+    "X-612-x431s9009-own-w10",
+    "X-612-x431s9009-own-w20",
+    "X-612-x431s10010-u6-w10",
+    "X-612-x431s10010-u6-w20",
+    "X-612-x431s9009-u6-w10",
+    "X-612-x431s9009-u6-w20"
+   ],
+   "diem": "tốt nhất None (+0.000022 so với file gốc)",
+   "noi": "kernel mytivi268/x612-s6e12",
+   "luc": "31/12 03:13"
   }
  },
  "goi": {
@@ -677,7 +690,7 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-0.837707_P-530-o-core"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-0.837707_P-530-o-core"
   },
   "P-531-o-to-order1": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -694,7 +707,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-0.83769_P-531-o-to-order1"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-0.83769_P-531-o-to-order1"
   },
   "P-531-o-to-nets": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -711,7 +724,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-0.83769_P-531-o-to-nets"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.83769_P-531-o-to-nets"
   },
   "P-531-o-to-gpt2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -728,7 +741,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.837688_P-531-o-to-gpt2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837688_P-531-o-to-gpt2"
   },
   "P-531-o-to-split": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -745,7 +758,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837687_P-531-o-to-split"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837687_P-531-o-to-split"
   },
   "P-531-o-to-early": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -762,7 +775,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837686_P-531-o-to-early"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837686_P-531-o-to-early"
   },
   "P-531-o-to-order2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -779,7 +792,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837685_P-531-o-to-order2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-order2"
   },
   "P-531-o-to-x270": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -796,7 +809,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-x270"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837685_P-531-o-to-x270"
   },
   "P-530-X-290": {
    "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).",
@@ -813,7 +826,7 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837679_P-530-X-290"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/10_OOF-0.837679_P-530-X-290"
   },
   "P-513-u6": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Các cột sinh được phạt nhẹ hơn vì đáng tin hơn. Đây là file OOF gốc cao nhất của nhánh có model công khai.",
@@ -1642,6 +1655,159 @@
    "dong_goi": "30/12 18:31",
    "ngay_nop": "26/12 11:48",
    "duong_dan": "4_DA_CHAM/22_0.83864_S-10-X-63"
+  },
+  "X-612-x431s10010-own-w10": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.9 base + 0.1 x431_gpt2_fast_s10010, folds [0, 1], alone [0.836791, 0.837173].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000005 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000015",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s10010_own_w10_test.csv",
+    "sha256": "9fd4170d2f8605d648d5df284c77640cd3d7fc7fe04edc3c857ea5db48eddcaa"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/31_OOF-chua-do_X-612-x431s10010-own-w10"
+  },
+  "X-612-x431s10010-own-w20": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.8 base + 0.2 x431_gpt2_fast_s10010, folds [0, 1], alone [0.836791, 0.837173].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000011 so với P-11 riêng, 0/5 fold tăng, cận dưới 95% -0.000050",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s10010_own_w20_test.csv",
+    "sha256": "b7cdd679910130397aa4949ab03ae00c656dfc958bbcd9f68fff7d3f6349c7fb"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/32_OOF-chua-do_X-612-x431s10010-own-w20"
+  },
+  "X-612-x431s9009-own-w10": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.9 base + 0.1 x431_gpt2_fast_s9009, folds [0, 1, 2, 3, 4], alone [0.83684, 0.837652, 0.836113, 0.837549, 0.836686].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000022 so với P-11 riêng, 5/5 fold tăng, cận dưới 95% +0.000009",
+   "tot": true,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s9009_own_w10_test.csv",
+    "sha256": "757a0db9a9baa346b36936a97aa31c97cff1b5a60a98ff5c5f5056cb35f01105"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-chua-do_X-612-x431s9009-own-w10"
+  },
+  "X-612-x431s9009-own-w20": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.8 base + 0.2 x431_gpt2_fast_s9009, folds [0, 1, 2, 3, 4], alone [0.83684, 0.837652, 0.836113, 0.837549, 0.836686].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000022 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000002",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s9009_own_w20_test.csv",
+    "sha256": "4c00861aeda1e4897f7a10fcf06da3cb5185b4571560b9f4ab71a3d267350601"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/33_OOF-chua-do_X-612-x431s9009-own-w20"
+  },
+  "X-612-x431s10010-u6-w10": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.9 base + 0.1 x431_gpt2_fast_s10010, folds [0, 1], alone [0.836791, 0.837173].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000010 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000030",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s10010_u6_w10_test.csv",
+    "sha256": "e822225b1c829a6559f9433b4f31d533fe1b85d709c9976ad4781834fb5a8e26"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/34_OOF-chua-do_X-612-x431s10010-u6-w10"
+  },
+  "X-612-x431s10010-u6-w20": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.8 base + 0.2 x431_gpt2_fast_s10010, folds [0, 1], alone [0.836791, 0.837173].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000042 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000082",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s10010_u6_w20_test.csv",
+    "sha256": "23c020c9db40840b0e0b3f6eb85e62bd1742ab2d2bd3bd5a2d5b303fef0d0e51"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "canh_bao": "kém file gốc, không nên nộp",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/16_OOF-chua-do_X-612-x431s10010-u6-w20"
+  },
+  "X-612-x431s9009-u6-w10": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.9 base + 0.1 x431_gpt2_fast_s9009, folds [0, 1, 2, 3, 4], alone [0.83684, 0.837652, 0.836113, 0.837549, 0.836686].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000001 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000011",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s9009_u6_w10_test.csv",
+    "sha256": "7ed572621de218f8120b177bb0a45faf6c13abfd9fad8fe40e2062fe5185cb06"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/35_OOF-chua-do_X-612-x431s9009-u6-w10"
+  },
+  "X-612-x431s9009-u6-w20": {
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong. Cấu hình: 0.8 base + 0.2 x431_gpt2_fast_s9009, folds [0, 1, 2, 3, 4], alone [0.83684, 0.837652, 0.836113, 0.837549, 0.836686].",
+   "model": "P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461",
+   "ma_nguon": "EXEC/kernels/x612_harvest.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000018 so với P-513-u6, 1/5 fold tăng, cận dưới 95% -0.000042",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x612-s6e12",
+    "file": "x612_x431s9009_u6_w20_test.csv",
+    "sha256": "e102f308cd36ed9db5b542a7dbe560959c6981a2be20c90945be10a191b51a4a"
+   },
+   "result": "x612_result.json",
+   "dong_goi": "31/12 03:14",
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/36_OOF-chua-do_X-612-x431s9009-u6-w20"
   }
  },
  "diem": {

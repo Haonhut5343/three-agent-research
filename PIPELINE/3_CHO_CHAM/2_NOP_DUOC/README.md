@@ -1,4 +1,4 @@
-# Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (30)
+# Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (36)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -32,3 +32,9 @@
 | [X-550-pub-a-2f](28_OOF-chua-do_X-550-pub-a-2f/MO_TA.md) |  | -0.000006 so với file gốc, đo trên fold 0 và 1 | P-513-u6 và X-431 thứ tự 5005 |
 | [X-550-pub-b-2f](29_OOF-chua-do_X-550-pub-b-2f/MO_TA.md) |  | -0.000019 so với file gốc, đo trên fold 0 và 1 | P-513-u6, X-71, X-72, X-431 thứ tự 5005 |
 | [X-550-pub-c-2f](30_OOF-chua-do_X-550-pub-c-2f/MO_TA.md) |  | -0.000027 so với file gốc, đo trên fold 0 và 1 | S-22 và X-431 thứ tự 5005 |
+| [X-612-x431s10010-own-w10](31_OOF-chua-do_X-612-x431s10010-own-w10/MO_TA.md) |  | +0.000005 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000015 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-612-x431s10010-own-w20](32_OOF-chua-do_X-612-x431s10010-own-w20/MO_TA.md) |  | -0.000011 so với P-11 riêng, 0/5 fold tăng, cận dưới 95% -0.000050 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-612-x431s9009-own-w20](33_OOF-chua-do_X-612-x431s9009-own-w20/MO_TA.md) |  | +0.000022 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000002 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-612-x431s10010-u6-w10](34_OOF-chua-do_X-612-x431s10010-u6-w10/MO_TA.md) |  | -0.000010 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000030 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-612-x431s9009-u6-w10](35_OOF-chua-do_X-612-x431s9009-u6-w10/MO_TA.md) |  | +0.000001 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000011 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |
+| [X-612-x431s9009-u6-w20](36_OOF-chua-do_X-612-x431s9009-u6-w20/MO_TA.md) |  | -0.000018 so với P-513-u6, 1/5 fold tăng, cận dưới 95% -0.000042 | P-11 riêng hoặc P-513-u6 cùng GPT-2 X-461 |

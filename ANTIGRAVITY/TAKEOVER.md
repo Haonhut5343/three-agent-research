@@ -11,7 +11,7 @@ summary: What Antigravity does when the Claude subscription of the owner has end
 
 ## Once, at the start
 
-1. `git pull`. Read `AGENTS.md`, `PIPELINE/README.md` (Vietnamese guide), `HANDOVER/RESEARCH_LESSONS.md` (what works, what is closed).
+1. `git pull`. Read `HANDOVER/LIVE.md` first (state of the last 15 minutes, next steps), then `AGENTS.md`, `PIPELINE/README.md` (Vietnamese guide), `HANDOVER/RESEARCH_LESSONS.md` (what works, what is closed).
 2. `SHARED/coordinator.json`: set `lane` to `G`, `who` to `Antigravity`, `since` to now. Commit, push. Your job file is `EXEC/jobs/G.json`, the tool is `python3 tools/job.py G ...`.
 3. List what was uploaded: `python3 tools/job.py G run '[{"mode": "inventory"}]' "Inventory"`, then read the run log on GitHub.
 

@@ -16,7 +16,6 @@
 | Fine-tuning phân biệt cho GPT-2 | Học thêm trực tiếp trên nhãn. Với transformer nhỏ từng tăng 0.000887 | X-470-s5005-f2 |
 | Mạng học sẵn khác họ | DistilGPT2, Pythia, GPT-2 medium sai khác GPT-2 small | X-444, X-446, X-445 |
 | Chọn tham lam | Ít model mà đúng thì bền hơn 395 trọng số nhỏ | X-601 |
-| Stack nhiều túi | Trung bình nhiều stack, mỗi stack thấy một phần model và dòng, giảm nhiễu của trọng số | X-606 |
 | Túi mạng rất nhỏ trên CPU | Nhiều mạng nhỏ khác thứ tự cột có thể bằng vài mạng lớn, mà CPU miễn phí | X-610, đo bằng X-611 |
 | Trung bình các file tốt nhất | Các cách ghép khác nhau cũng có nhiễu riêng | X-605 |
 
@@ -37,6 +36,7 @@
 | Hướng | Kết quả |
 |---|---|
 | Stack có cổng, trọng số đổi theo nhóm nhân viên (X-603) | Kém đi 0.00006 đến 0.0006, phạt càng nhẹ càng kém |
+| Stack nhiều túi (X-606) | Stack riêng +0.000005, stack có model công khai kém đi 0.00002 đến 0.00004 |
 | Cây sửa phần dư của stack (X-604) | Kém đi 0.00005 đến 0.00008, 0/5 fold tăng |
 | Thêm cây, thêm mạng nhỏ trên cùng đặc trưng (V-10 đến V-14) | Dừng ở 0.83697 |
 | Tầng hai trên bằng chứng của X-63 (X-67, X-68, X-69) | 0.8373, stack không tăng |

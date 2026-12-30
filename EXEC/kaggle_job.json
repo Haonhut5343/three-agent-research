@@ -1,10 +1,10 @@
 {
-  "note": "Look at the package data set",
+  "note": "status 2026-12-30T10:01",
   "jobs": [
     {
-      "mode": "public",
-      "scripts": [
-        "mytivi268/s6e12-packages"
+      "mode": "status",
+      "slugs": [
+        "x461t-s6e12"
       ]
     }
   ]

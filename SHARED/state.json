@@ -101,7 +101,7 @@
       "status": "ready",
       "requires": [],
       "code": "EXEC/colab_run.py",
-      "what": "D-038: use up the Colab units. T4 queue since 29 Dec 22:15: x431-code 5005.1 to .4, 4004.0 to .4, 11011.0 to .4 (221 min each). The short text x366 is out. A big card takes QUEUE_BIG",
+      "what": "Train the queue on Colab. New trainer x470-code since 30 Dec 16:45: it saves its state on Kaggle about every 20 minutes, a new machine goes on from there. T4 queue: 5005.2 (with a fine-tuning test), then all-rows runs of new column orders (fold 9): 14014, 4004, 11011, 12012, 15015, 17017. About 5 hours a job on a T4",
       "estimate": "A100: several folds at once, 5 to 8 CU an hour (not measured). L4: 2.73 CU an hour. T4: about 2 h a fold in the new short form, 1.32 CU an hour",
       "cu_cap": 125,
       "steps": [
@@ -117,7 +117,7 @@
         "Session gone: start again from step 3. Finished folds are skipped. Less than 2 CU left: end. Your machine time ends soon: write the line 'machine time ends' into STATUS.md and push, leave the session running.",
         "Files called READY TO SUBMIT: never upload them to the competition."
       ],
-      "note": "30 Dec 06:10 ICT: 0 active sessions at 06:08, the session died after x431-code:5005.1 (03:18), the started part of 5005.2 is lost. When your machine time is back (about 15:00 ICT) or the owner writes: look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x431-code:5005.2 (about 4 hours a fold)."
+      "note": "30 Dec 16:45 ICT: 0 active sessions since the morning. Look at 'colab sessions' first. If one is active, it is the owner's own notebook: change nothing. If none: step 1 to the end. Good after 5 minutes on a T4: START x470-code:5005.2, after about 25 minutes 'state of x470-code-s5005-fold2 saved on Kaggle'. When your machine time ends: write 'machine time ends' into STATUS.md, push, leave the session running. A dead session costs at most about 20 minutes now: start again at once."
     },
     {
       "id": "U-65",

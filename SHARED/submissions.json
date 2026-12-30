@@ -409,13 +409,15 @@
     },
     {
       "id": "S-39",
-      "status": "READY",
+      "status": "DONE",
       "kernel": "x602-s6e12",
       "file": "x602_auc_all_half_u6_test.csv",
       "sha256": "37f0f4b192a79e7c1eb430537c04c7add549dee971ff6b6df98854bd37670c0a",
       "message": "package X-602-auc-all-half-u6",
       "not_before_utc": "2026-12-30T00:00:00Z",
-      "note": "added by PIPELINE/pipeline.py"
+      "note": "added by PIPELINE/pipeline.py",
+      "uploaded_utc": "2026-12-30 09:58:06.680000",
+      "public_score": 0.83895
     },
     {
       "id": "S-29",

@@ -1020,7 +1020,7 @@
    "oof_auc": 0.837914,
    "so_sanh": "+0.000015 so với P-513-u6, 4/5 fold tăng, cận dưới 95% +0.000003",
    "tot": true,
-   "da_nop": "no",
+   "da_nop": "S-39, public 0.83895",
    "nguon": {
     "slug": "x602-s6e12",
     "file": "x602_auc_all_half_u6_test.csv",

@@ -4,7 +4,7 @@
 
 **Cách làm:** Học trọng số trên mọi cặp (một người nghỉ, một người ở lại), kéo về trọng số ridge. Bốn cấu hình rồi lấy trung bình. Cấu hình: mean of the four settings.
 
-**Model đã dùng:** kho model tự train và công khai như P-513-u6
+**Model đã dùng:** các model tự train như P-11 riêng
 
 | | |
 |---|---|

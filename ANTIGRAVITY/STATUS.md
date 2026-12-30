@@ -177,3 +177,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | heartbeat 21:16 UTC (31 Dec 04:16 ICT) | coordinator G active (LIVE.md still 00:56 ICT); a006 Tesla T4 running x470-code:14014.9 (99% GPU, 5215/15360 MiB, last ckpt 21:07 UTC) | 84.54 CU left
 
 - A-006 | UPLOADED s6e12-x470-code-s14014-fold9 | AUC 0.0 (all-rows 699689, x470_gpt2_full) | 270 min | Tesla T4 | 82.45 CU left | upload-ready.yml run 52855875391 success
+
+- A-006 | hunt 22:58 UTC | A100 std (90s timeout), A100 --high-mem (90s timeout), L4 (180s timeout) -> T4 Standard (1.32 CU/hr) | 82.45 CU left

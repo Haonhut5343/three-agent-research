@@ -1,6 +1,6 @@
 # Gói nộp: csv + model + giả thuyết
 
-File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/mytivi268/s6e12-packages. Mỗi gói một thư mục, tên thư mục là cột "Gói". 52 gói chưa nộp đứng trước, cột đầu là thứ tự nút nộp bài sẽ lấy.
+File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/mytivi268/s6e12-packages. Mỗi gói một thư mục, tên thư mục là cột "Gói". 54 gói chưa nộp đứng trước, cột đầu là thứ tự nút nộp bài sẽ lấy.
 
 | Thứ tự nộp | Gói | Điểm OOF | Đã nộp | Model đã dùng |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/m
 | 8 | [P-531-o-to-x270](P-531-o-to-x270.md) | 0.837685 | **chưa** | P-11 riêng và X-270 (logit cộng tính Bayes) |
 | 9 | [P-530-X-290](P-530-X-290.md) | 0.837679 | **chưa** | X-63, X-64, X-71, X-72, X-270 |
 |  | [X-602-auc-all-mean](X-602-auc-all-mean.md) | 0.837909 | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-605-mean-public](X-605-mean-public.md) | 0.837904 | **chưa** | P-513-u6 (hoặc P-11 riêng) cùng file tốt nhất của X-601, X-602, X-603, X-606 |
 |  | [X-602-auc-all-t10-l0001](X-602-auc-all-t10-l0001.md) | 0.837903 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-602-auc-all-t04-l001](X-602-auc-all-t04-l001.md) | 0.837902 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [P-513-u6](P-513-u6.md) | 0.8379 | **chưa** | 395 model: toàn bộ model tự train, X-72 và kho công khai |
@@ -25,6 +26,7 @@ File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/m
 |  | [X-606-bag-own-half-p11](X-606-bag-own-half-p11.md) | 0.837719 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-606-bag-own-rows](X-606-bag-own-rows.md) | 0.837717 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-602-auc-own-half-p11](X-602-auc-own-half-p11.md) | 0.837716 | **chưa** | các model tự train như P-11 riêng |
+|  | [X-605-mean-own](X-605-mean-own.md) | 0.837716 | **chưa** | P-513-u6 (hoặc P-11 riêng) cùng file tốt nhất của X-601, X-602, X-603, X-606 |
 |  | [X-602-auc-own-t10-l0001](X-602-auc-own-t10-l0001.md) | 0.837715 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-602-auc-own-mean](X-602-auc-own-mean.md) | 0.837715 | **chưa** | các model tự train như P-11 riêng |
 |  | [X-601-greedy-own-half-p11](X-601-greedy-own-half-p11.md) | 0.83771 | **chưa** | các model tự train như P-11 riêng |

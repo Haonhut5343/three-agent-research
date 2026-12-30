@@ -76,7 +76,14 @@
    "luc": "30/12 17:35"
   },
   "X-605": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [
+    "X-605-mean-public",
+    "X-605-mean-own"
+   ],
+   "diem": "tốt nhất 0.837904 (+0.000004 so với file gốc)",
+   "noi": "kernel mytivi268/x605-s6e12",
+   "luc": "30/12 18:23"
   },
   "X-602": {
    "trang_thai": "da_train",
@@ -118,6 +125,15 @@
   },
   "X-611": {
    "trang_thai": "cho"
+  },
+  "X-610-f2": {
+   "trang_thai": "dang_train"
+  },
+  "X-610-f3": {
+   "trang_thai": "dang_train"
+  },
+  "X-610-f4": {
+   "trang_thai": "dang_train"
   }
  },
  "goi": {
@@ -1335,6 +1351,40 @@
    },
    "result": "x601_result.json",
    "dong_goi": "30/12 18:07"
+  },
+  "X-605-mean-public": {
+   "gia_thuyet": "Mỗi cách ghép (ridge, tối ưu AUC, tham lam, có cổng, nhiều túi) có nhiễu riêng. Trung bình của chúng ít nhất bằng cách tốt nhất và an toàn hơn trên private.",
+   "cach_lam": "Mỗi cách ghép góp một file, chọn file trên 4 fold còn lại, rồi lấy trung bình đều cùng với file gốc. Không học trọng số. Cấu hình: equal mean of base, x602 auc_all_half_u6, x606 bag_all_half_u6.",
+   "model": "P-513-u6 (hoặc P-11 riêng) cùng file tốt nhất của X-601, X-602, X-603, X-606",
+   "ma_nguon": "EXEC/kernels/x605_mean.py",
+   "oof_auc": 0.837904,
+   "so_sanh": "+0.000004 so với P-513-u6, 5/5 fold tăng, cận dưới 95% +0.000000",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x605-s6e12",
+    "file": "x605_mean_public_test.csv",
+    "sha256": "1ec97b73d186a6c5db52e5c388cfe8a6b9b907816f26a5c9767db3b8c0d4279c"
+   },
+   "result": "x605_result.json",
+   "dong_goi": "30/12 18:23"
+  },
+  "X-605-mean-own": {
+   "gia_thuyet": "Mỗi cách ghép (ridge, tối ưu AUC, tham lam, có cổng, nhiều túi) có nhiễu riêng. Trung bình của chúng ít nhất bằng cách tốt nhất và an toàn hơn trên private.",
+   "cach_lam": "Mỗi cách ghép góp một file, chọn file trên 4 fold còn lại, rồi lấy trung bình đều cùng với file gốc. Không học trọng số. Cấu hình: equal mean of base, x601 greedy_own_half_p11, x602 auc_own_half_p11, x606 bag_own_members.",
+   "model": "P-513-u6 (hoặc P-11 riêng) cùng file tốt nhất của X-601, X-602, X-603, X-606",
+   "ma_nguon": "EXEC/kernels/x605_mean.py",
+   "oof_auc": 0.837716,
+   "so_sanh": "+0.000001 so với P-11 riêng, 3/5 fold tăng, cận dưới 95% -0.000004",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x605-s6e12",
+    "file": "x605_mean_own_test.csv",
+    "sha256": "ae45efbdb40a5cae250e35fb98cc4664e339e6aec076e3e37301bd245fdff240"
+   },
+   "result": "x605_result.json",
+   "dong_goi": "30/12 18:23"
   }
  }
 }

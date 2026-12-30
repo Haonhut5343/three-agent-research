@@ -7,6 +7,7 @@ Trên cùng là model xong từ dây chuyền mới, dưới là các model trư
 | [X-601](X-601.md) | Chọn tham lam các model vào blend (Caruana) | tốt nhất 0.83771 (-0.000005 so với file gốc) | 30/12 18:07 |
 | [X-603](X-603.md) | Stack có cổng theo nhóm nhân viên | tốt nhất 0.837839 (-0.000061 so với file gốc) | 30/12 16:49 |
 | [X-606](X-606.md) | Stack nhiều túi | tốt nhất 0.837719 (+0.000005 so với file gốc) | 30/12 17:35 |
+| [X-605](X-605.md) | Trung bình các cách ghép tốt nhất | tốt nhất 0.837904 (+0.000004 so với file gốc) | 30/12 18:23 |
 | [X-602](X-602.md) | Stack tối ưu thẳng AUC | tốt nhất 0.837914 (+0.000015 so với file gốc) | 30/12 16:54 |
 | [X-604](X-604.md) | Cây sửa phần dư của stack | tốt nhất 0.837845 (-0.000054 so với file gốc) | 30/12 16:54 |
 | [X-431-s5005](X-431-s5005.md) | GPT-2 small, thứ tự cột 5005, fold 0 và 1 | fold 0 0.836918, fold 1 0.837219 | |

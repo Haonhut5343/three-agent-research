@@ -167,3 +167,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | hunt 15:39 UTC | A100 (--high-mem 3m timeout), L4 (3m timeout) -> T4 Standard (1.32 CU/hr) | 91.73 CU left
 
 - A-006 | night shift ack 17:07 UTC (31 Dec 00:07 ICT) | read ANTIGRAVITY/NIGHT.md, watching a006 (Tesla T4 Standard, x470-code:5005.2 running, 1.32 CU/hr) and HANDOVER/LIVE.md until ~07:30 ICT | 89.86 CU left
+
+- A-006 | UPLOADED s6e12-x470-code-s5005-fold2 | AUC 0.835879 (base 0.836224, ft 0.835879; ready.json bool TypeError, fold ok) | 148 min | Tesla T4 | 88.43 CU left

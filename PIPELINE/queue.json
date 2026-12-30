@@ -279,6 +279,74 @@
    "file_ra": "x604_*_test.csv"
   },
   {
+   "id": "X-610-f0",
+   "ten": "Túi transformer rất nhỏ trên CPU, fold 0",
+   "gia_thuyet": "Nhiều mạng rất nhỏ, mỗi mạng đọc một thứ tự cột, trung bình lại có thể bằng vài mạng lớn. Máy CPU của Kaggle miễn phí nên thử không mất CU.",
+   "cach_lam": "Transformer sinh 96 x 3, học 5000 dòng gốc trước, rồi 10 vòng trên dữ liệu thi, thứ tự cột cố định cho mỗi mạng. Khoảng 5 mạng trong 10.5 giờ.",
+   "ma_nguon": "EXEC/kernels/x610_0.py",
+   "noi_chay": "kaggle-cpu",
+   "job": {
+    "slug": "x610f0-s6e12",
+    "code": "EXEC/kernels/x610_0.py",
+    "gpu": false,
+    "kernel_sources": [],
+    "dataset_sources": [
+     "uditjain13/employee-attrition-and-hr-analytics-2026"
+    ]
+   },
+   "gio": "11",
+   "ky_vong": "thấp, 0 đến +0.00001. Thử 2 fold trước, có tăng mới chạy tiếp",
+   "file_ra": "dự đoán của fold, X-611 ghép lại"
+  },
+  {
+   "id": "X-610-f1",
+   "ten": "Túi transformer rất nhỏ trên CPU, fold 1",
+   "gia_thuyet": "Nhiều mạng rất nhỏ, mỗi mạng đọc một thứ tự cột, trung bình lại có thể bằng vài mạng lớn. Máy CPU của Kaggle miễn phí nên thử không mất CU.",
+   "cach_lam": "Transformer sinh 96 x 3, học 5000 dòng gốc trước, rồi 10 vòng trên dữ liệu thi, thứ tự cột cố định cho mỗi mạng. Khoảng 5 mạng trong 10.5 giờ.",
+   "ma_nguon": "EXEC/kernels/x610_1.py",
+   "noi_chay": "kaggle-cpu",
+   "job": {
+    "slug": "x610f1-s6e12",
+    "code": "EXEC/kernels/x610_1.py",
+    "gpu": false,
+    "kernel_sources": [],
+    "dataset_sources": [
+     "uditjain13/employee-attrition-and-hr-analytics-2026"
+    ]
+   },
+   "gio": "11",
+   "ky_vong": "thấp, 0 đến +0.00001. Thử 2 fold trước, có tăng mới chạy tiếp",
+   "file_ra": "dự đoán của fold, X-611 ghép lại"
+  },
+  {
+   "id": "X-611",
+   "ten": "Đo và ghép X-610",
+   "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
+   "cach_lam": "Trộn trọng số cố định 0.1 và 0.2 vào P-11 riêng và P-513-u6, đo trên các fold đã xong.",
+   "ma_nguon": "EXEC/kernels/x611_harvest.py",
+   "noi_chay": "kaggle-cpu",
+   "sau": [
+    "X-610-f0",
+    "X-610-f1"
+   ],
+   "job": {
+    "slug": "x611-s6e12",
+    "code": "EXEC/kernels/x611_harvest.py",
+    "gpu": false,
+    "kernel_sources": [
+     "mytivi268/x504-s6e12",
+     "mytivi268/p11-s6e12",
+     "mytivi268/x610f0-s6e12",
+     "mytivi268/x610f1-s6e12"
+    ],
+    "dataset_sources": []
+   },
+   "gio": "0.1",
+   "ky_vong": "chỉ để đo",
+   "file_ra": "x611_*_test.csv",
+   "model": "P-11 riêng hoặc P-513-u6 cùng X-610"
+  },
+  {
    "id": "X-470-s5005-f2",
    "ten": "GPT-2, thứ tự cột 5005, fold 2, kèm thử fine-tuning",
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Thêm một câu hỏi: học thêm 1 vòng trực tiếp trên nhãn (fine-tuning phân biệt) có làm GPT-2 tốt hơn không? Ở transformer nhỏ (X-31) bước này từng cho +0.000887.",

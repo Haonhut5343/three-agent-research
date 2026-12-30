@@ -109,6 +109,9 @@ def pages():
 def finish_kernel(q, tmp):
     """A finished Kaggle model: every file named in its result.json becomes a package."""
     d = pathlib.Path(tmp) / q["job"]["slug"]; d.mkdir(); rc, o = kaggle("kernels", "output", f"{OWNER}/{q['job']['slug']}", "-p", str(d), "-o"); r = [f for f in d.rglob("*_result.json")]
+    if not r and list(d.rglob("*_bag0.npz")):  # single folds, a later model of the queue puts them together
+        n = [json.loads(str(__import__("numpy").load(f)["row"])).get("auc") for f in d.rglob("*_bag0.npz")]
+        return [], f"fold đơn, AUC {n}", f"kernel {OWNER}/{q['job']['slug']}"
     assert len(r) == 1, f"no result.json: {o[-200:]}"
     r = r[0]; j = read(r); out = []
     for f in j["files"]:

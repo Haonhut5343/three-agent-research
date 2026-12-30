@@ -17,6 +17,7 @@
 | Mạng học sẵn khác họ | DistilGPT2, Pythia, GPT-2 medium sai khác GPT-2 small | X-444, X-446, X-445 |
 | Chọn tham lam | Ít model mà đúng thì bền hơn 395 trọng số nhỏ | X-601 |
 | Stack nhiều túi | Trung bình nhiều stack, mỗi stack thấy một phần model và dòng, giảm nhiễu của trọng số | X-606 |
+| Túi mạng rất nhỏ trên CPU | Nhiều mạng nhỏ khác thứ tự cột có thể bằng vài mạng lớn, mà CPU miễn phí | X-610, đo bằng X-611 |
 | Trung bình các file tốt nhất | Các cách ghép khác nhau cũng có nhiễu riêng | X-605 |
 
 ## Đã thử, có tác dụng (đang nằm trong file tốt nhất)

@@ -68,6 +68,7 @@ IDs: `X-###` Claude, `A-###` Antigravity, `C-###` and `P-###` Muse (closed), `D#
 | Reports from runs | `ANTIGRAVITY/experiments/<ID>/` |
 | Run on Kaggle, collect results | `python3 tools/job.py <LANE> ...`, modes in `tools/kaggle_run.py` |
 | Parallel lanes, history, lessons, open branches, rescue plan | `HANDOVER/` |
+| Waiting models, trained models, packages with hypothesis (in Vietnamese, for the owner) | `PIPELINE/`, new models go into `PIPELINE/queue.json` (D-040) |
 | Blend, stack, portfolio | write `EXEC/blends/<ID>.json`, build with `tools/build_blend.py`, run as a kernel |
 | Ask D1-D5 | edit `GPT/deepseek/quick.json` and push to main. The push starts a run |
 

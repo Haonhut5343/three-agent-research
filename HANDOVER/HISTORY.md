@@ -151,6 +151,12 @@ Columns: gain is the change in the family test (REF plus this model against REF 
 | P-09 | P-08 plus X-64 |  |   | With X-64: own stack 0.837528 (P-08 0.837494, 5 of 5 folds up), ratio 0.89. Track P 0.837835, unchanged. |
 | X-71 | GPT-2 small, pretrained, original data first, class first, one fixed column order. The r | 0.836872 | +0.000536 PASS | Joined from three runs, folds .836770 .837331 .836175 .837541 .836570. Alone below X-63, best family gain so far, correlation with X-63 0.993. Early check: weight 0.3 adds 0.00025 to X-63. |
 | P-10 | P-09 plus X-71 (GPT-2, first order) |  |   | One GPT-2 order lifts the own stack by 0.000126 (0.837654) and track P by 0.000026 (0.837861). |
+| X-601 | Greedy ensemble selection (Caruana) on the members of P-513-u6 | 0.837767 | -0.000133 on P-513-u6 | 0 of 5 folds up. Own models only -0.000029 on P-11 own |
+| X-602 | Stack fitted on a smooth AUC | 0.837914 | +0.000015 on P-513-u6 | Half mix with P-513-u6, 4 of 5 folds up. S-39, public 0.83895 |
+| X-603 | Family weights that change with the employee group | 0.837839 | -0.000061 on P-513-u6 | The weaker the penalty the worse, down to -0.000622 |
+| X-604 | Shallow trees that start from the finished stack | 0.837846 | -0.000054 on P-513-u6 | 0 of 5 folds up |
+| X-605 | Mean of the best file of every way of stacking | 0.837904 | +0.000004 on P-513-u6 | Correlation 0.999997 with it, the same file in practice. Ways of stacking are exhausted |
+| X-606 | Mean of 24 stacks on random halves of members or rows | 0.837885 | -0.000015 on P-513-u6 | Own models only +0.000005 on P-11 own |
 
 ## Dropped or never run
 

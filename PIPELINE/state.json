@@ -1,7 +1,16 @@
 {
  "model": {
   "X-601": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [
+    "X-601-greedy-all",
+    "X-601-greedy-all-half-u6",
+    "X-601-greedy-own",
+    "X-601-greedy-own-half-p11"
+   ],
+   "diem": "tốt nhất 0.83771 (-0.000005 so với file gốc)",
+   "noi": "kernel mytivi268/x601-s6e12",
+   "luc": "30/12 18:07"
   },
   "X-603": {
    "trang_thai": "da_train",
@@ -67,7 +76,7 @@
    "luc": "30/12 17:35"
   },
   "X-605": {
-   "trang_thai": "cho"
+   "trang_thai": "dang_train"
   },
   "X-602": {
    "trang_thai": "da_train",
@@ -1256,6 +1265,76 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35"
+  },
+  "X-601-greedy-all": {
+   "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
+   "cach_lam": "Bắt đầu từ vài model mạnh nhất, mỗi bước thêm (được lặp lại) model làm AUC tăng nhiều nhất, lặp trên nhiều túi model ngẫu nhiên rồi lấy trung bình. Chọn trên 4 fold, chấm ở fold thứ 5. Cấu hình: weights: {\"superduperspacezebra_giraffe_k34_lgb_hpvte_nll\": 0.1577, \"x71_gpt2_fixed_order\": 0.1346, \"x63_gentf_split\": 0.1192, \"vedant26s_gpt2_fixed_order_llr\": 0.0846, \"dimitriostsiakoulias_m038_r1b_hybrid_rev_ema\": 0.0577, \"g3\": 0.0423, \"superduperspacezebra_giraffe_k34_xgb_hpvte_nll\": 0.0385, \"g2\": 0.0346, \"nb\": 0.0308, \"x63_gentf_split_s2002\": 0.0308, \"superduperspacezebra_our5_k12_xgb_bpe_pmi_d4s_gpu\": 0.0269, \"dimitriostsiakoulias_m019_r1b_causal_rev\": 0.0231, \"megayak_glm_boost_xgb\": 0.0192, \"superduperspacezebra_giraffe_hybgen1m_mean\": 0.0154, \"superduperspacezebra_giraffe_hybgen1m_drv_desc\": 0.0154, \"dimitriostsiakoulias_m018_r1b_causal\": 0.0154, \"x69_trees_evidence_split_b5\": 0.0154, \"dimitriostsiakoulias_m021_r1b_causal_csv_order\": 0.0115, \"superduperspacezebra_giraffe_hybgen1m_discft_mean\": 0.0115, \"dimitriostsiakoulias_m028_r1b_causal_perm4\": 0.0115, \"georgymamarin_xgb_d3_value_te_earlystop\": 0.0115, \"x67_mlp_evidence_split_b5\": 0.0115, \"superduperspacezebra_ex_hr_causal\": 0.0077, \"superduperspacezebra_giraffe_clean_glm94\": 0.0077, \"areebbb_xgb_te_d3\": 0.0077}.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x601_meta.py",
+   "oof_auc": 0.837767,
+   "so_sanh": "-0.000133 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000174",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x601-s6e12",
+    "file": "x601_greedy_all_test.csv",
+    "sha256": "e764bd9dd1bdc6395f4b3d86971fff2ed84868da882f0c2912f3efb102d11fcb"
+   },
+   "result": "x601_result.json",
+   "dong_goi": "30/12 18:07",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-601-greedy-all-half-u6": {
+   "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
+   "cach_lam": "Bắt đầu từ vài model mạnh nhất, mỗi bước thêm (được lặp lại) model làm AUC tăng nhiều nhất, lặp trên nhiều túi model ngẫu nhiên rồi lấy trung bình. Chọn trên 4 fold, chấm ở fold thứ 5.",
+   "model": "kho model tự train và công khai như P-513-u6",
+   "ma_nguon": "EXEC/kernels/x601_meta.py",
+   "oof_auc": 0.837862,
+   "so_sanh": "-0.000038 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000058",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x601-s6e12",
+    "file": "x601_greedy_all_half_u6_test.csv",
+    "sha256": "efe613e5e09ab8610fc08a915bc5db82247cbc13733dcf5726faf23c68941649"
+   },
+   "result": "x601_result.json",
+   "dong_goi": "30/12 18:07",
+   "canh_bao": "kém file gốc, không nên nộp"
+  },
+  "X-601-greedy-own": {
+   "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
+   "cach_lam": "Bắt đầu từ vài model mạnh nhất, mỗi bước thêm (được lặp lại) model làm AUC tăng nhiều nhất, lặp trên nhiều túi model ngẫu nhiên rồi lấy trung bình. Chọn trên 4 fold, chấm ở fold thứ 5. Cấu hình: weights: {\"x63_gentf_split\": 0.2039, \"g2\": 0.1958, \"x71_gpt2_fixed_order\": 0.1759, \"x23_glmstart_nocounts_b5f10\": 0.1062, \"x69_trees_evidence_split_b5\": 0.0981, \"x63_gentf_split_s2002\": 0.0538, \"x26_cat_from_start_b5f10\": 0.0314, \"x28_mlp_from_start_b5f10\": 0.0285, \"x30_gentf\": 0.0247, \"x57_gentf_delta\": 0.017, \"x38_tabm_ple\": 0.0079, \"x31_gentf_ft\": 0.0078, \"x68_evidence_poly2_split\": 0.0078, \"X12_LinTE_b5\": 0.0077, \"xgb_hist_te_b5\": 0.0077, \"lgb_te_b5\": 0.0045, \"x33_hierarchical_b5\": 0.0045, \"x27_linear_from_start_b5f10\": 0.0045, \"x61_gentf_fixed_orders\": 0.0045, \"x25_glmstart_12pairs_b5f10\": 0.0039, \"x67_mlp_evidence_split_b5\": 0.0038}.",
+   "model": "các model tự train như P-11 riêng",
+   "ma_nguon": "EXEC/kernels/x601_meta.py",
+   "oof_auc": 0.837686,
+   "so_sanh": "-0.000029 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000051",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x601-s6e12",
+    "file": "x601_greedy_own_test.csv",
+    "sha256": "c6ca7cad424f1d64dd2359960084deed8f1a379d5aee058ca74fe78ed803a7be"
+   },
+   "result": "x601_result.json",
+   "dong_goi": "30/12 18:07"
+  },
+  "X-601-greedy-own-half-p11": {
+   "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
+   "cach_lam": "Bắt đầu từ vài model mạnh nhất, mỗi bước thêm (được lặp lại) model làm AUC tăng nhiều nhất, lặp trên nhiều túi model ngẫu nhiên rồi lấy trung bình. Chọn trên 4 fold, chấm ở fold thứ 5.",
+   "model": "các model tự train như P-11 riêng",
+   "ma_nguon": "EXEC/kernels/x601_meta.py",
+   "oof_auc": 0.83771,
+   "so_sanh": "-0.000005 so với P-11 riêng, 2/5 fold tăng, cận dưới 95% -0.000016",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "slug": "x601-s6e12",
+    "file": "x601_greedy_own_half_p11_test.csv",
+    "sha256": "eb0835f3e29aa91f91d923c53fbfc63b894a8555c2f7d6a4df48ca5163c47758"
+   },
+   "result": "x601_result.json",
+   "dong_goi": "30/12 18:07"
   }
  }
 }

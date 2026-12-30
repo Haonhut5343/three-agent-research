@@ -4,6 +4,7 @@ Trên cùng là model xong từ dây chuyền mới, dưới là các model trư
 
 | Model | Nội dung | Điểm OOF / kết quả | Xong lúc |
 |---|---|---|---|
+| [X-601](X-601.md) | Chọn tham lam các model vào blend (Caruana) | tốt nhất 0.83771 (-0.000005 so với file gốc) | 30/12 18:07 |
 | [X-603](X-603.md) | Stack có cổng theo nhóm nhân viên | tốt nhất 0.837839 (-0.000061 so với file gốc) | 30/12 16:49 |
 | [X-606](X-606.md) | Stack nhiều túi | tốt nhất 0.837719 (+0.000005 so với file gốc) | 30/12 17:35 |
 | [X-602](X-602.md) | Stack tối ưu thẳng AUC | tốt nhất 0.837914 (+0.000015 so với file gốc) | 30/12 16:54 |

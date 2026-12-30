@@ -11,4 +11,4 @@
 - Số giờ: 0.2
 - Kỳ vọng: khoảng +0.00001 đến +0.00003, ít rủi ro
 - File ra: x605_mean_public_test.csv, x605_mean_own_test.csv
-- Trạng thái: chờ
+- Trạng thái: đang train

@@ -7,6 +7,8 @@ summary: Start here if you are a new chat that joins this research in parallel, 
 ---
 # Handover for parallel sessions
 
+**New chat that takes over the whole research: read `HANDOVER/RESEARCH_REPORT.md` first.**
+
 You join a running Kaggle research. The owner gave you one letter, your **lane**. Read this file, your lane in [BRANCHES.md](BRANCHES.md) and [LESSONS.md](LESSONS.md), then work. Read [HISTORY.md](HISTORY.md) only to check whether an idea was tried (search it, do not read all). [RESCUE.md](RESCUE.md) is for the case that lane A is silent.
 
 ## Goal

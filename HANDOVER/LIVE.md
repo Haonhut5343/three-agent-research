@@ -17,6 +17,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 - 06:00 ICT on 31 Dec: fill all upload slots that are left, new files with a gain first, then READY.
 - 31 Dec 20:00 ICT: plan of the last day, last uploads by 05:00 ICT on 1 Jan, owner picks 2 finals.
 - Open question to the owner: automatic uploads by GitHub at 06:00 and 05:00? No answer yet.
+- KAGGLE TPU: x461t-s6e12 left the queue about 00:50 ICT on 31 Dec and RUNS (GPT-2 orders 9009 folds 0-4, 10010 folds 0-1, 1001 fold 0 as check). First real TPU run of this trainer. Session limit 9 h, so about 10:00 ICT at the latest. X-612 harvests it, start the workflow Pipeline when it is COMPLETE. ERROR: read the log, repair.
 
 ## Uploads
 

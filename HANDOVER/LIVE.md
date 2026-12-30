@@ -6,7 +6,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 ---
 # Live state
 
-**Written 2026-12-31 00:08 ICT.** Competition closes 06:59 ICT on 1 January 2027.
+**Written 2026-12-31 00:24 ICT.** Competition closes 06:59 ICT on 1 January 2027.
 
 ## In progress and next step
 
@@ -43,7 +43,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 - X-446: waiting
 - X-445: waiting
 - X-610-f0: trained, 30/12 22:40
-- X-610-f1: running
+- X-610-f1: trained, 31/12 00:07
 - X-611: waiting
 - X-610-f2: running
 - X-610-f3: running

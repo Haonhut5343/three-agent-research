@@ -20,6 +20,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          sparse-checkout: |
+            EXEC
+            HANDOVER
+            SHARED
+            tools
+            PIPELINE/1_CHO_TRAIN
       - run: pip install -q kaggle==2.2.6
       - env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}

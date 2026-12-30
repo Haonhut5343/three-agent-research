@@ -10,7 +10,8 @@ python3 PIPELINE/pipeline.py pages    rewrites these folders from queue.json, mo
 python3 PIPELINE/pipeline.py run      1. looks which models of the queue are finished on Kaggle, 2. starts the next CPU models while fewer than 5 run, 3. reads the scores of all uploads,
                                       4. brings the private data set s6e12-packages up to date, same folders 3_CHO_CHAM and 4_DA_CHAM, one folder a package: submission.csv, MO_TA.md, model.py, result.json,
                                       5. puts new files with a proven gain in front of the READY list (SHARED/submissions.json), 6. pages.
-Nothing is uploaded to the competition here, that is the button "Upload ready files". Predictions and networks stay on Kaggle, GitHub gets cards and code only.
+Every package folder on GitHub holds submission.csv, MO_TA.md, model.py, the folder name shows order and score (owner, 30 Dec 18:35, he looks at the file list in the phone app).
+Nothing is uploaded to the competition here, that is the button "Upload ready files". Trained networks stay on Kaggle.
 """
 import csv, datetime as dt, glob, hashlib, json, os, pathlib, re, shutil, sys, tempfile, time
 
@@ -22,6 +23,7 @@ BOX, STORE = f"{OWNER}/s6e12-packages", f"{OWNER}/s6e12-model-store"
 read = lambda p: json.loads(pathlib.Path(p).read_text(encoding="utf8")); LINK = "https://www.kaggle.com/"
 Q, D = read(HERE / "queue.json")["hang_doi"], read(HERE / "mo_ta.json")
 ST = read(HERE / "state.json") if (HERE / "state.json").exists() else dict(model={}, goi={})
+CSV = HERE / ".csv"  # on the way from Kaggle to the package folders, empty after a run
 SUB = dict(s=read(ROOT / "SHARED/submissions.json"))
 now = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m %H:%M")
 sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -69,6 +71,16 @@ def stage(g):
     return DA if points(g) else CHO
 
 
+def places():
+    """Path of every package under PIPELINE/. The names are made for a plain file list: order first, then the score, then the package."""
+    line = [(e.get("kernel") or e.get("dataset"), e["file"]) for e in SUB["s"]["queue"] if e["status"] == "READY"]; rank = lambda g: (lambda k: line.index(k) + 1 if k in line else 99)((g["nguon"].get("slug") or g["nguon"].get("dataset"), g["nguon"]["file"])); oof = lambda g: g.get("oof_auc") or 0
+    three, four = [x for x in ST["goi"].items() if stage(x[1]) == CHO], sorted((x for x in ST["goi"].items() if stage(x[1]) == DA), key=lambda x: (-(x[1].get("diem_private") or 0), -points(x[1]), -oof(x[1])))
+    A = sorted((x for x in three if rank(x[1]) < 99), key=lambda x: rank(x[1])); C = sorted((x for x in three if rank(x[1]) == 99 and x[1].get("canh_bao")), key=lambda x: -oof(x[1])); B = sorted((x for x in three if x not in A and x not in C), key=lambda x: -oof(x[1])); P = {}
+    for sub, G in ((f"{CHO}/1_NEN_NOP", A), (f"{CHO}/2_NOP_DUOC", B), (f"{CHO}/3_KHONG_NEN_NOP", C)):
+        P.update({n: f"{sub}/{i:02d}_OOF-{oof(g) or 'chua-do'}_{n}" for i, (n, g) in enumerate(G, 1)})
+    P.update({n: f"{DA}/{i:02d}_{points(g):.5f}_{n}" for i, (n, g) in enumerate(four, 1)}); return P, A, B, C, four
+
+
 def card(n, g):
     c = g.get("nguon", {}); src = f"kernel {OWNER}/{c['slug']}" if c.get("slug") else f"data set {c.get('dataset')}"; x = points(g); sent = g.get("da_nop", "no") != "no"
     state = f"đã chấm, public **{x}**" + (f", private **{g['diem_private']}**" if g.get("diem_private") else "") if x else "đã nộp, đang chờ điểm" if sent else "chờ chấm (chưa nộp)"
@@ -90,7 +102,7 @@ def card(n, g):
 | sha256 | {c.get('sha256')} |
 | Mã nguồn | {g.get('ma_nguon') or 'model.py trong gói'} |
 
-File nộp `submission.csv` nằm trong data set {LINK}datasets/{BOX}, thư mục `{stage(g)}/{n}`, cùng `model.py` (mã đã tạo ra file) và `result.json` nếu có.
+Trong thư mục này: `submission.csv` (nộp thẳng được) và `model.py` (mã đã tạo ra file). Bản sao trên Kaggle, có thêm `result.json`: {LINK}datasets/{BOX}, thư mục `{stage(g)}/{n}`.
 """ + (f"\nMạng đã train (file `*_model.pt`): {', '.join(LINK + 'datasets/' + OWNER + '/' + x for x in g['mang'])}\n" if g.get("mang") else "")
 
 
@@ -98,6 +110,9 @@ def pages():
     seed_packages(); known = ST.get("diem", {})  # scores read from Kaggle win over the lists of the repo
     for n, x in known.items():
         n in ST["goi"] and ST["goi"][n].update(x)
+    P, A, B, C, G4 = places(); CSV.mkdir(exist_ok=True)
+    for n, g in ST["goi"].items():  # the csv files move with their packages
+        f = HERE / (g.get("duong_dan") or "-") / "submission.csv"; f.exists() and not (CSV / f"{n}.csv").exists() and f.rename(CSV / f"{n}.csv")
     for d in (TRAIN, TEST, CHO, DA, LIB, "2_DA_TRAIN", "3_DONG_GOI"):
         shutil.rmtree(HERE / d, ignore_errors=True)
     s = lambda q: ST["model"].get(q["id"], {}).get("trang_thai", "cho"); names = dict(cho="chờ", dang_train="**đang train**", da_train="đã train", loi="lỗi, xem log"); fam = lambda q: re.match(r"X-\d+", q["id"])[0]
@@ -122,19 +137,22 @@ def pages():
         write(HERE / TEST / q["id"] / "MO_TA.md", f"# {q['id']}: {q['ten']}\n\n- Giả thuyết: {q['gia_thuyet']}\n- Cách làm: {q['cach_lam']}\n- Kết quả train: {x.get('diem', '')}\n- Nằm ở: {x.get('noi', '')}\n- Chạy test: " + (f"{nxt(q)['id']} tự chạy khi đủ các phần" if nxt(q) else
               "tải data set trên rồi chạy `python trainer.py --data <thư mục có train.csv, test.csv> --predict <file _model.pt>`, hoặc dùng ô cuối của `TRAIN_COLAB.ipynb`" if q["noi_chay"] == "colab" else "xem log của kernel"))
     # 3 and 4: packages
-    line = [(e.get("kernel") or e.get("dataset"), e["file"]) for e in SUB["s"]["queue"] if e["status"] == "READY"]; rank = lambda g: (lambda k: line.index(k) + 1 if k in line else 99)((g["nguon"].get("slug") or g["nguon"].get("dataset"), g["nguon"]["file"]))
-    G3 = sorted(((n, g) for n, g in ST["goi"].items() if stage(g) == CHO), key=lambda x: (rank(x[1]), bool(x[1].get("canh_bao")), -(x[1].get("oof_auc") or 0))); G4 = sorted(((n, g) for n, g in ST["goi"].items() if stage(g) == DA), key=lambda x: (-(x[1].get("diem_private") or 0), -points(x[1]), -(x[1].get("oof_auc") or 0)))
-    row = lambda n, g, a: f"| {a}[{n}]({n}/MO_TA.md) | {g.get('oof_auc') or ''} | {g.get('so_sanh') or ''} | {g['model']} |"; head = "Gói | Điểm OOF | So với file gốc | Model đã dùng |\n"; first = [x for x in G3 if rank(x[1]) < 99]; bad = [x for x in G3 if x[1].get("canh_bao") and rank(x[1]) == 99]; rest = [x for x in G3 if x not in first and x not in bad]
-    write(HERE / CHO / "README.md", f"# 3. Chờ chấm ({len(G3)})\n\nĐã có csv, chưa nộp hoặc chưa có điểm. Mỗi gói có `MO_TA.md` và `model.py`. File csv: {LINK}datasets/{BOX}, thư mục `{CHO}`. Nộp xong và có điểm, gói tự chuyển sang thư mục 4.\n\n## Nên nộp, theo thứ tự nút nộp bài sẽ lấy ({len(first)})\n\n| Thứ tự | {head}|---|---|---|---|---|\n" +
-          "\n".join(row(n, g, f"{rank(g)} | ") for n, g in first) + f"\n\n## Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn ({len(rest)})\n\n| {head}|---|---|---|---|\n" + "\n".join(row(n, g, "") for n, g in rest) + f"\n\n## Không nên nộp ({len(bad)})\n\n| Gói | Điểm OOF | Lý do | Model đã dùng |\n|---|---|---|---|\n" +
-          "\n".join(f"| [{n}]({n}/MO_TA.md) | {g.get('oof_auc') or ''} | {g['canh_bao']} | {g['model']} |" for n, g in bad))
+    sub = lambda n, d: P[n].split("/", d)[d]; three = len(A) + len(B) + len(C); head = "| Gói | Điểm OOF | So với file gốc | Model đã dùng |\n|---|---|---|---|\n"
+    row = lambda n, g, d: f"| [{n}]({sub(n, d)}/MO_TA.md) | {g.get('oof_auc') or ''} | {g.get('canh_bao') or g.get('so_sanh') or ''} | {g['model']} |"
+    parts = (("1_NEN_NOP", f"Nên nộp, theo thứ tự nút nộp bài sẽ lấy ({len(A)})", A), ("2_NOP_DUOC", f"Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn ({len(B)})", B), ("3_KHONG_NEN_NOP", f"Không nên nộp ({len(C)})", C))
+    write(HERE / CHO / "README.md", f"# 3. Chờ chấm ({three})\n\nĐã có csv, chưa nộp hoặc chưa có điểm. Mỗi gói có `submission.csv`, `MO_TA.md` và `model.py`. Nộp xong và có điểm, gói tự chuyển sang thư mục 4. Số `OOF-...` trong tên thư mục là điểm OOF.\n\n" + "\n\n".join(f"## {t}\n\n{head}" + "\n".join(row(n, g, 1) for n, g in G) for _, t, G in parts))
+    for d, t, G in parts:
+        write(HERE / CHO / d / "README.md", f"# {t}\n\n{head}" + "\n".join(row(n, g, 2) for n, g in G))
     priv = any(g.get("diem_private") for _, g in G4)
-    write(HERE / DA / "README.md", f"# 4. Đã chấm ({len(G4)})\n\nĐã nộp và có điểm, xếp từ cao xuống thấp. File csv: {LINK}datasets/{BOX}, thư mục `{DA}`.\n\n| Gói | Điểm public |{' Điểm private |' if priv else ''} Điểm OOF | Lượt nộp | Ngày nộp | Model đã dùng |\n|---|---|{'---|' if priv else ''}---|---|---|---|\n" +
-          "\n".join(f"| [{n}]({n}/MO_TA.md) | **{points(g)}** |{' ' + str(g.get('diem_private') or '') + ' |' if priv else ''} {g.get('oof_auc') or ''}{' (' + g['canh_bao'] + ')' if g.get('canh_bao') else ''} | {g['da_nop'].split(',')[0]} | {g.get('ngay_nop', '')} | {g['model']} |" for n, g in G4) +
+    write(HERE / DA / "README.md", f"# 4. Đã chấm ({len(G4)})\n\nĐã nộp và có điểm, xếp từ cao xuống thấp. Tên thư mục: thứ hạng, điểm public, tên gói.\n\n| Hạng | Gói | Điểm public |{' Điểm private |' if priv else ''} Điểm OOF | Lượt nộp | Ngày nộp | Model đã dùng |\n|---|---|---|{'---|' if priv else ''}---|---|---|---|\n" +
+          "\n".join(f"| {i} | [{n}]({sub(n, 1)}/MO_TA.md) | **{points(g):.5f}** |{' ' + str(g.get('diem_private') or '') + ' |' if priv else ''} {g.get('oof_auc') or ''}{' (' + g['canh_bao'] + ')' if g.get('canh_bao') else ''} | {g['da_nop'].split(',')[0]} | {g.get('ngay_nop', '')} | {g['model']} |" for i, (n, g) in enumerate(G4, 1)) +
           ("\n\n## Lượt nộp không khớp gói nào\n\n| Ngày nộp | File | Mô tả | Điểm public |\n|---|---|---|---|\n" + "\n".join(f"| {x['ngay']} | {x['file']} | {x['mo_ta']} | {x['public']} |" for x in ST["la"]) if ST.get("la") else ""))
-    for d, G in ((CHO, G3), (DA, G4)):
-        for n, g in G:
-            write(HERE / d / n / "MO_TA.md", card(n, g)); g.get("ma_nguon") and shutil.copy(ROOT / g["ma_nguon"], HERE / d / n / "model.py")
+    for n, g in ST["goi"].items():
+        d = HERE / P[n]; write(d / "MO_TA.md", card(n, g)); g.get("ma_nguon") and shutil.copy(ROOT / g["ma_nguon"], d / "model.py"); g["duong_dan"] = P[n]
+        if points(g):
+            write(d / f"DIEM_PUBLIC_{points(g):.5f}.txt", f"Điểm public: {points(g):.5f}\nĐiểm private: {g.get('diem_private') or 'chưa có, công bố khi cuộc thi đóng'}\nĐiểm OOF: {g.get('oof_auc') or 'không có'}\nLượt nộp: {g['da_nop'].split(',')[0]}\nNgày nộp: {g.get('ngay_nop', '')}")
+        (CSV / f"{n}.csv").exists() and (CSV / f"{n}.csv").rename(d / "submission.csv")
+    shutil.rmtree(CSV, ignore_errors=True)
     # library
     rec = [r for r in read(ROOT / "SHARED/results.json")["records"] if r.get("oof_auc") or (r.get("metrics") or {}).get("oof_auc")]
     score = lambda r: (lambda x: max(x.values()) if isinstance(x, dict) else x)(r.get("oof_auc") or r["metrics"]["oof_auc"]); hyp = lambda i: next((h for p, h in D["ho_model"] if re.search(p, i)), "")
@@ -146,7 +164,7 @@ def pages():
         if q not in wait:
             rows.append(f"| [{q['id']}]({q['id']}.md) | {q['ten']} | {x.get('diem', '')} | {len(x.get('goi', []))} gói |")
             write(HERE / LIB / f"{q['id']}.md", f"# {q['id']}: {q['ten']}\n\n- Giả thuyết: {q['gia_thuyet']}\n- Cách làm: {q['cach_lam']}\n- Mã nguồn: [{q['ma_nguon']}](../../{q['ma_nguon']})\n- Kết quả: {x.get('diem', '')}\n- Nằm ở: {x.get('noi', '')}\n" + ("- Mạng đã train: `*_model.pt` trong data set đó\n" if q["noi_chay"] == "colab" else "") +
-                  f"- Gói đã tạo ra: {', '.join(f'[{n}](../{stage(ST['goi'][n])}/{n}/MO_TA.md)' for n in x.get('goi', []) if n in ST['goi']) or 'không có'}")
+                  f"- Gói đã tạo ra: {', '.join(f'[{n}](../{P[n]}/MO_TA.md)' for n in x.get('goi', []) if n in P) or 'không có'}")
     for t in D["them_model"]:
         write(HERE / LIB / f"{t['id']}.md", f"# {t['id']}: {t['ten']}\n\n- Giả thuyết: {t['gia_thuyet']}\n- Điểm: {t['diem']}\n- Mã nguồn: [{t['ma_nguon']}](../../{t['ma_nguon']})\n- Nằm ở: {t['noi']}\n- Nhận xét: {t['nhan_xet']}"); rows.append(f"| [{t['id']}]({t['id']}.md) | {t['ten']} | {t['diem']} | |")
     for r in sorted(one, key=lambda r: -score(r)):
@@ -155,7 +173,7 @@ def pages():
               "- Dự đoán OOF và test nằm trong data set riêng `mytivi268/s6e12-private-bank` hoặc kernel cùng tên. Mạng hoặc cây không được lưu ở thời điểm đó, muốn có lại thì chạy lại mã nguồn (cùng seed, cùng kết quả).")
         rows.append(f"| [{r['id']}]({i}.md) | {what(r)[:120].replace('|', '/')} | {score(r)} | |")
     write(HERE / LIB / "README.md", f"# Thư viện model ({len(rows)})\n\nKhông phải hàng đợi. Đây là các model đơn đã train và đã chạy test xong, dự đoán của chúng là thành phần bên trong các gói ở thư mục 3 và 4. Tra ở đây để biết giả thuyết và mã của từng model.\n\n| Model | Nội dung | Điểm OOF / kết quả | Tạo ra |\n|---|---|---|---|\n" + "\n".join(rows))
-    json.dump(ST, open(HERE / "state.json", "w", encoding="utf8"), indent=1, ensure_ascii=False); print("PAGES 1 train", len(left), "| 2 test", len(wait), "| 3 to be scored", len(G3), "| 4 scored", len(G4), "| library", len(rows))
+    json.dump(ST, open(HERE / "state.json", "w", encoding="utf8"), indent=1, ensure_ascii=False); print("PAGES 1 train", len(left), "| 2 test", len(wait), "| 3 to be scored", three, "| 4 scored", len(G4), "| library", len(rows), "| without csv here", sum(not (HERE / p / "submission.csv").exists() for p in P.values()))
 
 
 def finish_kernel(q, tmp):
@@ -199,7 +217,8 @@ def unzip(d):
 def pack(tmp):
     """Brings the data set s6e12-packages up to date. A version replaces all files, so the old ones are fetched first."""
     todo = [n for n, g in ST["goi"].items() if not g.get("dong_goi")]
-    if not todo and all(g.get("cho_nam") == stage(g) for g in ST["goi"].values() if g.get("dong_goi")):
+    lack = [n for n, g in ST["goi"].items() if not (HERE / (g.get("duong_dan") or "-") / "submission.csv").exists()]; CSV.mkdir(exist_ok=True)
+    if not todo and not lack and all(g.get("cho_nam") == stage(g) for g in ST["goi"].values() if g.get("dong_goi")):
         return print("PACK nothing new")
     box = pathlib.Path(tmp) / "box"; box.mkdir(); new = kaggle("datasets", "files", BOX, "--page-size", "20")[0] != 0
     if not new:
@@ -229,6 +248,11 @@ def pack(tmp):
     good = {n: g for n, g in ST["goi"].items() if (box / n / "submission.csv").exists()}
     for p in box.iterdir():
         p.name in good or (shutil.rmtree(p) if p.is_dir() else p.unlink())
+    for n in lack:
+        if n in good:
+            check_file(box / n / "submission.csv", good[n]["nguon"]["sha256"]); shutil.copy(box / n / "submission.csv", CSV / f"{n}.csv")
+    if not todo and all(g.get("cho_nam") == stage(g) for g in good.values()):
+        return print("PACK nothing new, csv files for GitHub", len(lack))
     for n, g in good.items():
         write(box / n / "MO_TA.md", card(n, g)); (box / stage(g)).mkdir(exist_ok=True); (box / n).rename(box / stage(g) / n); g["cho_nam"] = stage(g)
     with open(box / "00_MUC_LUC.csv", "w", newline="", encoding="utf-8-sig") as fh:

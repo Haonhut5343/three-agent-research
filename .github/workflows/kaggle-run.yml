@@ -18,6 +18,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 40
+          sparse-checkout: |
+            EXEC
+            HANDOVER
+            SHARED
+            tools
+            PIPELINE/1_CHO_TRAIN
       - name: Check the secret
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE1 || secrets.KAGGLE_API_TOKEN }}

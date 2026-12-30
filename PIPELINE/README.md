@@ -13,13 +13,19 @@ Mỗi model chỉ nằm ở **một** thư mục và tự chuyển sang thư m�
 | [3_CHO_CHAM](3_CHO_CHAM/README.md) | Có csv, chưa nộp hoặc chưa có điểm | Nộp xong và có điểm |
 | [4_DA_CHAM](4_DA_CHAM/README.md) | Đã nộp, có điểm | Ở lại |
 
-Mỗi gói ở thư mục 3 và 4 có `MO_TA.md` (giả thuyết, cách làm, model đã dùng, điểm) và `model.py` (mã đã tạo ra file). Bấm vào thư mục nào thì bảng tổng hợp của thư mục đó hiện ra ngay.
+Mỗi gói ở thư mục 3 và 4 có:
+- `submission.csv`: file nộp thẳng được.
+- `MO_TA.md`: giả thuyết, cách làm, model đã dùng, điểm.
+- `model.py`: mã đã tạo ra file.
+- `DIEM_PUBLIC_0.838xx.txt`: chỉ có ở thư mục 4.
+
+Tên thư mục đã ghi sẵn điểm, ví dụ `01_0.83897_P-530-t-mix-gpt` là hạng 1, public 0.83897. Thư mục 3 chia ba nhóm: `1_NEN_NOP` (xếp theo thứ tự nên nộp), `2_NOP_DUOC`, `3_KHONG_NEN_NOP`. Mở `README.md` trong mỗi thư mục để xem bảng tổng hợp.
 
 Ngoài bốn thư mục còn có:
 - [THU_VIEN_MODEL](THU_VIEN_MODEL/README.md): các model đơn đã train và đã chạy test từ trước, là thành phần bên trong các gói. Dùng để tra cứu, không phải hàng đợi.
 - [GIA_THUYET.md](GIA_THUYET.md): ý tưởng đã thử, đang thử, chưa thử.
 
-File csv và mạng đã train nặng và lấy từ dữ liệu cuộc thi, nên để trên Kaggle trong data set riêng: **https://www.kaggle.com/datasets/mytivi268/s6e12-packages**. Trong đó cũng có hai thư mục `3_CHO_CHAM` và `4_DA_CHAM`, mỗi gói gồm `submission.csv`, `MO_TA.md`, `model.py`.
+Trên Kaggle có một bản sao trong data set riêng: **https://www.kaggle.com/datasets/mytivi268/s6e12-packages**. Mạng đã train (file `.pt`) nặng nên chỉ nằm trên Kaggle, link ghi trong `MO_TA.md`.
 
 ## Train
 
@@ -42,7 +48,7 @@ Mỗi ngày 5 lượt, đếm lại lúc 07:00 sáng. Có hai cách:
 1. **Bằng nút.** Mở [Upload ready files](https://github.com/Haonhut5343/three-agent-research/actions/workflows/upload-ready.yml), bấm **Run workflow**.
    - Để trống ô `packages`: nộp lần lượt theo bảng "Nên nộp" của [3_CHO_CHAM](3_CHO_CHAM/README.md) cho đến khi hết 5 lượt.
    - Hoặc gõ tên gói, ví dụ `P-511-v4 X-200`: chỉ nộp đúng những gói đó.
-2. **Bằng tay.** Vào data set `s6e12-packages`, mở `3_CHO_CHAM`, chọn gói, tải `submission.csv`, nộp trên trang cuộc thi. Ghi tên gói vào ô mô tả ở đầu ô, để dây chuyền nhận ra và chuyển gói sang thư mục 4.
+2. **Bằng tay.** Mở `3_CHO_CHAM/1_NEN_NOP`, chọn gói trên cùng, tải `submission.csv`, nộp trên trang cuộc thi. Ghi tên gói vào ô mô tả ở đầu ô, để dây chuyền nhận ra và chuyển gói sang thư mục 4.
 
 **Trước 06:59 sáng 1/1:** vào trang Submissions của cuộc thi, tích chọn 2 file cuối cùng. Nên chọn một file có model công khai (đang tốt nhất: `P-530-t-mix-gpt`, public 0.83897) và một file chỉ gồm model tự train (`S-19-P-11-own`, public 0.83896), để hai file khác nhau.
 

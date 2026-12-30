@@ -152,7 +152,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "25/12 14:12"
+   "ngay_nop": "25/12 14:12",
+   "duong_dan": "4_DA_CHAM/17_0.83888_S-07-P-04"
   },
   "S-08-P-05": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Phạt nhẹ hơn thì OOF cao hơn, nhưng một phần là do vài model công khai có dính nhãn (đã kiểm tra), nên điểm OOF này hơi ảo.",
@@ -169,7 +170,8 @@
     "sha256": "bb6ec464ca52eb5891c698e225ba1818bcc6c3e61c960fa6c72d0d4a40871426"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/01_OOF-0.837943_S-08-P-05"
   },
   "S-09-P-06": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bỏ các model công khai có dấu hiệu dính nhãn hoặc chia fold khác.",
@@ -186,7 +188,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "26/12 11:27"
+   "ngay_nop": "26/12 11:27",
+   "duong_dan": "4_DA_CHAM/18_0.83887_S-09-P-06"
   },
   "S-11-P-07-own": {
    "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Thêm nó vào stack riêng.",
@@ -203,7 +206,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "26/12 12:18"
+   "ngay_nop": "26/12 12:18",
+   "duong_dan": "4_DA_CHAM/20_0.83881_S-11-P-07-own"
   },
   "S-12-P-09-own": {
    "gia_thuyet": "Thêm một túi thứ hai của X-63 với thứ tự cột khác để giảm nhiễu.",
@@ -220,7 +224,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "26/12 14:21"
+   "ngay_nop": "26/12 14:21",
+   "duong_dan": "4_DA_CHAM/19_0.83882_S-12-P-09-own"
   },
   "S-13-X-63-full": {
    "gia_thuyet": "Học trên 100% dòng có nhãn thay vì 80% có thể tốt hơn.",
@@ -237,7 +242,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "26/12 17:49"
+   "ngay_nop": "26/12 17:49",
+   "duong_dan": "4_DA_CHAM/23_0.83864_S-13-X-63-full"
   },
   "S-14-P-10-all": {
    "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
@@ -254,7 +260,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "27/12 07:06"
+   "ngay_nop": "27/12 07:06",
+   "duong_dan": "4_DA_CHAM/13_0.83892_S-14-P-10-all"
   },
   "S-15-P-10-own": {
    "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
@@ -271,7 +278,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "27/12 07:06"
+   "ngay_nop": "27/12 07:06",
+   "duong_dan": "4_DA_CHAM/16_0.83891_S-15-P-10-own"
   },
   "S-16-M3-generative": {
    "gia_thuyet": "Chỉ cần 4 model sinh tốt nhất với trọng số cố định là bằng cả stack, ít nguy cơ học thuộc.",
@@ -288,7 +296,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "27/12 17:18"
+   "ngay_nop": "27/12 17:18",
+   "duong_dan": "4_DA_CHAM/15_0.83891_S-16-M3-generative"
   },
   "S-17-M2-P10-GPT2": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.",
@@ -306,7 +315,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "28/12 05:52"
+   "ngay_nop": "28/12 05:52",
+   "duong_dan": "4_DA_CHAM/05_0.83895_S-17-M2-P10-GPT2"
   },
   "S-18-M1-P10own-GPT2": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.",
@@ -323,7 +333,8 @@
     "sha256": "577fdb98b5bc029137d290ccc7db4642c4a43955e36ac9dae66089747307ded9"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/02_OOF-0.837939_S-18-M1-P10own-GPT2"
   },
   "S-19-P-11-own": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.",
@@ -340,7 +351,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "28/12 06:44"
+   "ngay_nop": "28/12 06:44",
+   "duong_dan": "4_DA_CHAM/04_0.83896_S-19-P-11-own"
   },
   "S-20-P-11-all": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.",
@@ -357,7 +369,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "28/12 07:07"
+   "ngay_nop": "28/12 07:07",
+   "duong_dan": "4_DA_CHAM/08_0.83894_S-20-P-11-all"
   },
   "S-38-X-550-own-a-2f": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu.",
@@ -374,7 +387,8 @@
    },
    "result": null,
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "30/12 06:01"
+   "ngay_nop": "30/12 06:01",
+   "duong_dan": "4_DA_CHAM/12_0.83894_S-38-X-550-own-a-2f"
   },
   "X-550-own-b-2f": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu, chia đều cho cả ba thứ tự.",
@@ -390,7 +404,8 @@
     "sha256": "16bead15597d51f753039186b4c6670ab78437f8376a43190eaf42c60ed29d4d"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/27_OOF-chua-do_X-550-own-b-2f"
   },
   "X-550-pub-a-2f": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) cũng giúp stack có model công khai. Kết quả: không giúp.",
@@ -406,7 +421,8 @@
     "sha256": "41fdee5393ad97e1b2eb4bf9623d43fb3a3df6e4570cec5ba6e186dd0918c33f"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/28_OOF-chua-do_X-550-pub-a-2f"
   },
   "X-550-pub-b-2f": {
    "gia_thuyet": "Như pub-a, chia đều cho ba thứ tự. Kết quả: không giúp.",
@@ -422,7 +438,8 @@
     "sha256": "df365c08598c0e03d613743a96c0eee9bd6debe9b761fef7f51fc33d93e9856f"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/29_OOF-chua-do_X-550-pub-b-2f"
   },
   "X-550-pub-c-2f": {
    "gia_thuyet": "Thêm thứ tự 5005 vào file có điểm public cao nhất (S-22). Kết quả: không giúp.",
@@ -438,7 +455,8 @@
     "sha256": "bc02890acfff305764426f48018f9a55d3b43f87b4a46627fe89d12a96999963"
    },
    "result": null,
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/30_OOF-chua-do_X-550-pub-c-2f"
   },
   "X-200": {
    "gia_thuyet": "Trong mỗi model sinh, bằng chứng của từng cột có độ tin cậy khác nhau, nên cho mỗi cột một trọng số.",
@@ -454,7 +472,8 @@
     "sha256": "5652cbe3cefb98b9ee688b7d2de975e9bf4de829c358f83a7ef31a8b95061bf7"
    },
    "result": "x200_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/25_OOF-0.837617_X-200"
   },
   "X-290": {
    "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes (khác họ hoàn toàn) với trọng số chọn trước.",
@@ -470,7 +489,8 @@
     "sha256": "412efff206ddb2e562473cacff6227c06e0263368769cb7e6223eaf9f3cf9b69"
    },
    "result": "x290_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/24_OOF-0.837678_X-290"
   },
   "P-530-P-513-u4": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bản sinh đôi của P-513-u6 với một cách phạt duy nhất.",
@@ -487,7 +507,8 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "28/12 15:58"
+   "ngay_nop": "28/12 15:58",
+   "duong_dan": "4_DA_CHAM/02_0.83896_P-530-P-513-u4"
   },
   "P-530-t-mix-gpt": {
    "gia_thuyet": "GPT-2 là nguồn thông tin khác nhất, nên cho nó thêm trọng lượng ngoài phần ridge đã học. Đây là file có điểm public cao nhất.",
@@ -504,7 +525,8 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "28/12 15:58"
+   "ngay_nop": "28/12 15:58",
+   "duong_dan": "4_DA_CHAM/01_0.83897_P-530-t-mix-gpt"
   },
   "P-531-p-to-nets": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -521,7 +543,8 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "29/12 06:02"
+   "ngay_nop": "29/12 06:02",
+   "duong_dan": "4_DA_CHAM/03_0.83896_P-531-p-to-nets"
   },
   "P-531-p-to-halnet": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -538,7 +561,8 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "30/12 06:02"
+   "ngay_nop": "30/12 06:02",
+   "duong_dan": "4_DA_CHAM/07_0.83895_P-531-p-to-halnet"
   },
   "P-531-p-to-gtfbig": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -555,7 +579,8 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "30/12 06:04"
+   "ngay_nop": "30/12 06:04",
+   "duong_dan": "4_DA_CHAM/09_0.83894_P-531-p-to-gtfbig"
   },
   "P-530-t-authorsB": {
    "gia_thuyet": "Chỉ dùng một nửa kho công khai (chia theo tác giả) để có một stack gần như độc lập.",
@@ -572,7 +597,8 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "30/12 06:04"
+   "ngay_nop": "30/12 06:04",
+   "duong_dan": "4_DA_CHAM/10_0.83894_P-530-t-authorsB"
   },
   "P-530-o-sub-1": {
    "gia_thuyet": "Bốn model sinh, X-270 và một nửa ngẫu nhiên các model còn lại đủ thay cả stack.",
@@ -589,7 +615,8 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "29/12 06:03"
+   "ngay_nop": "29/12 06:03",
+   "duong_dan": "4_DA_CHAM/14_0.83892_P-530-o-sub-1"
   },
   "P-530-o-mix-half": {
    "gia_thuyet": "Trung bình của một stack đã học và một bản trộn cố định ít phụ thuộc trọng số hơn.",
@@ -606,7 +633,8 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "ngay_nop": "30/12 06:03"
+   "ngay_nop": "30/12 06:03",
+   "duong_dan": "4_DA_CHAM/11_0.83894_P-530-o-mix-half"
   },
   "P-530-o-core": {
    "gia_thuyet": "Chỉ 8 model tốt nhất là đủ, ít nguy cơ học thuộc hơn 37 model.",
@@ -622,7 +650,8 @@
     "sha256": "a7b3e5e2ccf43f742bcf262f0a1634334c9b0e6a51c0e43a29264af2c8eec69e"
    },
    "result": "p530_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-0.837707_P-530-o-core"
   },
   "P-531-o-to-order1": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -638,7 +667,8 @@
     "sha256": "c15ac47ed8d558e337e053e5c7bb5d0b30ffbc5a72af18569a830f3acb210b30"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-0.83769_P-531-o-to-order1"
   },
   "P-531-o-to-nets": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -654,7 +684,8 @@
     "sha256": "c998eac399cafd416c6c85ad55b88bef44f183bcbe9d88ed2f6c13218b0c16b6"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-0.83769_P-531-o-to-nets"
   },
   "P-531-o-to-gpt2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -670,7 +701,8 @@
     "sha256": "e9d20f58884b734fe66446aff14bdf5104008ec43a56c89733dbbb0024dfd1b5"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.837688_P-531-o-to-gpt2"
   },
   "P-531-o-to-split": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -686,7 +718,8 @@
     "sha256": "61a384c87de64d750ad8777ab16d9c699f5a45abfc2324e11cde6dcc3fa34966"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837687_P-531-o-to-split"
   },
   "P-531-o-to-early": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -702,7 +735,8 @@
     "sha256": "62b8bead50b5c0e6227f2e1cede4bd3d0caa4c52ac9986010843fb43c06d413d"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837686_P-531-o-to-early"
   },
   "P-531-o-to-order2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -718,7 +752,8 @@
     "sha256": "c0bcddfc60333eb1303aec6d1ed7c1c468ae91bce4990cc0187545b25120c8b0"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837685_P-531-o-to-order2"
   },
   "P-531-o-to-x270": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -734,7 +769,8 @@
     "sha256": "611d363fafa1bd02b815f3d990670ebea994806462b00a5c77d5e8b9fc07a434"
    },
    "result": "p531_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-x270"
   },
   "P-530-X-290": {
    "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).",
@@ -750,7 +786,8 @@
     "sha256": "9d535f0069c1818bf4d74f30569cb5f287775daf52a286e58104a9d263df3b0e"
    },
    "result": "p530_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837679_P-530-X-290"
   },
   "P-513-u6": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Các cột sinh được phạt nhẹ hơn vì đáng tin hơn. Đây là file OOF gốc cao nhất của nhánh có model công khai.",
@@ -766,7 +803,8 @@
     "sha256": "3e8f1abfb603dabfce9e2e64e4008289b86fabd36369ed05eedd0f2d7ed1859b"
    },
    "result": "p513_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/05_OOF-0.8379_P-513-u6"
   },
   "P-511-v4": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Ridge co về trung bình 6 model sinh thay vì co về 0.",
@@ -782,7 +820,8 @@
     "sha256": "57618916aceaa798146effb9c1b16b76f242c92df6bc4dc20288861eeb8ee61d"
    },
    "result": "p511_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/06_OOF-0.837887_P-511-v4"
   },
   "P-510-gen6": {
    "gia_thuyet": "Sáu model sinh tốt nhất (của mình và công khai) với trọng số cố định, không học gì.",
@@ -798,7 +837,8 @@
     "sha256": "0ba88d5c19dd334bc8ad5c42693706154fad1f198aa6823dd5073929f4b92ff9"
    },
    "result": "p501_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/21_OOF-0.837691_P-510-gen6"
   },
   "P-510-own50": {
    "gia_thuyet": "Trộn stack riêng với 6 model sinh để bớt phụ thuộc trọng số đã học.",
@@ -814,7 +854,8 @@
     "sha256": "3268392b84c0f6a557c43c0bc5be26f7a4182d27229b209cdfb5264e15ed0c5e"
    },
    "result": "p501_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/19_OOF-0.837707_P-510-own50"
   },
   "X-603-gated-l003": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -833,7 +874,8 @@
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/08_OOF-0.837839_X-603-gated-l003"
   },
   "X-603-gated-l001": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -852,7 +894,8 @@
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/12_OOF-0.837714_X-603-gated-l001"
   },
   "X-603-gated-l0003": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -871,7 +914,8 @@
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/14_OOF-0.837502_X-603-gated-l0003"
   },
   "X-603-gated-l0001": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -890,7 +934,8 @@
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/15_OOF-0.837278_X-603-gated-l0001"
   },
   "X-603-gated-mean": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -909,7 +954,8 @@
    "result": "x603_result.json",
    "dong_goi": "30/12 16:50",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/13_OOF-0.837644_X-603-gated-mean"
   },
   "X-602-auc-own-t10-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -927,7 +973,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/22_OOF-0.837687_X-602-auc-own-t10-l001"
   },
   "X-602-auc-own-t10-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -945,7 +992,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/15_OOF-0.837715_X-602-auc-own-t10-l0001"
   },
   "X-602-auc-own-t04-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -963,7 +1011,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/20_OOF-0.837704_X-602-auc-own-t04-l001"
   },
   "X-602-auc-own-t04-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -981,7 +1030,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/18_OOF-0.837709_X-602-auc-own-t04-l0001"
   },
   "X-602-auc-own-mean": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -999,7 +1049,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/16_OOF-0.837715_X-602-auc-own-mean"
   },
   "X-602-auc-all-t10-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1017,7 +1068,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/09_OOF-0.837875_X-602-auc-all-t10-l001"
   },
   "X-602-auc-all-t10-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1035,7 +1087,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/03_OOF-0.837903_X-602-auc-all-t10-l0001"
   },
   "X-602-auc-all-t04-l001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1053,7 +1106,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/04_OOF-0.837902_X-602-auc-all-t04-l001"
   },
   "X-602-auc-all-t04-l0001": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1072,7 +1126,8 @@
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/05_OOF-0.837848_X-602-auc-all-t04-l0001"
   },
   "X-602-auc-all-mean": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1090,7 +1145,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/01_OOF-0.837909_X-602-auc-all-mean"
   },
   "X-602-auc-all-half-u6": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1109,7 +1165,8 @@
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
    "ngay_nop": "30/12 16:58",
-   "cho_nam": "4_DA_CHAM"
+   "cho_nam": "4_DA_CHAM",
+   "duong_dan": "4_DA_CHAM/06_0.83895_X-602-auc-all-half-u6"
   },
   "X-602-auc-own-half-p11": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1127,7 +1184,8 @@
    },
    "result": "x602_result.json",
    "dong_goi": "30/12 16:54",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/13_OOF-0.837716_X-602-auc-own-half-p11"
   },
   "X-604-residual-d2": {
    "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
@@ -1146,7 +1204,8 @@
    "result": "x604_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/06_OOF-0.837845_X-604-residual-d2"
   },
   "X-604-residual-d4": {
    "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
@@ -1165,7 +1224,8 @@
    "result": "x604_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/10_OOF-0.837821_X-604-residual-d4"
   },
   "X-604-residual-linear": {
    "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
@@ -1184,7 +1244,8 @@
    "result": "x604_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/07_OOF-0.837842_X-604-residual-linear"
   },
   "X-604-residual-mean": {
    "gia_thuyet": "Có thể còn sót tương tác giữa cột gốc và điểm của stack, cây nông bắt đầu từ stack sẽ sửa được.",
@@ -1203,7 +1264,8 @@
    "result": "x604_result.json",
    "dong_goi": "30/12 16:54",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/09_OOF-0.837838_X-604-residual-mean"
   },
   "X-366-s7007": {
    "gia_thuyet": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
@@ -1219,7 +1281,8 @@
     "sha256": "5c8ef54628c07e07f7dedcbc7f44ba99da7299400b6f30f6f333c3fa22fbe239"
    },
    "result": "x366_gpt2_short3_s7007_result.json",
-   "dong_goi": "30/12 17:35"
+   "dong_goi": "30/12 17:35",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/26_OOF-0.835849_X-366-s7007"
   },
   "X-606-bag-own-members": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1237,7 +1300,8 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/10_OOF-0.837719_X-606-bag-own-members"
   },
   "X-606-bag-own-rows": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1255,7 +1319,8 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/12_OOF-0.837717_X-606-bag-own-rows"
   },
   "X-606-bag-all-members": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1274,7 +1339,8 @@
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/04_OOF-0.837858_X-606-bag-all-members"
   },
   "X-606-bag-all-rows": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1292,7 +1358,8 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/08_OOF-0.837879_X-606-bag-all-rows"
   },
   "X-606-bag-all-half-u6": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1310,7 +1377,8 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/07_OOF-0.837885_X-606-bag-all-half-u6"
   },
   "X-606-bag-own-half-p11": {
    "gia_thuyet": "Trọng số của stack lớn cũng có nhiễu. Trung bình 24 stack, mỗi stack chỉ thấy một nửa số model hoặc một nửa số dòng, giữ tín hiệu và bỏ bớt nhiễu.",
@@ -1328,7 +1396,8 @@
    },
    "result": "x606_result.json",
    "dong_goi": "30/12 17:35",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/11_OOF-0.837719_X-606-bag-own-half-p11"
   },
   "X-601-greedy-all": {
    "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
@@ -1347,7 +1416,8 @@
    "result": "x601_result.json",
    "dong_goi": "30/12 18:07",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/11_OOF-0.837767_X-601-greedy-all"
   },
   "X-601-greedy-all-half-u6": {
    "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
@@ -1366,7 +1436,8 @@
    "result": "x601_result.json",
    "dong_goi": "30/12 18:07",
    "canh_bao": "kém file gốc, không nên nộp",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/3_KHONG_NEN_NOP/03_OOF-0.837862_X-601-greedy-all-half-u6"
   },
   "X-601-greedy-own": {
    "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
@@ -1384,7 +1455,8 @@
    },
    "result": "x601_result.json",
    "dong_goi": "30/12 18:07",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/23_OOF-0.837686_X-601-greedy-own"
   },
   "X-601-greedy-own-half-p11": {
    "gia_thuyet": "Ridge cho cả ~395 model một trọng số nhỏ nên mang theo nhiễu. Nếu chỉ thêm từng model một, mỗi lần chọn model làm AUC tăng nhiều nhất, blend sẽ gọn và bền hơn.",
@@ -1402,7 +1474,8 @@
    },
    "result": "x601_result.json",
    "dong_goi": "30/12 18:07",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/17_OOF-0.83771_X-601-greedy-own-half-p11"
   },
   "X-605-mean-public": {
    "gia_thuyet": "Mỗi cách ghép (ridge, tối ưu AUC, tham lam, có cổng, nhiều túi) có nhiễu riêng. Trung bình của chúng ít nhất bằng cách tốt nhất và an toàn hơn trên private.",
@@ -1420,7 +1493,8 @@
    },
    "result": "x605_result.json",
    "dong_goi": "30/12 18:23",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/02_OOF-0.837904_X-605-mean-public"
   },
   "X-605-mean-own": {
    "gia_thuyet": "Mỗi cách ghép (ridge, tối ưu AUC, tham lam, có cổng, nhiều túi) có nhiễu riêng. Trung bình của chúng ít nhất bằng cách tốt nhất và an toàn hơn trên private.",
@@ -1438,7 +1512,8 @@
    },
    "result": "x605_result.json",
    "dong_goi": "30/12 18:23",
-   "cho_nam": "3_CHO_CHAM"
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/14_OOF-0.837716_X-605-mean-own"
   },
   "S-02-X-01": {
    "gia_thuyet": "Logit cộng tính trên giá trị chính xác và mã hóa mục tiêu lồng trong fold cho ba kiểu cây khác nhau, trung bình lại tốt hơn từng cây.",
@@ -1454,7 +1529,8 @@
    "so_sanh": "",
    "da_nop": "S-02, public 0.83803",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "24/12 11:48"
+   "ngay_nop": "24/12 11:48",
+   "duong_dan": "4_DA_CHAM/27_0.83803_S-02-X-01"
   },
   "S-03-V-02": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model.",
@@ -1470,7 +1546,8 @@
    "so_sanh": "",
    "da_nop": "S-03, public 0.83827",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "24/12 14:17"
+   "ngay_nop": "24/12 14:17",
+   "duong_dan": "4_DA_CHAM/26_0.83827_S-03-V-02"
   },
   "S-04-V-10": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model. Bagging từng model trước khi ghép.",
@@ -1486,7 +1563,8 @@
    "so_sanh": "",
    "da_nop": "S-04, public 0.83838",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "25/12 11:02"
+   "ngay_nop": "25/12 11:02",
+   "duong_dan": "4_DA_CHAM/25_0.83838_S-04-V-10"
   },
   "S-05-V-13": {
    "gia_thuyet": "Model sinh có kiểu lỗi khác cây nên đáng được học trọng số riêng.",
@@ -1502,7 +1580,8 @@
    "so_sanh": "",
    "da_nop": "S-05, public 0.83859",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "25/12 11:03"
+   "ngay_nop": "25/12 11:03",
+   "duong_dan": "4_DA_CHAM/24_0.83859_S-05-V-13"
   },
   "S-06-P-02-own": {
    "gia_thuyet": "Stack ridge lồng trong fold tốt hơn trung bình đều khi có nhiều model.",
@@ -1518,7 +1597,8 @@
    "so_sanh": "",
    "da_nop": "S-06, public 0.83865",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "25/12 11:03"
+   "ngay_nop": "25/12 11:03",
+   "duong_dan": "4_DA_CHAM/21_0.83865_S-06-P-02-own"
   },
   "S-10-X-63": {
    "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Một model đứng một mình đã hơn stack của 30 model.",
@@ -1534,7 +1614,8 @@
    "so_sanh": "",
    "da_nop": "S-10, public 0.83864",
    "dong_goi": "30/12 18:31",
-   "ngay_nop": "26/12 11:48"
+   "ngay_nop": "26/12 11:48",
+   "duong_dan": "4_DA_CHAM/22_0.83864_S-10-X-63"
   }
  },
  "diem": {

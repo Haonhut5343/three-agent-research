@@ -23,6 +23,8 @@ def numbers(text):
 def lint(files):
     bad = []
     for f in files:
+        if f.startswith("PIPELINE/") and f.endswith(".csv"):
+            continue  # submission files of the packages (D-042)
         t = unicodedata.normalize("NFC", pathlib.Path(f).read_text(encoding="utf8"))
         if VI.search(t) and not f.startswith("PIPELINE/"):  # PIPELINE/ is written for the owner
             bad.append(f"vietnamese: {f}")

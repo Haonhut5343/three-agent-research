@@ -152,10 +152,14 @@
    "luc": "31/12 00:57"
   },
   "X-461": {
-   "trang_thai": "dang_train"
+   "trang_thai": "da_train",
+   "goi": [],
+   "diem": "fold đơn, AUC [0.837652, 0.836686, 0.83684, 0.836791, 0.836889, 0.837173, 0.836113, 0.837549]",
+   "noi": "kernel mytivi268/x461t-s6e12",
+   "luc": "31/12 02:17"
   },
   "X-612": {
-   "trang_thai": "cho"
+   "trang_thai": "dang_train"
   }
  },
  "goi": {

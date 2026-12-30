@@ -1,5 +1,5 @@
 {
-  "note": "E4 leaderboard 29 Dec, public search 29 09:00:58 UTC",
+  "note": "E4 leaderboard 30 Dec, public search 30 09:03:09 UTC",
   "jobs": [
     {
       "mode": "leaderboard"
@@ -11,12 +11,14 @@
         "gpt",
         "oof",
         "llm",
-        "generative"
+        "generative",
+        "stack"
       ],
       "scripts": [
         "next2060/s6e12-oof-judge",
         "vedant26s/s6e12-gpt2-fixed-order-oof",
-        "dariushafshar/s6e12-oof-super-bank"
+        "mytivi268/s6e12-x431-code-s5005-fold2",
+        "mytivi268/s6e12-x431-code-s5005-fold3"
       ]
     }
   ]

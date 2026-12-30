@@ -1,11 +1,13 @@
 {
-  "note": "status 2026-12-30T09:39",
+  "note": "collect x601-s6e12 x603-s6e12 30 16:40",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x461t-s6e12"
-      ]
+      "mode": "collect",
+      "slug": "x601-s6e12"
+    },
+    {
+      "mode": "collect",
+      "slug": "x603-s6e12"
     }
   ]
 }

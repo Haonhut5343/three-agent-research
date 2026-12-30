@@ -98,7 +98,7 @@
       "owner": "Claude",
       "runner": "Antigravity",
       "platform": "Colab: A100 first, then L4, else a T4. Next to a T4 one try for a TPU v6e-1",
-      "status": "ready",
+      "status": "running",
       "requires": [],
       "code": "EXEC/colab_run.py",
       "what": "Train the queue on Colab. New trainer x470-code since 30 Dec 16:45: it saves its state on Kaggle about every 20 minutes, a new machine goes on from there. T4 queue: 5005.2 (with a fine-tuning test), then all-rows runs of new column orders (fold 9): 14014, 4004, 11011, 12012, 15015, 17017. About 5 hours a job on a T4",

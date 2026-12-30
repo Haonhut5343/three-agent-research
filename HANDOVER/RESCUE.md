@@ -11,6 +11,8 @@ Lane A is alive while `git log --author=Claude --since="90 minutes ago" -- EXEC/
 
 ## Take over (lane B first, then C, D, E, then any other agent)
 
+Antigravity uses `ANTIGRAVITY/TAKEOVER.md`, after the word of the owner.
+
 1. Lane A has been silent for more than 2 hours, and it is before 1 January 06:59 ICT.
 2. Set `SHARED/coordinator.json` to your letter with time and reason, push. From now on the runner accepts uploads only from your job file `EXEC/jobs/<LANE>.json`. When lane A comes back, it reads this file and agrees with you through the logs, it does not upload as long as the file names you.
 3. You also own `SHARED/*.json` now. Read `next_decisions` (last five) and the item A-006 in `SHARED/state.json`, then `SHARED/submissions.json`.

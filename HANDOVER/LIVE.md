@@ -6,7 +6,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 ---
 # Live state
 
-**Written 2026-12-30 22:39 ICT.** Competition closes 06:59 ICT on 1 January 2027.
+**Written 2026-12-30 22:43 ICT.** Competition closes 06:59 ICT on 1 January 2027.
 
 ## In progress and next step
 
@@ -24,7 +24,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 
 ## Colab
 
-- Last report: - A-006 | checkpoint 14:00 UTC | state of x470-code-s5005-fold2 saved on Kaggle (part 1 done 208 rows/s, part 2 running) | Tesla T4, 99%, 5215/15360 MiB | 93.41 CU left
+- Last report: - A-006 | hunt 15:39 UTC | A100 (--high-mem 3m timeout), L4 (3m timeout) -> T4 Standard (1.32 CU/hr) | 91.73 CU left
 - T4 queue: x470-code:5005.2,x470-code:14014.9,x470-code:4004.9,x470-code:11011.9,x470-code:12012.9,x470-code:15015.9,x470-code:17017.9,x470-code:5005.3,x470-code:5005.4
 
 ## Models of the belt
@@ -41,7 +41,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 - X-444: waiting
 - X-446: waiting
 - X-445: waiting
-- X-610-f0: running
+- X-610-f0: trained, 30/12 22:40
 - X-610-f1: running
 - X-611: waiting
 - X-610-f2: running

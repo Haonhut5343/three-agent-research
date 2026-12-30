@@ -5,6 +5,7 @@ python tools/build_kernel.py x63@2002 ->  EXEC/kernels/x63s2002.py, the same mod
 python tools/build_kernel.py x63@5005!full ->  EXEC/kernels/x63s5005full.py, trained on all labelled rows, test file only, suffix _s5005_full.
 python tools/build_kernel.py x71#0+1 -> EXEC/kernels/x71_0-1.py, trains folds 0 and 1 on one card each; x71#merge joins finished folds. NAME and saved folds stay the same.
 python tools/build_kernel.py x71@2002#3+4 -> EXEC/kernels/x71s2002_3-4.py, folds of another seed; x71@2002#merge joins them, suffix _s2002.
+python tools/build_kernel.py x431+gpt -> EXEC/kernels/x470.py, the GPT-2 trainer with checkpoints, all rows, fine-tuning and saved networks.
 python tools/build_kernel.py x71%2002.1,2002.2 -> EXEC/kernels/x71_tpu_2002f1_2002f2.py, these seed.fold jobs on the Kaggle TPU, one per chip.
 """
 import hashlib, pathlib, sys
@@ -23,9 +24,21 @@ def build_tpu(name, jobs):
     return out
 
 
+def build_gpt(name):
+    """x431+gpt: EXEC/gpt_main.py instead of the main of the harness (checkpoints, all rows, fine-tuning, saved network). Same code hash as the plain kernel, same recipe."""
+    h, m = (ROOT / "harness.py").read_text(encoding="utf8"), (ROOT / "models" / f"{name}.py").read_text(encoding="utf8")
+    body = h[: h.index("def load_ref(")].replace('CODE = "dev"', f'CODE = "{hashlib.sha256((h + m).encode()).hexdigest()[:12]}"', 1)
+    out = ROOT / "kernels" / "x470.py"
+    main = (ROOT / "gpt_main.py").read_text(encoding="utf8").split('"""', 2)[2].lstrip()
+    out.write_text(f'{body}# ---- model {name} ----\n{m.rstrip()}\n\n\n# ---- X-470 ----\n{main.rstrip()}\n\n\n{MARK}\n    main()\n', encoding="utf8")
+    return out
+
+
 def build(spec):
     if "%" in spec:
         return build_tpu(*spec.split("%"))
+    if spec.endswith("+gpt"):
+        return build_gpt(spec[:-4])
     spec, _, folds = spec.partition("#")
     spec, _, full = spec.partition("!")
     spec, _, seed = spec.partition("@")

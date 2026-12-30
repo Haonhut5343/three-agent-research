@@ -1,11 +1,21 @@
 {
-  "note": "status 2026-12-30T09:21",
+  "note": "X-470: GPT-2 trainer with saved state, all rows, fine-tuning, saved networks; Colab driver 26",
   "jobs": [
     {
-      "mode": "status",
-      "slugs": [
-        "x461t-s6e12"
-      ]
+      "mode": "push",
+      "slug": "x470-code",
+      "code": "EXEC/kernels/x470.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
     }
   ]
 }

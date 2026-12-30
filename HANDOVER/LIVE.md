@@ -6,12 +6,12 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 ---
 # Live state
 
-**Written 2026-12-30 22:44 ICT.** Competition closes 06:59 ICT on 1 January 2027.
+**Written 2026-12-30 22:58 ICT.** Competition closes 06:59 ICT on 1 January 2027.
 
 ## In progress and next step
 
 - Colab: hunt at 22:39 ICT gave no A100 and no L4, back on a T4 with 91.73 CU, x470-code:5005.2 goes on from the state of 22:01, end now expected about 02:30 ICT. Then read `ready.json` in its data set: `gain_by_fold`, `fine_tuning_wins`.
-- Owner order, 30 Dec 22:10: use up the compute units by 12:00 ICT on 31 Dec. Antigravity tries A100 and L4 about hourly after a saved state.
+- Owner order, 30 Dec 22:57: never stop a running training for a bigger card. A100 and L4 are asked for only between two jobs. Use the units left as far as that allows (wish of 22:10: by 12:00 ICT on 31 Dec).
 - X-610 folds 0 to 4 run on Kaggle CPU until about 04:00 to 05:30 ICT, X-611 joins them (start of the workflow Pipeline needed).
 - 06:00 ICT on 31 Dec: fill all upload slots that are left, new files with a gain first, then READY.
 - 31 Dec 20:00 ICT: plan of the last day, last uploads by 05:00 ICT on 1 Jan, owner picks 2 finals.

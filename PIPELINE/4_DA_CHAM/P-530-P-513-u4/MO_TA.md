@@ -1,6 +1,6 @@
 # P-530-P-513-u4
 
-**Trạng thái:** đã chấm, public **0.83896** (lượt S-21)
+**Trạng thái:** đã chấm, public **0.83896** (lượt S-21, 28/12 15:58)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bản sinh đôi của P-513-u6 với một cách phạt duy nhất.
 

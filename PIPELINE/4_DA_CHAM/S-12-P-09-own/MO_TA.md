@@ -1,6 +1,6 @@
 # S-12-P-09-own
 
-**Trạng thái:** đã chấm, public **0.83882** (lượt S-12)
+**Trạng thái:** đã chấm, public **0.83882** (lượt S-12, 26/12 14:21)
 
 **Giả thuyết:** Thêm một túi thứ hai của X-63 với thứ tự cột khác để giảm nhiễu.
 

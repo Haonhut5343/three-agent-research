@@ -1,6 +1,6 @@
 # P-530-t-mix-gpt
 
-**Trạng thái:** đã chấm, public **0.83897** (lượt S-22)
+**Trạng thái:** đã chấm, public **0.83897** (lượt S-22, 28/12 15:58)
 
 **Giả thuyết:** GPT-2 là nguồn thông tin khác nhất, nên cho nó thêm trọng lượng ngoài phần ridge đã học. Đây là file có điểm public cao nhất.
 

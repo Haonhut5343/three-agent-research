@@ -1,6 +1,6 @@
 # S-10-X-63
 
-**Trạng thái:** đã chấm, public **0.83864** (lượt S-10)
+**Trạng thái:** đã chấm, public **0.83864** (lượt S-10, 26/12 11:48)
 
 **Giả thuyết:** Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Một model đứng một mình đã hơn stack của 30 model.
 

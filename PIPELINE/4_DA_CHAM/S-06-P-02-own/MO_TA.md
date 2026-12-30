@@ -1,6 +1,6 @@
 # S-06-P-02-own
 
-**Trạng thái:** đã chấm, public **0.83865** (lượt S-06)
+**Trạng thái:** đã chấm, public **0.83865** (lượt S-06, 25/12 11:03)
 
 **Giả thuyết:** Stack ridge lồng trong fold tốt hơn trung bình đều khi có nhiều model.
 

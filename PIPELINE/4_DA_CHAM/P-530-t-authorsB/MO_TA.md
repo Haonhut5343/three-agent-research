@@ -1,6 +1,6 @@
 # P-530-t-authorsB
 
-**Trạng thái:** đã chấm, public **0.83894** (lượt S-26)
+**Trạng thái:** đã chấm, public **0.83894** (lượt S-26, 30/12 06:04)
 
 **Giả thuyết:** Chỉ dùng một nửa kho công khai (chia theo tác giả) để có một stack gần như độc lập.
 

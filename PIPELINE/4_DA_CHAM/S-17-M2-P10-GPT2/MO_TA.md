@@ -1,6 +1,6 @@
 # S-17-M2-P10-GPT2
 
-**Trạng thái:** đã chấm, public **0.83895** (lượt S-17)
+**Trạng thái:** đã chấm, public **0.83895** (lượt S-17, 28/12 05:52)
 
 **Giả thuyết:** Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.
 

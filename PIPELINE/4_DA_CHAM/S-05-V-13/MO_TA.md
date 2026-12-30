@@ -1,6 +1,6 @@
 # S-05-V-13
 
-**Trạng thái:** đã chấm, public **0.83859** (lượt S-05)
+**Trạng thái:** đã chấm, public **0.83859** (lượt S-05, 25/12 11:03)
 
 **Giả thuyết:** Model sinh có kiểu lỗi khác cây nên đáng được học trọng số riêng.
 

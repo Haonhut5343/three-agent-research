@@ -1,6 +1,6 @@
 # P-531-p-to-gtfbig
 
-**Trạng thái:** đã chấm, public **0.83894** (lượt S-25)
+**Trạng thái:** đã chấm, public **0.83894** (lượt S-25, 30/12 06:04)
 
 **Giả thuyết:** File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.
 

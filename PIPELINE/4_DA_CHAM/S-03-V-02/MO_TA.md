@@ -1,6 +1,6 @@
 # S-03-V-02
 
-**Trạng thái:** đã chấm, public **0.83827** (lượt S-03)
+**Trạng thái:** đã chấm, public **0.83827** (lượt S-03, 24/12 14:17)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model.
 

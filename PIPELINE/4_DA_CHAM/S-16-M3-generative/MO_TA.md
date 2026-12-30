@@ -1,6 +1,6 @@
 # S-16-M3-generative
 
-**Trạng thái:** đã chấm, public **0.83891** (lượt S-16)
+**Trạng thái:** đã chấm, public **0.83891** (lượt S-16, 27/12 17:18)
 
 **Giả thuyết:** Chỉ cần 4 model sinh tốt nhất với trọng số cố định là bằng cả stack, ít nguy cơ học thuộc.
 

@@ -1,6 +1,6 @@
 # S-14-P-10-all
 
-**Trạng thái:** đã chấm, public **0.83892** (lượt S-14)
+**Trạng thái:** đã chấm, public **0.83892** (lượt S-14, 27/12 07:06)
 
 **Giả thuyết:** GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.
 

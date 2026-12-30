@@ -1,6 +1,6 @@
 # P-531-p-to-nets
 
-**Trạng thái:** đã chấm, public **0.83896** (lượt S-23)
+**Trạng thái:** đã chấm, public **0.83896** (lượt S-23, 29/12 06:02)
 
 **Giả thuyết:** File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.
 

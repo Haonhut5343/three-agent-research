@@ -1,6 +1,6 @@
 # S-13-X-63-full
 
-**Trạng thái:** đã chấm, public **0.83864** (lượt S-13)
+**Trạng thái:** đã chấm, public **0.83864** (lượt S-13, 26/12 17:49)
 
 **Giả thuyết:** Học trên 100% dòng có nhãn thay vì 80% có thể tốt hơn.
 

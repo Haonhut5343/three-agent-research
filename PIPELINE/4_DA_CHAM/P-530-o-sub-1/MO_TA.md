@@ -1,6 +1,6 @@
 # P-530-o-sub-1
 
-**Trạng thái:** đã chấm, public **0.83892** (lượt S-27)
+**Trạng thái:** đã chấm, public **0.83892** (lượt S-27, 29/12 06:03)
 
 **Giả thuyết:** Bốn model sinh, X-270 và một nửa ngẫu nhiên các model còn lại đủ thay cả stack.
 

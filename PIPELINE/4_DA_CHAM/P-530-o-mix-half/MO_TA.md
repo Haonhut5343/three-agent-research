@@ -1,6 +1,6 @@
 # P-530-o-mix-half
 
-**Trạng thái:** đã chấm, public **0.83894** (lượt S-28)
+**Trạng thái:** đã chấm, public **0.83894** (lượt S-28, 30/12 06:03)
 
 **Giả thuyết:** Trung bình của một stack đã học và một bản trộn cố định ít phụ thuộc trọng số hơn.
 

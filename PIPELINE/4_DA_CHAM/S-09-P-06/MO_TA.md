@@ -1,6 +1,6 @@
 # S-09-P-06
 
-**Trạng thái:** đã chấm, public **0.83887** (lượt S-09)
+**Trạng thái:** đã chấm, public **0.83887** (lượt S-09, 26/12 11:27)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Bỏ các model công khai có dấu hiệu dính nhãn hoặc chia fold khác.
 

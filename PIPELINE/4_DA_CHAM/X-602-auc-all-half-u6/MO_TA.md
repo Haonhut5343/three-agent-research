@@ -1,6 +1,6 @@
 # X-602-auc-all-half-u6
 
-**Trạng thái:** đã chấm, public **0.83895** (lượt S-39)
+**Trạng thái:** đã chấm, public **0.83895** (lượt S-39, 30/12 16:58)
 
 **Giả thuyết:** Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.
 

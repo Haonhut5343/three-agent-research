@@ -1,6 +1,6 @@
 # S-38-X-550-own-a-2f
 
-**Trạng thái:** đã chấm, public **0.83894** (lượt S-38)
+**Trạng thái:** đã chấm, public **0.83894** (lượt S-38, 30/12 06:01)
 
 **Giả thuyết:** Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu.
 

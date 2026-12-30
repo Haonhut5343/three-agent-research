@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "id": "X-366-s7007",
+  "what": "GPT-2 small reads the short text (names as vectors, 3 epochs), column order 7007, five folds, own model",
+  "kernel": "x366-s7007-s6e12",
+  "test": "x366_gpt2_short3_s7007_test.csv",
+  "oof": "x366_gpt2_short3_s7007_oof.csv",
+  "result": "x366_gpt2_short3_s7007_result.json",
+  "oof_auc": 0.835849,
+  "gain": "P-11 own at 0.1, folds 0 to 3: -0.000010 (X-548)",
+  "note": "Kept for completeness (D-039). WEAK: below X-71 (0.836872) and X-63 (0.837280), do not upload it alone",
+  "uploaded_to_competition": "no"
+ }
+]

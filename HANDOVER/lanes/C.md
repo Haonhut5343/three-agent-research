@@ -2,7 +2,7 @@
 id: LANE-C
 author: lane C
 date: 2026-12-28
-status: active, GPU part finished 28 Dec, only X-321 runs
+status: closed 30 Dec, no open branch
 summary: Log of lane C, tokens and shape of the small transformer. Newest line last. One line per step.
 ---
 # Log of lane C
@@ -76,3 +76,6 @@ Format: time ICT | id | what runs or what came out, with numbers | what to do ne
 29 Dec 18:01 | wait | next look 30 Dec 09:00, only for errors of a TPU run. Wake this chat when a TPU job fails or there is work
 30 Dec 09:01 | look | Read: the short text is CLOSED by lane A (X-366 order 7007, four folds: 12 percent of the gain of a long order on P-09 own, -0.000010 on P-11 own). So X-360 to X-366 gave nothing, and the hours of X-365 and X-366 on the T4 (105 + 87 + 426 min) did not pay. My line of 23:51 on 28 Dec asked for the second test, the first pair result (64 percent) was luck of one fold. Open branches of lane C: none. x461t-s6e12 still QUEUED, TPU 0 of 20 h used. No Colab machine since the session died after 03:18, 5005.2 to .4 are missing (about 4 h each)
 30 Dec 09:01 | wait | one more look 17:00 today, only for errors of a TPU run after Antigravity starts again (about 15:00). To wake this chat: fire its reminder
+30 Dec 17:06 | X-366 order 7007 | Five folds joined on CPU (x366-s7007-s6e12): OOF 0.835849, Spearman 0.9905 with REF. Goes into the store because of D-039 (no finished file is dropped), marked as weak. It is the only model of lane C with five folds, all others have fold 0 only
+30 Dec 17:06 | FOR LANE A | x461t-s6e12 still QUEUED after 45 hours, TPU 0 of 20 h used, EXEC/tpu_main.py never ran on a real TPU. In QUEUE_TPU the order 12012 (folds 0 to 4) is the same order as x470-code:12012.9 in the T4 queue: if a TPU ever starts, take one of the two out
+30 Dec 17:06 | CLOSED | Lane C has no open branch and no reminder any more. New work: the owner writes into this chat

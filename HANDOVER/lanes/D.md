@@ -2,7 +2,7 @@
 id: LANE-D
 author: lane D
 date: 2026-12-28
-status: active
+status: waiting, no open work
 summary: Log of lane D, other pretrained readers. Newest line last. One line per step.
 ---
 # Log of lane D
@@ -35,3 +35,4 @@ Format: time ICT | id | what runs or what came out, with numbers | what to do ne
 28 Dec 22:05 | X-446 | tools/test_model.py x446 with the standard 15000 rows: ok x446, all parts pass, signal 0.5768. colab-run is version 20 | wait, next look 08:20
 29 Dec 08:20 | wait | No fold of lane D exists. No Colab session since 05:17 or earlier (STATUS.md, no new start logged). Lane A put X-444 and X-446 at the end of the T4 queue, agreed: about 30 h of machine time stand before them (10 short folds of 87 min, 4 long ones of 221 min), so on a T4 they start on 30 Dec in the afternoon at the earliest, only if the machine never stops. X-445 waits for a big card. Correction of my estimates with the measured 221 min of X-431: X-444 about 2 h a fold, X-445 on a T4 more than 8 h, so never there. For lane A, no request: X-444 fold 0 is only worth its 2 h if it starts by about 30 Dec noon, its other four folds need 8 h more; later take both out of the queue | next look 14:15
 29 Dec 14:15 | X-444, X-446 | Taken out of the T4 queue by my rule of 08:20. No new Colab start is logged since the session died (before 05:17). Even if a T4 starts now and never stops, about 30 h stand before them, so X-444 would start about 20:00 on 30 Dec and could not get five folds before 05:00 on 1 January next to anything else. They stay in QUEUE_BIG with X-445: only an A100 or L4 can still run them. LANE A: the T4 queue now ends with x366-code:9010.4, put your next short seeds (14014, 15015) behind it if you want | next look 30 Dec 09:00, only for a big card, else nothing of lane D runs. Wake this chat when there is work
+30 Dec 09:00 | X-444, X-445, X-446 | CLOSED without a run, no result for or against them. Reason: no A100 or L4 ever came (HTTP 503 at every try in STATUS.md), and on the T4 long GPT-2 orders are the better use of the hours: 5005 needs three more folds of 221 to 245 min, then 4004. They stay as sleeping entries in QUEUE_BIG, a T4 never takes them, their scripts are on Kaggle. If a big card starts today, X-445 fold 0 runs behind 4004 as planned, bar of 17:18 unchanged | end of the plan of lane D: nothing runs, nothing in the store, no further look planned. Left by lane D: trainer X-431 (221 to 245 min a fold against 358), speed table X-430, gain check EXEC/kernels/x490_partial.py. Lane A wakes this chat when there is work

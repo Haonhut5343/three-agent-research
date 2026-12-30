@@ -116,6 +116,8 @@ def finish_kernel(q, tmp):
         ST["goi"][n] = dict(gia_thuyet=q["gia_thuyet"], cach_lam=q["cach_lam"] + (f" Cấu hình: {f['note']}." if f.get("note") else ""), model=q.get("model") or "kho model tự train và công khai như P-513-u6", ma_nguon=q["ma_nguon"], oof_auc=f["oof_auc"],
                             so_sanh=f"{c['delta']:+.6f} so với {base}, {c['folds_up']}/5 fold tăng, cận dưới 95% {c['lower95']:+.6f}", tot=bool(c["delta"] > 0 and c["lower95"] > 0 and c["folds_up"] >= 4), da_nop="no",
                             nguon=dict(slug=q["job"]["slug"], file=f["test"], sha256=sha(p)), result=r.name, dong_goi="")
+        if c["delta"] < -0.00003:
+            ST["goi"][n]["canh_bao"] = "kém file gốc, không nên nộp"
         out.append(n)
     b = max(j["files"], key=lambda f: f["comparison"]["delta"]); return out, f"tốt nhất {b['oof_auc']} ({b['comparison']['delta']:+.6f} so với file gốc)", f"kernel {OWNER}/{q['job']['slug']}"
 
@@ -222,6 +224,8 @@ def run():
                     m["trang_thai"] = "dang_train"
                 elif cpu and re.search("error|cancel", s, re.I):
                     m["trang_thai"] = "loi"
+                elif cpu and any(ST["model"].get(x, {}).get("trang_thai") not in ("da_train", "loi") for x in q.get("sau", [])):
+                    m["trang_thai"] = "cho"
                 elif cpu and not full:
                     a = push(q["job"]); full = "Maximum batch" in a; ok = "successfully" in a; m["trang_thai"] = "dang_train" if ok else "cho"; print(a[-200:])
                 print(q["id"], m["trang_thai"], s[:120], flush=True)

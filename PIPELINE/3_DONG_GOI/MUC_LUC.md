@@ -15,21 +15,21 @@ File csv nằm trên Kaggle (data set riêng): https://www.kaggle.com/datasets/m
 | 9 | [P-530-X-290](P-530-X-290.md) | 0.837679 | **chưa** | X-63, X-64, X-71, X-72, X-270 |
 |  | [P-513-u6](P-513-u6.md) | 0.8379 | **chưa** | 395 model: toàn bộ model tự train, X-72 và kho công khai |
 |  | [P-511-v4](P-511-v4.md) | 0.837887 | **chưa** | 394 model |
-|  | [X-603-gated-l003](X-603-gated-l003.md) | 0.837839 | **chưa** | kho model tự train và công khai như P-513-u6 |
-|  | [X-603-gated-l001](X-603-gated-l001.md) | 0.837714 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [P-510-own50](P-510-own50.md) | 0.837707 | **chưa** | P-10 riêng và 6 model sinh |
 |  | [P-510-gen6](P-510-gen6.md) | 0.837691 | **chưa** | 6 model sinh |
 |  | [X-290](X-290.md) | 0.837678 | **chưa** | X-63, X-64, X-71, X-72, X-270 |
-|  | [X-603-gated-mean](X-603-gated-mean.md) | 0.837644 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-200](X-200.md) | 0.837617 | **chưa** | X-63, X-64, X-71 |
-|  | [X-603-gated-l0003](X-603-gated-l0003.md) | 0.837502 | **chưa** | kho model tự train và công khai như P-513-u6 |
-|  | [X-603-gated-l0001](X-603-gated-l0001.md) | 0.837278 | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [X-550-own-b-2f](X-550-own-b-2f.md) |  | **chưa** | P-11 riêng, X-71, X-72, X-431 thứ tự 5005 |
 |  | [X-550-pub-a-2f](X-550-pub-a-2f.md) |  | **chưa** | P-513-u6 và X-431 thứ tự 5005 |
 |  | [X-550-pub-b-2f](X-550-pub-b-2f.md) |  | **chưa** | P-513-u6, X-71, X-72, X-431 thứ tự 5005 |
 |  | [X-550-pub-c-2f](X-550-pub-c-2f.md) |  | **chưa** | S-22 và X-431 thứ tự 5005 |
 |  | [S-08-P-05](S-08-P-05.md) | 0.837943 (OOF hơi ảo, có model công khai dính nhãn) | **chưa** | 27 model tự train và 419 model công khai (chưa lọc) |
 |  | [S-18-M1-P10own-GPT2](S-18-M1-P10own-GPT2.md) | 0.837939 (OOF chỉ tính trên 4 fold, không so được) | **chưa** | P-10 riêng và X-72 |
+|  | [X-603-gated-l003](X-603-gated-l003.md) | 0.837839 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-603-gated-l001](X-603-gated-l001.md) | 0.837714 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-603-gated-mean](X-603-gated-mean.md) | 0.837644 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-603-gated-l0003](X-603-gated-l0003.md) | 0.837502 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
+|  | [X-603-gated-l0001](X-603-gated-l0001.md) | 0.837278 (kém file gốc, không nên nộp) | **chưa** | kho model tự train và công khai như P-513-u6 |
 |  | [P-530-P-513-u4](P-530-P-513-u4.md) | 0.8379 | S-21, public 0.83896 | 395 model |
 |  | [P-530-t-mix-gpt](P-530-t-mix-gpt.md) | 0.837883 | S-22, public 0.83897 | P-513-u6, X-71, X-72 |
 |  | [S-20-P-11-all](S-20-P-11-all.md) | 0.837879 | S-20, public 0.83894 | 37 model tự train và 348 model công khai |

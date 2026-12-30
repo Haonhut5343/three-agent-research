@@ -10,6 +10,7 @@
 |---|---|
 | Điểm OOF | 0.837714 |
 | So với file gốc | -0.000185 so với P-513-u6, 0/5 fold tăng, cận dưới 95% -0.000247 |
+| Lưu ý | kém file gốc, không nên nộp |
 | Đã nộp chưa | chưa nộp |
 | File gốc trên Kaggle | kernel mytivi268/x603-s6e12, file x603_gated_l0.01_test.csv |
 | sha256 | 3313e8f31394debc79f8c81954d891c3ed9596c084ea15c903b289681c337b03 |

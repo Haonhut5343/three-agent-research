@@ -728,7 +728,8 @@
     "sha256": "d8a821c99b565e342df65c08411e92e76667509e636fbf92da69526001ab8124"
    },
    "result": "x603_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
   },
   "X-603-gated-l001": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -745,7 +746,8 @@
     "sha256": "3313e8f31394debc79f8c81954d891c3ed9596c084ea15c903b289681c337b03"
    },
    "result": "x603_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
   },
   "X-603-gated-l0003": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -762,7 +764,8 @@
     "sha256": "fcd7202cca5e7f6df4da57f7d91fd9b371b42d4de034a43679191a0f5709aa31"
    },
    "result": "x603_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
   },
   "X-603-gated-l0001": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -779,7 +782,8 @@
     "sha256": "edbfc8910f2f1b2c83cc4bd5c4e6edbf985666d11223dc033d18d156b5ad9746"
    },
    "result": "x603_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
   },
   "X-603-gated-mean": {
    "gia_thuyet": "Mỗi họ model (cây, mạng nhỏ, GPT-2...) có thể mạnh ở nhóm nhân viên khác nhau, nên trọng số nên thay đổi theo nhóm thay vì cố định.",
@@ -796,7 +800,8 @@
     "sha256": "f338c6a457a8e83ef8c396651435b0b584b6767691b00eed9811d81c3f1c1642"
    },
    "result": "x603_result.json",
-   "dong_goi": "30/12 16:50"
+   "dong_goi": "30/12 16:50",
+   "canh_bao": "kém file gốc, không nên nộp"
   }
  }
 }

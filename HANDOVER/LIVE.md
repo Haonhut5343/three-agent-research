@@ -6,7 +6,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 ---
 # Live state
 
-**Written 2026-12-30 23:52 ICT.** Competition closes 06:59 ICT on 1 January 2027.
+**Written 2026-12-31 00:08 ICT.** Competition closes 06:59 ICT on 1 January 2027.
 
 ## In progress and next step
 
@@ -25,7 +25,7 @@ summary: State of the moment. Older than 60 minutes = Claude is probably gone, t
 
 ## Colab
 
-- Last report: - A-006 | hunt 15:39 UTC | A100 (--high-mem 3m timeout), L4 (3m timeout) -> T4 Standard (1.32 CU/hr) | 91.73 CU left
+- Last report: - A-006 | night shift ack 17:07 UTC (31 Dec 00:07 ICT) | read ANTIGRAVITY/NIGHT.md, watching a006 (Tesla T4 Standard, x470-code:5005.2 running, 1.32 CU/hr) and HANDOVER/LIVE.md until ~07:30 ICT | 89.86 CU left
 - T4 queue: x470-code:5005.2,x470-code:14014.9,x470-code:4004.9,x470-code:11011.9,x470-code:12012.9,x470-code:15015.9,x470-code:17017.9,x470-code:5005.3,x470-code:5005.4
 
 ## Models of the belt

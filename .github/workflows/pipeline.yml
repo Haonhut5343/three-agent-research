@@ -6,8 +6,11 @@ on:
   push:
     branches: [main]
     paths: ['PIPELINE/queue.json', 'PIPELINE/mo_ta.json', 'PIPELINE/pipeline.py']
+  workflow_run:  # after an upload the package moves to 4_DA_CHAM
+    workflows: ['Upload ready files']
+    types: [completed]
   schedule:
-    - cron: '23 */2 30,31 12 *'
+    - cron: '11,41 * 30,31 12 *'  # GitHub skips many of these, so more often than needed
     - cron: '43 0,2 1 1 *'  # private scores after the end
 permissions:
   contents: write

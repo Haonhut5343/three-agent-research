@@ -1,8 +1,20 @@
 {
-  "note": "Inventory before 06:00 ICT upload 30 22:45:50 UTC",
+  "note": "Prioritize x446 (Pythia-70m) and x444 (DistilGPT2) after 4004.9 in T4 queue 31 04:51:28 UTC",
   "jobs": [
     {
-      "mode": "inventory"
+      "mode": "push",
+      "slug": "colab-run",
+      "code": "EXEC/colab_run.py",
+      "gpu": false,
+      "kernel_sources": [],
+      "dataset_sources": []
+    },
+    {
+      "mode": "status",
+      "slugs": [
+        "x446-code",
+        "x444-code"
+      ]
     }
   ]
 }

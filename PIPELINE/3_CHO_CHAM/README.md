@@ -1,4 +1,4 @@
-# 3. Chờ chấm (66)
+# 3. Chờ chấm (68)
 
 Đã có csv, chưa nộp hoặc chưa có điểm. Mỗi gói có `submission.csv`, `MO_TA.md` và `model.py`. Nộp xong và có điểm, gói tự chuyển sang thư mục 4. Số `OOF-...` trong tên thư mục là điểm OOF.
 
@@ -15,7 +15,7 @@
 | [P-531-o-to-x270](1_NEN_NOP/07_OOF-0.837685_P-531-o-to-x270/MO_TA.md) | 0.837685 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và X-270 (logit cộng tính Bayes) |
 | [P-530-X-290](1_NEN_NOP/08_OOF-0.837679_P-530-X-290/MO_TA.md) | 0.837679 | -0.000035 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270 |
 
-## Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (40)
+## Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (42)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -59,6 +59,8 @@
 | [X-611-x610-u6-w10](2_NOP_DUOC/38_OOF-chua-do_X-611-x610-u6-w10/MO_TA.md) |  | -0.000013 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000029 | P-11 riêng hoặc P-513-u6 cùng X-610 |
 | [X-470-2orders-public](2_NOP_DUOC/39_OOF-chua-do_X-470-2orders-public/MO_TA.md) |  | +0.000012 trên các fold đã xong {'5005.1': -3e-06, '5005.0': 6e-06, '5005.2': 3.4e-05} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
 | [X-470-3orders-public](2_NOP_DUOC/40_OOF-chua-do_X-470-3orders-public/MO_TA.md) |  | +0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.2': 3.4e-05, '5005.1': -3e-06} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 4004, 14014, 5005 |
+| [x446-1orders-own](2_NOP_DUOC/41_OOF-chua-do_x446-1orders-own/MO_TA.md) |  | -0.000062 trên các fold đã xong {'16016.0': -6.2e-05} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 16016 |
+| [x446-1orders-public](2_NOP_DUOC/42_OOF-chua-do_x446-1orders-public/MO_TA.md) |  | -0.000061 trên các fold đã xong {'16016.0': -6.1e-05} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 16016 |
 
 ## Không nên nộp (18)
 

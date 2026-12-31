@@ -70,7 +70,14 @@
    "trang_thai": "cho"
   },
   "X-446": {
-   "trang_thai": "cho"
+   "trang_thai": "da_train",
+   "goi": [
+    "x446-1orders-own",
+    "x446-1orders-public"
+   ],
+   "diem": "-0.000061 trên các fold đã xong {'16016.0': -6.1e-05}",
+   "noi": "data set mytivi268/s6e12-x446-code-s16016-fold0",
+   "luc": "31/12 14:31"
   },
   "X-445": {
    "trang_thai": "cho"
@@ -2003,6 +2010,44 @@
    ],
    "cho_nam": "3_CHO_CHAM",
    "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/40_OOF-chua-do_X-470-3orders-public"
+  },
+  "x446-1orders-own": {
+   "gia_thuyet": "Một mạng đã học sẵn khác họ sẽ sai ở chỗ khác với GPT-2 small, nên ghép vào có lợi dù đứng một mình yếu hơn. Pythia có cách tách từ và dữ liệu học khác hẳn GPT-2.",
+   "cach_lam": "0.90 x P-11 riêng + 0.1 x trung bình 1 thứ tự cột GPT-2 mới (16016).",
+   "model": "P-11 riêng và GPT-2 X-470/X-431, thứ tự 16016",
+   "ma_nguon": "EXEC/kernels/x446.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000062 trên các fold đã xong {'16016.0': -6.2e-05}",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x446-code-s16016-fold0",
+    "file": "x446_1orders_own_submission.csv",
+    "sha256": "00c04476eab2e14a5de808a508acee3c181b41112b718f271bf6f9507baf7589"
+   },
+   "dong_goi": "31/12 14:31",
+   "mang": [],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/41_OOF-chua-do_x446-1orders-own"
+  },
+  "x446-1orders-public": {
+   "gia_thuyet": "Một mạng đã học sẵn khác họ sẽ sai ở chỗ khác với GPT-2 small, nên ghép vào có lợi dù đứng một mình yếu hơn. Pythia có cách tách từ và dữ liệu học khác hẳn GPT-2.",
+   "cach_lam": "0.90 x P-11 có model công khai + 0.1 x trung bình 1 thứ tự cột GPT-2 mới (16016).",
+   "model": "P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 16016",
+   "ma_nguon": "EXEC/kernels/x446.py",
+   "oof_auc": null,
+   "so_sanh": "-0.000061 trên các fold đã xong {'16016.0': -6.1e-05}",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x446-code-s16016-fold0",
+    "file": "x446_1orders_public_submission.csv",
+    "sha256": "5a5c18334377f835baca008f8245e338d2c2ef41820b8fb1d9b3c1c6475a3270"
+   },
+   "dong_goi": "31/12 14:31",
+   "mang": [],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/42_OOF-chua-do_x446-1orders-public"
   }
  },
  "diem": {

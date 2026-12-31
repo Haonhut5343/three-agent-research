@@ -1,4 +1,4 @@
-# Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (40)
+# Nộp được, nhưng gần giống một gói khác hoặc điểm OOF thấp hơn (42)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
@@ -42,3 +42,5 @@
 | [X-611-x610-u6-w10](38_OOF-chua-do_X-611-x610-u6-w10/MO_TA.md) |  | -0.000013 so với P-513-u6, 2/5 fold tăng, cận dưới 95% -0.000029 | P-11 riêng hoặc P-513-u6 cùng X-610 |
 | [X-470-2orders-public](39_OOF-chua-do_X-470-2orders-public/MO_TA.md) |  | +0.000012 trên các fold đã xong {'5005.1': -3e-06, '5005.0': 6e-06, '5005.2': 3.4e-05} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
 | [X-470-3orders-public](40_OOF-chua-do_X-470-3orders-public/MO_TA.md) |  | +0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.2': 3.4e-05, '5005.1': -3e-06} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 4004, 14014, 5005 |
+| [x446-1orders-own](41_OOF-chua-do_x446-1orders-own/MO_TA.md) |  | -0.000062 trên các fold đã xong {'16016.0': -6.2e-05} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 16016 |
+| [x446-1orders-public](42_OOF-chua-do_x446-1orders-public/MO_TA.md) |  | -0.000061 trên các fold đã xong {'16016.0': -6.1e-05} | P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 16016 |

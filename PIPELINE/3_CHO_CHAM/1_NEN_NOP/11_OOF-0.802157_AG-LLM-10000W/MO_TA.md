@@ -30,6 +30,7 @@
 | | |
 |---|---|
 | Điểm ROC AUC (Zero-shot trên 699.689 dòng train) | 0.802157 |
+| Điểm Public LB (Test Kaggle) | 0.80377 (+0.00161 so với train, không overfit; -0.03519 so với stack supervised 0.83896) |
 | So với bản 1.000 trọng số (`AG-LLM-1000W`: 0.799597) | +0.002560 (5/5 fold tăng, std giữa các fold chỉ 0.000316) |
 | Điểm từng fold (5-fold chuẩn) | 0.801934, 0.801989, 0.801795, 0.802501, 0.802571 |
 | Tổng số trọng số | 10000 (1000 + 49 + 1000 + 7168 + 783) |
@@ -39,4 +40,4 @@
 | Mã nguồn | EXEC/kernels/ag_llm_10000w.py |
 | Thời gian chạy | 21.51s (Kaggle CPU) |
 
-Trong thư mục này: `submission.csv` (nộp thẳng được, tương ứng `submission_llm.csv` của Hướng A) và `model.py` (mã nguồn tái lập 100%).
+Trong thư mục này: `submission.csv` (nộp thẳng được, tương ứng `submission_llm.csv` của Hướng A), `model.py` (mã nguồn tái lập 100%), và [PHAN_TICH_GIAM_DIEM.md](PHAN_TICH_GIAM_DIEM.md) (phân tích định lượng nguyên nhân điểm test 0.80377 thấp hơn -0.03519 so với các model supervised).

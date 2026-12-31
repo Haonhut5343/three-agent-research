@@ -1,13 +1,12 @@
-# 1. Chờ train (7)
+# 1. Chờ train (6)
 
 Máy lấy từ trên xuống. Train xong, mục đó tự chuyển sang thư mục 2 hoặc 3. Dòng "Kaggle CPU" tự chạy, dòng "Colab" chạy khi notebook Colab được bấm ▶.
 
 | # | Model | Trạng thái | Chạy ở đâu | Số giờ | Kỳ vọng |
 |---|---|---|---|---|---|
 | 1 | [X-470-s5005-f2: GPT-2, thứ tự cột 5005, fold 2, kèm thử fine-tuning](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | thứ tự 5005 đã có 2 fold, đo được +0.00001 đến +0.00002 trên blend riêng |
-| 2 | [X-470-s12012-f9: GPT-2, thứ tự cột 12012, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
-| 3 | [X-470-s15015-f9: GPT-2, thứ tự cột 15015, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
-| 4 | [X-470-s17017-f9: GPT-2, thứ tự cột 17017, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
-| 5 | [X-470-s5005-f3: GPT-2, thứ tự cột 5005, fold 3](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
-| 6 | [X-470-s5005-f4: GPT-2, thứ tự cột 5005, fold 4](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
-| 7 | [X-445: GPT-2 medium](X-445/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 4 (A100), quá lâu trên T4 | chưa biết, chỉ chạy khi có A100 hoặc L4 |
+| 2 | [X-470-s15015-f9: GPT-2, thứ tự cột 15015, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
+| 3 | [X-470-s17017-f9: GPT-2, thứ tự cột 17017, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
+| 4 | [X-470-s5005-f3: GPT-2, thứ tự cột 5005, fold 3](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
+| 5 | [X-470-s5005-f4: GPT-2, thứ tự cột 5005, fold 4](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
+| 6 | [X-445: GPT-2 medium](X-445/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 4 (A100), quá lâu trên T4 | chưa biết, chỉ chạy khi có A100 hoặc L4 |

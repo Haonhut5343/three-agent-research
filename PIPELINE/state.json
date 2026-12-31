@@ -67,7 +67,14 @@
    "trang_thai": "cho"
   },
   "X-444": {
-   "trang_thai": "cho"
+   "trang_thai": "da_train",
+   "goi": [
+    "x444-1orders-own",
+    "x444-1orders-public"
+   ],
+   "diem": "+0.000015 trên các fold đã xong {'8008.0': 1.5e-05}",
+   "noi": "data set mytivi268/s6e12-x444-code-s8008-fold0",
+   "luc": "31/12 17:12"
   },
   "X-446": {
    "trang_thai": "da_train",
@@ -778,7 +785,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-0.837688_P-531-o-to-gpt2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.837688_P-531-o-to-gpt2"
   },
   "P-531-o-to-split": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -795,7 +802,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.837687_P-531-o-to-split"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837687_P-531-o-to-split"
   },
   "P-531-o-to-early": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -812,7 +819,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837686_P-531-o-to-early"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837686_P-531-o-to-early"
   },
   "P-531-o-to-order2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -829,7 +836,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837685_P-531-o-to-order2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837685_P-531-o-to-order2"
   },
   "P-531-o-to-x270": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -846,7 +853,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837685_P-531-o-to-x270"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-x270"
   },
   "P-530-X-290": {
    "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).",
@@ -863,7 +870,7 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837679_P-530-X-290"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837679_P-530-X-290"
   },
   "P-513-u6": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Các cột sinh được phạt nhẹ hơn vì đáng tin hơn. Đây là file OOF gốc cao nhất của nhánh có model công khai.",
@@ -1944,7 +1951,7 @@
     "s6e12-x470-code-s14014-fold9"
    ],
    "cho_nam": "3_CHO_CHAM",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-chua-do_X-470-2orders-own"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-chua-do_X-470-2orders-own"
   },
   "X-470-2orders-public": {
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
@@ -1987,7 +1994,7 @@
     "s6e12-x470-code-s4004-fold9"
    ],
    "cho_nam": "3_CHO_CHAM",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-chua-do_X-470-3orders-own"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-chua-do_X-470-3orders-own"
   },
   "X-470-3orders-public": {
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
@@ -2048,6 +2055,44 @@
    "mang": [],
    "cho_nam": "3_CHO_CHAM",
    "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/42_OOF-chua-do_x446-1orders-public"
+  },
+  "x444-1orders-own": {
+   "gia_thuyet": "Một mạng đã học sẵn khác họ sẽ sai ở chỗ khác với GPT-2 small, nên ghép vào có lợi dù đứng một mình yếu hơn. DistilGPT2 nhỏ và nhanh hơn 2 lần.",
+   "cach_lam": "0.90 x P-11 riêng + 0.1 x trung bình 1 thứ tự cột GPT-2 mới (8008).",
+   "model": "P-11 riêng và GPT-2 X-470/X-431, thứ tự 8008",
+   "ma_nguon": "EXEC/kernels/x444.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000029 trên các fold đã xong {'8008.0': 2.9e-05}",
+   "tot": true,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x444-code-s8008-fold0",
+    "file": "x444_1orders_own_submission.csv",
+    "sha256": "7ee0f0226b6c6f5a1c863fb4c1d1a0e7e39fdcb7d57f1307be12b7faf34ebd44"
+   },
+   "dong_goi": "31/12 17:12",
+   "mang": [],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-chua-do_x444-1orders-own"
+  },
+  "x444-1orders-public": {
+   "gia_thuyet": "Một mạng đã học sẵn khác họ sẽ sai ở chỗ khác với GPT-2 small, nên ghép vào có lợi dù đứng một mình yếu hơn. DistilGPT2 nhỏ và nhanh hơn 2 lần.",
+   "cach_lam": "0.90 x P-11 có model công khai + 0.1 x trung bình 1 thứ tự cột GPT-2 mới (8008).",
+   "model": "P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 8008",
+   "ma_nguon": "EXEC/kernels/x444.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000015 trên các fold đã xong {'8008.0': 1.5e-05}",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x444-code-s8008-fold0",
+    "file": "x444_1orders_public_submission.csv",
+    "sha256": "1f9fc80b93febceb49f8f3848a65424365cce8db5f9fcf6aef65f77d32d41df4"
+   },
+   "dong_goi": "31/12 17:13",
+   "mang": [],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/43_OOF-chua-do_x444-1orders-public"
   }
  },
  "diem": {

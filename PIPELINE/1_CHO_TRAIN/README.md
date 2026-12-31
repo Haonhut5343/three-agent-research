@@ -1,4 +1,4 @@
-# 1. Chờ train (9)
+# 1. Chờ train (8)
 
 Máy lấy từ trên xuống. Train xong, mục đó tự chuyển sang thư mục 2 hoặc 3. Dòng "Kaggle CPU" tự chạy, dòng "Colab" chạy khi notebook Colab được bấm ▶.
 
@@ -11,5 +11,4 @@ Máy lấy từ trên xuống. Train xong, mục đó tự chuyển sang thư m�
 | 5 | [X-470-s17017-f9: GPT-2, thứ tự cột 17017, học trên tất cả các dòng](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần |
 | 6 | [X-470-s5005-f3: GPT-2, thứ tự cột 5005, fold 3](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
 | 7 | [X-470-s5005-f4: GPT-2, thứ tự cột 5005, fold 4](X-470/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 5 (T4) | hoàn thiện điểm OOF của thứ tự 5005 |
-| 8 | [X-444: DistilGPT2](X-444/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 2 (T4) | chưa biết, chưa ai thử trên dữ liệu này |
-| 9 | [X-445: GPT-2 medium](X-445/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 4 (A100), quá lâu trên T4 | chưa biết, chỉ chạy khi có A100 hoặc L4 |
+| 8 | [X-445: GPT-2 medium](X-445/MO_TA.md) | chờ | Colab, bấm ▶ | khoảng 4 (A100), quá lâu trên T4 | chưa biết, chỉ chạy khi có A100 hoặc L4 |

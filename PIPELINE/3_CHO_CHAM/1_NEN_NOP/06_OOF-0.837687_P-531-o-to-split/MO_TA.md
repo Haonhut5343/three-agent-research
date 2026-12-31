@@ -2,7 +2,7 @@
 
 **Trạng thái:** chờ chấm (chưa nộp)
 
-**Chú thích:** Đừng dùng bài này để so sánh với các model khác.
+**Chú thích:** Vẫn so sánh bình thường, nhưng không dùng model này để nộp.
 
 **Giả thuyết:** File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.
 

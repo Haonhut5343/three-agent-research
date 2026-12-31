@@ -2,7 +2,7 @@
 
 **Trạng thái:** chờ chấm (chưa nộp)
 
-**Chú thích:** Đừng dùng bài này để so sánh với các model khác.
+**Chú thích:** Vẫn so sánh bình thường, nhưng không dùng model này để nộp.
 
 **Giả thuyết:** GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một "cách đọc". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.
 

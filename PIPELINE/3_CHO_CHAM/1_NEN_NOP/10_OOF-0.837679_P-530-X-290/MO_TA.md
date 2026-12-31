@@ -2,7 +2,7 @@
 
 **Trạng thái:** chờ chấm (chưa nộp)
 
-**Chú thích:** Đừng dùng bài này để so sánh với các model khác.
+**Chú thích:** Vẫn so sánh bình thường, nhưng không dùng model này để nộp.
 
 **Giả thuyết:** Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).
 

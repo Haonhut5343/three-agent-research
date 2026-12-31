@@ -2,6 +2,8 @@
 
 **Trạng thái:** chờ chấm (chưa nộp) — Thực nghiệm Hướng A (Regularized Zero-Shot 10.000-Weight HR Domain Formula)
 
+**Chú thích:** Đừng dùng bài này để so sánh với các model khác.
+
 **Giả thuyết:** Mở rộng công thức chấm điểm zero-shot từ 1.000 lên đúng **10.000 trọng số** kết hợp 3 cơ chế điều chuẩn (làm mượt Laplacian 1D/2D + co trọng số phân tầng L2 cho tương tác + cắt đuôi lượng tử `[p01..p99]`) — hoàn toàn **không fit model có giám sát trên nhãn `attrition`** — sẽ mô tả mịn hơn các ngưỡng phi tuyến và tương tác HR thực tế mà không gây nhiễu hay overfit.
 
 **Cơ chế chống overfit / chống nhiễu khi mở rộng lên 10.000 trọng số:**

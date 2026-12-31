@@ -189,3 +189,5 @@ Base: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p
 - A-006 | UPLOADED s6e12-x470-code-s4004-fold9 | AUC 0.0 (all-rows 699689, x470_gpt2_full; READY x470_3orders_own & x470_3orders_public) | 157 min (resumed) | Tesla T4 | 76.64 CU left
 
 - A-006 | hunt 06:22 UTC | A100 std (90s timeout), A100 --high-mem (90s timeout), L4 (180s timeout) -> T4 Standard (1.32 CU/hr); driver started for x446-code:16016.0 | 76.53 CU left
+
+- A-006 | UPLOADED s6e12-x446-code-s16016-fold0 | AUC 0.829104 (Pythia-70m; WEAKER THAN THE STACK: own -6.2e-05, public -6.1e-05, dropped) | 67 min | Tesla T4 | 75.27 CU left

@@ -472,13 +472,15 @@
     },
     {
       "id": "S-45",
-      "status": "READY",
+      "status": "DONE",
       "dataset": "mytivi268/s6e12-x470-code-s12012-fold9",
       "file": "x470_5orders_own_submission.csv",
       "sha256": "89d0b4ad1603afa5d2ee4d4fadf07d2b597216fd1331d32bbda5e6e352e96baf",
       "message": "package X-470-5orders-own",
       "not_before_utc": "2026-12-30T00:00:00Z",
-      "note": "added by PIPELINE/pipeline.py"
+      "note": "added by PIPELINE/pipeline.py",
+      "uploaded_utc": "2026-12-31 21:25:53.987000",
+      "public_score": 0.83893
     },
     {
       "id": "S-44",

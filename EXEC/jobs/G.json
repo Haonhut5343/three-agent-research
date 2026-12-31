@@ -1,5 +1,5 @@
 {
-  "note": "Prioritize x446 (Pythia-70m) and x444 (DistilGPT2) after 4004.9 in T4 queue 31 04:51:28 UTC",
+  "note": "A-006: X-444 DistilGPT2 fold0 0.836981 (+2.9e-05), queue x444 fold1 after 11011.9 31 10:11:35 UTC",
   "jobs": [
     {
       "mode": "push",
@@ -8,13 +8,6 @@
       "gpu": false,
       "kernel_sources": [],
       "dataset_sources": []
-    },
-    {
-      "mode": "status",
-      "slugs": [
-        "x446-code",
-        "x444-code"
-      ]
     }
   ]
 }

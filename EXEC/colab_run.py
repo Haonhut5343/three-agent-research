@@ -14,7 +14,7 @@ The token stays in the environment of this process, the trainer does not get it.
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, threading, time, traceback
 
-QUEUE = "x470-code:5005.2,x470-code:14014.9,x470-code:4004.9,x446-code:16016.0,x444-code:8008.0,x470-code:11011.9,x470-code:12012.9,x470-code:15015.9,x470-code:17017.9,x470-code:5005.3,x470-code:5005.4"  # T4. Priority: finish 4004.9 (3orders), then screen new families Pythia-70m (x446, ~1.5h) & DistilGPT2 (x444, ~2h), then 11011.9 (4orders)
+QUEUE = "x470-code:5005.2,x470-code:14014.9,x470-code:4004.9,x446-code:16016.0,x444-code:8008.0,x470-code:11011.9,x444-code:8008.1,x470-code:12012.9,x470-code:15015.9,x470-code:17017.9,x470-code:5005.3,x470-code:5005.4"  # T4. Priority: finish 11011.9 (4orders), then x444-code:8008.1 (DistilGPT2 fold 1, ~115m, after fold 0 hit 0.836981 +2.9e-05)
 QUEUE_BIG = "x470-code:5005.2,x470-code:14014.9,x470-code:4004.9,x470-code:11011.9,x470-code:12012.9,x470-code:15015.9,x470-code:17017.9,x445-code:13013.0,x444-code:8008.0,x446-code:16016.0,x470-code:18018.9,x470-code:19019.9,x470-code:20020.9,x470-code:5005.3,x470-code:5005.4"  # A100 and L4 take these side by side
 QUEUE_TPU = "x431-code:12012.0,x431-code:12012.1,x431-code:12012.2,x431-code:12012.3,x431-code:12012.4,x431-code:7007.0,x431-code:7007.1,x431-code:7007.2,x431-code:7007.3,x431-code:7007.4"  # Colab TPU, JAX form of X-431, one fold after another. First fold = speed test
 GB = "x444-code:5,x445-code:13,x446-code:5,x470-code:7"  # memory of a job in training, everything else counts as 7. Jobs share a card as long as the sum fits

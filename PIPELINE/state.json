@@ -49,7 +49,14 @@
    "luc": "31/12 13:17"
   },
   "X-470-s11011-f9": {
-   "trang_thai": "cho"
+   "trang_thai": "da_train",
+   "goi": [
+    "X-470-4orders-own",
+    "X-470-4orders-public"
+   ],
+   "diem": "+0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.1': -3e-06, '5005.2': 3.4e-05}",
+   "noi": "data set mytivi268/s6e12-x470-code-s11011-fold9",
+   "luc": "31/12 20:53"
   },
   "X-470-s12012-f9": {
    "trang_thai": "cho"
@@ -785,7 +792,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-0.837688_P-531-o-to-gpt2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837688_P-531-o-to-gpt2"
   },
   "P-531-o-to-split": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -802,7 +809,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/05_OOF-0.837687_P-531-o-to-split"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837687_P-531-o-to-split"
   },
   "P-531-o-to-early": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -819,7 +826,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/06_OOF-0.837686_P-531-o-to-early"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837686_P-531-o-to-early"
   },
   "P-531-o-to-order2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -836,7 +843,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/07_OOF-0.837685_P-531-o-to-order2"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-order2"
   },
   "P-531-o-to-x270": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -853,7 +860,7 @@
    },
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/08_OOF-0.837685_P-531-o-to-x270"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837685_P-531-o-to-x270"
   },
   "P-530-X-290": {
    "gia_thuyet": "Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).",
@@ -870,7 +877,7 @@
    },
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/09_OOF-0.837679_P-530-X-290"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/10_OOF-0.837679_P-530-X-290"
   },
   "P-513-u6": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Các cột sinh được phạt nhẹ hơn vì đáng tin hơn. Đây là file OOF gốc cao nhất của nhánh có model công khai.",
@@ -1951,7 +1958,7 @@
     "s6e12-x470-code-s14014-fold9"
    ],
    "cho_nam": "3_CHO_CHAM",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-chua-do_X-470-2orders-own"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/04_OOF-chua-do_X-470-2orders-own"
   },
   "X-470-2orders-public": {
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
@@ -1994,7 +2001,7 @@
     "s6e12-x470-code-s4004-fold9"
    ],
    "cho_nam": "3_CHO_CHAM",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-chua-do_X-470-3orders-own"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/03_OOF-chua-do_X-470-3orders-own"
   },
   "X-470-3orders-public": {
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
@@ -2073,7 +2080,7 @@
    "dong_goi": "31/12 17:12",
    "mang": [],
    "cho_nam": "3_CHO_CHAM",
-   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-chua-do_x444-1orders-own"
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/02_OOF-chua-do_x444-1orders-own"
   },
   "x444-1orders-public": {
    "gia_thuyet": "Một mạng đã học sẵn khác họ sẽ sai ở chỗ khác với GPT-2 small, nên ghép vào có lợi dù đứng một mình yếu hơn. DistilGPT2 nhỏ và nhanh hơn 2 lần.",
@@ -2093,6 +2100,52 @@
    "mang": [],
    "cho_nam": "3_CHO_CHAM",
    "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/43_OOF-chua-do_x444-1orders-public"
+  },
+  "X-470-4orders-own": {
+   "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
+   "cach_lam": "0.75 x P-11 riêng + 0.25 x trung bình 4 thứ tự cột GPT-2 mới (5005, 14014, 4004, 11011).",
+   "model": "P-11 riêng và GPT-2 X-470/X-431, thứ tự 5005, 14014, 4004, 11011",
+   "ma_nguon": "EXEC/kernels/x470.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000024 trên các fold đã xong {'5005.0': 2.1e-05, '5005.1': 9e-06, '5005.2': 4.1e-05}",
+   "tot": true,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x470-code-s11011-fold9",
+    "file": "x470_4orders_own_submission.csv",
+    "sha256": "fb83a41d6ac9f001703951b27352010fcd1052c744b4bb920b3eed642dce7dff"
+   },
+   "dong_goi": "31/12 20:53",
+   "mang": [
+    "s6e12-x470-code-s11011-fold9",
+    "s6e12-x470-code-s14014-fold9",
+    "s6e12-x470-code-s4004-fold9"
+   ],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/1_NEN_NOP/01_OOF-chua-do_X-470-4orders-own"
+  },
+  "X-470-4orders-public": {
+   "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
+   "cach_lam": "0.75 x P-11 có model công khai + 0.25 x trung bình 4 thứ tự cột GPT-2 mới (5005, 14014, 4004, 11011).",
+   "model": "P-11 có model công khai và GPT-2 X-470/X-431, thứ tự 5005, 14014, 4004, 11011",
+   "ma_nguon": "EXEC/kernels/x470.py",
+   "oof_auc": null,
+   "so_sanh": "+0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.1': -3e-06, '5005.2': 3.4e-05}",
+   "tot": false,
+   "da_nop": "no",
+   "nguon": {
+    "dataset": "mytivi268/s6e12-x470-code-s11011-fold9",
+    "file": "x470_4orders_public_submission.csv",
+    "sha256": "39a99d3f3e7e1e6465bc1909d739e45c5e9d0ab8448afd0939a63f4b32db3d32"
+   },
+   "dong_goi": "31/12 20:53",
+   "mang": [
+    "s6e12-x470-code-s11011-fold9",
+    "s6e12-x470-code-s14014-fold9",
+    "s6e12-x470-code-s4004-fold9"
+   ],
+   "cho_nam": "3_CHO_CHAM",
+   "duong_dan": "3_CHO_CHAM/2_NOP_DUOC/44_OOF-chua-do_X-470-4orders-public"
   }
  },
  "diem": {

@@ -1,4 +1,4 @@
-# Thư viện model (104)
+# Thư viện model (105)
 
 Không phải hàng đợi. Đây là các model đơn đã train và đã chạy test xong, dự đoán của chúng là thành phần bên trong các gói ở thư mục 3 và 4. Tra ở đây để biết giả thuyết và mã của từng model.
 
@@ -20,6 +20,7 @@ Không phải hàng đợi. Đây là các model đơn đã train và đã chạ
 | [X-612](X-612.md) | Đo và ghép GPT-2 train trên TPU | tốt nhất None (+0.000022 so với file gốc) | 8 gói |
 | [X-470-s14014-f9](X-470-s14014-f9.md) | GPT-2, thứ tự cột 14014, học trên tất cả các dòng | +0.000012 trên các fold đã xong {'5005.1': -3e-06, '5005.0': 6e-06, '5005.2': 3.4e-05} | 2 gói |
 | [X-470-s4004-f9](X-470-s4004-f9.md) | GPT-2, thứ tự cột 4004, học trên tất cả các dòng | +0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.2': 3.4e-05, '5005.1': -3e-06} | 2 gói |
+| [X-470-s11011-f9](X-470-s11011-f9.md) | GPT-2, thứ tự cột 11011, học trên tất cả các dòng | +0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.1': -3e-06, '5005.2': 3.4e-05} | 2 gói |
 | [X-444](X-444.md) | DistilGPT2 | +0.000015 trên các fold đã xong {'8008.0': 1.5e-05} | 2 gói |
 | [X-446](X-446.md) | Pythia-70m | -0.000061 trên các fold đã xong {'16016.0': -6.1e-05} | 2 gói |
 | [X-431-s5005](X-431-s5005.md) | GPT-2 small, thứ tự cột 5005, fold 0 và 1 | fold 0 0.836918, fold 1 0.837219 | |

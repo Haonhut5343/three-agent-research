@@ -13,15 +13,6 @@
 - File ra: x470_<số thứ tự cột>orders_own_submission.csv, x470_<số>orders_public_submission.csv
 - Trạng thái: chờ
 
-## X-470-s4004-f9: GPT-2, thứ tự cột 4004, học trên tất cả các dòng
-
-- Giả thuyết: GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một "cách đọc". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.
-- Lệnh chạy: `x470-code:4004.9` trong dòng QUEUE của `EXEC/colab_run.py`, chương trình Colab tự lấy
-- Số giờ: khoảng 5 (T4)
-- Kỳ vọng: mỗi thứ tự mới khoảng +0.00002 cho blend riêng, giảm dần
-- File ra: x470_<số thứ tự cột>orders_own_submission.csv, x470_<số>orders_public_submission.csv
-- Trạng thái: chờ
-
 ## X-470-s11011-f9: GPT-2, thứ tự cột 11011, học trên tất cả các dòng
 
 - Giả thuyết: GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một "cách đọc". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.

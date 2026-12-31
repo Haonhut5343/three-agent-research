@@ -1,11 +1,12 @@
-# Nên nộp, theo thứ tự nút nộp bài sẽ lấy (7)
+# Nên nộp, theo thứ tự nút nộp bài sẽ lấy (8)
 
 | Gói | Điểm OOF | So với file gốc | Model đã dùng |
 |---|---|---|---|
-| [X-470-2orders-own](01_OOF-chua-do_X-470-2orders-own/MO_TA.md) |  | +0.000024 trên các fold đã xong {'5005.1': 9e-06, '5005.0': 2.1e-05, '5005.2': 4.1e-05} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
-| [P-531-o-to-gpt2](02_OOF-0.837688_P-531-o-to-gpt2/MO_TA.md) | 0.837688 | -0.000027 so với file gốc, cố ý lệch | P-11 riêng và hai GPT-2 |
-| [P-531-o-to-split](03_OOF-0.837687_P-531-o-to-split/MO_TA.md) | 0.837687 | -0.000028 so với file gốc, cố ý lệch | P-11 riêng và hai transformer sinh |
-| [P-531-o-to-early](04_OOF-0.837686_P-531-o-to-early/MO_TA.md) | 0.837686 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và 8 transformer nhỏ |
-| [P-531-o-to-order2](05_OOF-0.837685_P-531-o-to-order2/MO_TA.md) | 0.837685 | -0.000030 so với file gốc, cố ý lệch | P-11 riêng và X-72 (GPT-2 thứ tự 2) |
-| [P-531-o-to-x270](06_OOF-0.837685_P-531-o-to-x270/MO_TA.md) | 0.837685 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và X-270 (logit cộng tính Bayes) |
-| [P-530-X-290](07_OOF-0.837679_P-530-X-290/MO_TA.md) | 0.837679 | -0.000035 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270 |
+| [X-470-3orders-own](01_OOF-chua-do_X-470-3orders-own/MO_TA.md) |  | +0.000024 trên các fold đã xong {'5005.0': 2.1e-05, '5005.2': 4.1e-05, '5005.1': 9e-06} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 4004, 14014, 5005 |
+| [X-470-2orders-own](02_OOF-chua-do_X-470-2orders-own/MO_TA.md) |  | +0.000024 trên các fold đã xong {'5005.1': 9e-06, '5005.0': 2.1e-05, '5005.2': 4.1e-05} | P-11 riêng và GPT-2 X-470/X-431, thứ tự 5005, 14014 |
+| [P-531-o-to-gpt2](03_OOF-0.837688_P-531-o-to-gpt2/MO_TA.md) | 0.837688 | -0.000027 so với file gốc, cố ý lệch | P-11 riêng và hai GPT-2 |
+| [P-531-o-to-split](04_OOF-0.837687_P-531-o-to-split/MO_TA.md) | 0.837687 | -0.000028 so với file gốc, cố ý lệch | P-11 riêng và hai transformer sinh |
+| [P-531-o-to-early](05_OOF-0.837686_P-531-o-to-early/MO_TA.md) | 0.837686 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và 8 transformer nhỏ |
+| [P-531-o-to-order2](06_OOF-0.837685_P-531-o-to-order2/MO_TA.md) | 0.837685 | -0.000030 so với file gốc, cố ý lệch | P-11 riêng và X-72 (GPT-2 thứ tự 2) |
+| [P-531-o-to-x270](07_OOF-0.837685_P-531-o-to-x270/MO_TA.md) | 0.837685 | -0.000029 so với file gốc, cố ý lệch | P-11 riêng và X-270 (logit cộng tính Bayes) |
+| [P-530-X-290](08_OOF-0.837679_P-530-X-290/MO_TA.md) | 0.837679 | -0.000035 so với P-11 riêng (S-19) | X-63, X-64, X-71, X-72, X-270 |

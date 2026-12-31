@@ -1,4 +1,4 @@
-# Thư viện model (101)
+# Thư viện model (102)
 
 Không phải hàng đợi. Đây là các model đơn đã train và đã chạy test xong, dự đoán của chúng là thành phần bên trong các gói ở thư mục 3 và 4. Tra ở đây để biết giả thuyết và mã của từng model.
 
@@ -19,6 +19,7 @@ Không phải hàng đợi. Đây là các model đơn đã train và đã chạ
 | [X-461](X-461.md) | GPT-2 trên TPU Kaggle: thứ tự 9009 (5 fold), 10010 (2 fold) | fold đơn, AUC [0.837652, 0.836686, 0.83684, 0.836791, 0.836889, 0.837173, 0.836113, 0.837549] | 0 gói |
 | [X-612](X-612.md) | Đo và ghép GPT-2 train trên TPU | tốt nhất None (+0.000022 so với file gốc) | 8 gói |
 | [X-470-s14014-f9](X-470-s14014-f9.md) | GPT-2, thứ tự cột 14014, học trên tất cả các dòng | +0.000012 trên các fold đã xong {'5005.1': -3e-06, '5005.0': 6e-06, '5005.2': 3.4e-05} | 2 gói |
+| [X-470-s4004-f9](X-470-s4004-f9.md) | GPT-2, thứ tự cột 4004, học trên tất cả các dòng | +0.000012 trên các fold đã xong {'5005.0': 6e-06, '5005.2': 3.4e-05, '5005.1': -3e-06} | 2 gói |
 | [X-431-s5005](X-431-s5005.md) | GPT-2 small, thứ tự cột 5005, fold 0 và 1 | fold 0 0.836918, fold 1 0.837219 | |
 | [X-366](X-366.md) | GPT-2 đọc câu ngắn (46 token), thứ tự 7007, 4 fold | fold 0 0.835962 | |
 | [X-270](X-270.md) | Logit cộng tính Bayes và các cặp cột tìm được | OOF 0.836818 | |

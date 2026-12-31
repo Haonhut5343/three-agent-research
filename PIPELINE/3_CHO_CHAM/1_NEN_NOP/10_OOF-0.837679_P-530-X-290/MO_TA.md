@@ -2,8 +2,6 @@
 
 **Trạng thái:** chờ chấm (chưa nộp)
 
-**Chú thích:** Vẫn so sánh bình thường, nhưng không dùng model này để nộp.
-
 **Giả thuyết:** Bốn model sinh cộng một model cộng tính Bayes với trọng số chọn trước (cùng file với X-290).
 
 **Cách làm:** Như X-290.

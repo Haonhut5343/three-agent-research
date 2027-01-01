@@ -247,6 +247,7 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "25/12 14:12",
+   "diem_private": 0.83882,
    "duong_dan": "4_DA_CHAM/22_0.83888_S-07-P-04"
   },
   "S-08-P-05": {
@@ -283,7 +284,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "26/12 11:27",
-   "duong_dan": "4_DA_CHAM/23_0.83887_S-09-P-06"
+   "diem_private": 0.83884,
+   "duong_dan": "4_DA_CHAM/21_0.83887_S-09-P-06"
   },
   "S-11-P-07-own": {
    "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Thêm nó vào stack riêng.",
@@ -301,6 +303,7 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "26/12 12:18",
+   "diem_private": 0.83867,
    "duong_dan": "4_DA_CHAM/25_0.83881_S-11-P-07-own"
   },
   "S-12-P-09-own": {
@@ -319,6 +322,7 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "26/12 14:21",
+   "diem_private": 0.8387,
    "duong_dan": "4_DA_CHAM/24_0.83882_S-12-P-09-own"
   },
   "S-13-X-63-full": {
@@ -337,7 +341,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "26/12 17:49",
-   "duong_dan": "4_DA_CHAM/28_0.83864_S-13-X-63-full"
+   "diem_private": 0.83861,
+   "duong_dan": "4_DA_CHAM/26_0.83864_S-13-X-63-full"
   },
   "S-14-P-10-all": {
    "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
@@ -355,7 +360,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "27/12 07:06",
-   "duong_dan": "4_DA_CHAM/18_0.83892_S-14-P-10-all"
+   "diem_private": 0.83886,
+   "duong_dan": "4_DA_CHAM/16_0.83892_S-14-P-10-all"
   },
   "S-15-P-10-own": {
    "gia_thuyet": "GPT-2 đã học sẵn đọc dữ liệu theo cách khác hẳn, nên thêm vào stack sẽ nâng điểm.",
@@ -373,7 +379,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "27/12 07:06",
-   "duong_dan": "4_DA_CHAM/21_0.83891_S-15-P-10-own"
+   "diem_private": 0.83879,
+   "duong_dan": "4_DA_CHAM/23_0.83891_S-15-P-10-own"
   },
   "S-16-M3-generative": {
    "gia_thuyet": "Chỉ cần 4 model sinh tốt nhất với trọng số cố định là bằng cả stack, ít nguy cơ học thuộc.",
@@ -391,6 +398,7 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "27/12 17:18",
+   "diem_private": 0.83884,
    "duong_dan": "4_DA_CHAM/20_0.83891_S-16-M3-generative"
   },
   "S-17-M2-P10-GPT2": {
@@ -410,7 +418,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "28/12 05:52",
-   "duong_dan": "4_DA_CHAM/07_0.83895_S-17-M2-P10-GPT2"
+   "diem_private": 0.83891,
+   "duong_dan": "4_DA_CHAM/09_0.83895_S-17-M2-P10-GPT2"
   },
   "S-18-M1-P10own-GPT2": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ hai có lỗi khác thứ tự thứ nhất.",
@@ -446,7 +455,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "28/12 06:44",
-   "duong_dan": "4_DA_CHAM/06_0.83896_S-19-P-11-own"
+   "diem_private": 0.83888,
+   "duong_dan": "4_DA_CHAM/13_0.83896_S-19-P-11-own"
   },
   "S-20-P-11-all": {
    "gia_thuyet": "Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.",
@@ -464,6 +474,7 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "28/12 07:07",
+   "diem_private": 0.8389,
    "duong_dan": "4_DA_CHAM/10_0.83894_S-20-P-11-all"
   },
   "S-38-X-550-own-a-2f": {
@@ -482,7 +493,8 @@
    "result": null,
    "dong_goi": "30/12 16:50",
    "ngay_nop": "30/12 06:01",
-   "duong_dan": "4_DA_CHAM/16_0.83894_S-38-X-550-own-a-2f"
+   "diem_private": 0.8389,
+   "duong_dan": "4_DA_CHAM/11_0.83894_S-38-X-550-own-a-2f"
   },
   "X-550-own-b-2f": {
    "gia_thuyet": "Thứ tự cột GPT-2 thứ ba (5005) giảm thêm nhiễu, chia đều cho cả ba thứ tự.",
@@ -602,7 +614,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "28/12 15:58",
-   "duong_dan": "4_DA_CHAM/04_0.83896_P-530-P-513-u4"
+   "diem_private": 0.83895,
+   "duong_dan": "4_DA_CHAM/02_0.83896_P-530-P-513-u4"
   },
   "P-530-t-mix-gpt": {
    "gia_thuyet": "GPT-2 là nguồn thông tin khác nhất, nên cho nó thêm trọng lượng ngoài phần ridge đã học. Đây là file có điểm public cao nhất.",
@@ -620,7 +633,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "28/12 15:58",
-   "duong_dan": "4_DA_CHAM/02_0.83897_P-530-t-mix-gpt"
+   "diem_private": 0.83895,
+   "duong_dan": "4_DA_CHAM/01_0.83897_P-530-t-mix-gpt"
   },
   "P-531-p-to-nets": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -638,6 +652,7 @@
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "29/12 06:02",
+   "diem_private": 0.83892,
    "duong_dan": "4_DA_CHAM/05_0.83896_P-531-p-to-nets"
   },
   "P-531-p-to-halnet": {
@@ -656,7 +671,8 @@
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "30/12 06:02",
-   "duong_dan": "4_DA_CHAM/09_0.83895_P-531-p-to-halnet"
+   "diem_private": 0.83892,
+   "duong_dan": "4_DA_CHAM/06_0.83895_P-531-p-to-halnet"
   },
   "P-531-p-to-gtfbig": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -674,7 +690,8 @@
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "30/12 06:04",
-   "duong_dan": "4_DA_CHAM/11_0.83894_P-531-p-to-gtfbig"
+   "diem_private": 0.83892,
+   "duong_dan": "4_DA_CHAM/07_0.83894_P-531-p-to-gtfbig"
   },
   "P-530-t-authorsB": {
    "gia_thuyet": "Chỉ dùng một nửa kho công khai (chia theo tác giả) để có một stack gần như độc lập.",
@@ -692,7 +709,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "30/12 06:04",
-   "duong_dan": "4_DA_CHAM/12_0.83894_P-530-t-authorsB"
+   "diem_private": 0.83893,
+   "duong_dan": "4_DA_CHAM/04_0.83894_P-530-t-authorsB"
   },
   "P-530-o-sub-1": {
    "gia_thuyet": "Bốn model sinh, X-270 và một nửa ngẫu nhiên các model còn lại đủ thay cả stack.",
@@ -710,7 +728,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "29/12 06:03",
-   "duong_dan": "4_DA_CHAM/19_0.83892_P-530-o-sub-1"
+   "diem_private": 0.83888,
+   "duong_dan": "4_DA_CHAM/14_0.83892_P-530-o-sub-1"
   },
   "P-530-o-mix-half": {
    "gia_thuyet": "Trung bình của một stack đã học và một bản trộn cố định ít phụ thuộc trọng số hơn.",
@@ -728,7 +747,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "30/12 06:03",
-   "duong_dan": "4_DA_CHAM/13_0.83894_P-530-o-mix-half"
+   "diem_private": 0.83887,
+   "duong_dan": "4_DA_CHAM/15_0.83894_P-530-o-mix-half"
   },
   "P-530-o-core": {
    "gia_thuyet": "Chỉ 8 model tốt nhất là đủ, ít nguy cơ học thuộc hơn 37 model.",
@@ -746,7 +766,8 @@
    "result": "p530_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "31/12 05:47",
-   "duong_dan": "4_DA_CHAM/03_0.83897_P-530-o-core"
+   "diem_private": 0.83885,
+   "duong_dan": "4_DA_CHAM/17_0.83897_P-530-o-core"
   },
   "P-531-o-to-order1": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -764,7 +785,8 @@
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "31/12 05:48",
-   "duong_dan": "4_DA_CHAM/14_0.83894_P-531-o-to-order1"
+   "diem_private": 0.83884,
+   "duong_dan": "4_DA_CHAM/18_0.83894_P-531-o-to-order1"
   },
   "P-531-o-to-nets": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -782,7 +804,8 @@
    "result": "p531_result.json",
    "dong_goi": "30/12 16:50",
    "ngay_nop": "31/12 05:49",
-   "duong_dan": "4_DA_CHAM/15_0.83894_P-531-o-to-nets"
+   "diem_private": 0.83884,
+   "duong_dan": "4_DA_CHAM/19_0.83894_P-531-o-to-nets"
   },
   "P-531-o-to-gpt2": {
    "gia_thuyet": "File tốt nhất gần như đứng yên khi thêm model, nên để có cơ hội khác trên private cần file cố ý lệch một chút về một phía mà OOF chỉ mất không quá 0.00003.",
@@ -1263,7 +1286,8 @@
    "dong_goi": "30/12 16:54",
    "ngay_nop": "30/12 16:58",
    "cho_nam": "4_DA_CHAM",
-   "duong_dan": "4_DA_CHAM/08_0.83895_X-602-auc-all-half-u6"
+   "duong_dan": "4_DA_CHAM/03_0.83895_X-602-auc-all-half-u6",
+   "diem_private": 0.83893
   },
   "X-602-auc-own-half-p11": {
    "gia_thuyet": "Stack thường tối ưu log loss, còn cuộc thi chấm AUC. Tối ưu thẳng một AUC trơn sẽ xếp hạng tốt hơn một chút.",
@@ -1627,6 +1651,7 @@
    "da_nop": "S-02, public 0.83803",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "24/12 11:48",
+   "diem_private": 0.83771,
    "duong_dan": "4_DA_CHAM/32_0.83803_S-02-X-01"
   },
   "S-03-V-02": {
@@ -1644,6 +1669,7 @@
    "da_nop": "S-03, public 0.83827",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "24/12 14:17",
+   "diem_private": 0.83797,
    "duong_dan": "4_DA_CHAM/31_0.83827_S-03-V-02"
   },
   "S-04-V-10": {
@@ -1661,6 +1687,7 @@
    "da_nop": "S-04, public 0.83838",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "25/12 11:02",
+   "diem_private": 0.8381,
    "duong_dan": "4_DA_CHAM/30_0.83838_S-04-V-10"
   },
   "S-05-V-13": {
@@ -1678,6 +1705,7 @@
    "da_nop": "S-05, public 0.83859",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "25/12 11:03",
+   "diem_private": 0.83822,
    "duong_dan": "4_DA_CHAM/29_0.83859_S-05-V-13"
   },
   "S-06-P-02-own": {
@@ -1695,7 +1723,8 @@
    "da_nop": "S-06, public 0.83865",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "25/12 11:03",
-   "duong_dan": "4_DA_CHAM/26_0.83865_S-06-P-02-own"
+   "diem_private": 0.83827,
+   "duong_dan": "4_DA_CHAM/28_0.83865_S-06-P-02-own"
   },
   "S-10-X-63": {
    "gia_thuyet": "Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Một model đứng một mình đã hơn stack của 30 model.",
@@ -1712,6 +1741,7 @@
    "da_nop": "S-10, public 0.83864",
    "dong_goi": "30/12 18:31",
    "ngay_nop": "26/12 11:48",
+   "diem_private": 0.83858,
    "duong_dan": "4_DA_CHAM/27_0.83864_S-10-X-63"
   },
   "X-612-x431s10010-own-w10": {
@@ -1769,8 +1799,9 @@
    "result": "x612_result.json",
    "dong_goi": "31/12 03:14",
    "cho_nam": "4_DA_CHAM",
-   "duong_dan": "4_DA_CHAM/01_0.83898_X-612-x431s9009-own-w10",
-   "ngay_nop": "31/12 05:46"
+   "duong_dan": "4_DA_CHAM/08_0.83898_X-612-x431s9009-own-w10",
+   "ngay_nop": "31/12 05:46",
+   "diem_private": 0.83891
   },
   "X-612-x431s9009-own-w20": {
    "gia_thuyet": "Người đọc mới chỉ đáng giữ nếu ghép 0.1 hoặc 0.2 vào file tốt nhất làm AUC tăng ở mọi fold đã xong.",
@@ -2176,8 +2207,9 @@
     "s6e12-x470-code-s4004-fold9"
    ],
    "cho_nam": "4_DA_CHAM",
-   "duong_dan": "4_DA_CHAM/17_0.83893_X-470-5orders-own",
-   "ngay_nop": "01/01 04:25"
+   "duong_dan": "4_DA_CHAM/12_0.83893_X-470-5orders-own",
+   "ngay_nop": "01/01 04:25",
+   "diem_private": 0.8389
   },
   "X-470-5orders-public": {
    "gia_thuyet": "GPT-2 đọc mỗi nhân viên như một câu văn. Một thứ tự cột cho một \"cách đọc\". Mỗi thứ tự cột mới có lỗi khác nhau, nên trung bình nhiều thứ tự giảm nhiễu. Đây là hướng duy nhất còn kéo được blend lên. Học trên toàn bộ dòng có nhãn thay vì 4/5, mỗi thứ tự chỉ mất 1 lần train thay vì 5.",
@@ -2207,131 +2239,163 @@
  "diem": {
   "X-470-5orders-own": {
    "da_nop": "S-45, public 0.83893",
-   "ngay_nop": "01/01 04:25"
+   "ngay_nop": "01/01 04:25",
+   "diem_private": 0.8389
   },
   "P-531-o-to-nets": {
    "da_nop": "S-31, public 0.83894",
-   "ngay_nop": "31/12 05:49"
+   "ngay_nop": "31/12 05:49",
+   "diem_private": 0.83884
   },
   "P-531-o-to-order1": {
    "da_nop": "S-30, public 0.83894",
-   "ngay_nop": "31/12 05:48"
+   "ngay_nop": "31/12 05:48",
+   "diem_private": 0.83884
   },
   "P-530-o-core": {
    "da_nop": "S-29, public 0.83897",
-   "ngay_nop": "31/12 05:47"
+   "ngay_nop": "31/12 05:47",
+   "diem_private": 0.83885
   },
   "X-612-x431s9009-own-w10": {
    "da_nop": "S-40, public 0.83898",
-   "ngay_nop": "31/12 05:46"
+   "ngay_nop": "31/12 05:46",
+   "diem_private": 0.83891
   },
   "X-602-auc-all-half-u6": {
    "da_nop": "S-39, public 0.83895",
-   "ngay_nop": "30/12 16:58"
+   "ngay_nop": "30/12 16:58",
+   "diem_private": 0.83893
   },
   "P-530-t-authorsB": {
    "da_nop": "S-26, public 0.83894",
-   "ngay_nop": "30/12 06:04"
+   "ngay_nop": "30/12 06:04",
+   "diem_private": 0.83893
   },
   "P-531-p-to-gtfbig": {
    "da_nop": "S-25, public 0.83894",
-   "ngay_nop": "30/12 06:04"
+   "ngay_nop": "30/12 06:04",
+   "diem_private": 0.83892
   },
   "P-530-o-mix-half": {
    "da_nop": "S-28, public 0.83894",
-   "ngay_nop": "30/12 06:03"
+   "ngay_nop": "30/12 06:03",
+   "diem_private": 0.83887
   },
   "P-531-p-to-halnet": {
    "da_nop": "S-24, public 0.83895",
-   "ngay_nop": "30/12 06:02"
+   "ngay_nop": "30/12 06:02",
+   "diem_private": 0.83892
   },
   "S-38-X-550-own-a-2f": {
    "da_nop": "S-38, public 0.83894",
-   "ngay_nop": "30/12 06:01"
+   "ngay_nop": "30/12 06:01",
+   "diem_private": 0.8389
   },
   "P-530-o-sub-1": {
    "da_nop": "S-27, public 0.83892",
-   "ngay_nop": "29/12 06:03"
+   "ngay_nop": "29/12 06:03",
+   "diem_private": 0.83888
   },
   "P-531-p-to-nets": {
    "da_nop": "S-23, public 0.83896",
-   "ngay_nop": "29/12 06:02"
+   "ngay_nop": "29/12 06:02",
+   "diem_private": 0.83892
   },
   "P-530-t-mix-gpt": {
    "da_nop": "S-22, public 0.83897",
-   "ngay_nop": "28/12 15:58"
+   "ngay_nop": "28/12 15:58",
+   "diem_private": 0.83895
   },
   "P-530-P-513-u4": {
    "da_nop": "S-21, public 0.83896",
-   "ngay_nop": "28/12 15:58"
+   "ngay_nop": "28/12 15:58",
+   "diem_private": 0.83895
   },
   "S-20-P-11-all": {
    "da_nop": "S-20, public 0.83894",
-   "ngay_nop": "28/12 07:07"
+   "ngay_nop": "28/12 07:07",
+   "diem_private": 0.8389
   },
   "S-19-P-11-own": {
    "da_nop": "S-19, public 0.83896",
-   "ngay_nop": "28/12 06:44"
+   "ngay_nop": "28/12 06:44",
+   "diem_private": 0.83888
   },
   "S-17-M2-P10-GPT2": {
    "da_nop": "S-17, public 0.83895",
-   "ngay_nop": "28/12 05:52"
+   "ngay_nop": "28/12 05:52",
+   "diem_private": 0.83891
   },
   "S-16-M3-generative": {
    "da_nop": "S-16, public 0.83891",
-   "ngay_nop": "27/12 17:18"
+   "ngay_nop": "27/12 17:18",
+   "diem_private": 0.83884
   },
   "S-15-P-10-own": {
    "da_nop": "S-15, public 0.83891",
-   "ngay_nop": "27/12 07:06"
+   "ngay_nop": "27/12 07:06",
+   "diem_private": 0.83879
   },
   "S-14-P-10-all": {
    "da_nop": "S-14, public 0.83892",
-   "ngay_nop": "27/12 07:06"
+   "ngay_nop": "27/12 07:06",
+   "diem_private": 0.83886
   },
   "S-13-X-63-full": {
    "da_nop": "S-13, public 0.83864",
-   "ngay_nop": "26/12 17:49"
+   "ngay_nop": "26/12 17:49",
+   "diem_private": 0.83861
   },
   "S-12-P-09-own": {
    "da_nop": "S-12, public 0.83882",
-   "ngay_nop": "26/12 14:21"
+   "ngay_nop": "26/12 14:21",
+   "diem_private": 0.8387
   },
   "S-11-P-07-own": {
    "da_nop": "S-11, public 0.83881",
-   "ngay_nop": "26/12 12:18"
+   "ngay_nop": "26/12 12:18",
+   "diem_private": 0.83867
   },
   "S-10-X-63": {
    "da_nop": "S-10, public 0.83864",
-   "ngay_nop": "26/12 11:48"
+   "ngay_nop": "26/12 11:48",
+   "diem_private": 0.83858
   },
   "S-09-P-06": {
    "da_nop": "S-09, public 0.83887",
-   "ngay_nop": "26/12 11:27"
+   "ngay_nop": "26/12 11:27",
+   "diem_private": 0.83884
   },
   "S-07-P-04": {
    "da_nop": "S-07, public 0.83888",
-   "ngay_nop": "25/12 14:12"
+   "ngay_nop": "25/12 14:12",
+   "diem_private": 0.83882
   },
   "S-06-P-02-own": {
    "da_nop": "S-06, public 0.83865",
-   "ngay_nop": "25/12 11:03"
+   "ngay_nop": "25/12 11:03",
+   "diem_private": 0.83827
   },
   "S-05-V-13": {
    "da_nop": "S-05, public 0.83859",
-   "ngay_nop": "25/12 11:03"
+   "ngay_nop": "25/12 11:03",
+   "diem_private": 0.83822
   },
   "S-04-V-10": {
    "da_nop": "S-04, public 0.83838",
-   "ngay_nop": "25/12 11:02"
+   "ngay_nop": "25/12 11:02",
+   "diem_private": 0.8381
   },
   "S-03-V-02": {
    "da_nop": "S-03, public 0.83827",
-   "ngay_nop": "24/12 14:17"
+   "ngay_nop": "24/12 14:17",
+   "diem_private": 0.83797
   },
   "S-02-X-01": {
    "da_nop": "S-02, public 0.83803",
-   "ngay_nop": "24/12 11:48"
+   "ngay_nop": "24/12 11:48",
+   "diem_private": 0.83771
   }
  },
  "la": [

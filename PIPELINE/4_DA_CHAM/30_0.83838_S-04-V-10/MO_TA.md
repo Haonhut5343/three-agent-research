@@ -1,6 +1,6 @@
 # S-04-V-10
 
-**Trạng thái:** đã chấm, public **0.83838** (lượt S-04, 25/12 11:02)
+**Trạng thái:** đã chấm, public **0.83838**, private **0.8381** (lượt S-04, 25/12 11:02)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau nên trung bình nhiều model tốt hơn từng model. Bagging từng model trước khi ghép.
 

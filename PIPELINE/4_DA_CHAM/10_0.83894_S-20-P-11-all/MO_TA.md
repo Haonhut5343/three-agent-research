@@ -1,6 +1,6 @@
 # S-20-P-11-all
 
-**Trạng thái:** đã chấm, public **0.83894** (lượt S-20, 28/12 07:07)
+**Trạng thái:** đã chấm, public **0.83894**, private **0.8389** (lượt S-20, 28/12 07:07)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Có hai thứ tự cột GPT-2 đủ 5 fold.
 

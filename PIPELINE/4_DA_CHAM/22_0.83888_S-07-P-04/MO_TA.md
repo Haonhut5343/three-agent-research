@@ -1,6 +1,6 @@
 # S-07-P-04
 
-**Trạng thái:** đã chấm, public **0.83888** (lượt S-07, 25/12 14:12)
+**Trạng thái:** đã chấm, public **0.83888**, private **0.83882** (lượt S-07, 25/12 14:12)
 
 **Giả thuyết:** Mỗi model sai ở chỗ khác nhau. Một hồi quy logistic có phạt (ridge) học trọng số cho từng model trên 4 fold, chấm ở fold thứ 5, cho kết quả tốt hơn trung bình đều. Thêm kho model công khai để có nhiều kiểu lỗi hơn.
 

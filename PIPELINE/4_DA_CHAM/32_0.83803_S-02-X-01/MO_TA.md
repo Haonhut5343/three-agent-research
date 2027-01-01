@@ -1,6 +1,6 @@
 # S-02-X-01
 
-**Trạng thái:** đã chấm, public **0.83803** (lượt S-02, 24/12 11:48)
+**Trạng thái:** đã chấm, public **0.83803**, private **0.83771** (lượt S-02, 24/12 11:48)
 
 **Giả thuyết:** Logit cộng tính trên giá trị chính xác và mã hóa mục tiêu lồng trong fold cho ba kiểu cây khác nhau, trung bình lại tốt hơn từng cây.
 

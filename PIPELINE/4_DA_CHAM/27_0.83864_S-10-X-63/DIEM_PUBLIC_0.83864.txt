@@ -1,5 +1,5 @@
 Điểm public: 0.83864
-Điểm private: chưa có, công bố khi cuộc thi đóng
+Điểm private: 0.83858
 Điểm OOF: 0.83728
 Lượt nộp: S-10
 Ngày nộp: 26/12 11:48

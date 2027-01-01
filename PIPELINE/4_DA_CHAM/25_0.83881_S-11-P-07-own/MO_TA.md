@@ -1,6 +1,6 @@
 # S-11-P-07-own
 
-**Trạng thái:** đã chấm, public **0.83881** (lượt S-11, 26/12 12:18)
+**Trạng thái:** đã chấm, public **0.83881**, private **0.83867** (lượt S-11, 26/12 12:18)
 
 **Giả thuyết:** Tách số thập phân thành phần nguyên và phần lẻ giúp transformer sinh đọc đúng chỗ tỉ lệ nghỉ việc nhảy bậc. Thêm nó vào stack riêng.
 

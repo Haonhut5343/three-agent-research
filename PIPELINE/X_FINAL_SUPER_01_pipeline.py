@@ -1,7 +1,10 @@
 import argparse
+import collections
+import csv
 import glob
 import hashlib
 import json
+import math
 import os
 import re
 import time
@@ -16,6 +19,30 @@ from scipy.special import expit, ndtri
 from scipy.stats import norm, rankdata
 from sklearn.model_selection import StratifiedKFold
 from torch import nn
+
+EDA_NUMERIC_AND_BOOL_COLS = [
+    "age",
+    "job_level",
+    "monthly_income",
+    "stock_option_level",
+    "salary_hike_pct",
+    "years_at_company",
+    "total_working_years",
+    "years_since_promotion",
+    "num_prior_companies",
+    "commute_minutes",
+    "overtime_hours_per_week",
+    "business_travel_days_per_year",
+    "training_hours",
+    "manager_support_score",
+    "burnout_score",
+    "engagement_score",
+    "work_life_balance_score",
+    "performance_rating",
+    "last_review_score",
+    "perceived_ai_job_risk",
+    "uses_ai_tools_at_work",
+]
 
 OWN_37_MODELS = [
     "lgb_raw_b5",
@@ -744,9 +771,158 @@ def build_x_final_super_01(
     return summary
 
 
+def bin_score_interval(v):
+    if v < 3.0:
+        return "(-inf, 3.0)"
+    if v < 5.0:
+        return "[3.0, 5.0)"
+    if v < 7.0:
+        return "[5.0, 7.0)"
+    if v < 8.5:
+        return "[7.0, 8.5)"
+    return "[8.5, +inf)"
+
+
+def bin_overtime_interval(v):
+    if v < 2.0:
+        return "[0, 2)"
+    if v < 5.0:
+        return "[2, 5)"
+    if v < 10.0:
+        return "[5, 10)"
+    if v < 15.0:
+        return "[10, 15)"
+    return "[15, +inf)"
+
+
+def bin_income_interval(v):
+    if v < 4000.0:
+        return "(-inf, 4000)"
+    if v < 7000.0:
+        return "[4000, 7000)"
+    if v < 11000.0:
+        return "[7000, 11000)"
+    return "[11000, +inf)"
+
+
+def run_eda_report(train_csv, out_json):
+    n = 0
+    sy = 0
+    sx = {c: 0.0 for c in EDA_NUMERIC_AND_BOOL_COLS}
+    sx2 = {c: 0.0 for c in EDA_NUMERIC_AND_BOOL_COLS}
+    sxy = {c: 0.0 for c in EDA_NUMERIC_AND_BOOL_COLS}
+    groups = {
+        "burnout_score": collections.defaultdict(lambda: [0, 0]),
+        "engagement_score": collections.defaultdict(lambda: [0, 0]),
+        "overtime_hours_per_week": collections.defaultdict(lambda: [0, 0]),
+        "work_mode": collections.defaultdict(lambda: [0, 0]),
+        "monthly_income": collections.defaultdict(lambda: [0, 0]),
+        "uses_ai_tools_at_work": collections.defaultdict(lambda: [0, 0]),
+    }
+    seen_features = set()
+    duplicate_feature_rows = 0
+
+    with open(train_csv, "r", encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        feature_cols = [c for c in reader.fieldnames if c not in ("id", "attrition")]
+        for row in reader:
+            n += 1
+            y = 1 if row["attrition"] == "Yes" else 0
+            sy += y
+            feat_key = tuple(row[c] for c in feature_cols)
+            if feat_key in seen_features:
+                duplicate_feature_rows += 1
+            else:
+                seen_features.add(feat_key)
+            for c in EDA_NUMERIC_AND_BOOL_COLS:
+                v = (1.0 if row[c] == "True" else 0.0) if c == "uses_ai_tools_at_work" else float(row[c])
+                sx[c] += v
+                sx2[c] += v * v
+                sxy[c] += v * y
+            bk = bin_score_interval(float(row["burnout_score"]))
+            groups["burnout_score"][bk][0] += 1
+            groups["burnout_score"][bk][1] += y
+            ek = bin_score_interval(float(row["engagement_score"]))
+            groups["engagement_score"][ek][0] += 1
+            groups["engagement_score"][ek][1] += y
+            ok = bin_overtime_interval(float(row["overtime_hours_per_week"]))
+            groups["overtime_hours_per_week"][ok][0] += 1
+            groups["overtime_hours_per_week"][ok][1] += y
+            wk = row["work_mode"]
+            groups["work_mode"][wk][0] += 1
+            groups["work_mode"][wk][1] += y
+            ik = bin_income_interval(float(row["monthly_income"]))
+            groups["monthly_income"][ik][0] += 1
+            groups["monthly_income"][ik][1] += y
+            ak = row["uses_ai_tools_at_work"]
+            groups["uses_ai_tools_at_work"][ak][0] += 1
+            groups["uses_ai_tools_at_work"][ak][1] += y
+
+    my = sy / n
+    vy = my * (1.0 - my)
+    correlations = []
+    for c in EDA_NUMERIC_AND_BOOL_COLS:
+        mx = sx[c] / n
+        vx = max(sx2[c] / n - mx * mx, 0.0)
+        cov = sxy[c] / n - mx * my
+        r = cov / math.sqrt(vx * vy) if vx > 0.0 else 0.0
+        correlations.append(
+            {
+                "feature": c,
+                "r_point_biserial": round(r, 6),
+                "mean": round(mx, 4),
+                "std_pop_ddof0": round(math.sqrt(vx), 4),
+            }
+        )
+    correlations.sort(key=lambda d: abs(d["r_point_biserial"]), reverse=True)
+
+    order_map = {
+        "burnout_score": ["(-inf, 3.0)", "[3.0, 5.0)", "[5.0, 7.0)", "[7.0, 8.5)", "[8.5, +inf)"],
+        "engagement_score": ["(-inf, 3.0)", "[3.0, 5.0)", "[5.0, 7.0)", "[7.0, 8.5)", "[8.5, +inf)"],
+        "overtime_hours_per_week": ["[0, 2)", "[2, 5)", "[5, 10)", "[10, 15)", "[15, +inf)"],
+        "work_mode": ["Hybrid", "Onsite", "Remote"],
+        "monthly_income": ["(-inf, 4000)", "[4000, 7000)", "[7000, 11000)", "[11000, +inf)"],
+        "uses_ai_tools_at_work": ["False", "True"],
+    }
+    binned_attrition = {}
+    for col, keys in order_map.items():
+        binned_attrition[col] = [
+            {
+                "bin": k,
+                "n_rows": groups[col][k][0],
+                "n_yes": groups[col][k][1],
+                "share_pct": round(100.0 * groups[col][k][0] / n, 4),
+                "attrition_rate_pct": round(100.0 * groups[col][k][1] / groups[col][k][0], 4)
+                if groups[col][k][0]
+                else 0.0,
+            }
+            for k in keys
+        ]
+
+    report = {
+        "n_rows": n,
+        "n_yes": sy,
+        "n_no": n - sy,
+        "prevalence_yes_pct": round(100.0 * sy / n, 4),
+        "duplicate_feature_rows": duplicate_feature_rows,
+        "point_biserial_correlations": correlations,
+        "binned_attrition": binned_attrition,
+    }
+    if out_json:
+        os.makedirs(os.path.dirname(os.path.abspath(out_json)), exist_ok=True)
+        with open(out_json, "w", encoding="utf-8") as fh:
+            json.dump(report, fh, indent=2)
+    print(json.dumps({"stage": "eda", "n_rows": n, "n_yes": sy, "duplicate_feature_rows": duplicate_feature_rows}))
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="stage", required=True)
+
+    p_eda = sub.add_parser("eda")
+    p_eda.add_argument("--train", required=True)
+    p_eda.add_argument("--out", default=None)
 
     p_lm = sub.add_parser("lm")
     p_lm.add_argument("--train", required=True)
@@ -779,7 +955,9 @@ def main():
     args = parser.parse_args()
     t0 = time.time()
 
-    if args.stage == "lm":
+    if args.stage == "eda":
+        run_eda_report(args.train, args.out)
+    elif args.stage == "lm":
         train_and_score_causal_lm(
             args.train, args.test, args.orig, args.model, args.seed, args.fold, args.out
         )

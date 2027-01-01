@@ -3,27 +3,28 @@ id: KAGGLE-EVIDENCE
 author: Antigravity (coordinator G)
 date: 2027-01-01
 status: completed
-summary: Bằng chứng trích xuất trực tiếp từ Kaggle API ngày 2027-01-01T05:30Z cho toàn bộ 36 bài nộp, thống kê Public Leaderboard (3525 đội) và Top 20 Private Leaderboard cuộc thi playground-series-s6e12.
+summary: Bằng chứng trích xuất trực tiếp từ Kaggle API ngày 2027-01-01T05:30Z kèm 3 tệp CSV gốc (submissions.csv, public_leaderboard.csv, private_top20.csv) cho toàn bộ 36 bài nộp, 3525 đội Public LB và Top 20 Private LB.
 ---
 # Bằng chứng Trích xuất Kaggle API — `playground-series-s6e12`
 
 - **Thời điểm truy xuất:** `2027-01-01T05:30Z` (sau khi đóng giải `2026-12-31T23:59Z` và công bố Private Leaderboard).
 - **Tài khoản nộp bài:** `mytivi268` (`TeamId: 17531473`).
-- **Các lệnh truy xuất chính thức:**
-  1. `kaggle competitions submissions -c playground-series-s6e12 --page-size 50`
-  2. `kaggle competitions leaderboard -c playground-series-s6e12 --download` (tệp `playground-series-s6e12-publicleaderboard-2027-01-01T05:30:15.csv`)
-  3. `kaggle competitions leaderboard -c playground-series-s6e12 -s` (Top 20 Private Leaderboard)
+- **3 tệp xuất gốc lưu kèm trong repo:**
+  1. [evidence/submissions.csv](evidence/submissions.csv) — toàn bộ `36` bài nộp của `mytivi268` (gồm đầy đủ `ref`, `fileName`, `date`, `description`, `status`, `publicScore`, `privateScore`), xuất từ `kaggle competitions submissions -c playground-series-s6e12 --page-size 50 --csv`.
+  2. [evidence/public_leaderboard.csv](evidence/public_leaderboard.csv) — bảng xếp hạng Public đầy đủ `3.525` đội, xuất từ `kaggle competitions leaderboard -c playground-series-s6e12 --download`.
+  3. [evidence/private_top20.csv](evidence/private_top20.csv) — Top 20 Private Leaderboard, xuất từ `kaggle competitions leaderboard -c playground-series-s6e12 -s --csv`.
 
-## 1. Thống kê Public Leaderboard (tệp CSV trích xuất ngày `2027-01-01T05:30:15Z`)
+## 1. Thống kê Public Leaderboard (từ `evidence/public_leaderboard.csv`)
 
-- **Tổng số đội trên bảng xếp hạng:** `3525`
+- **Tổng số đội trên bảng xếp hạng:** `3.525`
 - **Số đội có điểm Public LB ≥ `0.845`:** `277`
 - **Số đội có điểm Public LB ≥ `0.840`:** `337`
-- **Số đội có điểm Public LB > `0.83901`:** `581`
-- **Vị trí của nhóm (`mytivi268`) trên Public LB:** Hạng `591 / 3525`, điểm `0.83901`, tổng `36` bài nộp (`LastSubmissionDate: 2026-12-31 21:26:38`).
+- **Số đội có điểm Public LB > `0.83901`:** `581` (hạng `1` đến `581`)
+- **Số đội có điểm hiển thị Public LB = `0.83901`:** `16` đội (hạng `582` đến `597`), được Kaggle sắp xếp theo điểm ROC AUC gốc chưa làm tròn 5 chữ số thập phân.
+- **Vị trí của nhóm (`mytivi268`) trên Public LB:** Hạng **`591 / 3.525`** (nằm trong nhóm `16` đội đồng điểm hiển thị `0.83901`), tổng `36` bài nộp (`LastSubmissionDate: 2026-12-31 21:26:38`).
 - **Public LB #1:** `Ike Vayansky` (`TeamId: 17487885`), điểm Public `0.84810` (trên Private LB đứng hạng 5 với `0.83923`).
 
-## 2. Top 20 Private Leaderboard (`kaggle competitions leaderboard -c playground-series-s6e12 -s`)
+## 2. Top 20 Private Leaderboard (từ `evidence/private_top20.csv`)
 
 | Hạng Private | TeamId | TeamName | SubmissionDate (UTC) | Private ROC AUC |
 |---:|---:|---|---|---:|
@@ -48,6 +49,6 @@ summary: Bằng chứng trích xuất trực tiếp từ Kaggle API ngày 2027-0
 | 19 | 17487968 | Masaya Kawamata | 2026-12-31 22:12:54 | `0.83908` |
 | 20 | 17736257 | Raneem Ababneh | 2026-12-31 22:56:32 | `0.83908` |
 
-## 3. Lịch sử 36 bài nộp (`mytivi268`, kèm `ref` xác minh từ Kaggle API)
+## 3. Xác minh toàn bộ 36 bài nộp
 
-*(5 bài nộp cuối ngày `2026-12-31` có `ref`: `60786538` S-45, `60786545` S-46 `0.83901 / 0.83898`, `60786552` S-47 `0.83898 / 0.83894`, `60786560` S-48 `0.83897 / 0.83896`, `60786565` S-49 `0.83897 / 0.83889`; 31 bài trước đó có `ref` từ `60374659` S-02 đến `60738152` S-31 — khớp hoàn toàn với bảng 36 bài trong `PIPELINE/REPORT_HANDOFF.md`.)*
+Toàn bộ `36` dòng bài nộp với đầy đủ `ref`, `fileName`, `date`, `description`, `publicScore` và `privateScore` được lưu nguyên trạng tại [evidence/submissions.csv](evidence/submissions.csv) để đối chiếu độc lập với bảng 36 bài trong [REPORT_HANDOFF.md](REPORT_HANDOFF.md).

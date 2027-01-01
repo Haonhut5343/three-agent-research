@@ -99,23 +99,25 @@ Viết báo cáo đồ án môn học *Lập trình Python cho Máy học* (Khoa
 | 13–21 | Các biến còn lại (`job_level` `-0.0528`, `years_at_company` `-0.0419`, `num_prior_companies` `+0.0343`, `age` `-0.0333`, `total_working_years` `-0.0314`, `training_hours` `+0.0170`, `stock_option_level` `-0.0144`, `business_travel_days_per_year` `+0.0105`, `uses_ai_tools_at_work` `-0.0021`) | `\|r\| < 0.055` | — | — |
 
 #### (b) Tỷ lệ nghỉ việc (`attrition = Yes`) theo các khoảng giá trị thực tế
-- **Theo `burnout_score`:** `< 3.0`: `2.96%` (`n=176.741`, `25.26%`) | `3.0–5.0`: `14.87%` (`n=377.034`, `53.89%`) | `5.0–7.0`: `41.45%` (`n=135.479`, `19.36%`) | `7.0–8.5`: `66.82%` (`n=9.580`, `1.37%`) | `≥ 8.5`: **`73.33%`** (`n=855`, `0.12%`).
-- **Theo `engagement_score`:** `< 3.0`: **`76.60%`** (`n=2.342`, `0.33%`) | `3.0–5.0`: `51.39%` (`n=69.266`, `9.90%`) | `5.0–7.0`: `21.35%` (`n=344.123`, `49.18%`) | `7.0–8.5`: `5.51%` (`n=233.842`, `33.42%`) | `≥ 8.5`: `1.47%` (`n=50.116`, `7.16%`).
-- **Theo `overtime_hours_per_week`:** `0–2h`: `5.99%` (`n=50.888`) | `2–5h`: `11.92%` (`n=260.861`) | `5–10h`: `19.37%` (`n=298.344`) | `10–15h`: `33.38%` (`n=73.371`) | `≥ 15h`: **`49.68%`** (`n=16.225`).
+*(Mã tái lập và số liệu nguyên gốc: [eda_report.py](eda_report.py) và [eda_report_results.json](eda_report_results.json); quy ước nửa mở `[a, b)` cho mọi khoảng hữu hạn, độ lệch chuẩn tổng thể `ddof=0`, mã hóa `Yes=1, No=0`.)*
+- **Theo `burnout_score`:** `< 3.0`: `2.96%` (`n=176.741`, `25.26%`) | `[3.0, 5.0)`: `14.87%` (`n=377.034`, `53.89%`) | `[5.0, 7.0)`: `41.45%` (`n=135.479`, `19.36%`) | `[7.0, 8.5)`: `66.82%` (`n=9.580`, `1.37%`) | `≥ 8.5`: **`73.33%`** (`n=855`, `0.12%`).
+- **Theo `engagement_score`:** `< 3.0`: **`76.60%`** (`n=2.342`, `0.33%`) | `[3.0, 5.0)`: `51.39%` (`n=69.266`, `9.90%`) | `[5.0, 7.0)`: `21.35%` (`n=344.123`, `49.18%`) | `[7.0, 8.5)`: `5.51%` (`n=233.842`, `33.42%`) | `≥ 8.5`: `1.47%` (`n=50.116`, `7.16%`).
+- **Theo `overtime_hours_per_week`:** `[0, 2)h`: `5.99%` (`n=50.888`) | `[2, 5)h`: `11.92%` (`n=260.861`) | `[5, 10)h`: `19.37%` (`n=298.344`) | `[10, 15)h`: `33.38%` (`n=73.371`) | `≥ 15h`: **`49.68%`** (`n=16.225`).
 - **Theo `work_mode`:** `Onsite`: **`23.79%`** (`n=196.551`, `28.09%`) | `Hybrid`: `17.11%` (`n=360.070`, `51.46%`) | `Remote`: `11.26%` (`n=143.068`, `20.45%`).
-- **Theo `monthly_income`:** `< 4.000`: `21.38%` (`n=55.312`) | `4.000–7.000`: `18.90%` (`n=350.975`) | `7.000–11.000`: `16.05%` (`n=259.163`) | `≥ 11.000`: `13.80%` (`n=34.239`).
+- **Theo `monthly_income`:** `< 4.000`: `21.38%` (`n=55.312`) | `[4.000, 7.000)`: `18.90%` (`n=350.975`) | `[7.000, 11.000)`: `16.05%` (`n=259.163`) | `≥ 11.000`: `13.80%` (`n=34.239`).
 - **Theo `uses_ai_tools_at_work`:** `False`: `17.89%` (`n=274.390`) | `True`: `17.73%` (`n=425.299`) — chênh lệch đơn biến không đáng kể.
 
 ---
 
 ## 3. Lộ trình Tiến hóa Mô hình (`v1 → v8` — Chương 3)
 
-### 3.1 Quy ước phân loại 4 dạng đánh giá OOF trong toàn bộ dự án
-Để bảo đảm minh bạch đánh giá, mọi mô hình và bài nộp trong báo cáo được phân loại rõ theo 4 trường hợp:
-1. **Full 5-fold OOF:** Huấn luyện đủ 5 fold trên split chuẩn `StratifiedKFold(5, seed=42)` → báo cáo OOF đầy đủ trên `699.689` dòng.
-2. **Partial OOF (2–4 fold):** Chỉ hoàn thành 2–4 fold (ví dụ `S-16`, `S-17`, `X-444` 2 fold `8008.0–8008.1`, `X-470` order `5005` 3 fold `5005.0–5005.2`) → chỉ đo delta trên các fold giao nhau, không so sánh trực tiếp OOF với các bài 5-fold.
-3. **Full-data (`fold 9`, không có OOF độc lập):** `fold 9` là quy ước nội bộ trong mã nguồn để huấn luyện trên 100% `699.689` dòng train (`X-74`, và 4/5 order trong `X-470`: `14014, 4004, 11011, 12012`). Huấn luyện full-data **không tự động gây rò rỉ dữ liệu**, nhưng không có tập validation độc lập để đo OOF cho lần fit đó (`—`).
-4. **Ensemble chứa thành phần thiếu OOF:** Bất kỳ tổ hợp nào chứa thành phần full-data hoặc partial OOF (`S-40`, `S-46`, `S-47`, `S-48`, `S-49`) đều được ghi nhận không có Full 5-fold OOF (`—`).
+### 3.1 Quy ước phân loại các dạng đánh giá OOF trong toàn bộ dự án
+Để bảo đảm minh bạch đánh giá, mọi mô hình và bài nộp trong báo cáo được phân loại rõ:
+1. **Full 5-fold OOF:** Huấn luyện đủ 5 fold trên split chuẩn `StratifiedKFold(5, seed=42)` và đã ghi nhận điểm OOF tổng hợp trên `699.689` dòng.
+2. **Đủ thành phần 5-fold nhưng chưa ghi nhận OOF tổng hợp (`S-40`):** `S-40 = 0.9 P-11 own + 0.1 s9009` có cả hai thành phần đủ 5 fold (xác minh tại `PIPELINE/THU_VIEN_MODEL/X-461.md` và `X-612.md`; cải thiện 5/5 fold với delta `+0.000022`, `lower95 +0.000009` trên `P-11 own`), nhưng tệp kết quả chỉ lưu chênh lệch mà chưa ghi điểm OOF tổng hợp tuyệt đối → giữ dấu `—` (tách riêng khỏi nhóm thiếu thành phần OOF).
+3. **Partial OOF (2–4 fold):** Chỉ hoàn thành 2–4 fold (ví dụ `S-16`, `S-17`, `X-444` 2 fold `8008.0–8008.1`, `X-470` order `5005` 3 fold `5005.0–5005.2`) → chỉ đo delta trên các fold giao nhau, không so sánh trực tiếp OOF với các bài 5-fold.
+4. **Full-data (`fold 9`, không có OOF độc lập):** `fold 9` là quy ước nội bộ trong mã nguồn để huấn luyện trên 100% `699.689` dòng train (`X-74`, và 4/5 order trong `X-470`: `14014, 4004, 11011, 12012`). Huấn luyện full-data **không tự động gây rò rỉ dữ liệu**, nhưng không có tập validation độc lập để đo OOF cho lần fit đó (`—`).
+5. **Ensemble chứa thành phần thiếu OOF:** Bất kỳ tổ hợp nào chứa thành phần full-data hoặc partial OOF (`S-38`, `S-46`, `S-47`, `S-48`, `S-49`) đều không có khả năng tạo Full 5-fold OOF (`—`).
 
 ### 3.2 Bảng 8 mốc tiến hóa chính (đã sửa lỗi ghép `S-39` / `S-45` và thống nhất `4/5` order full-data)
 
@@ -126,7 +128,7 @@ Viết báo cáo đồ án môn học *Lập trình Python cho Máy học* (Khoa
 | **v3** | `S-06` (`P-02 own`), `S-07` (`P-04`), `S-09` (`P-06`) | Own / Public | Mở 2 nhánh độc lập. Lọc sạch public bank từ `419 → 348` thành phần (loại `S-08` `P-05` có OOF `0.837943` nghi bất thường). So sánh `S-07` → `S-09`: Public `0.83888 → 0.83887`, Private `0.83882 → 0.83884` | Full 5-fold | `0.837095` / `0.837832` / `0.837831` | `0.83865` / `0.83888` / `0.83887` | `0.83827` / `0.83882` / `0.83884` |
 | **v4** | `S-10` (`X-63`), `S-14/15` (`P-10`), `S-19` (`P-11 own`) | Own / Public | **Generative Tabular LLM:** Transformer sinh trên token tách phần nguyên/thập phân (`X-63`, `X-64`), sau đó **GPT-2 Small (`X-71`, `X-72`)** fine-tune 2 giai đoạn (HR gốc `5.000` dòng → tập thi). Loại `S-18` (4 fold) | Full 5-fold | `0.837280` (`X-63`) / `0.837714` (`S-19`) | `0.83864` / `0.83896` | `0.83858` / `0.83888` |
 | **v5** | `S-21` (`P-513-u4`), `S-22` (`P-530-t-mix-gpt`) | Public-assisted | Stack Track P (`395` thành phần) kết hợp 2 thứ tự cột GPT-2 (`0.8 P-513-u6 + 0.1 X-71 + 0.1 X-72`) | Full 5-fold | `0.837900` / `0.837883` | `0.83896` / `0.83897` | `0.83895` / `0.83895` |
-| **v6** | `S-39` (`X-602-auc-all-half-u6`), `S-45` (`X-602-auc-all-mean`), `S-40` (`X-612-s9009-own-w10`) | Public-assisted / Own | (1) Meta-stacker **Smooth Pairwise AUC** (`X-602`): `S-39` (OOF `0.837900`, Pub `0.83895`, Priv `0.83893`) và `S-45` (OOF `0.837909`, Pub `0.83893`, Priv `0.83890`). (2) GPT-2 thứ tự cột mới `s9009` trên Kaggle TPU (`X-461`, tăng 5/5 fold trên `P-11 own`, delta `+0.000022`, lower95 `+0.000009`) → `S-40` | Full 5-fold (`S-39`, `S-45`) / Mixed (`S-40`) | `0.837900` (`S-39`) / `0.837909` (`S-45`) / `—` (`S-40`) | `0.83895` / `0.83893` / `0.83898` | `0.83893` / `0.83890` / `0.83891` |
+| **v6** | `S-39` (`X-602-auc-all-half-u6`), `S-45` (`X-602-auc-all-mean`), `S-40` (`X-612-s9009-own-w10`) | Public-assisted / Own | (1) Meta-stacker **Smooth Pairwise AUC** (`X-602`): `S-39` (OOF `0.837900`, Pub `0.83895`, Priv `0.83893`) và `S-45` (OOF `0.837909`, Pub `0.83893`, Priv `0.83890`). (2) GPT-2 thứ tự cột mới `s9009` trên Kaggle TPU (`X-461`, tăng 5/5 fold trên `P-11 own`, delta `+0.000022`, lower95 `+0.000009`) → `S-40` | Full 5-fold (`S-39`, `S-45`) / Đủ 5-fold, chưa ghi OOF tổng hợp (`S-40`) | `0.837900` (`S-39`) / `0.837909` (`S-45`) / `—` (`S-40`) | `0.83895` / `0.83893` / `0.83898` | `0.83893` / `0.83890` / `0.83891` |
 | **v7** | `S-47` (`X-470-5orders-own`), `S-48` (`X-470-5orders-public`), `S-49` (`X-444-2fold-own`) | Own / Public-assisted | Mở rộng **5 thứ tự cột GPT-2** trên Colab T4 (`5005` gồm 3 CV fold `5005.0–5005.2`; 4 order `14014, 4004, 11011, 12012` chạy full-data `fold 9`). Sàng lọc kiến trúc LLM mới: **loại Pythia-70m (`X-446`)**, **chọn DistilGPT2 (`X-444`, 2 fold)** | Mixed (full-data / partial OOF) | `—` | `0.83898` / `0.83897` / `0.83897` | `0.83894` / **`0.83896`** / `0.83889` |
 | **v8 (Final)** | **`S-46` (`X-FINAL-SUPER-01`)** | Public-assisted | **Super-blend 5 nguồn thô (raw, không cộng lặp `P-11 own`)** bằng Gaussianized Rank (`35/30/15/10/10`) | Mixed (trọng số heuristic cố định) | `—` | **`0.83901`** | **`0.83898`** |
 
@@ -155,7 +157,7 @@ Viết báo cáo đồ án môn học *Lập trình Python cho Máy học* (Khoa
 - **Hàm mục tiêu Smooth Pairwise AUC:**
   $$\mathcal{L}_{\tau, \lambda}(w) = \frac{1}{|P|\,|N|}\sum_{i \in P}\sum_{j \in N} \log\!\left(1 + \exp\!\left(-\frac{s_i - s_j}{\tau}\right)\right) + \frac{\lambda}{2}\|w - \tilde{w}_0\|_2^2, \quad s = Z w$$
   - **Ý nghĩa tham số:** Temperature $\tau \in \{1.0, 0.4\}$ điều khiển độ sắc của hàm mất mát cặp ($\tau$ nhỏ hơn ép thứ tự xếp hạng mạnh hơn quanh biên $s_i \approx s_j$); hệ số kéo $\lambda \in \{0.01, 0.001\}$ giữ trọng số $w$ không lệch quá xa khởi tạo Ridge $\tilde{w}_0$ để tránh overfit.
-  - **Tính toán hiệu quả:** Vì $|P|\cdot|N| \approx 7.16 \times 10^{10}$ cặp là quá lớn để tính trực tiếp, mã nguồn rời rạc hóa điểm số $s$ lên lưới `4.000` khoảng tuyến tính và tính chính xác hàm mất mát cùng gradient bằng tích chập nhanh FFT (`scipy.signal.fftconvolve`), tối ưu bằng `L-BFGS-B` (`maxiter=40`, `maxcor=15`).
+  - **Tính toán hiệu quả:** Nhóm xấp xỉ hàm mất mát và gradient bằng cách rời rạc hóa điểm dự đoán trên lưới `4.000` điểm, kết hợp nội suy tuyến tính và phép tích chập nhanh FFT (`scipy.signal.fftconvolve`) nhằm giảm chi phí tính toán trên khoảng `71,6` tỷ cặp mẫu dương – âm (`|P| · |N|`), tối ưu bằng `L-BFGS-B` (`maxiter=40`, `maxcor=15`).
 - **Tổng hợp 4 cấu hình & Đánh giá:** Chạy đủ `4` cặp $(\tau, \lambda) \in \{(1.0, 0.01), (1.0, 0.001), (0.4, 0.01), (0.4, 0.001)\}$ trên 5 outer folds (và fit full-data cho test), chuẩn hóa normal scores từng cấu hình rồi lấy trung bình (`X-602-auc-all-mean`, `S-45`, OOF **`0.837909`**, Public `0.83893`, Private `0.83890`). Phiên bản `S-39` (`X-602-auc-all-half-u6`) lấy trung bình `0.5 X-602-auc-all-mean + 0.5 P-513-u6` (OOF `0.837900`, Public `0.83895`, Private `0.83893`).
 
 ### 4.3 Cơ chế Generative Tabular Classifier bằng GPT-2 / DistilGPT2 (khớp mã nguồn `EXEC/models/x431.py`, `x71.py`)
@@ -187,6 +189,46 @@ $$s = 0.35\, z_{\text{X-602}} + 0.30\, z_{\text{P-11 own}} + 0.15\, z_{\text{X-4
 - `X-470-4orders-public` vs `S-40`: **`0.9997`**.
 - **Diễn giải chặt chẽ:** Cả `0.9995` và `0.9999` đều là mức tương quan rất cao. Trong nhóm ứng viên được khảo sát, cặp có tương quan Spearman thấp hơn được ưu tiên xem xét nhằm tăng tính đa dạng cho ensemble; mức độ cải thiện thực tế cần được xác nhận thông qua đánh giá trên dữ liệu độc lập hoặc thí nghiệm loại bỏ từng thành phần (ablation). *(Không có ma trận tương quan đầy đủ → không yêu cầu vẽ heatmap.)*
 
+### 4.6 Vai trò của Python, Các thư viện & Mã nguồn tiêu biểu (ưu tiên cho môn *Lập trình Python cho Máy học*)
+*(Lưu ý chống quá tải 12 trang: Không cố nhồi toàn bộ chi tiết 105 mô hình vào 12 trang. Hãy ưu tiên làm nổi bật năng lực tổ chức pipeline và lập trình Python của nhóm, trình bày 1–2 đoạn mã ngắn lấy trực tiếp từ mã nguồn dưới đây.)*
+
+| Thư viện Python | Vai trò thực tế trong dự án |
+|---|---|
+| `pandas` | Đọc/ghi `train.csv`, `test.csv`, canh chỉnh `id` OOF/test |
+| `numpy` | Tính toán ma trận `699.689 × k` (`float32`), chuẩn hóa và ghép dự đoán |
+| `scikit-learn` | Chia fold `StratifiedKFold(5, shuffle=True, random_state=42)`, tính ROC AUC |
+| `lightgbm`, `xgboost`, `catboost` | Huấn luyện các họ mô hình cây GBDT (nhánh `Track Own`) |
+| `torch` (PyTorch) | Huấn luyện mạng neural bảng, Generative Transformer (`X-63`), GPT-2 / DistilGPT2 (`torch.compile`, `SDPA`) |
+| `scipy` | Biến đổi Probit (`scipy.special.ndtri`, `scipy.stats.rankdata`), tích chập `fftconvolve`, tối ưu `L-BFGS-B` |
+| `jax` | Huấn luyện GPT-2 đa thứ tự cột trên Kaggle TPU (`X-461` / `s9009`) |
+| `matplotlib` / `seaborn` | Vẽ biểu đồ trực quan hóa khi trình bày báo cáo |
+
+**Đoạn mã 1 — Chuẩn hóa Probit (Gaussianized Rank) theo từng fold (trích từ `EXEC/kernels/x602_meta.py`):**
+```python
+from scipy.special import ndtri
+from scipy.stats import rankdata
+
+def z_probit(p):
+    return ndtri((rankdata(p) - 0.5) / len(p))
+
+def norm_by_fold(oof_pred, fold_indices):
+    out = np.empty(len(oof_pred))
+    for idx in fold_indices:
+        out[idx] = z_probit(oof_pred[idx])
+    return out
+```
+
+**Đoạn mã 2 — Kiểm tra chống rò rỉ và chia 5-Fold Stratified CV cố định (trích từ `EXEC/public/bank.py`):**
+```python
+from sklearn.model_selection import StratifiedKFold
+
+fold = np.empty(len(y), dtype=int)
+for f, (_, val_idx) in enumerate(
+    StratifiedKFold(n_splits=5, shuffle=True, random_state=42).split(y, y)
+):
+    fold[val_idx] = f
+```
+
 ---
 
 ## 5. Minh bạch Nguồn Dữ liệu Công khai & Nguồn HR Gốc (Trung thực Học thuật)
@@ -207,7 +249,7 @@ $$s = 0.35\, z_{\text{X-602}} + 0.30\, z_{\text{P-11 own}} + 0.15\, z_{\text{X-4
 
 ## 6. Bảng Dữ liệu Đầy đủ 36 Bài nộp & Bối cảnh Bảng xếp hạng (Chương 4)
 
-*(Nguồn xác minh độc lập: `PIPELINE/KAGGLE_EVIDENCE.md`, trích xuất trực tiếp từ Kaggle API ngày `2027-01-01T05:30Z`. Trong báo cáo chính 12 trang, chỉ nên đưa **8–12 bài nộp tiêu biểu** như `S-02, S-05, S-06, S-07, S-09, S-10, S-19, S-22, S-39, S-45, S-47, S-48, S-46`, giữ toàn bộ 36 bài này làm nguồn tra cứu.)*
+*(Nguồn xác minh độc lập: [KAGGLE_EVIDENCE.md](KAGGLE_EVIDENCE.md) và 3 tệp xuất gốc [evidence/submissions.csv](evidence/submissions.csv), [evidence/public_leaderboard.csv](evidence/public_leaderboard.csv), [evidence/private_top20.csv](evidence/private_top20.csv) trích xuất từ Kaggle API ngày `2027-01-01T05:30Z`. Trong báo cáo chính 12 trang, chọn đúng **12 bài nộp tiêu biểu**: `S-02` Baseline, `S-05` Feature engineering, `S-06` Own stacking, `S-07` Public bank ban đầu, `S-09` Public bank sau lọc, `S-10` Generative Transformer, `S-19` GPT-2 Own stacking, `S-22` GPT-2 kết hợp Public, `S-45` Smooth Pairwise AUC, `S-47` GPT-2 đa thứ tự Own, `S-48` GPT-2 đa thứ tự Public, `S-46` Final ensemble — `S-39` giải thích trong phần phương pháp `X-602`; giữ toàn bộ 36 bài bên dưới làm nguồn tra cứu.)*
 
 | STT | Mã | Ngày (UTC) | Nhánh | Mô tả ngắn | OOF AUC | Public LB | **Private LB** | Priv − Pub |
 |---:|---|---|---|---|---:|---:|---:|---:|
@@ -238,7 +280,7 @@ $$s = 0.35\, z_{\text{X-602}} + 0.30\, z_{\text{P-11 own}} + 0.15\, z_{\text{X-4
 | 25 | `S-25` | 2026-12-29 | Public-assisted | `P-531-p-to-gtfbig` (`0.84 P-513-u6 + 0.16` gtf) | `0.837870` | `0.83894` | `0.83892` | `-0.00002` |
 | 26 | `S-26` | 2026-12-29 | Public-assisted | `P-530-t-authorsB` (Track P, half public by author) | `0.837863` | `0.83894` | `0.83893` | `-0.00001` |
 | 27 | `S-39` | 2026-12-30 | Public-assisted | `X-602-auc-all-half-u6` (Smooth-AUC + `P-513-u6`) | `0.837900` | `0.83895` | `0.83893` | `-0.00002` |
-| 28 | `S-40` | 2026-12-30 | Own | `X-612-x431s9009-own-w10` (`0.9 P-11 own + 0.1 s9009`) | `—` | `0.83898` | `0.83891` | `-0.00007` |
+| 28 | `S-40` | 2026-12-30 | Own | `X-612-x431s9009-own-w10` (`0.9 P-11 own + 0.1 s9009`) | `—`† | `0.83898` | `0.83891` | `-0.00007` |
 | 29 | `S-29` | 2026-12-30 | Own | `P-530-o-core` (own stack of 8 core models) | `0.837707` | `0.83897` | `0.83885` | `-0.00012` |
 | 30 | `S-30` | 2026-12-30 | Own | `P-531-o-to-order1` (`0.8 P-11 own + 0.2 X-71`) | `0.837690` | `0.83894` | `0.83884` | `-0.00010` |
 | 31 | `S-31` | 2026-12-30 | Own | `P-531-o-to-nets` (`0.86 P-11 own + 0.14` 3 nets) | `0.837690` | `0.83894` | `0.83884` | `-0.00010` |
@@ -248,7 +290,7 @@ $$s = 0.35\, z_{\text{X-602}} + 0.30\, z_{\text{P-11 own}} + 0.15\, z_{\text{X-4
 | 35 | `S-48` | 2026-12-31 | Public-assisted | `X-470-5orders-public` (`0.75 P-11 pub + 0.25` 5 GPT-2 orders) | `—` | `0.83897` | **`0.83896`** | **`-0.00001`** |
 | 36 | `S-49` | 2026-12-31 | Own | `X-444-2fold-own` (`0.90 P-11 own + 0.10` DistilGPT2 2f) | `—` | `0.83897` | `0.83889` | `-0.00008` |
 
-*(\*`S-16` và `S-17` là Partial OOF trên 3–4 fold; không so sánh trực tiếp OOF với các bài 5-fold. Ngoài ra `S-08` và `S-18` đã bị loại ở trạng thái `DROPPED` trong `SHARED/submissions.json` nên không nằm trong 36 bài nộp.)*
+*(\*`S-16` và `S-17` là Partial OOF trên 3–4 fold; không so sánh trực tiếp OOF với các bài 5-fold. †`S-40` có đủ thành phần 5-fold `P-11 own` và `s9009`, đo được delta `+0.000022`, `lower95 +0.000009`, tăng 5/5 fold trên `P-11 own`, nhưng điểm OOF tổng hợp tuyệt đối chưa ghi nhận riêng nên để dấu `—`. Ngoài ra `S-08` và `S-18` ở trạng thái `DROPPED` trong `SHARED/submissions.json` nên không nằm trong 36 bài nộp.)*
 
 ### 6.1 Phân tích kết quả thực nghiệm & Bối cảnh Private Shakeup (diễn giải chặt chẽ)
 - **Xu hướng chung (không tăng đơn điệu tuyệt đối):** Qua 36 bài nộp, có những bước thử nghiệm ghi nhận giảm nhẹ trên Private LB (như nhóm `S-29`–`S-31`), nhưng xu hướng tổng thể ghi nhận mức cải thiện rõ rệt từ baseline `S-02` (`0.83771`) đến `S-46` (`0.83898`, chênh lệch `+0.00127`).

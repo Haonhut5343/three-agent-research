@@ -1,0 +1,37 @@
+ref,fileName,date,description,status,publicScore,privateScore
+60786560,x444_2fold_own_submission.csv,2026-12-31 21:26:38.697000,"S-49 X-444-2fold-own (0.90 P-11 own + 0.10 DistilGPT2 2-fold 8008.0+8008.1, avg own +2.35e-05)",SubmissionStatus.COMPLETE,0.83897,0.83889
+60786557,x470_5orders_public_submission.csv,2026-12-31 21:26:27.073000,"S-48 X-470-5orders-public (0.75 P-11 public + 0.25 5 GPT-2 orders: 5005,14014,4004,11011,12012)",SubmissionStatus.COMPLETE,0.83897,0.83896
+60786551,x470_5orders_own_submission.csv,2026-12-31 21:26:15.857000,"S-47 X-470-5orders-own (0.75 P-11 own + 0.25 5 GPT-2 orders: 5005,14014,4004,11011,12012)",SubmissionStatus.COMPLETE,0.83898,0.83894
+60786545,X-FINAL-SUPER-01.csv,2026-12-31 21:26:04.993000,S-46 X-FINAL-SUPER-01 (norm.ppf: 35% X-602 + 30% P-11 own + 15% X-470 raw 5orders + 10% s9009 raw + 10% X-444 raw 2fold),SubmissionStatus.COMPLETE,0.83901,0.83898
+60786542,x602_auc_all_mean.csv,2026-12-31 21:25:53.987000,"S-45 X-602-auc-all-mean (OOF 0.837909, smooth-AUC all-models mean)",SubmissionStatus.COMPLETE,0.83893,0.83890
+60738170,p531_o_to_nets_test.csv,2026-12-30 22:49:16.937000,"S-31 P-531-o-to-nets: 0.86 P-11 own (S-19) + 0.14 three small networks, normal scores",SubmissionStatus.COMPLETE,0.83894,0.83884
+60738149,p531_o_to_order1_test.csv,2026-12-30 22:48:23.887000,"S-30 P-531-o-to-order1: 0.8 P-11 own (S-19) + 0.2 X-71 (first GPT-2 order), normal scores",SubmissionStatus.COMPLETE,0.83894,0.83884
+60738133,p530_o_core_test.csv,2026-12-30 22:47:34.910000,"S-29 P-530-o-core: Own stack of only eight models: X-63, X-64, X-71, X-72, X-270, X-23, X-26, X-28",SubmissionStatus.COMPLETE,0.83897,0.83885
+60738114,x612_x431s9009_own_w10_test.csv,2026-12-30 22:46:49.707000,S-40 package X-612-x431s9009-own-w10,SubmissionStatus.COMPLETE,0.83898,0.83891
+60713554,x602_auc_all_half_u6_test.csv,2026-12-30 09:58:06.680000,S-39 package X-602-auc-all-half-u6,SubmissionStatus.COMPLETE,0.83895,0.83893
+60685693,p530_t_authorsB_test.csv,2026-12-29 23:04:52.363000,"S-26 P-530-t-authorsB: Track P stack with all own models, the new members and half of the public bank (split by author)",SubmissionStatus.COMPLETE,0.83894,0.83893
+60685677,p531_p_to_gtfbig_test.csv,2026-12-29 23:04:05.173000,"S-25 P-531-p-to-gtfbig: 0.84 P-513-u6 + 0.16 six gtf files of goodpjw2008, normal scores",SubmissionStatus.COMPLETE,0.83894,0.83892
+60685664,p530_o_mix_half_test.csv,2026-12-29 23:03:32.367000,S-28 P-530-o-mix-half: 0.5 own stack with X-270 + 0.5 X-290,SubmissionStatus.COMPLETE,0.83894,0.83887
+60685635,p531_p_to_halnet_test.csv,2026-12-29 23:02:38.847000,"S-24 P-531-p-to-halnet: 0.84 P-513-u6 + 0.16 HALNet and HALNet-G, normal scores",SubmissionStatus.COMPLETE,0.83895,0.83892
+60685610,p550_own_a_2f_test.csv,2026-12-29 23:01:51.070000,"S-38 X-550 own_a: 0.9 P-11 own + 0.1 GPT-2 order 5005 (mean of its first two folds), normal scores",SubmissionStatus.COMPLETE,0.83894,0.83890
+60632911,p530_o_sub_1_test.csv,2026-12-28 23:03:11.720000,"S-27 P-530-o-sub-1: Own stack on X-63, X-64, X-71, X-72, X-270 and a random half of the other own models",SubmissionStatus.COMPLETE,0.83892,0.83888
+60632886,p531_p_to_nets_test.csv,2026-12-28 23:02:24.637000,"S-23 P-531-p-to-nets: 0.88 P-513-u6 + 0.12 three small networks, normal scores",SubmissionStatus.COMPLETE,0.83896,0.83892
+60605832,p530_t_mix_gpt_test.csv,2026-12-28 08:58:45.083000,S-22 P-530-t-mix-gpt: 0.8 P-513-u6 + 0.1 X-71 + 0.1 X-72,SubmissionStatus.COMPLETE,0.83897,0.83895
+60605795,p530_P513u4_test.csv,2026-12-28 08:58:01.457000,"S-21 P-530-P-513-u4: Track P stack, 395 members with X-72, free column GEN7, ridge 0.001 (twin of P-513-u6, correlation 0.999997)",SubmissionStatus.COMPLETE,0.83896,0.83895
+60584034,p11_0.001_test.csv,2026-12-28 00:07:55.050000,"S-20 P-11 with public bank: P-10 plus X-72 (second GPT-2 order, five folds), ridge 0.001",SubmissionStatus.COMPLETE,0.83894,0.83890
+60582000,p11_own_0.0001_test.csv,2026-12-27 23:44:28.720000,"S-19 P-11 own: P-10 own plus X-72 (second GPT-2 order, five folds), ridge 0.0001",SubmissionStatus.COMPLETE,0.83896,0.83888
+60580654,m2_all09_gpt01_test.csv,2026-12-27 22:52:27.420000,"S-17 0.9 P-10 with public bank plus 0.1 X-72 (GPT-2 order 2, folds 0, 1, 3, 4)",SubmissionStatus.COMPLETE,0.83895,0.83891
+60551848,m3_generative_test.csv,2026-12-27 10:18:21.657000,"S-16 Generative models only, fixed weights: 0.3 X-63, 0.3 X-64, 0.2 X-71, 0.2 X-72 (folds 0, 3, 4)",SubmissionStatus.COMPLETE,0.83891,0.83884
+60524276,p10_own_0.0001_test.csv,2026-12-27 00:06:25.163000,"S-15 P-10 own track: own models only, with X-71 (GPT-2), ridge 0.0001, OOF 0.837654",SubmissionStatus.COMPLETE,0.83891,0.83879
+60524218,p10_0.001_test.csv,2026-12-27 00:06:02.143000,"S-14 P-10: own models plus X-71 (GPT-2) and the cleaned public bank, ridge 0.001, OOF 0.837861",SubmissionStatus.COMPLETE,0.83892,0.83886
+60495493,x63_gentf_split_s5005_full_test.csv,2026-12-26 10:49:00.307000,"S-13 X-74, design of X-63 trained on all rows, 12 networks, no OOF (X-63 OOF 0.837280)",SubmissionStatus.COMPLETE,0.83864,0.83861
+60486527,p09_own_0.0001_test.csv,2026-12-26 07:21:30.500000,"S-12 own 35 models with X-63 and X-64, no public files, OOF 0.837528",SubmissionStatus.COMPLETE,0.83882,0.83870
+60481407,p07_own_0.0001_test.csv,2026-12-26 05:18:24.777000,"S-11 own 31 models with X-63, no public files, ridge 0.0001, OOF 0.837493",SubmissionStatus.COMPLETE,0.83881,0.83867
+60479987,x63_gentf_split_test.csv,2026-12-26 04:48:20.850000,"S-10 X-63 alone, generative transformer on split tokens, 4 networks, OOF 0.837280",SubmissionStatus.COMPLETE,0.83864,0.83858
+60479179,p06_0.001_test.csv,2026-12-26 04:27:15.787000,"S-09 own 30 plus cleaned public 348, ridge 0.001, OOF 0.837831",SubmissionStatus.COMPLETE,0.83887,0.83884
+60433217,p04_0.003_test.csv,2026-12-25 07:12:00.760000,"S-07 own 21 plus public 419 single models, ridge 0.003, OOF 0.837832",SubmissionStatus.COMPLETE,0.83888,0.83882
+60425684,p02own_test.csv,2026-12-25 04:03:39.187000,"S-06 19 own models, nested ridge stack, OOF 0.837095",SubmissionStatus.COMPLETE,0.83865,0.83827
+60425667,v13ridge_test.csv,2026-12-25 04:03:17.963000,"S-05 ridge stack of 13 models and the generative family, OOF 0.837055",SubmissionStatus.COMPLETE,0.83859,0.83822
+60425635,v10_test.csv,2026-12-25 04:02:41.313000,"S-04 13-model bagged blend, OOF 0.836966",SubmissionStatus.COMPLETE,0.83838,0.83810
+60380765,combined_test.csv,2026-12-24 07:17:59.307000,"S-03 seven-model equal blend, OOF 0.836802",SubmissionStatus.COMPLETE,0.83827,0.83797
+60374659,x01_test_blend.csv,2026-12-24 04:48:56.880000,"S-02 X-01 blend, OOF 0.836531",SubmissionStatus.COMPLETE,0.83803,0.83771
